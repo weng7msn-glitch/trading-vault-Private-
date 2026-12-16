@@ -1,9 +1,0 @@
-{
-  "version": 1,
-  "skillId": "ah-legacy",
-  "locale": "zh-CN",
-  "paths": [
-    "references/状态更新规范.md",
-    "SKILL.md"
-  ]
-}

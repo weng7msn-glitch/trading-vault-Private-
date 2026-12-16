@@ -1,9 +1,0 @@
-{
-  "version": 1,
-  "skillId": "obsidian-bases",
-  "locale": "zh-CN",
-  "paths": [
-    "references/FUNCTIONS_REFERENCE.md",
-    "SKILL.md"
-  ]
-}

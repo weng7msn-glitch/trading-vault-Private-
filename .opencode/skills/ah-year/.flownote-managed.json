@@ -1,9 +1,0 @@
-{
-  "version": 1,
-  "skillId": "ah-year",
-  "locale": "zh-CN",
-  "paths": [
-    "references/年报模板.md",
-    "SKILL.md"
-  ]
-}
