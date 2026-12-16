@@ -1,0 +1,12 @@
+{
+  "cssTheme": "Tokyo Night",
+  "enabledCssSnippets": [
+    "彩色框線卡片風",
+    "控制行高",
+    "hide-line-numbers",
+    "筆記屬性自動摺疊最佳化"
+  ],
+  "nativeMenus": false,
+  "accentColor": "",
+  "showRibbon": true
+}

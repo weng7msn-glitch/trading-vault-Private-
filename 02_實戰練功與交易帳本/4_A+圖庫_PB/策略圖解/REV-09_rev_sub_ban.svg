@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   class="tos-diag-svg"
+   viewBox="0 0 1200 675"
+   font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
+   version="1.1"
+   id="svg20"
+   sodipodi:docname="REV-09_rev_sub_ban.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs20" />
+  <sodipodi:namedview
+     pagecolor="#1a1c26"
+     bordercolor="#333333"
+     borderopacity="0.65"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#1a1c26"
+     id="namedview1"
+     inkscape:showpageshadow="2"
+     showguides="true"
+     inkscape:zoom="1.2014815"
+     inkscape:cx="522.68804"
+     inkscape:cy="309.2016"
+     inkscape:current-layer="svg20" />
+  <!-- 降噪分隔線 -->
+  <line
+     x1="600"
+     y1="172.15044"
+     x2="600"
+     y2="651"
+     stroke="#333333"
+     stroke-width="2.62172"
+     stroke-opacity="0.65"
+     id="line1" />
+  <!-- ==================== 左欄：4H 雖回踩均線 ==================== -->
+  <text
+     x="301.66412"
+     y="56"
+     fill="#ffffff"
+     font-size="32px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text1"><tspan
+   fill="#00ffff"
+   id="tspan1">4H</tspan> 雖 回踩均線</text>
+  <!-- 4H EMA50 紅線 -->
+  <path
+     d="M48 492 Q300 468 554 422"
+     fill="none"
+     stroke="#f23645"
+     stroke-width="4.5"
+     id="path1" />
+  <text
+     x="550"
+     y="466"
+     fill="#f23645"
+     font-size="18"
+     font-weight="700"
+     text-anchor="end"
+     id="text2"><tspan
+   fill="#00ffff"
+   id="tspan2">4H</tspan> EMA50</text>
+  <!-- 左欄 K 線 -->
+  <line
+     x1="123"
+     y1="304"
+     x2="123"
+     y2="424"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line2" />
+  <rect
+     x="110"
+     y="320"
+     width="26"
+     height="88"
+     fill="#089981"
+     id="rect2" />
+  <line
+     x1="163"
+     y1="214"
+     x2="163"
+     y2="336"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line3" />
+  <rect
+     x="150"
+     y="232"
+     width="26"
+     height="88"
+     fill="#089981"
+     id="rect3" />
+  <line
+     x1="202"
+     y1="222"
+     x2="202"
+     y2="306"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line4" />
+  <rect
+     x="190"
+     y="236"
+     width="24"
+     height="54"
+     fill="#f23645"
+     id="rect4" />
+  <line
+     x1="240"
+     y1="276"
+     x2="240"
+     y2="370"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line5" />
+  <rect
+     x="228"
+     y="290"
+     width="24"
+     height="64"
+     fill="#f23645"
+     id="rect5" />
+  <line
+     x1="278"
+     y1="340"
+     x2="278"
+     y2="442"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line6" />
+  <rect
+     x="266"
+     y="354"
+     width="24"
+     height="72"
+     fill="#f23645"
+     id="rect6" />
+  <line
+     x1="316"
+     y1="398"
+     x2="316"
+     y2="474"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line7" />
+  <rect
+     x="304"
+     y="412"
+     width="24"
+     height="46"
+     fill="#f23645"
+     id="rect7" />
+  <circle
+     cx="316"
+     cy="460"
+     r="6"
+     fill="#ffffff"
+     id="circle7" />
+  <line
+     x1="316"
+     y1="460"
+     x2="366"
+     y2="538"
+     stroke="#ffffff"
+     stroke-width="2"
+     id="line8" />
+  <text
+     x="374"
+     y="545"
+     fill="#e6e6e6"
+     font-size="20px"
+     font-weight="700"
+     id="text8">① <tspan
+   fill="#00ffff"
+   id="tspan8">4H</tspan> 回踩均線</text>
+  <!-- ==================== 右欄：1H 實體已跌破 EMA50 ❌ ==================== -->
+  <text
+     x="898.28473"
+     y="56"
+     fill="#ffffff"
+     font-size="32px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text10"><tspan
+   fill="#00ffff"
+   id="tspan9">1H</tspan> 實體已跌破 <tspan
+   fill="#f23645"
+   id="tspan10">EMA50</tspan></text>
+  <!-- 1H EMA50 紅線 -->
+  <path
+     d="M646 320 Q900 326 1152 338"
+     fill="none"
+     stroke="#f23645"
+     stroke-width="4.5"
+     id="path11" />
+  <text
+     x="1148"
+     y="316"
+     fill="#f23645"
+     font-size="18"
+     font-weight="700"
+     text-anchor="end"
+     id="text11"><tspan
+   fill="#00ffff"
+   id="tspan11">1H</tspan> EMA50</text>
+  <!-- 右欄 K 線：實體強破 1H EMA50 -->
+  <line
+     x1="800.54132"
+     y1="214.84464"
+     x2="800.54132"
+     y2="306.84464"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line12" />
+  <rect
+     x="787.54132"
+     y="230.84464"
+     width="26"
+     height="62"
+     fill="#089981"
+     id="rect12" />
+  <line
+     x1="840.54132"
+     y1="174.84464"
+     x2="840.54132"
+     y2="252.84464"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line13" />
+  <rect
+     x="827.54132"
+     y="190.84464"
+     width="26"
+     height="46"
+     fill="#089981"
+     id="rect13" />
+  <line
+     x1="880.54132"
+     y1="180.84464"
+     x2="880.54132"
+     y2="296.84464"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line14" />
+  <rect
+     x="867.54132"
+     y="194.84464"
+     width="26"
+     height="86"
+     fill="#f23645"
+     id="rect14" />
+  <line
+     x1="921.54132"
+     y1="266.84464"
+     x2="921.54132"
+     y2="428.84464"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line15" />
+  <rect
+     x="907.54132"
+     y="280.84464"
+     width="28"
+     height="128"
+     fill="#f23645"
+     id="rect15" />
+  <line
+     x1="961.54132"
+     y1="394.84464"
+     x2="961.54132"
+     y2="524.84467"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line16" />
+  <rect
+     x="947.54132"
+     y="408.84464"
+     width="28"
+     height="96"
+     fill="#f23645"
+     id="rect16" />
+  <circle
+     cx="921.54132"
+     cy="386.84464"
+     r="6"
+     fill="#ffffff"
+     id="circle16" />
+  <line
+     x1="921.54132"
+     y1="386.84464"
+     x2="821.54132"
+     y2="472.84464"
+     stroke="#ffffff"
+     stroke-width="2"
+     id="line17" />
+  <text
+     x="747.54132"
+     y="504.84464"
+     fill="#f23645"
+     font-size="20px"
+     font-weight="700"
+     id="text17">② 實體已穿破 收盤</text>
+  <!-- 大紅叉結論 -->
+  <g
+     id="g20"
+     transform="translate(-444,-397.84217)">
+    <circle
+       cx="1044"
+       cy="442"
+       r="30"
+       fill="#f23645"
+       id="circle17"
+       style="stroke-width:1.07143" />
+    <line
+       x1="1031.4"
+       y1="429.39999"
+       x2="1056.6"
+       y2="454.60001"
+       stroke="#ffffff"
+       stroke-width="7.2"
+       stroke-linecap="round"
+       id="line18" />
+    <line
+       x1="1056.6"
+       y1="429.39999"
+       x2="1031.4"
+       y2="454.60001"
+       stroke="#ffffff"
+       stroke-width="7.2"
+       stroke-linecap="round"
+       id="line19" />
+  </g>
+  <g
+     id="g20-4"
+     transform="matrix(0.5,0,0,0.5,191.81998,277.58487)">
+    <circle
+       cx="1044"
+       cy="442"
+       r="30"
+       fill="#f23645"
+       id="circle17-3"
+       style="stroke-width:1.07143" />
+    <line
+       x1="1031.4"
+       y1="429.39999"
+       x2="1056.6"
+       y2="454.60001"
+       stroke="#ffffff"
+       stroke-width="7.2"
+       stroke-linecap="round"
+       id="line18-1" />
+    <line
+       x1="1056.6"
+       y1="429.39999"
+       x2="1031.4"
+       y2="454.60001"
+       stroke="#ffffff"
+       stroke-width="7.2"
+       stroke-linecap="round"
+       id="line19-2" />
+  </g>
+  <text
+     x="599.68945"
+     y="110.15783"
+     fill="#f23645"
+     font-size="24px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text19">勝率僅 38%</text>
+  <text
+     x="602.54254"
+     y="144.15784"
+     fill="#e6e6e6"
+     font-size="20px"
+     font-weight="700"
+     text-anchor="middle"
+     id="text20">10 筆虧 6.5 筆・無條件跳過</text>
+</svg>

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skillId": "ah-week",
+  "locale": "zh-CN",
+  "paths": [
+    "references/周报模板.md",
+    "references/想法标记规范.md",
+    "SKILL.md"
+  ]
+}

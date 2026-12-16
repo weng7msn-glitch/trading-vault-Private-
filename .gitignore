@@ -1,0 +1,43 @@
+# 跨平台 SKILL.md 自動產生的檔案
+.opencode/skills/course-notes/SKILL.md
+.claude/skills/course-notes/SKILL.md
+.cursor/rules/course-notes.mdc
+.windsurf/rules/course-notes.md
+
+# Obsidian 本地狀態、外掛與暫存區
+.obsidian/
+.trash/
+.dashboard-backup/
+.cloud-attachments/
+.flownote/
+.freebuff/
+.opencode-runtime/
+.tmp.drivedownload/
+.tmp.driveupload/
+
+# 臨時腳本、索引庫與大型影音圖片
+_run_*.py
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
+*.db
+*.sqlite*
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# 個人實盤帳本、日記與舊備份（僅納管系統憲法、SOP、筆記與 43 張策略圖解 SVG）
+02_實戰練功與交易帳本/1_單筆交易日誌/
+02_實戰練功與交易帳本/2_每日成績單_DRC/
+02_實戰練功與交易帳本/3_看圖作業_HW/
+02_實戰練功與交易帳本/5_覆盤疑問與AI實驗/
+02_實戰練功與交易帳本/交易紀錄總帳本.md
+02_實戰練功與交易帳本/模擬倉100筆挑戰總帳本.md
+02_實戰練功與交易帳本/實戰特訓總控儀表板.md
+02_實戰練功與交易帳本/4_A+圖庫_PB/_策略圖解_備份/

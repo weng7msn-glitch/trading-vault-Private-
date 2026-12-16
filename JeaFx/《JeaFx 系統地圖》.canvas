@@ -1,0 +1,31 @@
+{
+	"nodes":[
+		{"id":"j2_news","type":"text","text":"## 🚫 紅牌數據滑點與搶跑禁區\n- 盤前 2 分鐘查 **FX Street 紅牌數據**防超額滑點\n- 🔗 [[9.5_絕大多數交易員都無視了這點，但他們真的不該無視（整理）|數據避險]] · [[7.7_現在就必須戒除的十大交易錯誤（整理）|十大錯誤]]","x":480,"y":500,"width":410,"height":180,"color":"1"},
+		{"id":"j3_flip","type":"text","text":"## ⚡ 鋼球砸牆：供需失效反手\n- 全實體巨陽／巨陰擊穿供需區 ➔ 撤單並順新勢反手\n- 🔗 [[3.1_供需區何時會失效以及如何解決（整理）|失效解決]] · [[6.15_訓練營15_當供需區失效時的應對與反手邏輯（整理）|失效反手]]","x":970,"y":500,"width":420,"height":180},
+		{"id":"j4_review","type":"text","text":"## 🏆 虧損分類覆盤與期望值印鈔\n- 區分「違規虧損」與「機率成本」，單筆大勝覆蓋 4 虧\n- 🔗 [[9.3_覆盤我的交易虧損：真實案例拆解（整理）|虧損拆解]] · [[9.2_為什麼大多數交易員一輩子都在虧錢（完整長篇）（整理）|虧損根源]]","x":1470,"y":500,"width":410,"height":180},
+		{"id":"j_hub","type":"text","text":"## 📚 JeaFx 九大系列（90 堂課）與 B 站精翻總入口\n[[MOC_JeaFx_總控台|🧭 JeaFx總控台]] ｜ [[7.2_完整價格行為終極系統課程（4小時全集）（整理）|🔥 4H終極全集]] ｜ [[MOC_JF_UPR|08理解價格]] ｜ [[MOC_JF_SUP|09覆盤專題]] ｜ [[MOC_JF_TBC|06技術訓練營]] ｜ [[MOC_JF_CND|07K線精通]]","x":340,"y":730,"width":1200,"height":125,"color":"5"},
+		{"id":"j3_trigger","type":"text","text":"## 🎯 進場確認扳機（倫敦／紐約）\n- Pin Bar 僅意向 ➔ 必等**強勢吞沒或小級別實體 BOS**\n- 💥 王牌模型：**先掃誘導（IDM）➔ 踩極端供需反轉**\n- 🔗 [[7.10_讓獲利翻十倍的完美進場確認策略（整理）|進場確認]] · [[6.11_訓練營11_倫敦盤與紐約盤當沖實戰策略（整理）|倫紐當沖]]","x":970,"y":175,"width":420,"height":205,"color":"4"},
+		{"id":"j4_tp","type":"text","text":"## 🎯 效率區穿行與目標延伸\n- 瞄準對向**未補失衡磁鐵**與外部流動性高低點\n- 穿行有效率區間無阻力，延展至 **`4R–6.5R+`**\n- 🔗 [[7.20_價格失衡告訴你的一切盤面秘密（整理）|失衡磁鐵]] · [[8.5_理解價格P05_動能與時間框架（整理）|動能與時框]]","x":1470,"y":175,"width":410,"height":205,"color":"2"},
+		{"id":"j3_poi","type":"text","text":"## 3️⃣ 極端供需 ＆ IMB 完整回補\n- 最後反向 K 包影線，**只做首次觸及＋帶失衡新鮮區**\n- 視 FVG 為無人區：**等 IMB 填滿踩 `71–88%` 深區**\n- 🔗 [[7.15_FVG與失衡區IMB對決：哪個策略最強（整理）|IMB對決FVG]] · [[8.3_理解價格P03_供需與市場效率（整理）|供需效率]] · [[MOC_JF_SND|03供需]]","x":970,"y":-160,"width":420,"height":215,"color":"4"},
+		{"id":"j4_flow","type":"text","text":"## 4️⃣ If-This-Then-That 雙向劇本\n- 盤前預寫雙向觸發規則，每日盯盤 **`≤ 60 分鐘`**\n- 嚴禁同時疊加歐美／鎊美雙倍同向美元風險\n- 🔗 [[9.1_史詩級交易週：深度覆盤這週到底發生了什麼（整理）|史詩週劇本]] · [[4.2_讓獲利翻十倍的停損設置策略（整理）|停損策略]]","x":1470,"y":-160,"width":410,"height":215,"color":"2"},
+		{"id":"j2_liq","type":"text","text":"## ⛔ 流動性燃料與誘導禁區\n- 等高等低／趨勢線／IRL 皆為機構吸單燃料庫\n- 鐵律：**永不在等低之上買、永不在等高之下賣！**\n- 🔗 [[5.8_讓你真正賺錢的核心技巧：流動性誘導（整理）|流動性誘導]] · [[8.4_理解價格P04_流動性教程（整理）|流動性教程]] · [[MOC_JF_LIQ|05流動性]]","x":480,"y":155,"width":410,"height":225,"color":"1"},
+		{"id":"j2_structure","type":"text","text":"## 2️⃣ 市場結構（Bias & Range）\n- 只在**修正段**進場放大賠率（`2.5R–5R`）\n- **有效 BOS 必看實體收盤**，影線刺穿＝掃蕩陷阱\n- 🔗 [[4.11_全時框市場結構與結構分層交易法（整理）|結構分層]] · [[8.2_理解價格P02_市場結構與常見錯誤（整理）|結構避坑]] · [[MOC_JF_STR|04結構]]","x":480,"y":-160,"width":410,"height":195},
+		{"id":"j1_math","type":"text","text":"## 🎲 正期望值（+EV）與方差\n- 打破無止盡換系統循環，深耕單一策略至指數成長\n- 🔗 [[1.2_成功交易背後的數學（整理）|期望值數學]] · [[2.3_成為職業交易員的四步驟流程（整理）|職業四步]] · [[MOC_JF_TRF|02蛻變]]","x":-120,"y":500,"width":400,"height":180},
+		{"id":"j1_candle","type":"text","text":"## 🕯️ K 線三原型與波段動能\n- **實體＝成交確認** ｜ **影線＝價格拒絕**\n- 辨識**衝動／反轉／猶豫**，對比主浪與回調速度\n- 🔗 [[8.1_理解價格P01_市場驅動力與K線基礎（整理）|驅動力]] · [[7.18_終極K線交易理論完整實戰課（整理）|K線實戰]] · [[7.19_市場動能大師班：看清價格真實意圖（整理）|動能大師]]","x":-120,"y":155,"width":400,"height":225},
+		{"id":"j1_narrative","type":"text","text":"## 1️⃣ 因果敘事與看大做小\n- 讀 **Cause ➔ Effect** 故事，嚴守**單步降階（TDA）**\n- 週／日線校準大方向與目標磁鐵\n- 🔗 [[1.1_為什麼你的交易策略會失敗（整理）|因果敘事]] · [[9.4_樸實無華的「看大做小」交易策略（整理）|看大做小]] · [[MOC_JF_YNW|01心法]]","x":-120,"y":-160,"width":400,"height":195}
+	],
+	"edges":[
+		{"id":"e_1_2","fromNode":"j1_narrative","fromSide":"right","toNode":"j2_structure","toSide":"left","label":"TDA降階"},
+		{"id":"e_2_l","fromNode":"j2_structure","fromSide":"bottom","toNode":"j2_liq","toSide":"top","color":"1","label":"辨識誘導"},
+		{"id":"e_l_3p","fromNode":"j2_liq","fromSide":"right","toNode":"j3_poi","toSide":"left","color":"4","label":"✅ 掃誘導踩極端區"},
+		{"id":"e_3p_t","fromNode":"j3_poi","fromSide":"bottom","toNode":"j3_trigger","toSide":"top","color":"4","label":"等吞沒/BOS"},
+		{"id":"e_3p_f","fromNode":"j3_trigger","fromSide":"bottom","toNode":"j3_flip","toSide":"top","label":"若巨K擊穿"},
+		{"id":"e_t_4f","fromNode":"j3_trigger","fromSide":"right","toNode":"j4_flow","toSide":"left","color":"2","label":"依劇本執行"},
+		{"id":"e_f_4f","fromNode":"j3_flip","fromSide":"right","toNode":"j4_tp","toSide":"left","label":"反手延伸"},
+		{"id":"e_4f_tp","fromNode":"j4_flow","fromSide":"bottom","toNode":"j4_tp","toSide":"top","color":"2","label":"鎖定磁鐵"},
+		{"id":"e_tp_rv","fromNode":"j4_tp","fromSide":"bottom","toNode":"j4_review","toSide":"top","label":"百單覆盤"},
+		{"id":"e_m_c","fromNode":"j1_math","fromSide":"top","toNode":"j1_candle","toSide":"bottom"},
+		{"id":"e_c_n","fromNode":"j1_candle","fromSide":"top","toNode":"j1_narrative","toSide":"bottom"},
+		{"id":"e_nw_l","fromNode":"j2_news","fromSide":"top","toNode":"j2_liq","toSide":"bottom","color":"1"}
+	]
+}

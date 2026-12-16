@@ -1,0 +1,12 @@
+{
+  "secretSlug": "tos-yjazccjl5q",
+  "password": "Weng0986292515",
+  "proxyUrl": "https://trading-os-proxy.weng7msn.workers.dev",
+  "resetWatchedOnExport": true,
+  "zeroLedgerRecordsOnExport": true,
+  "includeFolders": [
+    "Allen",
+    "01_我的交易憲法與SOP",
+    "02_實戰練功與交易帳本"
+  ]
+}

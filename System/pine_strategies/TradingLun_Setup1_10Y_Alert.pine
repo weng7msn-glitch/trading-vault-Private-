@@ -1,0 +1,455 @@
+//@version=6
+// ============================================================================
+// 《交易倫》EXP-002 10 年跨市況冠軍：Setup 1（雙 EMA50 共振）＋ C1 三盤掃蕩警報器
+// ============================================================================
+// 實證依據（EXP-002：2016–2025 整 10 年・8 大品種・207.5 萬根真實 15M 零前視驗證）：
+//   • 王牌戰場 IDX2（NAS100 + SPX500）：
+//       - Setup 1 (RR 1:5)：327 筆 | PF 1.699 | 10/10 年全正 | IS 1.61 / OOS 1.79 | 0.25% 風險 MaxDD 5.32%
+//       - C1 金星 (×三盤掃蕩)：195 筆 | PF 1.830 | 9/10 年正  | IS 1.63 / OOS 2.02 | 0.25% 風險 MaxDD 3.81%
+//   • 分散副將：USDJPY (PF 1.262)、EURUSD (PF 1.258)
+//   • 排除自動：BTC/ETH（高滑點插針全虧）、XAUUSD（僅單邊牛市強，震盪年須人眼過濾）
+//
+// 零重繪與防前視鐵律：
+//   1. 1D / 4H / 1H / 月線一律透過 [1] + barmerge.lookahead_on 嚴格讀取「已完全收盤」高時框 K 線。
+//   2. 所有觸發箭頭與 alert() 嚴格綁定 barstate.isconfirmed（收盤確認才發射，永不閃爍重繪）。
+//   3. 建議掛載於 15M 圖表（如 OANDA:NAS100USD、OANDA:SPX500USD、OANDA:USDJPY、OANDA:EURUSD）。
+// ============================================================================
+indicator(
+     title = "TradingLun Setup 1 + C1 Alert (10Y Validated)",
+     shorttitle = "TL-S1-10Y",
+     overlay = true,
+     max_lines_count = 200,
+     max_labels_count = 200,
+     max_boxes_count = 50
+ )
+
+// ============================================================================
+// 1. 參數面板
+// ============================================================================
+gCore = "01. 核心模式與風控目標"
+alertMode       = input.string("全部 Setup 1（含 C1 金星標記）", "警報觸發模式",
+                     options = ["全部 Setup 1（含 C1 金星標記）", "僅限 C1 金星級（Setup 1 × 三盤掃蕩）"], group = gCore)
+rrPrimary       = input.float(5.0,  "主力盈虧比目標 (R)", minval = 2.0, maxval = 8.0, step = 0.5, group = gCore)
+rrSecondary     = input.float(3.0,  "保守盈虧比參考 (R)", minval = 1.5, maxval = 5.0, step = 0.5, group = gCore)
+cooldownBars    = input.int(4,      "同向訊號冷卻根數（防連續轟炸）", minval = 1, maxval = 24, group = gCore)
+
+gFilter = "02. 結構過濾與實盤防呆"
+useObstacle     = input.bool(true,  "大級別障礙一票否決（月Pivot / PMH / PDH >= 1.2R + 0918卡位）", group = gFilter)
+minObsR         = input.float(1.2,  "前方大障礙最小安全空間 (R)", minval = 0.5, maxval = 3.0, step = 0.1, group = gFilter)
+hardBlock0721   = input.bool(false, "硬性啟用 0721 整日 PDH/PDL 禁碰（預設關閉：改以視覺警示）", group = gFilter,
+                     tooltip = "EXP-002 10 年實證顯示：硬性封鎖會誤殺美指突破回踩主升浪。預設關閉改於標籤與警報提示，保留人眼判斷權。")
+avoidRollover   = input.bool(true,  "避開紐約換日點差黑洞（16:45–18:00 NY）", group = gFilter)
+
+gRule = "03. 29 課量化參數（對齊 EXP-002 驗證值）"
+emaLen          = input.int(50,     "高時框核心均線 EMA", minval = 10, group = gRule)
+atrLen          = input.int(14,     "ATR 週期", minval = 5, group = gRule)
+h1RelAtr        = input.float(1.5,  "1H 強動能衝離 EMA50 門檻 (x ATR)", minval = 0.5, step = 0.1, group = gRule)
+h1TouchAtr      = input.float(0.55, "1H 回踩靠近 EMA50 容差 (x ATR)", minval = 0.1, step = 0.05, group = gRule)
+h4TouchAtr      = input.float(0.70, "4H 同步回踩 EMA50 容差 (x ATR)", minval = 0.1, step = 0.05, group = gRule)
+bosLen          = input.int(5,      "15M 破結構擺動根數 (BOS)", minval = 3, maxval = 12, group = gRule)
+slLookback      = input.int(7,      "15M 止損擺動回看根數", minval = 4, maxval = 15, group = gRule)
+slBufAtr        = input.float(0.20, "止損外側緩衝 (x ATR15)", minval = 0.0, maxval = 1.0, step = 0.05, group = gRule)
+
+gSess = "04. C1 三盤流動性掃蕩（America/New_York）"
+asSess          = input.session("2000-0100", "亞盤流動性區間 (NY)", group = gSess)
+loSess          = input.session("0300-1100", "倫敦流動性區間 (NY)", group = gSess)
+nySess          = input.session("0930-1600", "紐約流動性區間 (NY)", group = gSess)
+sweepBufAtr     = input.float(0.05, "掃蕩刺穿確認緩衝 (x ATR15)", minval = 0.0, maxval = 0.5, step = 0.01, group = gSess)
+
+gVis = "05. 圖表視覺與 HUD 雷達（保持版面乾淨）"
+showTradePlan   = input.bool(true,  "繪製最新訊號之 Entry / SL / TP 參考線", group = gVis)
+showLabels      = input.bool(true,  "顯示訊號詳情標籤", group = gVis)
+showHud         = input.bool(true,  "顯示右上角四時框狀態雷達 (HUD)", group = gVis)
+showHtfLines    = input.bool(false, "選配：疊加 1H / 4H EMA50 虛線（預設關閉以防圖面雜亂）", group = gVis)
+
+// ============================================================================
+// 2. 零重繪高時框封裝（1D / 4H / 1H / 月線）
+//    關鍵防前視寫法：一律取 [1]（上一根已完整收盤 K 線）搭配 lookahead_on
+// ============================================================================
+f_h1_pack(int _emaLen, int _atrLen, float _relMult) =>
+    float e = ta.ema(close, _emaLen)
+    float a = ta.atr(_atrLen)
+    float distUp = high - nz(e, close)
+    float distDn = nz(e, close) - low
+    // 嚴格鎖死相對「已收盤 1H [1]」之過去 2~14 根（即 [3]..[15]），連同 a[1] 100% 零重繪
+    float a1     = a[1]
+    float maxUp1 = ta.highest(distUp, 13)[3]
+    float maxDn1 = ta.highest(distDn, 13)[3]
+    bool bullRel = not na(a1) and a1 > 0 and maxUp1 >= _relMult * a1
+    bool bearRel = not na(a1) and a1 > 0 and maxDn1 >= _relMult * a1
+    [open[1], high[1], low[1], close[1], e[1], a1, bullRel, bearRel]
+
+f_htf_basic(int _emaLen, int _atrLen) =>
+    float e = ta.ema(close, _emaLen)
+    float a = ta.atr(_atrLen)
+    [open[1], high[1], low[1], close[1], e[1], a[1]]
+
+[h1O, h1H, h1L, h1C, h1E50, h1Atr, h1BullRel, h1BearRel] = request.security(
+     syminfo.tickerid, "60", f_h1_pack(emaLen, atrLen, h1RelAtr),
+     gaps = barmerge.gaps_off, lookahead = barmerge.lookahead_on)
+
+[h4O, h4H, h4L, h4C, h4E50, h4Atr] = request.security(
+     syminfo.tickerid, "240", f_htf_basic(emaLen, atrLen),
+     gaps = barmerge.gaps_off, lookahead = barmerge.lookahead_on)
+
+[d1O, d1H, d1L, d1C, d1E50, d1Atr] = request.security(
+     syminfo.tickerid, "D", f_htf_basic(emaLen, atrLen),
+     gaps = barmerge.gaps_off, lookahead = barmerge.lookahead_on)
+
+[pmH, pmL, pmC] = request.security(
+     syminfo.tickerid, "M", [high[1], low[1], close[1]],
+     gaps = barmerge.gaps_off, lookahead = barmerge.lookahead_on)
+
+float mPivot = (pmH + pmL + pmC) / 3.0
+
+// 本週期（15M）基礎計算（一律於頂層執行，零條件呼叫警告）
+float atr15  = ta.atr(atrLen)
+float hhBos  = ta.highest(high, bosLen)[1]
+float llBos  = ta.lowest(low, bosLen)[1]
+float swLo   = ta.lowest(low, slLookback)
+float swHi   = ta.highest(high, slLookback)
+
+// ============================================================================
+// 3. 0721 昨日高低位追蹤 ＋ 紐約換日點差黑洞防呆
+// ============================================================================
+bool isNewDay = timeframe.change("D")
+var bool touchedPdhToday = false
+var bool touchedPdlToday = false
+if isNewDay
+    touchedPdhToday := false
+    touchedPdlToday := false
+if not na(d1H) and high >= d1H
+    touchedPdhToday := true
+if not na(d1L) and low <= d1L
+    touchedPdlToday := true
+
+bool inRollover = not na(time(timeframe.period, "1645-1800", "America/New_York"))
+bool sessionOk  = not avoidRollover or not inRollover
+
+// ============================================================================
+// 4. C1 模組：真實 America/New_York 亞/倫/紐三盤流動性池首次掃蕩追蹤
+// ============================================================================
+tzNY = "America/New_York"
+bool inAS = not na(time(timeframe.period, asSess, tzNY))
+bool inLO = not na(time(timeframe.period, loSess, tzNY))
+bool inNY = not na(time(timeframe.period, nySess, tzNY))
+
+var float curAsHi  = na
+var float curAsLo  = na
+var float liveAsHi = na
+var float liveAsLo = na
+var float curLoHi  = na
+var float curLoLo  = na
+var float liveLoHi = na
+var float liveLoLo = na
+var float curNyHi  = na
+var float curNyLo  = na
+var float liveNyHi = na
+var float liveNyLo = na
+
+var bool daySwBull = false
+var bool daySwBear = false
+var string lastBullSweepSrc = ""
+var string lastBearSweepSrc = ""
+
+if isNewDay
+    daySwBull := false
+    daySwBear := false
+    lastBullSweepSrc := ""
+    lastBearSweepSrc := ""
+
+// 亞盤狀態機
+if inAS
+    curAsHi := na(curAsHi) ? high : math.max(curAsHi, high)
+    curAsLo := na(curAsLo) ? low  : math.min(curAsLo, low)
+else if not na(curAsHi)
+    liveAsHi := curAsHi
+    liveAsLo := curAsLo
+    curAsHi  := na
+    curAsLo  := na
+
+// 倫敦盤狀態機
+if inLO
+    curLoHi := na(curLoHi) ? high : math.max(curLoHi, high)
+    curLoLo := na(curLoLo) ? low  : math.min(curLoLo, low)
+else if not na(curLoHi)
+    liveLoHi := curLoHi
+    liveLoLo := curLoLo
+    curLoHi  := na
+    curLoLo  := na
+
+// 紐約盤狀態機
+if inNY
+    curNyHi := na(curNyHi) ? high : math.max(curNyHi, high)
+    curNyLo := na(curNyLo) ? low  : math.min(curNyLo, low)
+else if not na(curNyHi)
+    liveNyHi := curNyHi
+    liveNyLo := curNyLo
+    curNyHi  := na
+    curNyLo  := na
+
+// 首次觸碰即消耗存活線；刺穿 >= sweepBufAtr * atr15 即標記當日同向掃蕩完成
+float swBuf = nz(atr15, 0.0) * sweepBufAtr
+
+if not na(liveAsHi) and high >= liveAsHi
+    if high >= liveAsHi + swBuf
+        daySwBear := true
+        lastBearSweepSrc := "Asia-H"
+    liveAsHi := na
+if not na(liveAsLo) and low <= liveAsLo
+    if low <= liveAsLo - swBuf
+        daySwBull := true
+        lastBullSweepSrc := "Asia-L"
+    liveAsLo := na
+
+if not na(liveLoHi) and high >= liveLoHi
+    if high >= liveLoHi + swBuf
+        daySwBear := true
+        lastBearSweepSrc := "London-H"
+    liveLoHi := na
+if not na(liveLoLo) and low <= liveLoLo
+    if low <= liveLoLo - swBuf
+        daySwBull := true
+        lastBullSweepSrc := "London-L"
+    liveLoLo := na
+
+if not na(liveNyHi) and high >= liveNyHi
+    if high >= liveNyHi + swBuf
+        daySwBear := true
+        lastBearSweepSrc := "NY-H"
+    liveNyHi := na
+if not na(liveNyLo) and low <= liveNyLo
+    if low <= liveNyLo - swBuf
+        daySwBull := true
+        lastBullSweepSrc := "NY-L"
+    liveNyLo := na
+
+// ============================================================================
+// 5. Setup 1（雙 EMA50 共振）四時框邏輯判定
+// ============================================================================
+bool dataReady = not na(d1E50) and not na(h4E50) and not na(h1E50) and not na(h1Atr) and not na(h4Atr) and not na(atr15) and not na(mPivot)
+
+// 0918 尷尬卡位過濾：價格夾在 D1 EMA50 與 月Pivot 之間
+float loTrap = math.min(d1E50, mPivot)
+float hiTrap = math.max(d1E50, mPivot)
+bool inAwkwardZone = useObstacle and dataReady and close >= loTrap and close <= hiTrap and not na(d1Atr) and (hiTrap - loTrap) <= d1Atr * 2.5
+
+// Step A：D1 宏觀順勢
+bool d1Bull = dataReady and d1C > d1E50 and d1C > d1O * 0.998
+bool d1Bear = dataReady and d1C < d1E50 and d1C < d1O * 1.002
+
+// Step B：1H 動能釋放 ＋ 慢回踩 1H EMA50（嚴格實體不破 ＋ 力竭）
+float h1Body    = math.abs(h1C - h1O)
+float h1LowWick = math.min(h1O, h1C) - h1L
+float h1UpWick  = h1H - math.max(h1O, h1C)
+
+bool h1BullOk = dataReady and h1BullRel and h1L <= h1E50 + h1TouchAtr * h1Atr and h1C >= h1E50 and (h1C > h1O or h1LowWick >= h1Body * 0.7)
+bool h1BearOk = dataReady and h1BearRel and h1H >= h1E50 - h1TouchAtr * h1Atr and h1C <= h1E50 and (h1C < h1O or h1UpWick  >= h1Body * 0.7)
+
+// Step C：4H 同步回踩 EMA50（Setup 1 雙 50 共振核心）
+bool h4BullOk = dataReady and h4L <= h4E50 + h4TouchAtr * h4Atr and h4C >= h4E50 - 0.20 * h4Atr
+bool h4BearOk = dataReady and h4H >= h4E50 - h4TouchAtr * h4Atr and h4C <= h4E50 + 0.20 * h4Atr
+
+// 0721 選配硬過濾（預設關閉，僅於標籤與警報文字提醒）
+bool ok0721Long  = not hardBlock0721 or not touchedPdhToday
+bool ok0721Short = not hardBlock0721 or not touchedPdlToday
+
+bool s1MacroLong  = not inAwkwardZone and d1Bull and h1BullOk and h4BullOk and ok0721Long
+bool s1MacroShort = not inAwkwardZone and d1Bear and h1BearOk and h4BearOk and ok0721Short
+
+// Step D：15M 微觀破結構（BOS）＋ 止損與障礙距離計算
+float slLong  = swLo - slBufAtr * atr15
+float slShort = swHi + slBufAtr * atr15
+float rLong   = close - slLong
+float rShort  = slShort - close
+
+bool validRLong  = rLong  > close * 0.0005
+bool validRShort = rShort > close * 0.0005
+
+// 計算前方最近大障礙距離（月高/低、月Pivot、昨日高/低）
+f_nearest_above(float _px, float _a, float _b, float _c) =>
+    float res = na
+    if not na(_a) and _a > _px
+        res := na(res) ? _a : math.min(res, _a)
+    if not na(_b) and _b > _px
+        res := na(res) ? _b : math.min(res, _b)
+    if not na(_c) and _c > _px
+        res := na(res) ? _c : math.min(res, _c)
+    res
+
+f_nearest_below(float _px, float _a, float _b, float _c) =>
+    float res = na
+    if not na(_a) and _a < _px
+        res := na(res) ? _a : math.max(res, _a)
+    if not na(_b) and _b < _px
+        res := na(res) ? _b : math.max(res, _b)
+    if not na(_c) and _c < _px
+        res := na(res) ? _c : math.max(res, _c)
+    res
+
+float nearObsLong  = f_nearest_above(close, pmH, mPivot, d1H)
+float nearObsShort = f_nearest_below(close, pmL, mPivot, d1L)
+float obsRoomLongR  = (not na(nearObsLong)  and validRLong)  ? (nearObsLong  - close) / rLong  : 99.0
+float obsRoomShortR = (not na(nearObsShort) and validRShort) ? (close - nearObsShort) / rShort : 99.0
+
+bool obsLongOk  = not useObstacle or obsRoomLongR  >= minObsR
+bool obsShortOk = not useObstacle or obsRoomShortR >= minObsR
+
+bool bosLong  = close > open and close > hhBos
+bool bosShort = close < open and close < llBos
+
+bool onlyC1 = alertMode == "僅限 C1 金星級（Setup 1 × 三盤掃蕩）"
+
+bool rawLong  = barstate.isconfirmed and sessionOk and s1MacroLong  and bosLong  and validRLong  and obsLongOk  and (not onlyC1 or daySwBull)
+bool rawShort = barstate.isconfirmed and sessionOk and s1MacroShort and bosShort and validRShort and obsShortOk and (not onlyC1 or daySwBear)
+
+// 同向冷卻防連發
+var int lastLongBar  = -10000
+var int lastShortBar = -10000
+
+bool trigLong  = rawLong  and (bar_index - lastLongBar  >= cooldownBars)
+bool trigShort = rawShort and (bar_index - lastShortBar >= cooldownBars)
+
+if trigLong
+    lastLongBar := bar_index
+if trigShort
+    lastShortBar := bar_index
+
+bool isC1Long  = trigLong  and daySwBull
+bool isC1Short = trigShort and daySwBear
+
+// ============================================================================
+// 6. 視覺標記、最新交易計畫參考線與動態 alert()
+// ============================================================================
+plot(showHtfLines ? h1E50 : na, "1H EMA50 (已收盤)", color = color.new(#ff9800, 35), linewidth = 1, style = plot.style_linebr)
+plot(showHtfLines ? h4E50 : na, "4H EMA50 (已收盤)", color = color.new(#e91e63, 25), linewidth = 2, style = plot.style_linebr)
+
+plotshape(trigLong  and not isC1Long,  "Setup 1 做多",     shape.triangleup,   location.belowbar, color.new(#00c853, 0), size = size.small)
+plotshape(isC1Long,                    "★ C1 金星做多",    shape.labelup,      location.belowbar, color.new(#00e676, 0), text = "★C1", textcolor = color.black, size = size.small)
+plotshape(trigShort and not isC1Short, "Setup 1 做空",     shape.triangledown, location.abovebar, color.new(#ff5252, 0), size = size.small)
+plotshape(isC1Short,                   "★ C1 金星做空",    shape.labeldown,    location.abovebar, color.new(#ff1744, 0), text = "★C1", textcolor = color.white, size = size.small)
+
+var line lnEntry = na
+var line lnSl    = na
+var line lnTp3   = na
+var line lnTp5   = na
+var label lbEntry = na
+var label lbSl    = na
+var label lbTp3   = na
+var label lbTp5   = na
+
+bool  planTrigger = false
+bool  planIsLong  = true
+float planEntry   = na
+float planSl      = na
+float planTp3     = na
+float planTp5     = na
+
+if trigLong
+    float tp3L = close + rLong * rrSecondary
+    float tp5L = close + rLong * rrPrimary
+    string tierL = isC1Long ? "★ C1 金星級 (雙50+" + lastBullSweepSrc + "掃蕩)" : "Setup 1 標準級 (雙50共振)"
+    string tag0721L = touchedPdhToday ? "⚠️已觸PDH(確認非假突破)" : "✅未碰PDH"
+    string obsStrL = obsRoomLongR >= 90.0 ? "開闊無障礙" : str.tostring(obsRoomLongR, "#.1") + "R (" + str.tostring(nearObsLong, format.mintick) + ")"
+    planTrigger := true
+    planIsLong  := true
+    planEntry   := close
+    planSl      := slLong
+    planTp3     := tp3L
+    planTp5     := tp5L
+    if showLabels
+        string lblTxtL = (isC1Long ? "★C1 LONG\n" : "S1 LONG\n") + "SL: " + str.tostring(slLong, format.mintick) + "\nTP5: " + str.tostring(tp5L, format.mintick) + "\n" + tag0721L
+        label.new(bar_index, low - atr15 * 0.5, lblTxtL, style = label.style_label_up,
+             color = isC1Long ? color.new(#00c853, 10) : color.new(#2e7d32, 20), textcolor = color.white, size = size.tiny)
+    string msgL = "🟢【交易倫 10Y 警報｜做多】" + syminfo.ticker + " (" + timeframe.period + ")\n" +
+                  "等級：" + tierL + "\n" +
+                  "觸發收盤：" + str.tostring(close, format.mintick) + " | 止損 SL：" + str.tostring(slLong, format.mintick) + " (1R=" + str.tostring(rLong, format.mintick) + ")\n" +
+                  "目標價：1:" + str.tostring(rrSecondary, "#.#") + "=" + str.tostring(tp3L, format.mintick) + " | 1:" + str.tostring(rrPrimary, "#.#") + "=" + str.tostring(tp5L, format.mintick) + "\n" +
+                  "0721狀態：" + tag0721L + " | 前方大障礙：" + obsStrL + "\n" +
+                  "風控提醒：美指雙開各 0.25%（單開 0.5%），請用人眼做 30 秒冷酷反駁！"
+    alert(msgL, alert.freq_once_per_bar_close)
+
+if trigShort
+    float tp3S = close - rShort * rrSecondary
+    float tp5S = close - rShort * rrPrimary
+    string tierS = isC1Short ? "★ C1 金星級 (雙50+" + lastBearSweepSrc + "掃蕩)" : "Setup 1 標準級 (雙50共振)"
+    string tag0721S = touchedPdlToday ? "⚠️已觸PDL(確認非假跌破)" : "✅未碰PDL"
+    string obsStrS = obsRoomShortR >= 90.0 ? "開闊無障礙" : str.tostring(obsRoomShortR, "#.1") + "R (" + str.tostring(nearObsShort, format.mintick) + ")"
+    planTrigger := true
+    planIsLong  := false
+    planEntry   := close
+    planSl      := slShort
+    planTp3     := tp3S
+    planTp5     := tp5S
+    if showLabels
+        string lblTxtS = (isC1Short ? "★C1 SHORT\n" : "S1 SHORT\n") + "SL: " + str.tostring(slShort, format.mintick) + "\nTP5: " + str.tostring(tp5S, format.mintick) + "\n" + tag0721S
+        label.new(bar_index, high + atr15 * 0.5, lblTxtS, style = label.style_label_down,
+             color = isC1Short ? color.new(#d50000, 10) : color.new(#c62828, 20), textcolor = color.white, size = size.tiny)
+    string msgS = "🔴【交易倫 10Y 警報｜做空】" + syminfo.ticker + " (" + timeframe.period + ")\n" +
+                  "等級：" + tierS + "\n" +
+                  "觸發收盤：" + str.tostring(close, format.mintick) + " | 止損 SL：" + str.tostring(slShort, format.mintick) + " (1R=" + str.tostring(rShort, format.mintick) + ")\n" +
+                  "目標價：1:" + str.tostring(rrSecondary, "#.#") + "=" + str.tostring(tp3S, format.mintick) + " | 1:" + str.tostring(rrPrimary, "#.#") + "=" + str.tostring(tp5S, format.mintick) + "\n" +
+                  "0721狀態：" + tag0721S + " | 前方大障礙：" + obsStrS + "\n" +
+                  "風控提醒：美指雙開各 0.25%（單開 0.5%），請用人眼做 30 秒冷酷反駁！"
+    alert(msgS, alert.freq_once_per_bar_close)
+
+if showTradePlan and planTrigger
+    line.delete(lnEntry)
+    line.delete(lnSl)
+    line.delete(lnTp3)
+    line.delete(lnTp5)
+    label.delete(lbEntry)
+    label.delete(lbSl)
+    label.delete(lbTp3)
+    label.delete(lbTp5)
+    int x2 = bar_index + 20
+    color cTp = planIsLong ? color.new(#00c853, 15) : color.new(#ff5252, 15)
+    lnEntry := line.new(bar_index, planEntry, x2, planEntry, color = color.new(color.white, 30), style = line.style_dotted, width = 1)
+    lnSl    := line.new(bar_index, planSl,    x2, planSl,    color = color.new(#ff1744, 10), style = line.style_solid,  width = 2)
+    lnTp3   := line.new(bar_index, planTp3,   x2, planTp3,   color = color.new(#29b6f6, 20), style = line.style_dashed, width = 1)
+    lnTp5   := line.new(bar_index, planTp5,   x2, planTp5,   color = cTp,                    style = line.style_solid,  width = 2)
+    lbEntry := label.new(x2, planEntry, "Entry " + str.tostring(planEntry, format.mintick), style = label.style_label_left, color = color.new(#37474f, 15), textcolor = color.white, size = size.tiny)
+    lbSl    := label.new(x2, planSl,    "SL (-1R) " + str.tostring(planSl, format.mintick), style = label.style_label_left, color = color.new(#b71c1c, 10), textcolor = color.white, size = size.tiny)
+    lbTp3   := label.new(x2, planTp3,   "TP 1:" + str.tostring(rrSecondary, "#.#") + " " + str.tostring(planTp3, format.mintick), style = label.style_label_left, color = color.new(#0277bd, 15), textcolor = color.white, size = size.tiny)
+    lbTp5   := label.new(x2, planTp5,   "TP 1:" + str.tostring(rrPrimary, "#.#") + " " + str.tostring(planTp5, format.mintick),   style = label.style_label_left, color = color.new(#1b5e20, 10), textcolor = color.white, size = size.tiny)
+
+// 標準 alertcondition（支援固定條件建警報）
+alertcondition(trigLong,               "Setup 1 / C1 做多訊號",      "TradingLun Setup 1 做多觸發：{{ticker}} @ {{close}}")
+alertcondition(trigShort,              "Setup 1 / C1 做空訊號",      "TradingLun Setup 1 做空觸發：{{ticker}} @ {{close}}")
+alertcondition(trigLong or trigShort,  "Setup 1 / C1 雙向任意訊號",  "TradingLun Setup 1 雙向觸發：{{ticker}} @ {{close}}")
+alertcondition(isC1Long or isC1Short,  "★ 僅限 C1 金星級訊號",        "TradingLun ★C1 金星訊號觸發：{{ticker}} @ {{close}}")
+
+// ============================================================================
+// 7. 右上角四時框即時狀態雷達 (HUD)
+// ============================================================================
+var table hud = table.new(position.top_right, 2, 8, bgcolor = color.new(#12161f, 15), border_color = color.new(#37474f, 40), border_width = 1)
+
+f_row(int _r, string _k, string _v, color _vc) =>
+    table.cell(hud, 0, _r, _k, text_color = color.new(#b0bec5, 0), text_size = size.tiny, text_halign = text.align_left)
+    table.cell(hud, 1, _r, _v, text_color = _vc, text_size = size.tiny, text_halign = text.align_right)
+
+if showHud and barstate.islast
+    string tfWarn = timeframe.period == "15" ? "15M ✅" : timeframe.period + " (建議切15M)"
+    color  tfCol  = timeframe.period == "15" ? #00e676 : #ffca28
+    string d1Str  = d1Bull ? "偏多 ▲" : d1Bear ? "偏空 ▼" : "中性/整理"
+    color  d1Col  = d1Bull ? #00e676 : d1Bear ? #ff5252 : #90a4ae
+    string h4Str  = h4BullOk ? "回踩多50 ✅" : h4BearOk ? "回踩空50 ✅" : "未共振"
+    color  h4Col  = (h4BullOk or h4BearOk) ? #00e676 : #90a4ae
+    string h1Str  = h1BullOk ? "回踩多50 ✅" : h1BearOk ? "回踩空50 ✅" : "等待回流"
+    color  h1Col  = (h1BullOk or h1BearOk) ? #00e676 : #90a4ae
+    string swStr  = (daySwBull and daySwBear) ? "雙向已掃 ★" : daySwBull ? "已掃低(" + lastBullSweepSrc + ") ★" : daySwBear ? "已掃高(" + lastBearSweepSrc + ") ★" : "尚無掃蕩"
+    color  swCol  = (daySwBull or daySwBear) ? #ffd740 : #90a4ae
+    string z0721  = (touchedPdhToday ? "觸PDH " : "未碰H ") + "/ " + (touchedPdlToday ? "觸PDL" : "未碰L")
+    color  c0721  = (touchedPdhToday or touchedPdlToday) ? #ffb74d : #00e676
+    string trapS  = inAwkwardZone ? "⚠️ 0918 尷尬卡位禁做" : (not sessionOk ? "⚠️ 換日點差黑洞" : "✅ 通道淨空")
+    color  trapC  = (inAwkwardZone or not sessionOk) ? #ff5252 : #00e676
+
+    table.cell(hud, 0, 0, "TL-Setup1 10Y 雷達", text_color = #ffd740, text_size = size.tiny, text_halign = text.align_left, bgcolor = color.new(#1e2636, 0))
+    table.cell(hud, 1, 0, tfWarn,               text_color = tfCol,   text_size = size.tiny, text_halign = text.align_right, bgcolor = color.new(#1e2636, 0))
+    f_row(1, "D1 宏觀偏向",   d1Str, d1Col)
+    f_row(2, "4H EMA50 共振", h4Str, h4Col)
+    f_row(3, "1H EMA50 回流", h1Str, h1Col)
+    f_row(4, "C1 三盤掃蕩",   swStr, swCol)
+    f_row(5, "0721 昨日高低", z0721, c0721)
+    f_row(6, "障礙 / 時段",   trapS, trapC)
+    f_row(7, "主力戰場",      "NAS100 / SPX500 (0.25%)", #80d8ff)

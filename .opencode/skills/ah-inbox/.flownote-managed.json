@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skillId": "ah-inbox",
+  "locale": "zh-CN",
+  "paths": [
+    "assets/永久笔记模板.md",
+    "references/output-templates.md",
+    "references/workflow-and-routing-rules.md",
+    "SKILL.md"
+  ]
+}

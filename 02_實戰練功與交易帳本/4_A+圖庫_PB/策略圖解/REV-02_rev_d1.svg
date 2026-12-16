@@ -1,0 +1,581 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   class="tos-diag-svg"
+   viewBox="0 0 1200 675"
+   font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
+   version="1.1"
+   id="svg25"
+   sodipodi:docname="REV-02_rev_d1.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs25">
+    <marker
+       style="overflow:visible"
+       id="ConcaveTriangle"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Concave triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.7)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         id="path7" />
+    </marker>
+  </defs>
+  <sodipodi:namedview
+     id="namedview25"
+     pagecolor="#1a1c26"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#1a1c26"
+     showguides="true"
+     inkscape:zoom="1.2014815"
+     inkscape:cx="565.55179"
+     inkscape:cy="352.4815"
+     inkscape:window-width="1920"
+     inkscape:window-height="1046"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg25" />
+  <!-- 降噪分隔線 -->
+  <line
+     x1="600"
+     y1="24"
+     x2="600"
+     y2="651"
+     stroke="#333333"
+     stroke-width="3"
+     stroke-opacity="0.65"
+     id="line1" />
+  <line
+     x1="624"
+     y1="364"
+     x2="1172"
+     y2="364"
+     stroke="#333333"
+     stroke-width="2"
+     stroke-opacity="0.65"
+     id="line2" />
+  <!-- ==================== 左欄：合格 D1（前根已收盤）✅ ==================== -->
+  <text
+     x="280.36557"
+     y="56"
+     fill="#ffffff"
+     font-size="32px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text3"><tspan
+   style="fill:#00ffff"
+   id="tspan25">D1</tspan>（前根已收盤）</text>
+  <g
+     id="g44"
+     transform="translate(33.191702,312.11468)" />
+  <g
+     id="g25"
+     transform="translate(-77.529629,0.8323058)">
+    <circle
+       cx="516"
+       cy="46"
+       r="16"
+       fill="#4caf50"
+       id="circle3" />
+    <polyline
+       points="508.64,46.368 514.528,51.2992 522.992,40.9952"
+       fill="none"
+       stroke="#ffffff"
+       stroke-width="3.84"
+       stroke-linecap="round"
+       stroke-linejoin="round"
+       id="polyline3" />
+  </g>
+  <!-- 月樞軸線（遙遠無阻，使用月級別亮紫虛線） -->
+  <line
+     x1="56"
+     y1="106"
+     x2="548"
+     y2="106"
+     stroke="#ae2eff"
+     stroke-opacity="0.85"
+     stroke-width="2.2"
+     stroke-dasharray="8, 6"
+     id="line3"
+     style="stroke-width:2.4;stroke-dasharray:7.2, 4.8;stroke-dashoffset:0" />
+  <text
+     x="546"
+     y="134"
+     fill="#ae2eff"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text4">月樞軸線 P（遙遠無阻）</text>
+  <!-- D1 EMA50 紅線（順勢在後方） -->
+  <path
+     d="M 56,622 Q 300,598 548,558"
+     fill="none"
+     stroke="#f23645"
+     stroke-width="4"
+     id="path4" />
+  <text
+     x="558"
+     y="616"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text5"><tspan
+   style="fill:#00ffff"
+   id="tspan37">D1</tspan> EMA50（順勢在下方）</text>
+  <!-- 左欄 3 根強動能陽 K -->
+  <line
+     x1="126"
+     y1="492"
+     x2="126"
+     y2="600"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line5" />
+  <rect
+     x="108"
+     y="510"
+     width="36"
+     height="72"
+     fill="#089981"
+     id="rect5" />
+  <line
+     x1="184"
+     y1="432"
+     x2="184"
+     y2="528"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line6" />
+  <rect
+     x="166"
+     y="448"
+     width="36"
+     height="62"
+     fill="#089981"
+     id="rect6" />
+  <line
+     x1="246"
+     y1="282"
+     x2="246"
+     y2="472"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line7" />
+  <rect
+     x="224"
+     y="294"
+     width="44"
+     height="150"
+     fill="#089981"
+     id="rect7" />
+  <!-- 前 1/3 收盤區參考線（短虛線 4 4，貼合第 3 根大 K） -->
+  <line
+     x1="210"
+     y1="342"
+     x2="346"
+     y2="342"
+     stroke="#ffffff"
+     stroke-opacity="0.7"
+     stroke-width="2"
+     stroke-dasharray="4, 4"
+     id="line8" />
+  <text
+     x="360"
+     y="348"
+     fill="#089981"
+     font-size="20px"
+     font-weight="800"
+     id="text8">收盤落前 1/3</text>
+  <!-- 前方無障礙向上推進箭頭 -->
+  <line
+     x1="292"
+     y1="280"
+     x2="292"
+     y2="202"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-dasharray="8, 6"
+     id="line9"
+     style="marker-end:url(#ConcaveTriangle)" />
+  <text
+     x="312"
+     y="244"
+     fill="#089981"
+     font-size="20px"
+     font-weight="800"
+     id="text9">② 前方無障礙</text>
+  <!-- 關鍵點白圓點＋引線（避開前 1/3 虛線，由實體下段右緣斜拉） -->
+  <circle
+     cx="268"
+     cy="396"
+     r="6"
+     fill="#ffffff"
+     id="circle9" />
+  <line
+     x1="268"
+     y1="396"
+     x2="352"
+     y2="422"
+     stroke="#ffffff"
+     stroke-width="2"
+     id="line10" />
+  <text
+     x="360"
+     y="429"
+     fill="#e6e6e6"
+     font-size="20px"
+     font-weight="700"
+     id="text10">開收價差大・無長逆影</text>
+  <!-- ==================== 右欄：剔除形態・直接觀望 ❌ ==================== -->
+  <text
+     x="871.87225"
+     y="56"
+     fill="#ffffff"
+     font-size="32px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text11">剔除形態・直接觀望</text>
+  <g
+     id="g35"
+     transform="translate(-25.575361,-2.3671875)">
+    <circle
+       cx="1076"
+       cy="46"
+       r="16"
+       fill="#f23645"
+       id="circle11" />
+    <line
+       x1="1069.28"
+       y1="39.279999"
+       x2="1082.72"
+       y2="52.720001"
+       stroke="#ffffff"
+       stroke-width="3.84"
+       stroke-linecap="round"
+       id="line11" />
+    <line
+       x1="1082.72"
+       y1="39.279999"
+       x2="1069.28"
+       y2="52.720001"
+       stroke="#ffffff"
+       stroke-width="3.84"
+       stroke-linecap="round"
+       id="line12" />
+  </g>
+  <g
+     id="g35-9"
+     transform="matrix(1.5625,0,0,1.5625,-676.68158,420.48801)">
+    <circle
+       cx="1076"
+       cy="46"
+       r="16"
+       fill="#f23645"
+       id="circle11-4" />
+    <line
+       x1="1069.28"
+       y1="39.279999"
+       x2="1082.72"
+       y2="52.720001"
+       stroke="#ffffff"
+       stroke-width="3.84"
+       stroke-linecap="round"
+       id="line11-8" />
+    <line
+       x1="1082.72"
+       y1="39.279999"
+       x2="1069.28"
+       y2="52.720001"
+       stroke="#ffffff"
+       stroke-width="3.84"
+       stroke-linecap="round"
+       id="line12-8" />
+  </g>
+  <!-- 右上：不良 K 線型態（釘型/長逆影、包覆/高重疊） -->
+  <g
+     id="g49">
+    <line
+       x1="786.04395"
+       y1="106"
+       x2="786.04395"
+       y2="274"
+       stroke="#089981"
+       stroke-width="3"
+       stroke-linecap="round"
+       id="line13" />
+    <rect
+       x="771.04395"
+       y="220"
+       width="30"
+       height="32"
+       fill="#089981"
+       id="rect13" />
+  </g>
+  <g
+     id="g48"
+     transform="translate(20.847886)">
+    <g
+       id="g35-1"
+       transform="translate(-373.90378,265.89551)">
+      <circle
+         cx="1076"
+         cy="46"
+         r="16"
+         fill="#f23645"
+         id="circle11-5" />
+      <line
+         x1="1069.28"
+         y1="39.279999"
+         x2="1082.72"
+         y2="52.720001"
+         stroke="#ffffff"
+         stroke-width="3.84"
+         stroke-linecap="round"
+         id="line11-2" />
+      <line
+         x1="1082.72"
+         y1="39.279999"
+         x2="1069.28"
+         y2="52.720001"
+         stroke="#ffffff"
+         stroke-width="3.84"
+         stroke-linecap="round"
+         id="line12-7" />
+    </g>
+    <text
+       x="726.62988"
+       y="319"
+       fill="#e6e6e6"
+       font-size="20px"
+       font-weight="700"
+       id="text15">釘型 / 長逆影</text>
+  </g>
+  <line
+     x1="1010.0439"
+     y1="128"
+     x2="1010.0439"
+     y2="276"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line17" />
+  <g
+     id="g26"
+     transform="translate(60.043945)">
+    <line
+       x1="912"
+       y1="146"
+       x2="912"
+       y2="266"
+       stroke="#f23645"
+       stroke-width="3"
+       stroke-linecap="round"
+       id="line16" />
+    <rect
+       x="898"
+       y="166"
+       width="28"
+       height="76"
+       fill="#f23645"
+       id="rect16" />
+    <rect
+       x="936"
+       y="148"
+       width="28"
+       height="108"
+       fill="#089981"
+       id="rect17" />
+    <line
+       x1="988"
+       y1="152"
+       x2="988"
+       y2="264"
+       stroke="#f23645"
+       stroke-width="3"
+       stroke-linecap="round"
+       id="line18" />
+    <rect
+       x="974"
+       y="172"
+       width="28"
+       height="72"
+       fill="#f23645"
+       id="rect18" />
+  </g>
+  <g
+     id="g47"
+     transform="translate(20.833281)">
+    <g
+       id="g35-1-2"
+       transform="translate(-149.78668,265.89551)">
+      <circle
+         cx="1076"
+         cy="46"
+         r="16"
+         fill="#f23645"
+         id="circle11-5-1" />
+      <line
+         x1="1069.28"
+         y1="39.279999"
+         x2="1082.72"
+         y2="52.720001"
+         stroke="#ffffff"
+         stroke-width="3.84"
+         stroke-linecap="round"
+         id="line11-2-6" />
+      <line
+         x1="1082.72"
+         y1="39.279999"
+         x2="1069.28"
+         y2="52.720001"
+         stroke="#ffffff"
+         stroke-width="3.84"
+         stroke-linecap="round"
+         id="line12-7-8" />
+    </g>
+    <text
+       x="950.56152"
+       y="319"
+       fill="#e6e6e6"
+       font-size="20px"
+       font-weight="700"
+       id="text20">包覆 / 高重疊</text>
+  </g>
+  <!-- 右下：夾在月樞軸線與 D1 EMA50 中間卡位 -->
+  <line
+     x1="650"
+     y1="432"
+     x2="1150"
+     y2="432"
+     stroke="#f23645"
+     stroke-width="2.4"
+     stroke-dasharray="8 6"
+     id="line21"
+     style="fill:none;fill-opacity:0.60392159;stroke:#ae2eff;stroke-opacity:0.75686276;stroke-dasharray:7.20000029,4.80000019;stroke-dashoffset:0" />
+  <text
+     x="1148"
+     y="420"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text21"
+     style="fill:#ae2eff;fill-opacity:1">月樞軸線（P 阻擋）</text>
+  <path
+     d="M650 604 Q900 590 1150 568"
+     fill="none"
+     stroke="#f23645"
+     stroke-width="4"
+     id="path21" />
+  <text
+     x="1160"
+     y="616"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text22"><tspan
+   fill="#00ffff"
+   id="tspan21">D1</tspan> EMA50（下方夾擊）</text>
+  <line
+     x1="772"
+     y1="460"
+     x2="772"
+     y2="572"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line22" />
+  <rect
+     x="754"
+     y="480"
+     width="36"
+     height="74"
+     fill="#089981"
+     id="rect22" />
+  <line
+     x1="830"
+     y1="458"
+     x2="830"
+     y2="564"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line23" />
+  <rect
+     x="812"
+     y="472"
+     width="36"
+     height="70"
+     fill="#f23645"
+     id="rect23" />
+  <text
+     x="1004.6954"
+     y="551.85083"
+     fill="#f23645"
+     font-size="20px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text25">夾在中間卡位・觀望</text>
+  <path
+     style="opacity:0.04;fill:#ae2eff;fill-opacity:0.603922;stroke:#333333;stroke-width:4.16153;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:16.6461, 12.4846;stroke-opacity:0.65;paint-order:fill markers stroke"
+     d="m 974.00586,430.96317 c 1.02998,-0.19838 2.71539,-0.19838 3.74537,0 1.02998,0.19838 0.18727,0.36069 -1.87268,0.36069 -2.05996,0 -2.90267,-0.16231 -1.87269,-0.36069 z"
+     id="path26" />
+  <path
+     style="opacity:0.04;fill:#ae2eff;fill-opacity:0.603922;stroke:#333333;stroke-width:4.16153;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:16.6461, 12.4846;stroke-opacity:0.65;paint-order:fill markers stroke"
+     d="m 958.40012,432.38286 c 0,-0.45777 1.68542,-0.83231 3.74538,-0.83231 2.05996,0 3.74538,0.37454 3.74538,0.83231 0,0.45777 -1.68542,0.83231 -3.74538,0.83231 -2.05996,0 -3.74538,-0.37454 -3.74538,-0.83231 z"
+     id="path27" />
+  <path
+     style="opacity:0.04;fill:#ae2eff;fill-opacity:0.603922;stroke:#333333;stroke-width:4.16153;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:16.6461, 12.4846;stroke-opacity:0.65;paint-order:fill markers stroke"
+     d="m 958.40012,432.38286 c 0,-0.45777 1.68542,-0.83231 3.74538,-0.83231 2.05996,0 3.74538,0.37454 3.74538,0.83231 0,0.45777 -1.68542,0.83231 -3.74538,0.83231 -2.05996,0 -3.74538,-0.37454 -3.74538,-0.83231 z"
+     id="path28" />
+  <path
+     style="opacity:0.04;fill:#ae2eff;fill-opacity:0.603922;stroke:#333333;stroke-width:4.16153;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:16.6461, 12.4846;stroke-opacity:0.65;paint-order:fill markers stroke"
+     d="m 958.40012,432.38286 c 0,-0.45777 1.68542,-0.83231 3.74538,-0.83231 2.05996,0 3.74538,0.37454 3.74538,0.83231 0,0.45777 -1.68542,0.83231 -3.74538,0.83231 -2.05996,0 -3.74538,-0.37454 -3.74538,-0.83231 z"
+     id="path29" />
+  <path
+     style="opacity:0.04;fill:#ae2eff;fill-opacity:0.603922;stroke:#333333;stroke-width:4.16153;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:16.6461, 12.4846;stroke-opacity:0.65;paint-order:fill markers stroke"
+     d="m 958.40012,432.38286 c 0,-0.45777 1.68542,-0.83231 3.74538,-0.83231 2.05996,0 3.74538,0.37454 3.74538,0.83231 0,0.45777 -1.68542,0.83231 -3.74538,0.83231 -2.05996,0 -3.74538,-0.37454 -3.74538,-0.83231 z"
+     id="path30" />
+  <path
+     style="opacity:0.04;fill:#ae2eff;fill-opacity:0.603922;stroke:#333333;stroke-width:4.16153;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:16.6461, 12.4846;stroke-opacity:0.65;paint-order:fill markers stroke"
+     d="m 944.25092,432.38286 c 0,-0.45777 1.68542,-0.83231 3.74538,-0.83231 2.05996,0 3.74538,0.37454 3.74538,0.83231 0,0.45777 -1.68542,0.83231 -3.74538,0.83231 -2.05996,0 -3.74538,-0.37454 -3.74538,-0.83231 z"
+     id="path31" />
+  <text
+     xml:space="preserve"
+     style="font-size:21.3333px;writing-mode:lr-tb;direction:ltr;opacity:0.04;fill:#00ffff;fill-opacity:0.603922;stroke:#ae2eff;stroke-width:2.4;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:7.2, 4.8;stroke-dashoffset:0;stroke-opacity:0.756863;paint-order:fill markers stroke"
+     x="384.52527"
+     y="285.4809"
+     id="text38"><tspan
+       sodipodi:role="line"
+       id="tspan38"></tspan></text>
+  <text
+     x="236.10678"
+     y="324.97223"
+     fill="#089981"
+     font-size="20px"
+     font-weight="800"
+     id="text9-7"
+     style="fill:#e6e6e6">①</text>
+</svg>

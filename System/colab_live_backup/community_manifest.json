@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-07",
+  "drive_folder": "13_Allen_社群補充",
+  "srt_group": "Allen_社群補充",
+  "items": [
+    {
+      "lesson_id": "AL-SQ-2",
+      "stem": "《社群貼文》20250518 - Axi & Axi Select 常見問題解答",
+      "mp4_name": "《社群貼文》20250518 - Axi & Axi Select 常見問題解答.mp4",
+      "platform": "loom",
+      "video_id": "da6b37954ec94b9baa27320371c5dc5a",
+      "dl_url": "https://www.loom.com/share/da6b37954ec94b9baa27320371c5dc5a",
+      "transcribe": true
+    },
+    {
+      "lesson_id": "AL-SQ-2-VPN",
+      "stem": "《社群貼文》20250518 - Opera VPN 簡單教學",
+      "mp4_name": "《社群貼文》20250518 - Opera VPN 簡單教學.mp4",
+      "platform": "loom",
+      "video_id": "8f9e273eaf6144c880acaff510dd51fe",
+      "dl_url": "https://www.loom.com/share/8f9e273eaf6144c880acaff510dd51fe",
+      "transcribe": false
+    },
+    {
+      "lesson_id": "AL-SQ-1",
+      "stem": "《社群貼文》0112 - 錯過交易後的市場回顧與等待",
+      "mp4_name": "《社群貼文》0112 - 錯過交易後的市場回顧與等待.mp4",
+      "platform": "loom",
+      "video_id": "8e06f80c87a74d13abb0f4c7dbe26cfd",
+      "dl_url": "https://www.loom.com/share/8e06f80c87a74d13abb0f4c7dbe26cfd",
+      "transcribe": true
+    },
+    {
+      "lesson_id": "AL-SQ-3",
+      "stem": "《1%菁英實戰訓練營》20260325 - 菁英實戰訓練營分享與目標設定",
+      "mp4_name": "《1%菁英實戰訓練營》20260325 - 菁英實戰訓練營分享與目標設定.mp4",
+      "platform": "loom",
+      "video_id": "769f374b3d654e159355bb2292452d6c",
+      "dl_url": "https://www.loom.com/share/769f374b3d654e159355bb2292452d6c",
+      "transcribe": false
+    }
+  ]
+}

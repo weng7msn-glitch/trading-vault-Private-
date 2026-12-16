@@ -1,0 +1,293 @@
+//@version=6
+// 《交易倫》Phase 2 迭代 Strategy v2：EMA50 動能回流 OTE（大樣本修復版・零重繪・含真實成本）
+// v1 -> v2 核心升級：
+//   1. 修復 RSI(14) 55/45 與 0.618 OTE 互斥盲點（改用低動能慢回調濾網 + 選配靈敏 RSI(7)）
+//   2. 修復黃金 +1.0R 過早 BE 洗盤（升級為 +0.8R 砍半 -0.5R ＋ +1.6R 聰明推 BE）
+//   3. 新增 0721 昨日高低位禁碰原則（零重繪前日 PDH/PDL）＋ 亞盤假突破加分模組
+strategy(
+     title = "TradingLun v2: EMA50 Momentum OTE Refined",
+     shorttitle = "TL-v2-OTE",
+     overlay = true,
+     initial_capital = 10000,
+     default_qty_type = strategy.fixed,
+     default_qty_value = 1,
+     commission_type = strategy.commission.percent,
+     commission_value = 0.02,
+     slippage = 2,
+     pyramiding = 0,
+     calc_on_every_tick = false,
+     process_orders_on_close = false,
+     max_boxes_count = 400,
+     max_lines_count = 400
+ )
+
+// ============================================================================
+// 1. v2 A/B 對照核心開關
+// ============================================================================
+gAB = "01. v2 A/B 科學對照開關"
+rrTarget      = input.float(3.0,  "目標盈虧比 (R)", minval = 1.5, maxval = 8.0, step = 0.5, group = gAB)
+useSlowPb     = input.bool(true,  "低動能慢回調濾網（剔除 V 型暴殺）", group = gAB)
+useSmartBe    = input.bool(false, "聰明 BE（浮盈達 +1.6R 才推平價保護）", group = gAB)
+beTriggerR    = input.float(1.6,  "聰明 BE 觸發門檻 (R)", minval = 1.0, maxval = 2.5, step = 0.1, group = gAB)
+useHalfRisk   = input.bool(false, "29課減險（浮盈 +0.8R 先砍半至 -0.5R）", group = gAB)
+useNoPdhPdl   = input.bool(false, "0721 昨日高低位禁碰原則（防假突破反轉）", group = gAB)
+useHtfEma     = input.bool(false, "1H EMA50 零重繪同向共振", group = gAB)
+useRsi7       = input.bool(false, "選配：Q7 靈敏 RSI(7) 方向確認 (>50 / <50)", group = gAB)
+useAsiaOnly   = input.bool(false, "選配：僅做先假突破亞盤極值後之反轉", group = gAB)
+riskPct       = input.float(1.0,  "單筆固定風險 (%)", minval = 0.2, maxval = 5.0, step = 0.1, group = gAB)
+
+// ============================================================================
+// 2. 《交易倫量化辭典 v2》參數（貼合 15M 黃金人眼節奏）
+// ============================================================================
+gRule = "02. 量化辭典 v2 參數"
+emaLen          = input.int(50,    "核心均線 EMA", minval = 10, group = gRule)
+atrLen          = input.int(14,    "ATR 週期", minval = 5, group = gRule)
+impAtrMult      = input.float(1.0, "單根強實體門檻 (x ATR)", minval = 0.5, step = 0.1, group = gRule)
+impMultiAtr     = input.float(1.6, "連續3根推進門檻 (x ATR)", minval = 0.8, step = 0.1, group = gRule)
+maxWickRatio    = input.float(0.40,"強實體最大影線佔比", minval = 0.1, maxval = 0.8, step = 0.05, group = gRule)
+bosLen          = input.int(8,     "破結構擺動週期 (BOS)", minval = 3, group = gRule)
+originLookback  = input.int(6,     "脈衝起點回看根數", minval = 3, maxval = 20, group = gRule)
+oteStart        = input.float(0.50,  "回調起始位 (0.50~0.618)", minval = 0.382, maxval = 0.70, step = 0.01, group = gRule)
+oteEnd          = input.float(0.786, "回調極限位 (0.786)", minval = 0.65,  maxval = 0.90, step = 0.001, group = gRule)
+maxPullbackBars = input.int(24,    "最大回調等待根數", minval = 3, maxval = 60, group = gRule)
+slowPbAtrRatio  = input.float(0.85,"慢回調平均實體上限 (x ATR)", minval = 0.3, maxval = 1.5, step = 0.05, group = gRule)
+slBufAtr        = input.float(0.2, "止損緩衝 (x ATR)", minval = 0.0, maxval = 1.0, step = 0.05, group = gRule)
+showVisuals     = input.bool(true, "繪製 EMA50 與 OTE 框", group = gRule)
+
+// ============================================================================
+// 3. 基礎指標、零重繪 1H EMA50、零重繪昨日高低點 (PDH/PDL) 與亞盤極值
+// ============================================================================
+ema50 = ta.ema(close, emaLen)
+atr   = ta.atr(atrLen)
+rsi7  = ta.rsi(close, 7)
+
+[htfC, htfEma] = request.security(syminfo.tickerid, "60", [close[1], ta.ema(close, emaLen)[1]], barmerge.gaps_off, barmerge.lookahead_on)
+htfBullOk = not useHtfEma or (htfC > htfEma)
+htfBearOk = not useHtfEma or (htfC < htfEma)
+
+// 0721 昨日高低位（零重繪：嚴格讀前一日已收盤高低）
+[pdh, pdl] = request.security(syminfo.tickerid, "D", [high[1], low[1]], barmerge.gaps_off, barmerge.lookahead_on)
+var bool touchedPdhToday = false
+var bool touchedPdlToday = false
+if timeframe.change("D")
+    touchedPdhToday := false
+    touchedPdlToday := false
+if high >= pdh
+    touchedPdhToday := true
+if low <= pdl
+    touchedPdlToday := true
+
+// 29 課亞盤高低點（紐約 19:00-23:00）與假突破追蹤
+inAsia = not na(time(timeframe.period, "1900-2300", "America/New_York"))
+var float asiaHi = na
+var float asiaLo = na
+var bool  sweptAsiaLo = false
+var bool  sweptAsiaHi = false
+
+if inAsia
+    if not inAsia[1]
+        asiaHi      := high
+        asiaLo      := low
+        sweptAsiaLo := false
+        sweptAsiaHi := false
+    else
+        asiaHi := math.max(asiaHi, high)
+        asiaLo := math.min(asiaLo, low)
+else
+    if not na(asiaLo) and low < asiaLo and close >= asiaLo
+        sweptAsiaLo := true
+    if not na(asiaHi) and high > asiaHi and close <= asiaHi
+        sweptAsiaHi := true
+
+plot(showVisuals ? ema50 : na, "EMA 50", color = color.new(#f23645, 0), linewidth = 2)
+
+// ============================================================================
+// 4. 強動能釋放（Impulse）與低動能慢回調狀態機
+// ============================================================================
+body      = math.abs(close - open)
+candleRng = high - low
+wickRatio = candleRng > 0 ? (candleRng - body) / candleRng : 1.0
+
+hhPrev   = ta.highest(high, bosLen)[1]
+llPrev   = ta.lowest(low, bosLen)[1]
+lowOrig  = ta.lowest(low, originLookback)
+highOrig = ta.highest(high, originLookback)
+
+bullSingle = close > open and body >= impAtrMult * atr and wickRatio <= maxWickRatio
+bullMulti  = close > open and close > open[2] and (close - open[2]) >= impMultiAtr * atr
+isBullImp  = (bullSingle or bullMulti) and close > hhPrev and close > ema50
+
+bearSingle = close < open and body >= impAtrMult * atr and wickRatio <= maxWickRatio
+bearMulti  = close < open and close < open[2] and (open[2] - close) >= impMultiAtr * atr
+isBearImp  = (bearSingle or bearMulti) and close < llPrev and close < ema50
+
+var int   impDir     = 0
+var float impOrigin  = na
+var float impExtreme = na
+var int   impBar     = na
+var bool  impUsed    = false
+var float pbBodySum  = 0.0
+var int   pbCnt      = 0
+
+if isBullImp
+    if impDir == 1 and not impUsed and (bar_index - impBar) <= 5
+        impExtreme := math.max(impExtreme, high)
+        impBar     := bar_index
+        pbBodySum  := 0.0
+        pbCnt      := 0
+    else
+        impDir     := 1
+        impOrigin  := lowOrig
+        impExtreme := high
+        impBar     := bar_index
+        impUsed    := false
+        pbBodySum  := 0.0
+        pbCnt      := 0
+else if isBearImp
+    if impDir == -1 and not impUsed and (bar_index - impBar) <= 5
+        impExtreme := math.min(impExtreme, low)
+        impBar     := bar_index
+        pbBodySum  := 0.0
+        pbCnt      := 0
+    else
+        impDir     := -1
+        impOrigin  := highOrig
+        impExtreme := low
+        impBar     := bar_index
+        impUsed    := false
+        pbBodySum  := 0.0
+        pbCnt      := 0
+else if impDir == 1 and not impUsed
+    if high > impExtreme and (bar_index - impBar) <= 4
+        impExtreme := high
+        impBar     := bar_index
+        pbBodySum  := 0.0
+        pbCnt      := 0
+    else
+        pbBodySum += body
+        pbCnt     += 1
+    if close < impOrigin or (bar_index - impBar) > maxPullbackBars
+        impDir := 0
+else if impDir == -1 and not impUsed
+    if low < impExtreme and (bar_index - impBar) <= 4
+        impExtreme := low
+        impBar     := bar_index
+        pbBodySum  := 0.0
+        pbCnt      := 0
+    else
+        pbBodySum += body
+        pbCnt     += 1
+    if close > impOrigin or (bar_index - impBar) > maxPullbackBars
+        impDir := 0
+
+// 低動能慢回調判定（排除急殺 V 型回撤）
+avgPbBody = pbCnt > 0 ? pbBodySum / pbCnt : atr
+slowPbOk  = not useSlowPb or (pbCnt >= 2 and avgPbBody <= slowPbAtrRatio * atr)
+
+// ============================================================================
+// 5. OTE/折價回踩 ＋ 右側反轉確認
+// ============================================================================
+impSpan   = impDir != 0 ? math.abs(impExtreme - impOrigin) : 0.0
+validSpan = impSpan >= 1.3 * atr
+
+oteBullTop = impDir == 1  ? impExtreme - impSpan * oteStart : na
+oteBullBot = impDir == 1  ? impExtreme - impSpan * oteEnd   : na
+oteBearBot = impDir == -1 ? impExtreme + impSpan * oteStart : na
+oteBearTop = impDir == -1 ? impExtreme + impSpan * oteEnd   : na
+
+lowerWick = math.min(open, close) - low
+upperWick = high - math.max(open, close)
+// 右側反轉 K 線（收陽且站穩前根中點/實體，或長下影拒絕）
+bullRevBar = close > open and (
+     (close[1] < open[1] and close >= (open[1] + close[1]) * 0.5) or
+     (lowerWick >= body * 0.6 and close >= (high + low) * 0.5) or
+     (close > high[1])
+ )
+bearRevBar = close < open and (
+     (close[1] > open[1] and close <= (open[1] + close[1]) * 0.5) or
+     (upperWick >= body * 0.6 and close <= (high + low) * 0.5) or
+     (close < low[1])
+ )
+
+barsSinceImp = not na(impBar) ? (bar_index - impBar) : 999
+
+longTouchOte  = impDir == 1  and not impUsed and validSpan and barsSinceImp >= 2 and barsSinceImp <= maxPullbackBars and low <= oteBullTop and close >= impOrigin
+shortTouchOte = impDir == -1 and not impUsed and validSpan and barsSinceImp >= 2 and barsSinceImp <= maxPullbackBars and high >= oteBearBot and close <= impOrigin
+
+rsiLongOk   = not useRsi7 or rsi7 >= 50.0
+rsiShortOk  = not useRsi7 or rsi7 <= 50.0
+pdhOk       = not useNoPdhPdl or not touchedPdhToday
+pdlOk       = not useNoPdhPdl or not touchedPdlToday
+asiaLongOk  = not useAsiaOnly or sweptAsiaLo
+asiaShortOk = not useAsiaOnly or sweptAsiaHi
+
+longCond  = strategy.position_size == 0 and longTouchOte  and slowPbOk and bullRevBar and close > ema50 and rsiLongOk  and htfBullOk and pdhOk and asiaLongOk
+shortCond = strategy.position_size == 0 and shortTouchOte and slowPbOk and bearRevBar and close < ema50 and rsiShortOk and htfBearOk and pdlOk and asiaShortOk
+
+// ============================================================================
+// 6. 固定風險倉位 ＋ 聰明分段風控（+0.8R 砍半 -0.5R / +1.6R 聰明 BE）
+// ============================================================================
+var float activeSl  = na
+var float activeTp  = na
+var float activeR   = na
+var bool  movedHalf = false
+var bool  movedBe   = false
+
+if longCond
+    float slPx  = math.min(impOrigin, low) - slBufAtr * atr
+    float rDist = close - slPx
+    if rDist > syminfo.mintick * 5
+        float tpPx     = close + rDist * rrTarget
+        float riskCash = strategy.equity * (riskPct / 100.0)
+        float qty      = math.max(1.0, math.floor(riskCash / rDist))
+        strategy.entry("Long", strategy.long, qty = qty, comment = "v2多")
+        strategy.exit("LongExit", from_entry = "Long", stop = slPx, limit = tpPx, comment_profit = "TP", comment_loss = "SL")
+        activeSl  := slPx
+        activeTp  := tpPx
+        activeR   := rDist
+        movedHalf := false
+        movedBe   := false
+        impUsed   := true
+        if showVisuals
+            box.new(impBar, oteBullTop, bar_index + 6, oteBullBot, border_color = color.new(#ffd54f, 15), bgcolor = color.new(#ffd54f, 82), text = "v2多", text_size = size.tiny, text_color = color.new(#ffd54f, 0))
+
+if shortCond
+    float slPx  = math.max(impOrigin, high) + slBufAtr * atr
+    float rDist = slPx - close
+    if rDist > syminfo.mintick * 5
+        float tpPx     = close - rDist * rrTarget
+        float riskCash = strategy.equity * (riskPct / 100.0)
+        float qty      = math.max(1.0, math.floor(riskCash / rDist))
+        strategy.entry("Short", strategy.short, qty = qty, comment = "v2空")
+        strategy.exit("ShortExit", from_entry = "Short", stop = slPx, limit = tpPx, comment_profit = "TP", comment_loss = "SL")
+        activeSl  := slPx
+        activeTp  := tpPx
+        activeR   := rDist
+        movedHalf := false
+        movedBe   := false
+        impUsed   := true
+        if showVisuals
+            box.new(impBar, oteBearTop, bar_index + 6, oteBearBot, border_color = color.new(#ff8a65, 15), bgcolor = color.new(#ff8a65, 82), text = "v2空", text_size = size.tiny, text_color = color.new(#ff8a65, 0))
+
+// 持倉中聰明分段風控（先留呼吸空間：+0.8R 砍半至 -0.5R，衝破 +1.6R 才推 BE）
+if strategy.position_size > 0 and not na(activeR)
+    float curEntry = strategy.position_avg_price
+    if useSmartBe and not movedBe and high >= curEntry + activeR * beTriggerR
+        activeSl := curEntry
+        movedBe  := true
+        strategy.exit("LongExit", from_entry = "Long", stop = activeSl, limit = activeTp, comment_profit = "TP", comment_loss = "BE")
+    else if useHalfRisk and not movedHalf and not movedBe and high >= curEntry + activeR * 0.8
+        activeSl  := curEntry - activeR * 0.5
+        movedHalf := true
+        strategy.exit("LongExit", from_entry = "Long", stop = activeSl, limit = activeTp, comment_profit = "TP", comment_loss = "-0.5R")
+
+if strategy.position_size < 0 and not na(activeR)
+    float curEntry = strategy.position_avg_price
+    if useSmartBe and not movedBe and low <= curEntry - activeR * beTriggerR
+        activeSl := curEntry
+        movedBe  := true
+        strategy.exit("ShortExit", from_entry = "Short", stop = activeSl, limit = activeTp, comment_profit = "TP", comment_loss = "BE")
+    else if useHalfRisk and not movedHalf and not movedBe and low <= curEntry - activeR * 0.8
+        activeSl  := curEntry + activeR * 0.5
+        movedHalf := true
+        strategy.exit("ShortExit", from_entry = "Short", stop = activeSl, limit = activeTp, comment_profit = "TP", comment_loss = "-0.5R")

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "skillId": "json-canvas",
+  "locale": "zh-CN",
+  "paths": [
+    "references/EXAMPLES.md",
+    "SKILL.md"
+  ]
+}

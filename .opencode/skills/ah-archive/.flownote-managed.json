@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skillId": "ah-archive",
+  "locale": "zh-CN",
+  "paths": [
+    "references/path-rules.md",
+    "references/workflow-details.md",
+    "SKILL.md"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "skillId": "ah-card",
+  "locale": "zh-CN",
+  "paths": [
+    "references/链接规范.md",
+    "references/card-template.md",
+    "references/workflow-and-sync-rules.md",
+    "references/zettelkasten-principles.md",
+    "SKILL.md"
+  ]
+}

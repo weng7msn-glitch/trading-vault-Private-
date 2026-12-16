@@ -1,0 +1,685 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   class="tos-diag-svg"
+   viewBox="0 0 1200 675"
+   font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
+   version="1.1"
+   id="svg34"
+   sodipodi:docname="BRK-03_sq_path.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     pagecolor="#1a1c26"
+     bordercolor="#333333"
+     borderopacity="0.65"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#1a1c26"
+     id="namedview1"
+     inkscape:showpageshadow="2"
+     showguides="true"
+     inkscape:zoom="1.2014815"
+     inkscape:cx="600.09248"
+     inkscape:cy="337.5"
+     inkscape:window-width="1920"
+     inkscape:window-height="1046"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg34" />
+  <defs
+     id="defs5">
+    <marker
+       id="brk-arrow-green"
+       style="overflow:visible"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.68)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:#089981;fill-rule:evenodd;stroke:none"
+         id="path1" />
+    </marker>
+    <marker
+       id="brk-arrow-red"
+       style="overflow:visible"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.68)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:#f23645;fill-rule:evenodd;stroke:none"
+         id="path2" />
+    </marker>
+    <linearGradient
+       id="brk-ob-red"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#f23645"
+         stop-opacity="0.16"
+         id="stop2" />
+      <stop
+         offset="100%"
+         stop-color="#f23645"
+         stop-opacity="0.42"
+         id="stop3" />
+    </linearGradient>
+    <linearGradient
+       id="brk-ob-green"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#089981"
+         stop-opacity="0.16"
+         id="stop4" />
+      <stop
+         offset="100%"
+         stop-color="#089981"
+         stop-opacity="0.42"
+         id="stop5" />
+    </linearGradient>
+  </defs>
+  <text
+     x="600"
+     y="54"
+     fill="#ffffff"
+     font-size="32"
+     font-weight="800"
+     text-anchor="middle"
+     id="text5">0721 動能壓縮破位三大合法路徑</text>
+  <line
+     x1="28"
+     y1="84"
+     x2="1172"
+     y2="84"
+     stroke="#333333"
+     stroke-width="2"
+     stroke-opacity="0.65"
+     id="line5" />
+  <line
+     x1="400"
+     y1="84"
+     x2="400"
+     y2="574"
+     stroke="#333333"
+     stroke-width="3"
+     stroke-opacity="0.65"
+     id="line6" />
+  <line
+     x1="800"
+     y1="84"
+     x2="800"
+     y2="574"
+     stroke="#333333"
+     stroke-width="3"
+     stroke-opacity="0.65"
+     id="line7" />
+  <!-- ① 昨高低內縮直破 -->
+  <text
+     x="180"
+     y="124"
+     fill="#ffffff"
+     font-size="24"
+     font-weight="800"
+     text-anchor="middle"
+     id="text7">① 昨高低內縮直破</text>
+  <circle
+     cx="326"
+     cy="116"
+     r="14"
+     fill="#4caf50"
+     id="circle7" />
+  <polyline
+     points="319.56,116.32 324.71,120.64 332.12,111.62"
+     fill="none"
+     stroke="#ffffff"
+     stroke-width="3.36"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="polyline7" />
+  <line
+     x1="48"
+     y1="288"
+     x2="366"
+     y2="288"
+     stroke="#cccccc"
+     stroke-width="2.4"
+     stroke-dasharray="8, 6"
+     id="line8" />
+  <text
+     x="364"
+     y="274"
+     fill="#cccccc"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text8">PDH</text>
+  <rect
+     x="74"
+     y="338"
+     width="144"
+     height="68"
+     fill="none"
+     stroke="#089981"
+     stroke-width="2"
+     stroke-dasharray="6, 4"
+     id="rect8" />
+  <line
+     x1="97"
+     y1="340"
+     x2="97"
+     y2="402"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line9" />
+  <rect
+     x="88"
+     y="350"
+     width="18"
+     height="42"
+     fill="#089981"
+     id="rect9" />
+  <line
+     x1="131"
+     y1="346"
+     x2="131"
+     y2="402"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line10" />
+  <rect
+     x="122"
+     y="358"
+     width="18"
+     height="36"
+     fill="#f23645"
+     id="rect10" />
+  <line
+     x1="165"
+     y1="340"
+     x2="165"
+     y2="400"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line11" />
+  <rect
+     x="156"
+     y="348"
+     width="18"
+     height="42"
+     fill="#089981"
+     id="rect11" />
+  <line
+     x1="199"
+     y1="344"
+     x2="199"
+     y2="400"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line12" />
+  <rect
+     x="190"
+     y="356"
+     width="18"
+     height="36"
+     fill="#f23645"
+     id="rect12" />
+  <line
+     x1="251"
+     y1="198"
+     x2="251"
+     y2="356"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line13" />
+  <rect
+     x="240"
+     y="212"
+     width="22"
+     height="134"
+     fill="#089981"
+     id="rect13" />
+  <line
+     x1="252"
+     y1="208"
+     x2="314"
+     y2="176"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-dasharray="7, 5"
+     marker-end="url(#brk-arrow-green)"
+     id="line14" />
+  <path
+     d="M 52,468 Q 180,440 346,380"
+     fill="none"
+     stroke="#ffffff"
+     stroke-width="2.8"
+     id="path14" />
+  <text
+     x="362"
+     y="412"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text14"
+     style="fill:#e6e6e6">8EMA</text>
+  <text
+     x="200"
+     y="558"
+     fill="#089981"
+     font-size="20px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text15"
+     style="-inkscape-font-specification:'Microsoft JhengHei, PingFang TC, Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif, Ultra-Bold';font-family:'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;font-weight:800;font-style:normal;font-stretch:normal;font-variant:normal;font-size:18px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">最高勝算與盈虧比</text>
+  <!-- ② 外側二次壓縮再破 -->
+  <text
+     x="580"
+     y="124"
+     fill="#ffffff"
+     font-size="24"
+     font-weight="800"
+     text-anchor="middle"
+     id="text16">② 外側二次壓縮再破</text>
+  <circle
+     cx="734"
+     cy="116"
+     r="14"
+     fill="#4caf50"
+     id="circle16" />
+  <polyline
+     points="727.56,116.32 732.71,120.64 740.12,111.62"
+     fill="none"
+     stroke="#ffffff"
+     stroke-width="3.36"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="polyline16" />
+  <line
+     x1="434"
+     y1="420"
+     x2="766"
+     y2="420"
+     stroke="#cccccc"
+     stroke-width="2.4"
+     stroke-dasharray="8, 6"
+     id="line16" />
+  <text
+     x="764"
+     y="448"
+     fill="#cccccc"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text17">PDH（已突破）</text>
+  <rect
+     x="520"
+     y="300"
+     width="130"
+     height="58"
+     fill="none"
+     stroke="#089981"
+     stroke-width="2"
+     stroke-dasharray="6, 4"
+     id="rect17" />
+  <line
+     x1="464"
+     y1="354"
+     x2="464"
+     y2="470"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line17" />
+  <rect
+     x="454"
+     y="368"
+     width="20"
+     height="90"
+     fill="#089981"
+     id="rect18" />
+  <line
+     x1="543"
+     y1="300"
+     x2="543"
+     y2="356"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line18" />
+  <rect
+     x="534"
+     y="310"
+     width="18"
+     height="36"
+     fill="#f23645"
+     id="rect19" />
+  <line
+     x1="577"
+     y1="300"
+     x2="577"
+     y2="354"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line19" />
+  <rect
+     x="568"
+     y="308"
+     width="18"
+     height="36"
+     fill="#089981"
+     id="rect20" />
+  <line
+     x1="611"
+     y1="302"
+     x2="611"
+     y2="356"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line20" />
+  <rect
+     x="602"
+     y="312"
+     width="18"
+     height="34"
+     fill="#f23645"
+     id="rect21" />
+  <line
+     x1="679"
+     y1="178"
+     x2="679"
+     y2="318"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line21" />
+  <rect
+     x="668"
+     y="192"
+     width="22"
+     height="114"
+     fill="#089981"
+     id="rect22" />
+  <line
+     x1="680"
+     y1="190"
+     x2="736"
+     y2="168"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-dasharray="7, 5"
+     marker-end="url(#brk-arrow-green)"
+     id="line22" />
+  <path
+     d="M 446,496 Q 580,420 742,350"
+     fill="none"
+     stroke="#ffffff"
+     stroke-width="2.8"
+     id="path22" />
+  <text
+     x="762"
+     y="384"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text22"
+     style="fill:#e6e6e6">8EMA</text>
+  <text
+     x="600"
+     y="558"
+     fill="#089981"
+     font-size="20px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text23"
+     style="-inkscape-font-specification:'Microsoft JhengHei, PingFang TC, Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif, Ultra-Bold';font-family:'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;font-weight:800;font-style:normal;font-stretch:normal;font-variant:normal;font-size:18px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">外側 3～5K 緊貼 8EMA</text>
+  <!-- ③ 假破回內反轉 1:4 -->
+  <text
+     x="980"
+     y="124"
+     fill="#ffffff"
+     font-size="24"
+     font-weight="800"
+     text-anchor="middle"
+     id="text24">③ 假破回內反轉 1:4</text>
+  <circle
+     cx="1134"
+     cy="116"
+     r="14"
+     fill="#4caf50"
+     id="circle24" />
+  <polyline
+     points="1127.56,116.32 1132.71,120.64 1140.12,111.62"
+     fill="none"
+     stroke="#ffffff"
+     stroke-width="3.36"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="polyline24" />
+  <line
+     x1="834"
+     y1="262"
+     x2="1152"
+     y2="262"
+     stroke="#cccccc"
+     stroke-width="2.4"
+     stroke-dasharray="8, 6"
+     id="line24" />
+  <text
+     x="1150"
+     y="248"
+     fill="#cccccc"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text25">PDH（假破收回）</text>
+  <rect
+     x="936"
+     y="294"
+     width="112"
+     height="54"
+     fill="none"
+     stroke="#089981"
+     stroke-width="2"
+     stroke-dasharray="6, 4"
+     id="rect25" />
+  <line
+     x1="860"
+     y1="202"
+     x2="860"
+     y2="310"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line25" />
+  <rect
+     x="850"
+     y="216"
+     width="20"
+     height="82"
+     fill="#089981"
+     id="rect26" />
+  <line
+     x1="896"
+     y1="210"
+     x2="896"
+     y2="336"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line26" />
+  <rect
+     x="886"
+     y="226"
+     width="20"
+     height="96"
+     fill="#f23645"
+     id="rect27" />
+  <line
+     x1="957"
+     y1="294"
+     x2="957"
+     y2="346"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line27" />
+  <rect
+     x="948"
+     y="304"
+     width="18"
+     height="34"
+     fill="#f23645"
+     id="rect28" />
+  <line
+     x1="991"
+     y1="296"
+     x2="991"
+     y2="346"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line28" />
+  <rect
+     x="982"
+     y="306"
+     width="18"
+     height="32"
+     fill="#089981"
+     id="rect29" />
+  <line
+     x1="1025"
+     y1="294"
+     x2="1025"
+     y2="344"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line29" />
+  <rect
+     x="1016"
+     y="302"
+     width="18"
+     height="34"
+     fill="#f23645"
+     id="rect30" />
+  <line
+     x1="1081"
+     y1="324"
+     x2="1081"
+     y2="484"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line30" />
+  <rect
+     x="1070"
+     y="338"
+     width="22"
+     height="134"
+     fill="#f23645"
+     id="rect31" />
+  <path
+     d="m 932,276 q 103,20 204,60"
+     fill="none"
+     stroke="#ffffff"
+     stroke-width="2.8"
+     id="path31" />
+  <text
+     x="1167.1677"
+     y="357.00616"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text31"
+     style="fill:#e6e6e6">8EMA</text>
+  <line
+     x1="1082"
+     y1="478"
+     x2="1128"
+     y2="508"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-dasharray="7, 5"
+     marker-end="url(#brk-arrow-green)"
+     id="line31" />
+  <text
+     x="1032"
+     y="506"
+     fill="#089981"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="end"
+     id="text32">做空破位</text>
+  <text
+     x="1000"
+     y="558"
+     fill="#089981"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text33"
+     style="-inkscape-font-specification:'Microsoft JhengHei, PingFang TC, Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif, Ultra-Bold';font-family:'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;font-weight:800;font-style:normal;font-stretch:normal;font-variant:normal;font-size:18px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">第 1 框 8/21＋第 2 框 8EMA</text>
+  <!-- 底部紅禁令 -->
+  <circle
+     cx="68"
+     cy="626"
+     r="15"
+     fill="#f23645"
+     id="circle33" />
+  <line
+     x1="61.700012"
+     y1="619.70001"
+     x2="74.299988"
+     y2="632.29999"
+     stroke="#ffffff"
+     stroke-width="3.6"
+     stroke-linecap="round"
+     id="line33" />
+  <line
+     x1="74.299988"
+     y1="619.70001"
+     x2="61.700012"
+     y2="632.29999"
+     stroke="#ffffff"
+     stroke-width="3.6"
+     stroke-linecap="round"
+     id="line34" />
+  <text
+     x="94"
+     y="633"
+     fill="#f23645"
+     font-size="20px"
+     font-weight="800"
+     id="text34">純在昨日高低內壓縮未突破者，只會震盪一律跳過</text>
+</svg>

@@ -1,0 +1,632 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   class="tos-diag-svg"
+   viewBox="0 0 1200 675"
+   font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
+   version="1.1"
+   id="svg38"
+   sodipodi:docname="BRK-15_sq_tl_rule.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     pagecolor="#1a1c26"
+     bordercolor="#333333"
+     borderopacity="0.65"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#1a1c26"
+     id="namedview1"
+     inkscape:showpageshadow="2"
+     inkscape:zoom="1.2014815"
+     inkscape:cx="600.09248"
+     inkscape:cy="337.5"
+     inkscape:window-width="1920"
+     inkscape:window-height="1046"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg38"
+     showguides="true" />
+  <defs
+     id="defs5">
+    <marker
+       id="brk-arrow-green"
+       style="overflow:visible"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.68)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:#089981;fill-rule:evenodd;stroke:none"
+         id="path1" />
+    </marker>
+    <marker
+       id="brk-arrow-red"
+       style="overflow:visible"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.68)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:#f23645;fill-rule:evenodd;stroke:none"
+         id="path2" />
+    </marker>
+    <linearGradient
+       id="brk10-l-ob"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#f23645"
+         stop-opacity="0.16"
+         id="stop2" />
+      <stop
+         offset="100%"
+         stop-color="#f23645"
+         stop-opacity="0.44"
+         id="stop3" />
+    </linearGradient>
+    <linearGradient
+       id="brk10-r-ob"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#f23645"
+         stop-opacity="0.16"
+         id="stop4" />
+      <stop
+         offset="100%"
+         stop-color="#f23645"
+         stop-opacity="0.44"
+         id="stop5" />
+    </linearGradient>
+  </defs>
+  <text
+     x="600"
+     y="54"
+     fill="#ffffff"
+     font-size="32"
+     font-weight="800"
+     text-anchor="middle"
+     id="text5">壓縮破位三大鐵血紅線（違規即停）</text>
+  <line
+     x1="28"
+     y1="84"
+     x2="1172"
+     y2="84"
+     stroke="#333333"
+     stroke-width="2"
+     stroke-opacity="0.65"
+     id="line5" />
+  <line
+     x1="400"
+     y1="84"
+     x2="400"
+     y2="574"
+     stroke="#333333"
+     stroke-width="3"
+     stroke-opacity="0.65"
+     id="line6" />
+  <line
+     x1="800"
+     y1="84"
+     x2="800"
+     y2="574"
+     stroke="#333333"
+     stroke-width="3"
+     stroke-opacity="0.65"
+     id="line7" />
+  <!-- ① 1M / 5M 嚴禁過夜 ❌ -->
+  <text
+     x="180"
+     y="128"
+     fill="#ffffff"
+     font-size="24"
+     font-weight="800"
+     text-anchor="middle"
+     id="text7"><tspan
+   fill="#00ffff"
+   id="tspan7">1M / 5M</tspan> 嚴禁過夜</text>
+  <circle
+     cx="328"
+     cy="120"
+     r="15"
+     fill="#f23645"
+     id="circle7" />
+  <line
+     x1="321.70"
+     y1="113.70"
+     x2="334.30"
+     y2="126.30"
+     stroke="#ffffff"
+     stroke-width="3.60"
+     stroke-linecap="round"
+     id="line8" />
+  <line
+     x1="334.30"
+     y1="113.70"
+     x2="321.70"
+     y2="126.30"
+     stroke="#ffffff"
+     stroke-width="3.60"
+     stroke-linecap="round"
+     id="line9" />
+  <line
+     x1="230"
+     y1="204"
+     x2="230"
+     y2="474"
+     stroke="#f23645"
+     stroke-width="2.4"
+     stroke-dasharray="8, 6"
+     id="line10" />
+  <text
+     x="230"
+     y="192"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text10">當日收盤（前全平）</text>
+  <line
+     x1="96"
+     y1="310"
+     x2="96"
+     y2="390"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line11" />
+  <rect
+     x="86"
+     y="324"
+     width="20"
+     height="52"
+     fill="#089981"
+     id="rect11" />
+  <line
+     x1="136"
+     y1="262"
+     x2="136"
+     y2="344"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line12" />
+  <rect
+     x="126"
+     y="276"
+     width="20"
+     height="54"
+     fill="#089981"
+     id="rect12" />
+  <line
+     x1="176"
+     y1="230"
+     x2="176"
+     y2="300"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line13" />
+  <rect
+     x="166"
+     y="244"
+     width="20"
+     height="42"
+     fill="#089981"
+     id="rect13" />
+  <!-- 過夜隔夜跳空大陰K掃損 -->
+  <line
+     x1="290"
+     y1="288"
+     x2="290"
+     y2="454"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line14" />
+  <rect
+     x="278"
+     y="304"
+     width="24"
+     height="134"
+     fill="#f23645"
+     id="rect14" />
+  <line
+     x1="204.50877"
+     y1="272.44022"
+     x2="249.35954"
+     y2="325.88556"
+     stroke="#f23645"
+     stroke-width="2.8"
+     stroke-dasharray="6, 4"
+     marker-end="url(#brk-arrow-red)"
+     id="line15" />
+  <circle
+     cx="340"
+     cy="374"
+     r="22"
+     fill="#f23645"
+     id="circle15" />
+  <line
+     x1="330.76001"
+     y1="364.76001"
+     x2="349.23999"
+     y2="383.23999"
+     stroke="#ffffff"
+     stroke-width="5.28"
+     stroke-linecap="round"
+     id="line16" />
+  <line
+     x1="349.23999"
+     y1="364.76001"
+     x2="330.76001"
+     y2="383.23999"
+     stroke="#ffffff"
+     stroke-width="5.28"
+     stroke-linecap="round"
+     id="line17" />
+  <text
+     x="200"
+     y="518"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="middle"
+     id="text17">AXI 持倉須滿 3 分鐘</text>
+  <text
+     x="200"
+     y="558"
+     fill="#089981"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text18">僅 <tspan
+   fill="#00ffff"
+   id="tspan17">1H</tspan> 以上可過夜</text>
+  <!-- ② 連虧強制停盤熔斷 ❌ -->
+  <text
+     x="580"
+     y="128"
+     fill="#ffffff"
+     font-size="24"
+     font-weight="800"
+     text-anchor="middle"
+     id="text19">連虧強制停盤熔斷</text>
+  <circle
+     cx="730"
+     cy="120"
+     r="15"
+     fill="#f23645"
+     id="circle19" />
+  <line
+     x1="723.70"
+     y1="113.70"
+     x2="736.30"
+     y2="126.30"
+     stroke="#ffffff"
+     stroke-width="3.60"
+     stroke-linecap="round"
+     id="line19" />
+  <line
+     x1="736.30"
+     y1="113.70"
+     x2="723.70"
+     y2="126.30"
+     stroke="#ffffff"
+     stroke-width="3.60"
+     stroke-linecap="round"
+     id="line20" />
+  <line
+     x1="452"
+     y1="212"
+     x2="452"
+     y2="298"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line21" />
+  <rect
+     x="441"
+     y="224"
+     width="22"
+     height="62"
+     fill="#f23645"
+     id="rect21" />
+  <line
+     x1="490"
+     y1="270"
+     x2="490"
+     y2="364"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line22" />
+  <rect
+     x="479"
+     y="284"
+     width="22"
+     height="68"
+     fill="#f23645"
+     id="rect22" />
+  <line
+     x1="528"
+     y1="336"
+     x2="528"
+     y2="438"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line23" />
+  <rect
+     x="517"
+     y="350"
+     width="22"
+     height="74"
+     fill="#f23645"
+     id="rect23" />
+  <line
+     x1="428"
+     y1="452"
+     x2="772"
+     y2="452"
+     stroke="#f23645"
+     stroke-width="3"
+     id="line24" />
+  <text
+     x="772"
+     y="262"
+     fill="#e6e6e6"
+     font-size="20px"
+     font-weight="800"
+     text-anchor="end"
+     id="text24">日連虧 3 單 → 停當日</text>
+  <text
+     x="772"
+     y="322"
+     fill="#e6e6e6"
+     font-size="20px"
+     font-weight="800"
+     text-anchor="end"
+     id="text25">週連虧 5 單 → 停當週</text>
+  <text
+     x="772"
+     y="382"
+     fill="#f23645"
+     font-size="20px"
+     font-weight="800"
+     text-anchor="end"
+     id="text26">月連虧 10 單 → 停整月</text>
+  <text
+     x="600"
+     y="488"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text27">熔斷紅線（立即關機）</text>
+  <text
+     x="600"
+     y="558"
+     fill="#089981"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="middle"
+     id="text28">（平價保護 BE 不算虧損）</text>
+  <!-- ③ 雙策略獨立分帳 ✅ -->
+  <text
+     x="980"
+     y="128"
+     fill="#ffffff"
+     font-size="24"
+     font-weight="800"
+     text-anchor="middle"
+     id="text29">雙策略獨立分帳</text>
+  <circle
+     cx="1108"
+     cy="120"
+     r="15"
+     fill="#4caf50"
+     id="circle29" />
+  <polyline
+     points="1101.10,120.34 1106.62,124.97 1114.56,115.31"
+     fill="none"
+     stroke="#ffffff"
+     stroke-width="3.60"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="polyline29" />
+  <line
+     x1="1000"
+     y1="216"
+     x2="1000"
+     y2="496"
+     stroke="#333333"
+     stroke-width="2.4"
+     stroke-dasharray="6, 4"
+     id="line29" />
+  <!-- 左半：長線動能回流 (紅 EMA50) -->
+  <text
+     x="904"
+     y="210"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text30">長線：動能回流</text>
+  <line
+     x1="866"
+     y1="280"
+     x2="866"
+     y2="374"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line30" />
+  <rect
+     x="856"
+     y="294"
+     width="20"
+     height="68"
+     fill="#089981"
+     id="rect30" />
+  <line
+     x1="904"
+     y1="310"
+     x2="904"
+     y2="386"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line31" />
+  <rect
+     x="894"
+     y="324"
+     width="20"
+     height="48"
+     fill="#f23645"
+     id="rect31" />
+  <line
+     x1="942"
+     y1="258"
+     x2="942"
+     y2="346"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line32" />
+  <rect
+     x="932"
+     y="270"
+     width="20"
+     height="62"
+     fill="#089981"
+     id="rect32" />
+  <path
+     d="m 840,424 q 66,-22 136,-56"
+     fill="none"
+     stroke="#f23645"
+     stroke-width="3.5"
+     id="path32" />
+  <text
+     x="908"
+     y="486"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="middle"
+     id="text32">EMA50 帳戶</text>
+  <!-- 右半：短線壓縮破位 (8白/21藍) -->
+  <text
+     x="1092"
+     y="210"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text33">短線：壓縮破位</text>
+  <line
+     x1="1051"
+     y1="302"
+     x2="1051"
+     y2="368"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line33" />
+  <rect
+     x="1042"
+     y="314"
+     width="18"
+     height="42"
+     fill="#089981"
+     id="rect33" />
+  <line
+     x1="1083"
+     y1="306"
+     x2="1083"
+     y2="370"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line34" />
+  <rect
+     x="1074"
+     y="318"
+     width="18"
+     height="38"
+     fill="#f23645"
+     id="rect34" />
+  <line
+     x1="1116"
+     y1="240"
+     x2="1116"
+     y2="350"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line35" />
+  <rect
+     x="1106"
+     y="252"
+     width="20"
+     height="86"
+     fill="#089981"
+     id="rect35" />
+  <path
+     d="m 1026,396 q 64,-20 130,-54"
+     fill="none"
+     stroke="#ffffff"
+     stroke-width="3"
+     id="path35" />
+  <path
+     d="m 1026,424 q 64,-18 130,-48"
+     fill="none"
+     stroke="#2962ff"
+     stroke-width="3"
+     id="path36" />
+  <text
+     x="1092"
+     y="486"
+     fill="#2962ff"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="middle"
+     id="text36">8/21 獨立帳戶</text>
+  <text
+     x="1000"
+     y="558"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text37">嚴禁混單、多空衝突</text>
+  <!-- 底部剔除品種提醒 -->
+  <text
+     x="600"
+     y="628"
+     fill="#e6e6e6"
+     font-size="20"
+     font-weight="700"
+     text-anchor="middle"
+     id="text38">點差過高品種（如銅、鉑金）直接剔除，不消耗精力</text>
+</svg>

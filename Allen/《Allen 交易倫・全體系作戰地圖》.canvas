@@ -1,0 +1,30 @@
+{
+	"nodes":[
+		{"id":"c_hub","type":"text","text":"## 📚 隨查武庫 ＆ 108 場實盤盲測入口\n[[07_交易倫_終極實戰操作攻略|📖 終極實戰攻略]] ｜ [[00_交易倫交易班_分卷總目錄(MOC)|🗂️ 五大分卷]] ｜ [[09_交易倫_實戰排雷FAQ(學員QNA與直播精華)|🛠️ 排雷 FAQ]] ｜ [[MOC_AL_QA|❓ 學員 QNA]] ｜ [[MOC_AL_Live|📺 108場直播盲測]] ｜ [[MOC_AL_TR|📚 全系列總覽]]","x":380,"y":730,"width":1120,"height":125,"color":"5"},
+		{"id":"c1_basic","type":"text","text":"## 🌱 認知與品種地基\n- 算正期望值，新手死鎖**主要貨幣對／黃金**\n- 🔗 [[MOC_AL_Basic|新手村18課]] · [[1.7_交易的風險（整理）|風險]] · [[3.1_期望值（整理）|期望值]]","x":-120,"y":500,"width":400,"height":180},
+		{"id":"c2_ban","type":"text","text":"## 🚫 已廢止舊規（禁混用）\n- ❌ 淘汰**原第三招**（38% 勝率）、六分屏、`EMA20`\n- 🔗 [[00_AI_最新規則憲法_Allen|⚖️ L0唯一憲法]] · [[MOC_AL_v3.0|舊v3封存]]","x":480,"y":490,"width":410,"height":180,"color":"1"},
+		{"id":"c1_tools","type":"text","text":"## 📐 裸 K 四大鐵律\n- **支阻／趨勢**：近場 2 支 2 阻，趨勢線禁穿實體\n- **供需／環境**：**只做首次回測**，強動能＋低波動\n- 🔗 [[MOC_AL_Tools|工具篇8課]] · [[5_供應需求（整理）|供需區]] · [[7_趨勢解析（整理）|趨勢解析]]","x":-120,"y":150,"width":400,"height":225},
+		{"id":"c2_filter","type":"text","text":"## ⛔ 0721 一票否決閘門\n- **禁碰昨高低**：回踩前已破昨日高低＝**跳過**\n- **1:1 障礙否決**：前方無 `1:1` 淨空間＝**跳過**\n- 🔗 [[《交易直播》0721 - 新規則 - 動能回流 & 動能壓縮破壞(整理)|0721新規]] · [[《交易解剖》0918 - 非常棒的交易表現(整理)|0918排雷]] · [[QNA_動能回流：_如何有效判斷交易日（整理）|交易日快篩]]","x":480,"y":140,"width":410,"height":225,"color":"1"},
+		{"id":"c1_ui","type":"text","text":"## 1️⃣ 四分屏唯一標準\n- `1D / 4H / 1H / 5M` ＋ 唯一紅 **`EMA50`**\n- `5M` 掛月週日 **`Pivot 純 P 軸`** ＋ Killzone\n- 🔗 [[29_動能回流_最新更新（整理）|29課定案]] · [[v5.0_day1_交易想法萌芽_&_圖表設置（整理）|圖表設置]]","x":-120,"y":-180,"width":400,"height":195},
+		{"id":"c2_bias","type":"text","text":"## 2️⃣ D1/4H 鎖死總偏向\n- `D1` 強動能開闊日 ＋ **以終為始**反推 `1:3R`\n- 嚴禁拿小週期 `OB/FVG` 逆勢猜大偏向\n- 🔗 [[1_日線圖交易訊號（整理）|日線訊號]] · [[MOC_AL_v7.0|v7流動性]] · [[24_以終為始的思維方式（整理）|以終為始]]","x":530,"y":-200,"width":410,"height":195},
+		{"id":"c3_sub","type":"text","text":"## ⚡ 副軌：動能壓縮破位\n- 昨高低內**窄幅壓縮 ➔ 強動能實體破出**（獨立四均線）\n- 🔗 [[v5.0_day3_動能壓縮破位（整理）|壓縮破位]] · [[v6.0_day2_策略班(黃金動能破壞與回調交易法)（整理）|黃金策略]]","x":1080,"y":490,"width":420,"height":180},
+		{"id":"c4_scale","type":"text","text":"## 🏆 百單畢業與 +15R 擴倉\n- 模擬百單 `PF>2.0` 畢業 ➔ 每 **`+15R`** 階梯放大\n- 🔗 [[0_交易員總控台|🎯 總控台]] · [[3_頂級交易員養成SOP|養成SOP]] · [[v5.0_day5_100萬美金的完整計劃（整理）|百萬計劃]]","x":1640,"y":490,"width":410,"height":180},
+		{"id":"c3_5m","type":"text","text":"## 🎯 5M 扣扳機清單\n- `4H+1H` 減速 ➔ `5M` **破結構慢回踩 OB / OTE**\n- 💥 核彈加分：倫敦盤**先假突破亞盤高低點**\n- 🔗 [[27_5分鐘圖表入場型態（整理）|5M入場型態]] · [[28_動能回流完整版流程（整理）|完整流程]]","x":1080,"y":140,"width":420,"height":205,"color":"4"},
+		{"id":"c4_circuit","type":"text","text":"## 🚨 三級熔斷與心態\n- **日連虧 3 單關機** ｜ **週虧 `-6R` 下週降 `0.5R` 半倉**\n- 🔗 [[08_交易倫_交易心理學(v4.0精華)|v4心理學]] · [[《交易解剖》1016 - 成熟的交易(整理)|1016熔斷]] · [[v5.0_倉位計算_EA_Position_Sizer（整理）|EA算倉]]","x":1640,"y":140,"width":410,"height":205,"color":"2"},
+		{"id":"c3_main","type":"text","text":"## 3️⃣ 動能回流・新三大招\n- 前提：`1H` 強釋放 ➔ **慢回調碰 `1H EMA50`**\n- **1招** `4H`同踩50 ｜ **2招** `4H`順側 ｜ **3招** 鎖死`4H 50`\n- 🔗 [[29_動能回流_最新更新（整理）|29課新三招]] · [[v5.0_day2_動能回流（完整版）（整理）|v5完整版]] · [[MOC_AL_TL|交易清單]]","x":1080,"y":-210,"width":420,"height":215,"color":"4"},
+		{"id":"c4_risk","type":"text","text":"## 4️⃣ -0.5R 動態壓損鐵律\n- 目標：勝率 `60%` · **均虧 `≤ -0.5R`** · 禁平半倉\n- 浮盈 `0.8R` 或**三觸受阻／跨時段遲滯** ➔ 砍半損\n- 🔗 [[v5.0_day4_賺大錢的最大秘密_R倍數（R-Multiple）（整理）|R倍數秘密]] · [[《交易直播》1103 - 看 我如何管理A+級別的交易(整理)|1103持倉]]","x":1640,"y":-210,"width":410,"height":215,"color":"2"}
+	],
+	"edges":[
+		{"id":"e_f_3m","fromNode":"c2_filter","fromSide":"right","toNode":"c3_main","toSide":"left","color":"4","label":"✅ 放行"},
+		{"id":"e_f_3s","fromNode":"c2_filter","fromSide":"right","toNode":"c3_sub","toSide":"left","label":"壓縮路徑"},
+		{"id":"e_3m_5m","fromNode":"c3_main","fromSide":"bottom","toNode":"c3_5m","toSide":"top","color":"4","label":"切 5M"},
+		{"id":"e_b_t","fromNode":"c1_basic","fromSide":"top","toNode":"c1_tools","toSide":"bottom"},
+		{"id":"e_t_u","fromNode":"c1_tools","fromSide":"top","toNode":"c1_ui","toSide":"bottom"},
+		{"id":"e_ban_f","fromNode":"c2_ban","fromSide":"top","toNode":"c2_filter","toSide":"bottom","color":"1"},
+		{"id":"e_5m_r","fromNode":"c3_5m","fromSide":"right","toNode":"c4_risk","toSide":"left","color":"2","label":"進場控險"},
+		{"id":"e_r_c","fromNode":"c4_risk","fromSide":"bottom","toNode":"c4_circuit","toSide":"top","color":"2","label":"防失控"},
+		{"id":"e_c_s","fromNode":"c4_circuit","fromSide":"bottom","toNode":"c4_scale","toSide":"top","label":"穩定後放大"},
+		{"id":"e_1_2","fromNode":"c1_ui","fromSide":"right","toNode":"c2_bias","toSide":"left","label":"開盤掃描"},
+		{"id":"e_2_f","fromNode":"c2_bias","fromSide":"bottom","toNode":"c2_filter","toSide":"top","color":"1","label":"過濾"}
+	]
+}

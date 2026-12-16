@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skillId": "ah-note",
+  "locale": "zh-CN",
+  "paths": [
+    "assets/每日笔记模板.md",
+    "references/回顾提醒规则.md",
+    "references/workflow-and-context-rules.md",
+    "SKILL.md"
+  ]
+}

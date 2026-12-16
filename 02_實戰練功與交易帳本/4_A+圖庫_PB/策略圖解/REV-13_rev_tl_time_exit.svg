@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   class="tos-diag-svg"
+   viewBox="0 0 1200 675"
+   font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
+   version="1.1"
+   id="svg31"
+   sodipodi:docname="REV-13_rev_tl_time_exit.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     pagecolor="#1a1c26"
+     bordercolor="#333333"
+     borderopacity="0.65"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#1a1c26"
+     id="namedview1"
+     inkscape:showpageshadow="2"
+     inkscape:zoom="1.2014815"
+     inkscape:cx="600.09248"
+     inkscape:cy="337.5"
+     inkscape:window-width="1920"
+     inkscape:window-height="1046"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg31" />
+  <defs
+     id="defs2">
+    <linearGradient
+       id="rev13-ob"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#089981"
+         stop-opacity="0.16"
+         id="stop1" />
+      <stop
+         offset="100%"
+         stop-color="#089981"
+         stop-opacity="0.34"
+         id="stop2" />
+    </linearGradient>
+  </defs>
+  <!-- 頂部大標題 -->
+  <text
+     x="600"
+     y="54"
+     fill="#ffffff"
+     font-size="32"
+     font-weight="800"
+     text-anchor="middle"
+     id="text2">8 小時時間止損｜無動能即<tspan
+   fill="#089981"
+   id="tspan2">主動平倉</tspan>離場</text>
+  <!-- 降噪分隔線 -->
+  <line
+     x1="28"
+     y1="84"
+     x2="1172"
+     y2="84"
+     stroke="#333333"
+     stroke-width="2"
+     stroke-opacity="0.65"
+     id="line2" />
+  <line
+     x1="600"
+     y1="84"
+     x2="600"
+     y2="604"
+     stroke="#333333"
+     stroke-width="3"
+     stroke-opacity="0.65"
+     id="line3" />
+  <!-- ==================== 左欄：情境 ① 橫盤滿 8 根 1H 無動能 ==================== -->
+  <text
+     x="310"
+     y="132"
+     fill="#ffffff"
+     font-size="24"
+     font-weight="800"
+     text-anchor="middle"
+     id="text3">情境 ① 橫盤滿 8 根 <tspan
+   fill="#00ffff"
+   id="tspan3">1H</tspan> 無動能</text>
+  <!-- 時間跨度刻度線（│────│） -->
+  <line
+     x1="88"
+     y1="226"
+     x2="88"
+     y2="242"
+     stroke="#ffffff"
+     stroke-opacity="0.85"
+     stroke-width="2"
+     id="line4" />
+  <line
+     x1="418"
+     y1="226"
+     x2="418"
+     y2="242"
+     stroke="#ffffff"
+     stroke-opacity="0.85"
+     stroke-width="2"
+     id="line5" />
+  <line
+     x1="88"
+     y1="234"
+     x2="418"
+     y2="234"
+     stroke="#ffffff"
+     stroke-opacity="0.85"
+     stroke-width="2"
+     id="line6" />
+  <text
+     x="253"
+     y="216"
+     fill="#e6e6e6"
+     font-size="18"
+     font-weight="800"
+     text-anchor="middle"
+     id="text6">連走 8 根 <tspan
+   fill="#00ffff"
+   id="tspan6">1H</tspan>（8 小時）橫盤不推</text>
+  <!-- 橫盤窄箱 -->
+  <rect
+     x="66"
+     y="264"
+     width="490"
+     height="72"
+     fill="none"
+     stroke="#ffffff"
+     stroke-opacity="0.45"
+     stroke-width="2"
+     stroke-dasharray="7 5"
+     id="rect6" />
+  <!-- 8 根橫盤 K 線 + 先掃損再飛 -->
+  <line
+     x1="99"
+     y1="274"
+     x2="99"
+     y2="330"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line7" />
+  <rect
+     x="88"
+     y="286"
+     width="22"
+     height="36"
+     fill="#089981"
+     id="rect7" />
+  <line
+     x1="143"
+     y1="278"
+     x2="143"
+     y2="328"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line8" />
+  <rect
+     x="132"
+     y="290"
+     width="22"
+     height="30"
+     fill="#f23645"
+     id="rect8" />
+  <line
+     x1="187"
+     y1="276"
+     x2="187"
+     y2="326"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line9" />
+  <rect
+     x="176"
+     y="288"
+     width="22"
+     height="30"
+     fill="#089981"
+     id="rect9" />
+  <line
+     x1="231"
+     y1="280"
+     x2="231"
+     y2="328"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line10" />
+  <rect
+     x="220"
+     y="292"
+     width="22"
+     height="28"
+     fill="#f23645"
+     id="rect10" />
+  <line
+     x1="275"
+     y1="274"
+     x2="275"
+     y2="326"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line11" />
+  <rect
+     x="264"
+     y="286"
+     width="22"
+     height="32"
+     fill="#089981"
+     id="rect11" />
+  <line
+     x1="319"
+     y1="278"
+     x2="319"
+     y2="328"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line12" />
+  <rect
+     x="308"
+     y="290"
+     width="22"
+     height="30"
+     fill="#f23645"
+     id="rect12" />
+  <line
+     x1="363"
+     y1="276"
+     x2="363"
+     y2="326"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line13" />
+  <rect
+     x="352"
+     y="288"
+     width="22"
+     height="30"
+     fill="#089981"
+     id="rect13" />
+  <line
+     x1="407"
+     y1="280"
+     x2="407"
+     y2="330"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line14" />
+  <rect
+     x="396"
+     y="292"
+     width="22"
+     height="28"
+     fill="#f23645"
+     id="rect14" />
+  <!-- 後續先掃損再飛 -->
+  <line
+     x1="465"
+     y1="316"
+     x2="465"
+     y2="508"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line15" />
+  <rect
+     x="454"
+     y="330"
+     width="22"
+     height="164"
+     fill="#f23645"
+     id="rect15" />
+  <line
+     x1="507"
+     y1="208"
+     x2="507"
+     y2="454"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line16" />
+  <rect
+     x="496"
+     y="224"
+     width="22"
+     height="214"
+     fill="#089981"
+     id="rect16" />
+  <!-- 第 8 根收線主動保本離場 ✅（引線與文字置於紅 SL 線上方空白，完全不跨紅線） -->
+  <circle
+     cx="407"
+     cy="316"
+     r="6"
+     fill="#ffffff"
+     id="circle16" />
+  <line
+     x1="407"
+     y1="316"
+     x2="352"
+     y2="394"
+     stroke="#ffffff"
+     stroke-width="2"
+     id="line17" />
+  <text
+     x="234"
+     y="402"
+     fill="#e6e6e6"
+     font-size="20px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text17">第 8 根收線主動保本離場</text>
+  <circle
+     cx="94"
+     cy="395"
+     r="14"
+     fill="#4caf50"
+     id="circle17" />
+  <polyline
+     points="345.56,415.322 350.712,419.6368 358.118,410.6208"
+     fill="none"
+     stroke="#ffffff"
+     stroke-width="3.36"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="polyline17"
+     transform="translate(-258,-20)" />
+  <!-- 原止損 SL（TV 紅實線，位於引線下方不交叉） -->
+  <line
+     x1="66"
+     y1="478"
+     x2="556"
+     y2="478"
+     stroke="#f23645"
+     stroke-width="2.6"
+     id="line18" />
+  <text
+     x="66"
+     y="504"
+     fill="#f23645"
+     font-size="18"
+     font-weight="800"
+     id="text18">原止損 SL</text>
+  <text
+     x="310"
+     y="554"
+     fill="#f23645"
+     font-size="18"
+     font-weight="700"
+     text-anchor="middle"
+     id="text19">久盤「先掃損再飛」遠高於早平直接飛</text>
+  <!-- ==================== 右欄：情境 ② OB 屢觸不彈（動能消耗） ==================== -->
+  <text
+     x="890"
+     y="132"
+     fill="#ffffff"
+     font-size="24"
+     font-weight="800"
+     text-anchor="middle"
+     id="text20">情境 ② OB 屢觸不彈（動能消耗）</text>
+  <!-- 多次回踩 OB 卻無法衝出（置於 K 線上影線上方空白） -->
+  <text
+     x="890"
+     y="246"
+     fill="#089981"
+     font-size="20"
+     font-weight="800"
+     text-anchor="middle"
+     id="text21">多次回踩 OB 卻無法衝出</text>
+  <!-- 未測 OB 區 -->
+  <rect
+     x="656"
+     y="346"
+     width="470"
+     height="84"
+     fill="url(#rev13-ob)"
+     id="rect21" />
+  <!-- K 線：多次回踩 OB 耗盡動能後跌破 -->
+  <line
+     x1="700"
+     y1="266"
+     x2="700"
+     y2="360"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line21" />
+  <rect
+     x="688"
+     y="280"
+     width="24"
+     height="66"
+     fill="#089981"
+     id="rect22" />
+  <line
+     x1="750"
+     y1="312"
+     x2="750"
+     y2="396"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line22" />
+  <rect
+     x="738"
+     y="326"
+     width="24"
+     height="56"
+     fill="#f23645"
+     id="rect23" />
+  <line
+     x1="800"
+     y1="296"
+     x2="800"
+     y2="376"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line23" />
+  <rect
+     x="788"
+     y="308"
+     width="24"
+     height="44"
+     fill="#089981"
+     id="rect24" />
+  <line
+     x1="850"
+     y1="320"
+     x2="850"
+     y2="398"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line24" />
+  <rect
+     x="838"
+     y="332"
+     width="24"
+     height="52"
+     fill="#f23645"
+     id="rect25" />
+  <line
+     x1="900"
+     y1="304"
+     x2="900"
+     y2="378"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line25" />
+  <rect
+     x="888"
+     y="316"
+     width="24"
+     height="42"
+     fill="#089981"
+     id="rect26" />
+  <line
+     x1="950"
+     y1="322"
+     x2="950"
+     y2="402"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line26" />
+  <rect
+     x="938"
+     y="336"
+     width="24"
+     height="54"
+     fill="#f23645"
+     id="rect27" />
+  <line
+     x1="1010"
+     y1="376"
+     x2="1010"
+     y2="546"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line27" />
+  <rect
+     x="998"
+     y="388"
+     width="24"
+     height="146"
+     fill="#f23645"
+     id="rect28" />
+  <!-- 主動手動平倉 ✅（置於 SL 紅線上方空白，完全不跨紅線） -->
+  <circle
+     cx="950"
+     cy="382"
+     r="6"
+     fill="#ffffff"
+     id="circle28" />
+  <line
+     x1="950"
+     y1="382"
+     x2="886"
+     y2="462"
+     stroke="#ffffff"
+     stroke-width="2"
+     id="line28" />
+  <text
+     x="836"
+     y="486"
+     fill="#e6e6e6"
+     font-size="20px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text28">主動手動平倉（優於減半硬扛）</text>
+  <circle
+     cx="670"
+     cy="479"
+     r="14"
+     fill="#4caf50"
+     id="circle29" />
+  <polyline
+     points="977.56,479.322 982.712,483.6368 990.118,474.6208"
+     fill="none"
+     stroke="#ffffff"
+     stroke-width="3.36"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="polyline29"
+     transform="translate(-314)" />
+  <!-- 原止損 SL（TV 紅實線，下移至 y=522 與引線完全不交叉） -->
+  <line
+     x1="656"
+     y1="522"
+     x2="1126"
+     y2="522"
+     stroke="#f23645"
+     stroke-width="2.6"
+     id="line29" />
+  <text
+     x="656"
+     y="550"
+     fill="#f23645"
+     font-size="18"
+     font-weight="800"
+     id="text29">原止損 SL</text>
+  <!-- 底部紅禁令 -->
+  <circle
+     cx="334"
+     cy="636"
+     r="15"
+     fill="#f23645"
+     id="circle30" />
+  <line
+     x1="327.7"
+     y1="629.7"
+     x2="340.3"
+     y2="642.3"
+     stroke="#ffffff"
+     stroke-width="3.6"
+     stroke-linecap="round"
+     id="line30" />
+  <line
+     x1="340.3"
+     y1="629.7"
+     x2="327.7"
+     y2="642.3"
+     stroke="#ffffff"
+     stroke-width="3.6"
+     stroke-linecap="round"
+     id="line31" />
+  <text
+     x="360"
+     y="643"
+     fill="#f23645"
+     font-size="20"
+     font-weight="800"
+     id="text31">嚴禁於死寂橫盤將止損減半硬扛，消耗心態且易被掃損</text>
+</svg>

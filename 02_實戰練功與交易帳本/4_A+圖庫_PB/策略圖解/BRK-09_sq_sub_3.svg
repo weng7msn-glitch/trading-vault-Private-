@@ -1,0 +1,497 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   class="tos-diag-svg"
+   viewBox="0 0 1200 675"
+   font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
+   version="1.1"
+   id="svg26"
+   sodipodi:docname="BRK-09_sq_sub_3.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     pagecolor="#1a1c26"
+     bordercolor="#333333"
+     borderopacity="0.65"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#1a1c26"
+     id="namedview1"
+     inkscape:showpageshadow="2"
+     showguides="true"
+     inkscape:current-layer="svg26">
+    <sodipodi:guide
+       position="-62.422935,50"
+       orientation="0,1"
+       id="guide26"
+       inkscape:locked="false"
+       inkscape:label=""
+       inkscape:color="rgb(0,134,229)" />
+  </sodipodi:namedview>
+  <defs
+     id="defs5">
+    <marker
+       id="brk-arrow-green"
+       style="overflow:visible"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.68)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:#089981;fill-rule:evenodd;stroke:none"
+         id="path1" />
+    </marker>
+    <marker
+       id="brk-arrow-red"
+       style="overflow:visible"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.68)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:#f23645;fill-rule:evenodd;stroke:none"
+         id="path2" />
+    </marker>
+    <linearGradient
+       id="brk10-l-ob"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#f23645"
+         stop-opacity="0.16"
+         id="stop2" />
+      <stop
+         offset="100%"
+         stop-color="#f23645"
+         stop-opacity="0.44"
+         id="stop3" />
+    </linearGradient>
+    <linearGradient
+       id="brk10-r-ob"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#f23645"
+         stop-opacity="0.16"
+         id="stop4" />
+      <stop
+         offset="100%"
+         stop-color="#f23645"
+         stop-opacity="0.44"
+         id="stop5" />
+    </linearGradient>
+  </defs>
+  <text
+     x="600"
+     y="54"
+     fill="#ffffff"
+     font-size="32"
+     font-weight="800"
+     text-anchor="middle"
+     id="text5">③ 假破回內壓縮反轉（可抓 1:4）</text>
+  <line
+     x1="68"
+     y1="232"
+     x2="1132"
+     y2="232"
+     stroke="#cccccc"
+     stroke-width="2.4"
+     stroke-dasharray="8, 6"
+     id="line5" />
+  <text
+     x="1128"
+     y="218"
+     fill="#cccccc"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="end"
+     id="text6">昨日高點 PDH（或 PDL）</text>
+  <line
+     x1="68"
+     y1="596"
+     x2="1132"
+     y2="596"
+     stroke="#089981"
+     stroke-width="2.4"
+     stroke-dasharray="8, 6"
+     id="line6" />
+  <text
+     x="1128"
+     y="624"
+     fill="#089981"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="end"
+     id="text7">TP 目標：反轉大 R（1:4）</text>
+  <!-- 窄箱下移至 y=310..392，上方 SL 線置於 y=292，均線在窄箱上緣與 SL 間不穿線 -->
+  <line
+     x1="440"
+     y1="290"
+     x2="960"
+     y2="290"
+     stroke="#f23645"
+     stroke-width="2.8"
+     id="line7" />
+  <text
+     x="960"
+     y="276"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="end"
+     id="text8">SL 放窄箱頂端外側</text>
+  <rect
+     x="440"
+     y="336"
+     width="320"
+     height="82"
+     fill="none"
+     stroke="#089981"
+     stroke-width="2"
+     stroke-dasharray="6, 4"
+     id="rect8" />
+  <path
+     d="m 400,306 q 240,34 530,114"
+     fill="none"
+     stroke="#ffffff"
+     stroke-width="3.2"
+     id="path8" />
+  <path
+     d="m 400,270 q 240,34 530,114"
+     fill="none"
+     stroke="#2962ff"
+     stroke-width="3.2"
+     id="path9" />
+  <text
+     x="938"
+     y="388"
+     fill="#2962ff"
+     font-size="18px"
+     font-weight="700"
+     id="text9">21EMA</text>
+  <text
+     x="938"
+     y="426"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="700"
+     id="text10">8EMA</text>
+  <line
+     x1="121"
+     y1="290"
+     x2="121"
+     y2="386"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line10" />
+  <rect
+     x="110"
+     y="304"
+     width="22"
+     height="68"
+     fill="#089981"
+     id="rect10" />
+  <line
+     x1="175"
+     y1="224"
+     x2="175"
+     y2="318"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line11" />
+  <rect
+     x="164"
+     y="238"
+     width="22"
+     height="68"
+     fill="#089981"
+     id="rect11" />
+  <line
+     x1="229"
+     y1="146"
+     x2="229"
+     y2="254"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line12" />
+  <rect
+     x="218"
+     y="160"
+     width="22"
+     height="80"
+     fill="#089981"
+     id="rect12" />
+  <line
+     x1="283"
+     y1="152"
+     x2="283"
+     y2="278"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line13" />
+  <rect
+     x="272"
+     y="168"
+     width="22"
+     height="96"
+     fill="#f23645"
+     id="rect13" />
+  <line
+     x1="337"
+     y1="252"
+     x2="337"
+     y2="354"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line14" />
+  <rect
+     x="326"
+     y="266"
+     width="22"
+     height="74"
+     fill="#f23645"
+     id="rect14" />
+  <line
+     x1="465"
+     y1="338"
+     x2="465"
+     y2="410"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line15" />
+  <rect
+     x="454"
+     y="352"
+     width="22"
+     height="46"
+     fill="#f23645"
+     id="rect15" />
+  <line
+     x1="513"
+     y1="344"
+     x2="513"
+     y2="410"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line16" />
+  <rect
+     x="502"
+     y="360"
+     width="22"
+     height="42"
+     fill="#089981"
+     id="rect16" />
+  <line
+     x1="561"
+     y1="338"
+     x2="561"
+     y2="410"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line17" />
+  <rect
+     x="550"
+     y="350"
+     width="22"
+     height="48"
+     fill="#f23645"
+     id="rect17" />
+  <line
+     x1="609"
+     y1="342"
+     x2="609"
+     y2="410"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line18" />
+  <rect
+     x="598"
+     y="358"
+     width="22"
+     height="44"
+     fill="#089981"
+     id="rect18" />
+  <line
+     x1="657"
+     y1="338"
+     x2="657"
+     y2="408"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line19" />
+  <rect
+     x="646"
+     y="352"
+     width="22"
+     height="46"
+     fill="#f23645"
+     id="rect19" />
+  <line
+     x1="705"
+     y1="342"
+     x2="705"
+     y2="408"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line20" />
+  <rect
+     x="694"
+     y="358"
+     width="22"
+     height="42"
+     fill="#089981"
+     id="rect20" />
+  <line
+     x1="800"
+     y1="370"
+     x2="800"
+     y2="530"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line21" />
+  <rect
+     x="788"
+     y="384"
+     width="24"
+     height="134"
+     fill="#f23645"
+     id="rect21" />
+  <line
+     x1="853"
+     y1="474"
+     x2="853"
+     y2="572"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line22" />
+  <rect
+     x="842"
+     y="488"
+     width="22"
+     height="70"
+     fill="#f23645"
+     id="rect22" />
+  <circle
+     cx="284"
+     cy="232"
+     r="6"
+     fill="#ffffff"
+     id="circle22" />
+  <line
+     x1="284"
+     y1="232"
+     x2="352"
+     y2="150"
+     stroke="#ffffff"
+     stroke-width="2"
+     id="line23" />
+  <text
+     x="360"
+     y="146"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="800"
+     id="text23"
+     style="-inkscape-font-specification:'Microsoft JhengHei, PingFang TC, Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif, Ultra-Bold';font-family:'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;font-weight:800;font-style:normal;font-stretch:normal;font-variant:normal;font-size:18px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">① 衝破昨高後強動能跌回區間內</text>
+  <circle
+     cx="536"
+     cy="418"
+     r="5.5"
+     fill="#ffffff"
+     id="circle23" />
+  <line
+     x1="536"
+     y1="418"
+     x2="536"
+     y2="486"
+     stroke="#ffffff"
+     stroke-width="2"
+     id="line24" />
+  <text
+     x="536"
+     y="510"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="middle"
+     id="text24"
+     style="-inkscape-font-specification:'Microsoft JhengHei, PingFang TC, Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif, Ultra-Bold';font-family:'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;font-weight:800;font-style:normal;font-stretch:normal;font-variant:normal;font-size:18px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#e6e6e6">② 第 1 框碰 8/21＋第 2 框貼 8EMA 無障</text>
+  <circle
+     cx="799"
+     cy="444"
+     r="6"
+     fill="#ffffff"
+     id="circle24" />
+  <line
+     x1="799"
+     y1="444"
+     x2="900"
+     y2="464"
+     stroke="#ffffff"
+     stroke-width="2"
+     id="line25" />
+  <text
+     x="908"
+     y="470"
+     fill="#089981"
+     font-size="20px"
+     font-weight="800"
+     id="text25"
+     style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:18px;font-family:'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;-inkscape-font-specification:'Microsoft JhengHei, PingFang TC, Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#089981">③ 破位結構進場</text>
+  <circle
+     cx="1060"
+     cy="463"
+     r="14"
+     fill="#4caf50"
+     id="circle25" />
+  <polyline
+     points="1085.56,451.32 1090.71,455.64 1098.12,446.62"
+     fill="none"
+     stroke="#ffffff"
+     stroke-width="3.36"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="polyline25"
+     transform="translate(-32,12)" />
+  <line
+     x1="881.17725"
+     y1="523.04907"
+     x2="933.35992"
+     y2="577.57397"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-dasharray="8, 5"
+     marker-end="url(#brk-arrow-green)"
+     id="line26" />
+</svg>

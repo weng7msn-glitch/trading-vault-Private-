@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skillId": "ah-review",
+  "locale": "zh-CN",
+  "paths": [
+    "references/对话示例.md",
+    "references/想法标记规范.md",
+    "references/workflow-and-handoff-rules.md",
+    "SKILL.md"
+  ]
+}

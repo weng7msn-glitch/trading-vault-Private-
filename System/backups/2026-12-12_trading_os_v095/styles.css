@@ -1,0 +1,4440 @@
+/* 消除 Obsidian view-content 預設上內距，確保吸頂條 100% 貼齊最頂端 */
+.workspace-leaf-content[data-type="trading-os-workbench-view"]>.view-content {
+  padding-top: 0 !important;
+}
+
+.tos-wrap {
+  padding: 0 20px 32px;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tos-sticky-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  margin: 0 -20px;
+  padding: 10px 20px 8px;
+  background: var(--background-primary);
+  border-bottom: 1px solid var(--background-modifier-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 吸頂控制台下方 24px 擴散漸層遮罩，平滑淡出捲動文字 */
+.tos-sticky-bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 24px;
+  background: linear-gradient(to bottom, var(--background-primary) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.tos-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.tos-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tos-title-row h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.tos-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  transition: all 0.2s ease;
+}
+
+.tos-pill.standby,
+.theme-dark .tos-pill.standby {
+  color: #60a5fa;
+  border-color: rgba(59, 130, 246, 0.5);
+  background: rgba(59, 130, 246, 0.16);
+}
+
+.theme-light .tos-pill.standby {
+  color: #1d4ed8;
+  border-color: rgba(37, 99, 235, 0.4);
+  background: rgba(59, 130, 246, 0.12);
+}
+
+.tos-pill.ok,
+.theme-dark .tos-pill.ok {
+  color: #34d399;
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.15);
+}
+
+.theme-light .tos-pill.ok {
+  color: #047857;
+  border-color: rgba(5, 150, 105, 0.4);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.tos-pill.caution,
+.theme-dark .tos-pill.caution {
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.55);
+  background: rgba(245, 158, 11, 0.16);
+}
+
+.theme-light .tos-pill.caution {
+  color: #b45309;
+  border-color: rgba(217, 119, 6, 0.45);
+  background: rgba(245, 158, 11, 0.14);
+}
+
+.tos-pill.warn,
+.theme-dark .tos-pill.warn {
+  color: #fb7185;
+  border-color: rgba(244, 63, 94, 0.6);
+  background: rgba(244, 63, 94, 0.18);
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.2);
+}
+
+.theme-light .tos-pill.warn {
+  color: #be123c;
+  border-color: rgba(225, 29, 72, 0.45);
+  background: rgba(244, 63, 94, 0.13);
+  box-shadow: none;
+}
+
+.tos-pill.kz,
+.theme-dark .tos-pill.kz {
+  color: #22d3ee;
+  border-color: rgba(6, 182, 212, 0.45);
+  background: rgba(6, 182, 212, 0.14);
+}
+
+.theme-light .tos-pill.kz {
+  color: #0e7490;
+  border-color: rgba(8, 145, 178, 0.4);
+  background: rgba(6, 182, 212, 0.12);
+}
+
+.tos-clock {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tos-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+.tos-kpi {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tos-kpi-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.tos-kpi-val {
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tos-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--background-modifier-border);
+  overflow: hidden;
+}
+
+.tos-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #38bdf8;
+  transition: width 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 方案 A：任務屬性四色 + 100% 達標轉翡翠綠 */
+.tos-kpi-course .tos-bar-fill {
+  background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+}
+
+.tos-kpi-hw .tos-bar-fill {
+  background: linear-gradient(90deg, #d97706, #f59e0b);
+}
+
+.tos-kpi-pb .tos-bar-fill {
+  background: linear-gradient(90deg, #9333ea, #a855f7);
+}
+
+.tos-kpi-trade .tos-bar-fill {
+  background: linear-gradient(90deg, #059669, #10b981);
+}
+
+.tos-kpi.is-complete .tos-bar-fill {
+  background: linear-gradient(90deg, #059669, #34d399);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.45);
+}
+
+.tos-kpi.is-complete .tos-kpi-pct {
+  color: #10b981;
+  font-weight: 700;
+}
+
+.tos-main-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.tos-card {
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.tos-card-title {
+  font-weight: 700;
+  font-size: 1.03rem;
+  letter-spacing: 0.01em;
+  color: #34d399;
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding: 0 0 10px 10px;
+  border-left: 3px solid #10b981;
+  margin-bottom: 2px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-light .tos-card-title {
+  color: #047857;
+}
+
+.tos-sub-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #34d399;
+  letter-spacing: 0.03em;
+  padding-top: 8px;
+  border-top: 1px dashed var(--background-modifier-border);
+}
+
+.theme-light .tos-sub-title {
+  color: #047857;
+}
+
+.tos-lesson-box {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.tos-lesson-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tos-lesson-series {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 5px;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+}
+.theme-light .tos-lesson-series { color: #0369a1; }
+.tos-lesson-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-normal);
+}
+
+.tos-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.tos-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  font-size: 0.87rem;
+  line-height: 1.4;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.tos-check:hover {
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.tos-check input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  accent-color: #10b981;
+  cursor: pointer;
+}
+
+.tos-check.is-checked {
+  border-color: rgba(16, 185, 129, 0.4);
+  border-left: 3px solid #10b981;
+  background: rgba(16, 185, 129, 0.08);
+  color: var(--text-normal);
+}
+
+.tos-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.tos-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.tos-field input,
+.tos-field textarea,
+.tos-field select {
+  width: 100%;
+}
+
+.tos-lot-result {
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: all 0.2s ease;
+}
+
+.tos-lot-result.pass,
+.theme-dark .tos-lot-result.pass {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+}
+
+.theme-light .tos-lot-result.pass {
+  border-color: rgba(5, 150, 105, 0.45);
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+}
+
+.tos-lot-result.locked {
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+.tos-nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.tos-nav-bar button {
+  font-size: 0.82rem;
+  padding: 4px 10px;
+}
+
+.tos-alert-box {
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tos-alert-box.warn {
+  border-color: rgba(244, 63, 94, 0.5);
+  background: rgba(244, 63, 94, 0.1);
+  color: #fb7185;
+}
+
+.theme-light .tos-alert-box.warn {
+  color: #be123c;
+}
+
+.tos-alert-box.ok {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.08);
+  color: #10b981;
+}
+
+.theme-light .tos-alert-box.ok {
+  color: #047857;
+}
+
+.tos-mistake-link {
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+.tos-mistake-link:hover {
+  text-decoration: underline;
+  color: #34d399;
+}
+.theme-light .tos-mistake-link:hover { color: #047857; }
+
+.tos-alert-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.tos-mistake-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: rgba(0, 0, 0, 0.14);
+  border: 1px solid rgba(244, 63, 94, 0.28);
+}
+.theme-light .tos-mistake-item {
+  background: rgba(255, 255, 255, 0.55);
+}
+.tos-mistake-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tos-mistake-rx {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-normal);
+}
+
+.tos-tabs {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 2px;
+}
+
+.tos-tabs-left,
+.tos-tabs-right {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.tos-ext-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px dashed var(--background-modifier-border);
+  transition: all 0.15s ease;
+}
+
+.tos-ext-btn:hover {
+  color: #10b981;
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.tos-tab {
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  transition: all 0.18s ease;
+}
+
+.tos-tab:hover {
+  color: var(--text-normal);
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.tos-tab.active,
+.theme-dark .tos-tab.active {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(6, 182, 212, 0.16));
+  color: #ecfdf5;
+  border-color: #10b981;
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.18);
+}
+
+.theme-light .tos-tab.active {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(6, 182, 212, 0.12));
+  color: #065f46;
+  border-color: #059669;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.12);
+}
+
+/* 推進課程按鈕（方案 C：曜石黑青藍框） */
+button.tos-btn-lesson {
+  background-color: #18181b;
+  background-image: none;
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.6);
+  box-shadow: inset 0 1px 0 rgba(56, 189, 248, 0.12);
+  font-weight: 600;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+button.tos-btn-lesson:hover {
+  background-color: rgba(56, 189, 248, 0.14);
+  border-color: #7dd3fc;
+  transform: translateY(-1px);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+}
+
+.theme-light button.tos-btn-lesson {
+  background-color: #f0f9ff;
+  color: #0369a1;
+  border-color: rgba(2, 132, 199, 0.55);
+  box-shadow: none;
+}
+
+.theme-light button.tos-btn-lesson:hover {
+  background-color: #e0f2fe;
+}
+
+/* 今日結算按鈕（方案 C：曜石黑青藍框） */
+button.tos-btn-finish {
+  background-color: #18181b;
+  background-image: none;
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.6);
+  box-shadow: inset 0 1px 0 rgba(56, 189, 248, 0.12);
+  font-weight: 600;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+button.tos-btn-finish:hover {
+  background-color: rgba(56, 189, 248, 0.14);
+  border-color: #7dd3fc;
+  transform: translateY(-1px);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+}
+
+.theme-light button.tos-btn-finish {
+  background-color: #f0f9ff;
+  color: #0369a1;
+  border-color: rgba(2, 132, 199, 0.55);
+  box-shadow: none;
+}
+
+.theme-light button.tos-btn-finish:hover {
+  background-color: #e0f2fe;
+}
+
+button.tos-btn-finish.is-done {
+  background-color: rgba(56, 189, 248, 0.1);
+  color: #7dd3fc;
+  border-style: dashed;
+  box-shadow: none;
+}
+
+.theme-light button.tos-btn-finish.is-done {
+  background-color: #e0f2fe;
+  color: #075985;
+  border-style: dashed;
+}
+
+.tos-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.tos-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tos-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.89rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tos-table-wide th,
+.tos-table-wide td {
+  white-space: nowrap;
+}
+
+.tos-nowrap {
+  white-space: nowrap;
+}
+
+.tos-table th,
+.tos-table td {
+  padding: 10px 11px;
+  text-align: left;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.tos-table th {
+  color: var(--text-muted);
+  background: rgba(128, 128, 128, 0.08);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+}
+
+.tos-table tbody tr:nth-child(even) {
+  background: rgba(128, 128, 128, 0.035);
+}
+
+.tos-table tbody tr:hover {
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.tos-table tr:last-child td {
+  border-bottom: none;
+}
+
+.tos-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.tos-badge.good {
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.theme-light .tos-badge.good {
+  color: #047857;
+}
+
+.tos-badge.bad {
+  color: #f43f5e;
+  background: rgba(244, 63, 94, 0.14);
+}
+
+.theme-light .tos-badge.bad {
+  color: #be123c;
+}
+
+.tos-badge.neutral {
+  color: var(--text-muted);
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+}
+
+.tos-link-row {
+  cursor: pointer;
+}
+
+.tos-link-row:hover {
+  background: var(--background-primary);
+}
+
+.tos-series-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+}
+
+.tos-series-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.tos-series-row .tos-bar-fill {
+  background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+}
+
+.tos-series-row.is-complete {
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.tos-series-row.is-complete .tos-bar-fill {
+  background: linear-gradient(90deg, #059669, #34d399);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.45);
+}
+
+.tos-series-row.is-complete .tos-series-pct {
+  color: #10b981;
+  font-weight: 700;
+}
+
+.theme-light .tos-series-row.is-complete .tos-series-pct {
+  color: #047857;
+}
+
+/* 累計 R 淨值曲線 (SVG) */
+.tos-svg-chart {
+  width: 100%;
+  height: 120px;
+  border-radius: 8px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  padding: 6px;
+}
+
+.tos-svg-chart svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 內建 5 視圖總帳本篩選列 */
+.tos-ledger-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tos-filter-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  color: var(--text-muted);
+  transition: all 0.15s ease;
+}
+
+.tos-filter-pill:hover {
+  color: var(--text-normal);
+  border-color: rgba(56, 189, 248, 0.5);
+}
+
+.tos-filter-pill.active,
+.theme-dark .tos-filter-pill.active {
+  background: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.6);
+}
+
+.theme-light .tos-filter-pill.active {
+  background: rgba(2, 132, 199, 0.12);
+  color: #0369a1;
+  border-color: rgba(2, 132, 199, 0.5);
+}
+
+.tos-select {
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  color: var(--text-normal);
+}
+
+/* 盤中 3 秒是非題卡片（高易讀排版） */
+.tos-law-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.tos-law-item:hover {
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.tos-law-item input[type="checkbox"] {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  accent-color: #10b981;
+  cursor: pointer;
+}
+
+.tos-law-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tos-law-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-normal);
+}
+
+.tos-law-desc {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.tos-law-item.is-checked {
+  border-color: rgba(16, 185, 129, 0.4);
+  border-left: 3px solid #10b981;
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.tos-law-item.is-checked .tos-law-title {
+  color: #10b981;
+}
+
+.theme-light .tos-law-item.is-checked .tos-law-title {
+  color: #047857;
+}
+
+/* 戰情指標卡（統一細邊框・精緻緊湊比例） */
+.tos-kpi-accent {
+  padding: 12px 14px;
+  gap: 5px;
+}
+
+.tos-kpi-accent .tos-kpi-top {
+  font-size: 0.76rem;
+  font-weight: 600;
+  align-items: center;
+  gap: 4px;
+}
+
+.tos-kpi-accent .tos-kpi-top>span:first-child {
+  white-space: nowrap;
+}
+
+.tos-kpi-accent .tos-badge {
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tos-kpi-accent .tos-kpi-val {
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+/* 統一使用標準細邊框，移除五色粗左框線 */
+
+.tos-kpi-sub {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* 2:1 並排圖表與環形圖 */
+.tos-grid-charts {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+@media (max-width: 860px) {
+  .tos-grid-charts {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tos-donut-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 6px 0;
+}
+
+.tos-donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+}
+
+.tos-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  margin-right: 6px;
+}
+
+/* 交易日曆 (Calendar 月視圖) */
+.tos-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.tos-cal-dow {
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding-bottom: 2px;
+}
+
+.tos-cal-cell {
+  min-height: 62px;
+  border-radius: 8px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  padding: 5px 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.tos-cal-cell:hover {
+  border-color: #38bdf8;
+}
+
+.tos-cal-cell.is-dim {
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.tos-cal-cell.is-today {
+  border-color: #38bdf8;
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+}
+
+.tos-cal-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.tos-cal-pnl {
+  padding: 2px 5px;
+  border-radius: 5px;
+  font-weight: 700;
+  text-align: center;
+  font-size: 0.75rem;
+}
+
+.tos-cal-pnl.win {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+}
+
+.tos-cal-pnl.loss {
+  background: rgba(244, 63, 94, 0.16);
+  color: #fb7185;
+}
+
+.tos-cal-pnl.be {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+}
+
+.tos-cal-pnl.open {
+  background: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
+}
+
+.theme-light .tos-cal-pnl.win {
+  color: #047857;
+}
+
+.theme-light .tos-cal-pnl.loss {
+  color: #be123c;
+}
+
+.theme-light .tos-cal-pnl.be {
+  color: #b45309;
+}
+
+.theme-light .tos-cal-pnl.open {
+  color: #0369a1;
+}
+
+/* 執行看板 (Kanban) */
+.tos-kanban-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 10px;
+}
+
+.tos-kanban-col {
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tos-kanban-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 7px;
+}
+
+.tos-kanban-col.k-open {
+  background: rgba(56, 189, 248, 0.09);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.tos-kanban-col.k-open .tos-kanban-head {
+  background: rgba(56, 189, 248, 0.2);
+  color: #38bdf8;
+}
+
+.tos-kanban-col.k-open .tos-kanban-item {
+  background: rgba(0, 0, 0, 0.16);
+  border-color: rgba(56, 189, 248, 0.32);
+}
+
+.tos-kanban-col.k-win {
+  background: rgba(16, 185, 129, 0.09);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.tos-kanban-col.k-win .tos-kanban-head {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+}
+
+.tos-kanban-col.k-win .tos-kanban-item {
+  background: rgba(0, 0, 0, 0.16);
+  border-color: rgba(16, 185, 129, 0.32);
+}
+
+.tos-kanban-col.k-loss {
+  background: rgba(244, 63, 94, 0.09);
+  border-color: rgba(244, 63, 94, 0.35);
+}
+
+.tos-kanban-col.k-loss .tos-kanban-head {
+  background: rgba(244, 63, 94, 0.2);
+  color: #fda4af;
+}
+
+.tos-kanban-col.k-loss .tos-kanban-item {
+  background: rgba(0, 0, 0, 0.16);
+  border-color: rgba(244, 63, 94, 0.32);
+}
+
+.tos-kanban-col.k-be {
+  background: rgba(245, 158, 11, 0.09);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.tos-kanban-col.k-be .tos-kanban-head {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+
+.tos-kanban-col.k-be .tos-kanban-item {
+  background: rgba(0, 0, 0, 0.16);
+  border-color: rgba(245, 158, 11, 0.32);
+}
+
+.theme-light .tos-kanban-col .tos-kanban-item {
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.theme-light .tos-kanban-col.k-open .tos-kanban-head {
+  color: #0369a1;
+}
+
+.theme-light .tos-kanban-col.k-win .tos-kanban-head {
+  color: #047857;
+}
+
+.theme-light .tos-kanban-col.k-loss .tos-kanban-head {
+  color: #be123c;
+}
+
+.theme-light .tos-kanban-col.k-be .tos-kanban-head {
+  color: #b45309;
+}
+
+.tos-kanban-item {
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 9px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.15s ease;
+}
+.tos-kanban-item:hover {
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.tos-kanban-bad-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.35;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: #fecdd3;
+  background: rgba(244, 63, 94, 0.22);
+  border: 1px solid rgba(244, 63, 94, 0.55);
+}
+.theme-light .tos-kanban-bad-pill {
+  color: #9f1239;
+  background: rgba(244, 63, 94, 0.14);
+}
+
+.tos-kanban-count {
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.theme-light .tos-kanban-count {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.tos-kanban-sym-row {
+  display: flex;
+  align-items: center;
+}
+.tos-kanban-sym-link {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-normal);
+  text-decoration: none;
+}
+.tos-kanban-sym-link:hover {
+  color: #34d399;
+  text-decoration: underline;
+}
+.theme-light .tos-kanban-sym-link:hover {
+  color: #047857;
+}
+
+.tos-kanban-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.tos-dir-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+}
+.theme-light .tos-dir-tag { color: #b45309; }
+.tos-dir-tag.is-long { color: #34d399; background: rgba(16, 185, 129, 0.16); }
+.tos-dir-tag.is-short { color: #fb7185; background: rgba(244, 63, 94, 0.16); }
+.theme-light .tos-dir-tag.is-long { color: #047857; }
+.theme-light .tos-dir-tag.is-short { color: #be123c; }
+
+.tos-kanban-r {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tos-kanban-right {
+  justify-content: flex-end;
+  text-align: right;
+  width: 100%;
+}
+.tos-kanban-pnl {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.tos-kanban-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.tos-ktag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  color: var(--text-muted);
+}
+.tos-ktag.is-ok { color: #34d399; border-color: rgba(16, 185, 129, 0.35); }
+.tos-ktag.is-warn { color: #fbbf24; border-color: rgba(245, 158, 11, 0.4); }
+.tos-ktag.is-bad { color: #fb7185; border-color: rgba(244, 63, 94, 0.5); background: rgba(244, 63, 94, 0.12); }
+.theme-light .tos-ktag.is-ok { color: #047857; }
+.theme-light .tos-ktag.is-warn { color: #b45309; }
+.theme-light .tos-ktag.is-bad { color: #be123c; }
+
+.tos-kanban-px {
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-normal);
+}
+
+.tos-kanban-note {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tos-kanban-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 4px;
+  border-top: 1px dashed var(--background-modifier-border);
+}
+
+button.tos-kanban-edit-btn {
+  font-size: 0.75rem !important;
+  padding: 2px 8px !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: var(--text-muted) !important;
+  border: 1px solid var(--background-modifier-border) !important;
+}
+button.tos-kanban-edit-btn:hover {
+  color: #34d399 !important;
+  border-color: #10b981 !important;
+  background: rgba(16, 185, 129, 0.1) !important;
+}
+
+.tos-kanban-meta {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.tos-kanban-empty {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* 交易結算 Modal */
+.tos-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tos-modal-flags {
+  margin-bottom: 10px;
+}
+
+.tos-modal-actions {
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.tos-badge.open {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.tos-badge.be {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.14);
+}
+
+.theme-light .tos-badge.open {
+  color: #0369a1;
+}
+
+.theme-light .tos-badge.be {
+  color: #b45309;
+}
+
+.tos-txt-win {
+  color: #10b981;
+  font-weight: 700;
+}
+
+.tos-txt-loss {
+  color: #f43f5e;
+  font-weight: 700;
+}
+
+.theme-light .tos-txt-win {
+  color: #047857;
+}
+
+.theme-light .tos-txt-loss {
+  color: #be123c;
+}
+
+.tos-kanban-note {
+  font-size: 0.75rem;
+  color: var(--text-normal);
+  opacity: 0.82;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* === 📐 策略聖經 Tab (100% 對齊原工作台色系 + secondary/primary 雙層層次) === */
+.tos-strat-view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.tos-strat-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 860px) {
+  .tos-strat-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tos-strat-chip {
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tos-strat-chip:hover {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: var(--background-secondary-alt);
+}
+
+.tos-strat-chip.active {
+  border-color: #10b981;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(6, 182, 212, 0.06));
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.14);
+}
+
+.tos-strat-chip-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.tos-strat-chip-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-normal);
+}
+
+.tos-strat-chip-sub {
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.tos-strat-kpi-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.76rem;
+  padding-top: 6px;
+  border-top: 1px solid var(--background-modifier-border);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tos-strat-kpi-row b {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-normal);
+}
+
+.tos-strat-kpi-row b.pos {
+  color: #10b981;
+}
+
+.theme-light .tos-strat-kpi-row b.pos {
+  color: #047857;
+}
+
+.tos-tag-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.tos-tag-pill.main {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #34d399;
+}
+
+.tos-tag-pill.sub {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fbbf24;
+}
+
+.tos-tag-pill.alt {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #38bdf8;
+}
+
+.theme-light .tos-tag-pill.main {
+  color: #047857;
+}
+
+.theme-light .tos-tag-pill.sub {
+  color: #b45309;
+}
+
+.theme-light .tos-tag-pill.alt {
+  color: #0369a1;
+}
+
+/* 固定紅系鐵律條（對齊原工作台珊瑚紅 #f43f5e） */
+.tos-red-rule-banner {
+  padding: 11px 15px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px solid rgba(244, 63, 94, 0.28);
+  border-left: 4px solid #f43f5e;
+  background: rgba(244, 63, 94, 0.10);
+  color: #fda4af;
+}
+
+.theme-light .tos-red-rule-banner {
+  color: #be123c;
+  background: rgba(244, 63, 94, 0.08);
+}
+
+.tos-red-rule-banner.is-amber {
+  border-color: rgba(245, 158, 11, 0.32);
+  border-left-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.11);
+  color: #fcd34d;
+}
+.theme-light .tos-red-rule-banner.is-amber {
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.09);
+}
+
+.tos-red-rule-banner.is-blue {
+  border-color: rgba(56, 189, 248, 0.32);
+  border-left-color: #0ea5e9;
+  background: rgba(56, 189, 248, 0.11);
+  color: #7dd3fc;
+}
+.theme-light .tos-red-rule-banner.is-blue {
+  color: #0369a1;
+  background: rgba(56, 189, 248, 0.09);
+}
+
+.tos-strat-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 920px) {
+  .tos-strat-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 外層面板：同原工作台 .tos-card */
+.tos-panel {
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tos-panel-hdr {
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text-normal);
+  color: #34d399;
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding: 0 0 10px 10px;
+  border-left: 3px solid #10b981;
+  margin-bottom: 2px;
+}
+
+.theme-light .tos-panel-hdr {
+  color: #047857;
+}
+
+/* 內層區塊：使用 var(--background-primary) 自然與外層 secondary 拉開層次 */
+.tos-strat-block {
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  padding: 13px 15px;
+}
+
+.tos-sec-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #34d399;
+  letter-spacing: 0.03em;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.theme-light .tos-sec-title {
+  color: #047857;
+}
+
+/* 時框階梯 */
+.tos-tf-ladder {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.tos-tf-row {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.tos-tf-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.tos-tf-chain {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+}
+
+.tos-tf-step {
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  padding: 4px 9px;
+  border-radius: 6px;
+  color: var(--text-normal);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tos-tf-step small {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.theme-light .tos-tf-step small {
+  color: #0369a1;
+}
+
+.tos-tf-arrow {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+/* 指標與介面規格 */
+.tos-spec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.tos-spec-item {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 10px;
+  font-size: 0.91rem;
+  line-height: 1.55;
+  align-items: baseline;
+}
+
+.tos-spec-k {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.tos-spec-v {
+  color: var(--text-normal);
+  opacity: 0.9;
+}
+
+.tos-strat-view strong {
+  color: var(--text-normal);
+  font-weight: 700;
+  opacity: 1;
+}
+
+.tos-strat-view .c-red {
+  color: #f43f5e;
+  font-weight: 700;
+}
+
+.tos-strat-view .c-green {
+  color: #10b981;
+  font-weight: 700;
+}
+
+.tos-strat-view .c-amber {
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+.tos-strat-view .c-white {
+  color: var(--text-normal);
+  font-weight: 700;
+}
+
+.theme-light .tos-strat-view .c-red {
+  color: #be123c;
+}
+
+.theme-light .tos-strat-view .c-green {
+  color: #047857;
+}
+
+.theme-light .tos-strat-view .c-amber {
+  color: #b45309;
+}
+
+/* 5 秒硬性自檢 */
+.tos-chk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tos-chk-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.12s;
+  font-size: 0.91rem;
+  line-height: 1.5;
+  color: var(--text-normal);
+}
+
+.tos-chk-row:hover {
+  background: var(--background-secondary);
+}
+
+.tos-chk-row input {
+  width: 15px;
+  height: 15px;
+  accent-color: #10b981;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tos-dot-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+  flex-shrink: 0;
+}
+
+.tos-dot-tag.veto {
+  background: rgba(244, 63, 94, 0.14);
+  color: #f43f5e;
+}
+
+.tos-dot-tag.bonus {
+  background: rgba(16, 185, 129, 0.14);
+  color: #10b981;
+}
+
+.theme-light .tos-dot-tag {
+  color: #0369a1;
+}
+
+.theme-light .tos-dot-tag.veto {
+  color: #be123c;
+}
+
+.theme-light .tos-dot-tag.bonus {
+  color: #047857;
+}
+
+.tos-chk-row.checked {
+  opacity: 0.45;
+}
+
+.tos-chk-row.checked .tos-chk-txt {
+  text-decoration: line-through;
+}
+
+/* 子招式表 */
+.tos-clean-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tos-clean-tbl th {
+  text-align: left;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 0 8px 8px 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.tos-clean-tbl td {
+  padding: 9px 8px 9px 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+  color: var(--text-normal);
+  opacity: 0.9;
+  line-height: 1.45;
+}
+
+.tos-clean-tbl tr:last-child td {
+  border-bottom: none;
+}
+
+.tos-clean-tbl td:first-child {
+  font-weight: 700;
+  white-space: nowrap;
+  padding-right: 14px;
+  opacity: 1;
+}
+
+.tos-clean-tbl td:last-child {
+  text-align: right;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  opacity: 1;
+}
+
+.tos-clean-tbl tr.ban td {
+  color: #f43f5e;
+  opacity: 0.85;
+}
+
+.theme-light .tos-clean-tbl tr.ban td {
+  color: #be123c;
+}
+
+/* 垂直風控時間軸 */
+.tos-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 16px;
+  border-left: 2px solid var(--background-modifier-border);
+}
+
+.tos-tl-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tos-tl-item::before {
+  content: "";
+  position: absolute;
+  left: -21px;
+  top: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38bdf8;
+}
+
+.tos-tl-item.guard::before {
+  background: #fbbf24;
+}
+
+.tos-tl-item.exit::before {
+  background: #f43f5e;
+}
+
+.tos-tl-head {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-normal);
+}
+
+.tos-tl-desc {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* 底部筆記按鈕 */
+.tos-link-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 2px;
+}
+
+.tos-ghost-btn {
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  color: var(--text-normal);
+  border-radius: 7px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.tos-ghost-btn:hover {
+  border-color: #10b981;
+  color: #34d399;
+}
+
+.theme-light .tos-ghost-btn:hover {
+  color: #047857;
+}
+
+.tos-reset-txt {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.tos-reset-txt:hover {
+  color: var(--text-normal);
+  text-decoration: underline;
+}
+
+/* 帳本純圖案操作按鈕 */
+button.tos-icon-btn {
+  background: transparent;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  padding: 3px 7px;
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+button.tos-icon-btn:hover {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+/* 📡 每日即時資訊與作戰預警條 */
+.tos-intel-banner-host {
+  width: 100%;
+}
+
+.tos-intel-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.tos-intel-banner.is-ban {
+  border-color: rgba(244, 63, 94, 0.55);
+  background: rgba(244, 63, 94, 0.14);
+  color: #fb7185;
+}
+
+.theme-light .tos-intel-banner.is-ban {
+  color: #be123c;
+}
+
+.tos-intel-banner.is-warn {
+  border-color: rgba(245, 158, 11, 0.55);
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+}
+
+.theme-light .tos-intel-banner.is-warn {
+  color: #b45309;
+}
+
+.tos-intel-banner.is-ok {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.1);
+  color: #34d399;
+}
+
+.theme-light .tos-intel-banner.is-ok {
+  color: #047857;
+}
+
+.tos-intel-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tos-intel-banner-tip {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.tos-intel-top-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 1.05fr) minmax(360px, 1.25fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.tos-intel-top-grid > .tos-card {
+  padding: 12px 14px;
+  gap: 8px;
+}
+.tos-intel-top-grid .tos-card-title {
+  font-size: 0.94rem;
+  padding: 0 0 6px 8px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 960px) {
+  .tos-intel-top-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tos-intel-ctrl {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tos-intel-ctrl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tos-intel-tz-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.tos-kz-box {
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tos-kz-box.is-active {
+  border-color: rgba(6, 182, 212, 0.6);
+  background: rgba(6, 182, 212, 0.12);
+}
+
+.tos-kz-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.tos-kz-time {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tos-intel-tips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.tos-cal-today {
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.tos-cal-past {
+  opacity: 0.55;
+}
+
+.tos-cal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tos-cal-tbl td {
+  vertical-align: middle;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.tos-cal-time-cell {
+  min-width: 165px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tos-cal-tw-time {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-normal);
+  line-height: 1.35;
+}
+
+.tos-cal-ny-time {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.tos-cal-cd-wrap {
+  margin-top: 5px;
+}
+
+.tos-ccy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  white-space: nowrap;
+}
+
+.tos-sym-badge-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tos-flag-pair {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 26px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.tos-flag-pair:has(.is-single) {
+  width: 18px;
+  height: 18px;
+}
+
+.tos-flag-circle {
+  display: inline-flex;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.tos-flag-circle svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tos-flag-circle.is-back {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+}
+
+.tos-flag-circle.is-front {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  box-shadow: 0 0 0 2px var(--background-secondary);
+}
+
+.tos-flag-circle.is-single {
+  width: 18px;
+  height: 18px;
+}
+
+.tos-cal-ev-cell {
+  min-width: 220px;
+}
+
+.tos-cal-ev-sub {
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--background-modifier-border);
+}
+
+.tos-cal-ev-zh {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-normal);
+  line-height: 1.35;
+}
+
+.tos-cal-ev-en {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.tos-cal-rule-cell {
+  min-width: 210px;
+}
+
+.tos-cal-rule-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.tos-cal-val-cell {
+  min-width: 110px;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tos-live-tag {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.tos-live-tag.is-live {
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.theme-light .tos-live-tag.is-live {
+  color: #047857;
+}
+
+.tos-live-tag.is-delay {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.14);
+}
+
+.theme-light .tos-live-tag.is-delay {
+  color: #b45309;
+}
+
+/* 選配開關開啟狀態高亮 */
+.tos-toggle-btn.is-on {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25);
+}
+
+.theme-light .tos-toggle-btn.is-on {
+  color: #047857;
+}
+
+.tos-toggle-btn.is-on.is-btc,
+.tos-toggle-btn.is-on.is-med {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.28);
+}
+
+.theme-light .tos-toggle-btn.is-on.is-btc,
+.theme-light .tos-toggle-btn.is-on.is-med {
+  color: #b45309;
+}
+
+/* 全面易讀性升級：統一按鈕規範、主數值強調、次要文字底線校準 */
+.tos-wrap button:not(.tos-tab):not(.tos-ext-btn):not(.tos-filter-pill):not(.tos-icon-btn):not(.tos-btn-lesson):not(.tos-ghost-btn) {
+  border-radius: 7px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  color: var(--text-normal);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.tos-wrap button:not(.tos-tab):not(.tos-ext-btn):not(.tos-filter-pill):not(.tos-icon-btn):not(.tos-btn-lesson):not(.tos-ghost-btn):hover {
+  border-color: #10b981;
+}
+
+.tos-price-main {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-normal);
+  font-variant-numeric: tabular-nums;
+}
+
+.tos-muted {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* 📊 百單體檢緊湊版（方案 B） */
+.tos-stats-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tos-stats-compact .tos-card {
+  padding: 12px 14px;
+  gap: 8px;
+}
+.tos-stats-compact .tos-card-title {
+  font-size: 0.94rem;
+  padding: 0 0 6px 8px;
+  margin-bottom: 0;
+}
+.tos-stats-compact .tos-svg-chart {
+  height: 96px;
+}
+.tos-stats-compact .tos-donut-wrap {
+  padding: 2px 0;
+}
+.tos-stats-compact .tos-table th,
+.tos-stats-compact .tos-table td {
+  padding: 6px 8px;
+  font-size: 0.84rem;
+}
+
+/* 📱 手機端專屬響應式優化（<= 600px，不影響桌面版） */
+@media (max-width: 600px) {
+  .tos-wrap {
+    padding: 0 8px 24px;
+    gap: 10px;
+  }
+
+  /* 解除吸頂避免佔滿手機首屏，對齊外距 */
+  .tos-sticky-bar {
+    position: static;
+    margin: 0 -8px;
+    padding: 8px 8px 6px;
+    gap: 6px;
+  }
+  .tos-sticky-bar::after {
+    display: none;
+  }
+
+  .tos-header {
+    gap: 6px;
+  }
+  .tos-title-row {
+    gap: 6px;
+  }
+  .tos-title-row h2 {
+    font-size: 1rem;
+  }
+  .tos-pill {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+  }
+
+  /* 4 條進度條改 2x2 緊湊排列，高度減半 */
+  .tos-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+  .tos-kpi-grid > div,
+  .tos-kpi-accent {
+    padding: 8px 10px;
+    gap: 3px;
+  }
+  .tos-kpi-top {
+    font-size: 0.72rem;
+  }
+  .tos-kpi-accent .tos-kpi-top > span:first-child {
+    white-space: normal;
+  }
+  .tos-kpi-val,
+  .tos-kpi-accent .tos-kpi-val {
+    font-size: 0.94rem;
+  }
+
+  /* 分頁列改單排橫向滑動膠囊，避免折行霸佔首屏 */
+  .tos-tabs {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .tos-tabs-left {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tos-tabs-left::-webkit-scrollbar {
+    display: none;
+  }
+  .tos-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 7px 11px;
+    font-size: 0.82rem;
+  }
+  .tos-tabs-right {
+    gap: 4px;
+  }
+  .tos-ext-btn {
+    font-size: 0.74rem;
+    padding: 4px 8px;
+  }
+
+  /* 雙欄卡片與看板強制單欄防溢出 */
+  .tos-grid-2,
+  .tos-kanban-grid,
+  .tos-form-grid,
+  .tos-modal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tos-card {
+    padding: 12px 10px;
+    gap: 8px;
+  }
+  .tos-card-title {
+    font-size: 0.92rem;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* 表單輸入與按鈕放大觸控熱區 */
+  .tos-field input,
+  .tos-field select,
+  .tos-field textarea,
+  .tos-select {
+    min-height: 38px;
+    font-size: 0.9rem;
+  }
+  .tos-wrap button:not(.tos-icon-btn) {
+    min-height: 36px;
+  }
+
+  /* 交易日曆 7 欄緊湊適配 */
+  .tos-cal-grid {
+    gap: 2px;
+  }
+  .tos-cal-cell {
+    min-height: 44px;
+    padding: 3px 2px;
+    font-size: 0.7rem;
+    border-radius: 6px;
+  }
+
+  /* 表格窄螢幕縮減內距 */
+  .tos-table th,
+  .tos-table td {
+    padding: 7px 6px;
+    font-size: 0.8rem;
+  }
+}
+
+/* 🖥️📱 進階自適應：依容器寬度 (@container) 自動適配分屏、側欄與不同視窗尺寸 */
+.workspace-leaf-content[data-type="trading-os-workbench-view"] > .view-content,
+#tos-root {
+  container-type: inline-size;
+  container-name: tos-viewport;
+}
+
+@container tos-viewport (max-width: 860px) {
+  .tos-grid-charts { grid-template-columns: 1fr; }
+  .tos-strat-bar { grid-template-columns: 1fr; }
+  .tos-strat-grid-2 { grid-template-columns: 1fr; }
+  .tos-intel-top-grid { grid-template-columns: 1fr; }
+}
+
+@container tos-viewport (max-width: 620px) {
+  .tos-wrap { padding: 0 8px 24px; gap: 10px; }
+  .tos-sticky-bar { position: static; margin: 0 -8px; padding: 8px 8px 6px; gap: 6px; }
+  .tos-sticky-bar::after { display: none; }
+  .tos-kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .tos-kpi-grid > div, .tos-kpi-accent { padding: 8px 10px; gap: 3px; }
+  .tos-tabs { flex-direction: column; align-items: stretch; gap: 6px; }
+  .tos-tabs-left { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+  .tos-tabs-left::-webkit-scrollbar { display: none; }
+  .tos-tab { flex-shrink: 0; white-space: nowrap; }
+  .tos-grid-2, .tos-kanban-grid, .tos-form-grid, .tos-modal-grid { grid-template-columns: 1fr; }
+  .tos-cal-grid { gap: 2px; }
+  .tos-cal-cell { min-height: 44px; padding: 3px 2px; font-size: 0.7rem; }
+}
+/* ── v0.3.2：分區語意、開單許可、疫苗收合、清單精簡 ── */
+.tos-tab.tos-zone-live {
+  border-top: 3px solid rgba(244, 63, 94, 0.75);
+}
+
+.tos-tab.tos-zone-review {
+  border-top: 3px solid rgba(56, 189, 248, 0.75);
+}
+
+.tos-tab.tos-zone-learn {
+  border-top: 3px solid rgba(16, 185, 129, 0.75);
+}
+
+.tos-permit-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 8px;
+}
+
+.tos-permit-checks .tos-check {
+  padding: 6px 9px;
+  font-size: 0.84rem;
+}
+
+.tos-series-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.tos-series-grid .tos-series-row {
+  margin: 0;
+}
+
+.tos-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tos-mini-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  font-size: 0.82rem;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.tos-mini-row:hover {
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.tos-mini-row span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tos-vac-zero {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.tos-row .tos-lesson-box {
+  flex: 1 1 auto;
+}
+
+/* ── v0.3.3：三欄作業區、Gate 四條進度、減少上下滾動 ── */
+.tos-ops-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.tos-ops-grid .tos-card {
+  padding: 12px 14px;
+  gap: 9px;
+}
+
+.tos-ops-grid .tos-card-title {
+  font-size: 0.94rem;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tos-ops-grid .tos-sub-title {
+  margin: 2px 0 0;
+}
+
+.tos-ops-grid .tos-permit-checks {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 6px;
+}
+
+.tos-ops-grid .tos-permit-checks .tos-check {
+  padding: 4px 7px;
+  font-size: 0.8rem;
+}
+
+.tos-gate-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tos-gate-grid .tos-kpi {
+  padding: 8px 10px;
+  gap: 4px;
+}
+
+.tos-gate-grid .tos-kpi-top {
+  font-size: 0.76rem;
+  gap: 6px;
+}
+
+.tos-gate-grid .tos-kpi-val {
+  font-size: 0.98rem;
+}
+
+.tos-gate-grid .tos-kpi-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.tos-kpi-live .tos-bar-fill {
+  background: linear-gradient(90deg, #e11d48, #fb7185);
+}
+
+.tos-kpi.is-next {
+  border-color: rgba(251, 191, 36, 0.6);
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.22);
+}
+
+@container tos-viewport (max-width: 1100px) {
+  .tos-ops-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tos-gate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container tos-viewport (max-width: 760px) {
+  .tos-ops-grid { grid-template-columns: 1fr; }
+}
+
+/* ── v0.3.4：生涯地圖三欄、Gate 四條進度列、是非題與 0721 拆卡 ── */
+.tos-map-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.tos-map-grid .tos-card,
+.tos-map-col .tos-card {
+  padding: 12px 14px;
+  gap: 10px;
+}
+
+.tos-map-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tos-gate-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  cursor: pointer;
+}
+
+.tos-gate-row-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.tos-gate-row .tos-muted {
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+
+.tos-gate-track {
+  height: 6px;
+}
+
+.tos-gate-row.is-next {
+  border-color: rgba(251, 191, 36, 0.6);
+}
+
+.tos-gate-row.is-complete {
+  border-color: rgba(16, 185, 129, 0.5);
+}
+
+@container tos-viewport (max-width: 1100px) {
+  .tos-map-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container tos-viewport (max-width: 760px) {
+  .tos-map-grid { grid-template-columns: 1fr; }
+}
+
+/* ── v0.3.6：HW／PB 資料庫（搜尋、篩選、排序、表格） ── */
+.tos-db-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tos-db-search {
+  flex: 1 1 100%;
+  min-width: 0;
+  font-size: 0.82rem;
+  padding: 5px 8px;
+}
+
+.tos-db-toolbar .tos-select {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.8rem;
+  padding: 4px 6px;
+}
+
+.tos-db-count {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.tos-db-wrap {
+  max-height: 380px;
+  overflow: auto;
+  border-radius: 8px;
+  border: 1px solid var(--background-modifier-border);
+}
+
+.tos-db-table {
+  width: 100%;
+  font-size: 0.78rem;
+}
+
+.tos-db-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--background-secondary);
+  white-space: nowrap;
+}
+
+.tos-db-table th,
+.tos-db-table td {
+  padding: 5px 6px;
+}
+
+.tos-db-empty {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ── v0.3.7：生涯地圖改二欄，右欄往下排 ── */
+.tos-map-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@container tos-viewport (max-width: 900px) {
+  .tos-map-grid { grid-template-columns: 1fr; }
+}
+
+/* ── v0.3.8：5 級字級、卡標題去綠、頂部固定區只留分頁 ── */
+.tos-wrap {
+  --tos-fs-display: 1.05rem;
+  --tos-fs-title: 1rem;
+  --tos-fs-sub: 0.88rem;
+  --tos-fs-body: 0.84rem;
+  --tos-fs-table: 0.82rem;
+  --tos-fs-fine: 0.76rem;
+  font-size: var(--tos-fs-body);
+}
+
+.tos-wrap .tos-card-title {
+  font-size: var(--tos-fs-title);
+  color: var(--text-normal);
+}
+
+.tos-wrap .tos-sub-title,
+.tos-wrap .tos-sec-title,
+.tos-wrap .tos-panel-hdr {
+  font-size: var(--tos-fs-sub);
+}
+
+.tos-wrap .tos-kpi-val {
+  font-size: var(--tos-fs-display);
+}
+
+.tos-wrap .tos-table th,
+.tos-wrap .tos-table td {
+  font-size: var(--tos-fs-table);
+}
+
+.tos-wrap .tos-check,
+.tos-wrap .tos-alert-box,
+.tos-wrap .tos-field,
+.tos-wrap .tos-mistake-rx {
+  font-size: var(--tos-fs-body);
+}
+
+.tos-wrap button:not(.tos-icon-btn),
+.tos-wrap input,
+.tos-wrap select,
+.tos-wrap textarea {
+  font-size: var(--tos-fs-body);
+}
+
+.tos-wrap .tos-tab {
+  font-size: 0.82rem;
+}
+
+.tos-wrap .tos-muted,
+.tos-wrap .tos-kpi-sub,
+.tos-wrap .tos-db-count,
+.tos-wrap .tos-kpi-top,
+.tos-wrap .tos-series-pct,
+.tos-wrap .tos-badge,
+.tos-wrap .tos-pill,
+.tos-wrap .tos-live-tag,
+.tos-wrap .tos-mini-row,
+.tos-wrap .tos-gate-row-head,
+.tos-wrap .tos-db-table {
+  font-size: var(--tos-fs-fine);
+}
+
+/* 只留分頁列吸頂 */
+.tos-header-top {
+  padding: 4px 0 2px;
+}
+
+.tos-sticky-bar {
+  gap: 0;
+  padding: 6px 20px;
+}
+
+/* v0.3.9：刷新鈕移到吸頂分頁列 */
+.tos-refresh-btn {
+  border-style: solid;
+  color: var(--text-normal);
+}
+
+/* ── v0.4.0：三欄／二欄都有內容，區塊間不留空 ── */
+.tos-ops-grid,
+.tos-map-grid {
+  align-items: stretch;
+}
+
+.tos-ops-grid > .tos-map-col,
+.tos-map-grid > .tos-map-col {
+  height: 100%;
+}
+
+/* ── v0.4.2：地圖三欄（課程｜主線｜系統入口） ── */
+.tos-map-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@container tos-viewport (max-width: 1100px) {
+  .tos-map-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container tos-viewport (max-width: 760px) {
+  .tos-map-grid { grid-template-columns: 1fr; }
+}
+
+/* ── v0.4.3：地圖三欄比例 2 : 2 : 1 ── */
+.tos-map-grid {
+  grid-template-columns: 2fr 2fr 1fr;
+}
+
+/* ── v0.4.4：地圖二欄（左 主線｜右 課程＋系統入口） ── */
+.tos-map-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* ── v0.4.5：地圖三欄（主線 2｜課程 2｜系統入口 1） ── */
+.tos-map-grid {
+  grid-template-columns: 2fr 2fr 1fr;
+}
+
+/* ── v0.4.6：主線課程進度切左四右四 ── */
+.tos-map-grid .tos-series-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+}
+
+/* ── v0.4.7：Gate 卡預設無邊框，滑過才淡入邊框 ── */
+.tos-gate-grid .tos-kpi {
+  border-color: transparent;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tos-gate-grid .tos-kpi:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.16);
+}
+
+.tos-gate-grid .tos-kpi.is-next,
+.tos-gate-grid .tos-kpi.is-complete {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.tos-gate-grid .tos-kpi.is-next:hover,
+.tos-gate-grid .tos-kpi.is-complete:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.16);
+}
+
+/* ── v0.4.8：主線 2｜必修課 1｜入口 1（必修與入口各半） ── */
+.tos-map-grid {
+  grid-template-columns: 2fr 1fr 1fr;
+}
+
+/* ── v0.4.9：主線進度卡撐滿欄高，與右邊同高 ── */
+.tos-map-grid > .tos-map-col > .tos-card {
+  flex: 1 1 auto;
+}
+
+/* ── v0.5.0：主線寬度改為原本 3/4（3 : 2 : 2） ── */
+.tos-map-grid {
+  grid-template-columns: 3fr 2fr 2fr;
+}
+
+/* ── v0.5.3：主線 3/8｜必修課 3/8｜入口 1/4 ── */
+.tos-map-grid {
+  grid-template-columns: 3fr 3fr 2fr;
+}
+
+/* ── v0.5.4：地圖固定比例 40% / 35% / 25%（8 : 7 : 5） ── */
+.tos-map-grid {
+  grid-template-columns: 8fr 7fr 5fr;
+}
+
+/* ── v0.5.5：地圖三卡同高，內容撐滿不留空 ── */
+.tos-map-grid .tos-map-course {
+  justify-content: space-between;
+}
+
+.tos-map-grid .tos-map-course .tos-lesson-box {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.tos-map-grid .tos-map-series .tos-series-grid {
+  flex: 1 1 auto;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  align-content: stretch;
+}
+
+.tos-map-grid .tos-map-series .tos-series-row {
+  justify-content: center;
+}
+
+.tos-map-grid .tos-map-links .tos-row {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 6px;
+}
+
+.tos-map-grid .tos-map-links .tos-row > button {
+  width: 100%;
+  height: 100%;
+  white-space: normal;
+  line-height: 1.25;
+}
+
+.tos-map-grid .tos-map-links .tos-row > button:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* ── v0.5.6：今日作戰三欄同高，內容撐滿不留空 ── */
+.tos-ops-grid > .tos-card {
+  height: 100%;
+  justify-content: space-between;
+}
+
+.tos-ops-grid > .tos-map-col {
+  height: 100%;
+}
+
+.tos-ops-right > .tos-card {
+  flex: 1 1 auto;
+}
+
+.tos-ops-check .tos-permit-checks {
+  flex: 1 1 auto;
+  align-content: stretch;
+  grid-auto-rows: minmax(0, 1fr);
+}
+
+.tos-ops-filter .tos-lot-result {
+  margin-top: auto;
+}
+
+.tos-ops-drc .tos-field:has(textarea) {
+  flex: 1 1 auto;
+}
+
+.tos-ops-drc .tos-field textarea {
+  height: 100%;
+  resize: none;
+}
+
+/* ── v0.5.7：疫苗庫改放三欄下方全寬，自然高度 ── */
+.tos-ops-vac {
+  height: auto;
+}
+
+.tos-ops-vac .tos-table {
+  width: 100%;
+}
+
+.tos-ops-vac .tos-table-wrap {
+  flex: 0 0 auto;
+}
+
+/* ── v0.5.8：違紀次數與疫苗處方拆成兩張卡，並排 ── */
+.tos-vac-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.tos-vac-grid .tos-card {
+  padding: 12px 14px;
+  gap: 10px;
+}
+
+@container tos-viewport (max-width: 900px) {
+  .tos-vac-grid { grid-template-columns: 1fr; }
+}
+
+/* ── v0.6.0：疫苗處方卡可點擊收起／展開 ── */
+.tos-rx-card {
+  cursor: pointer;
+}
+
+/* ── v0.6.1：全工作台統一滑過動作 ── */
+.tos-wrap {
+  --tos-hover-bg: rgba(56, 189, 248, 0.08);
+  --tos-hover-border: rgba(56, 189, 248, 0.5);
+}
+
+/* 所有按鈕 */
+.tos-wrap button:not(:disabled) {
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.tos-wrap button:not(.tos-tab):not(:disabled):hover {
+  border-color: var(--tos-hover-border);
+  background-color: var(--tos-hover-bg);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.12);
+}
+
+.tos-wrap .tos-tab:not(.active):hover {
+  border-color: var(--tos-hover-border);
+  background-color: var(--tos-hover-bg);
+  color: var(--text-normal);
+}
+
+/* 可點列與清單項 */
+.tos-wrap .tos-link-row,
+.tos-wrap .tos-mini-row,
+.tos-wrap .tos-db-table tbody tr,
+.tos-wrap .tos-gate-row {
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.tos-wrap .tos-link-row:hover,
+.tos-wrap .tos-mini-row:hover,
+.tos-wrap .tos-db-table tbody tr:hover,
+.tos-wrap .tos-gate-row:hover {
+  background-color: var(--tos-hover-bg);
+  border-color: var(--tos-hover-border);
+}
+
+/* 勾選項 */
+.tos-wrap .tos-check {
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.tos-wrap .tos-check:hover {
+  border-color: var(--tos-hover-border);
+  background-color: var(--tos-hover-bg);
+}
+
+/* 可點卡片 */
+.tos-wrap .tos-kpi,
+.tos-wrap .tos-rx-card,
+.tos-wrap .tos-lesson-box {
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.tos-wrap .tos-kpi:hover,
+.tos-wrap .tos-rx-card:hover,
+.tos-wrap .tos-lesson-box:hover {
+  border-color: var(--tos-hover-border);
+}
+
+/* 日曆格 */
+.tos-wrap .tos-cal-cell {
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.tos-wrap .tos-cal-cell:hover {
+  background-color: var(--tos-hover-bg);
+  border-color: var(--tos-hover-border);
+}
+
+/* 文字連結 */
+.tos-wrap .tos-mistake-link:hover,
+.tos-wrap .tos-reset-txt:hover {
+  text-decoration: underline;
+}
+
+/* 鍵盤焦點 */
+.tos-wrap button:focus-visible,
+.tos-wrap input:focus-visible,
+.tos-wrap select:focus-visible,
+.tos-wrap textarea:focus-visible,
+.tos-wrap .tos-check:focus-within {
+  outline: 2px solid var(--tos-hover-border);
+  outline-offset: 2px;
+}
+
+/* ── v0.6.3：內容編輯視窗 ── */
+.tos-editor-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 4px 0 10px;
+}
+
+.tos-editor-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 62vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.tos-editor-section {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tos-editor-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.tos-editor-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tos-editor-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.tos-editor-row input {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 0.82rem;
+}
+
+.tos-editor-del {
+  flex: 0 0 auto;
+  width: 28px;
+  padding: 0;
+}
+
+.tos-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tos-editor-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+}
+
+.tos-editor-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ── v0.6.4：比照策略聖經的閱讀層 ── */
+.tos-wrap {
+  --tos-fs-display: 1.15rem;
+  --tos-fs-title: 1rem;
+  --tos-fs-sub: 0.92rem;
+  --tos-fs-body: 0.9rem;
+  --tos-fs-table: 0.84rem;
+  --tos-fs-fine: 0.8rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+/* 卡標題：左綠條＋底線，跟策略聖經面板一致 */
+.tos-wrap .tos-card > .tos-card-title {
+  padding: 0 0 8px 10px;
+  border-left: 3px solid #10b981;
+  border-bottom: 1px solid var(--background-modifier-border);
+  color: var(--text-normal);
+}
+
+/* 數字對齊 */
+.tos-wrap .tos-table,
+.tos-wrap .tos-kpi-val,
+.tos-wrap .tos-lot-result,
+.tos-wrap .tos-series-pct,
+.tos-wrap .tos-db-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.tos-wrap .tos-ledger-tbl th:nth-child(8),
+.tos-wrap .tos-ledger-tbl td:nth-child(8),
+.tos-wrap .tos-ledger-tbl th:nth-child(9),
+.tos-wrap .tos-ledger-tbl td:nth-child(9),
+.tos-wrap .tos-ledger-tbl th:nth-child(10),
+.tos-wrap .tos-ledger-tbl td:nth-child(10),
+.tos-wrap .tos-ledger-tbl th:nth-child(11),
+.tos-wrap .tos-ledger-tbl td:nth-child(11) {
+  text-align: right;
+}
+
+.tos-wrap .tos-intel-tbl th:nth-child(2),
+.tos-wrap .tos-intel-tbl td:nth-child(2),
+.tos-wrap .tos-intel-tbl th:nth-child(3),
+.tos-wrap .tos-intel-tbl td:nth-child(3) {
+  text-align: right;
+}
+
+/* 表格行高與內距比照策略聖經 */
+.tos-wrap .tos-table th,
+.tos-wrap .tos-table td {
+  padding: 8px 9px;
+  line-height: 1.45;
+}
+
+/* ── v0.6.5：標題字統一綠色（比照策略聖經 #34d399） ── */
+.tos-wrap .tos-card-title,
+.tos-wrap .tos-panel-hdr,
+.tos-wrap .tos-sec-title {
+  color: #34d399;
+}
+
+.theme-light .tos-wrap .tos-card-title,
+.theme-light .tos-wrap .tos-panel-hdr,
+.theme-light .tos-wrap .tos-sec-title {
+  color: #047857;
+}
+
+/* ── v0.6.6：卡片標題（含「盤中 3 秒是非題」等同級標題）統一綠色 ── */
+.tos-wrap .tos-card > .tos-card-title,
+.tos-wrap .tos-card .tos-card-title {
+  color: #34d399;
+}
+
+.theme-light .tos-wrap .tos-card > .tos-card-title,
+.theme-light .tos-wrap .tos-card .tos-card-title {
+  color: #047857;
+}
+
+/* ── v0.6.7：字級統一（標題 1rem、內容 0.9rem、輔助 0.8rem） ── */
+.tos-wrap .tos-card-title,
+.tos-wrap .tos-panel-hdr {
+  font-size: 1rem;
+}
+
+.tos-wrap .tos-sub-title,
+.tos-wrap .tos-sec-title {
+  font-size: 0.92rem;
+}
+
+.tos-wrap .tos-table th,
+.tos-wrap .tos-table td,
+.tos-wrap .tos-db-table,
+.tos-wrap .tos-tab {
+  font-size: 0.9rem;
+}
+
+.tos-wrap .tos-muted,
+.tos-wrap .tos-kpi-sub,
+.tos-wrap .tos-db-count,
+.tos-wrap .tos-badge,
+.tos-wrap .tos-pill,
+.tos-wrap .tos-series-pct,
+.tos-wrap .tos-mini-row,
+.tos-wrap .tos-gate-row-head {
+  font-size: 0.8rem;
+}
+
+/* ── v0.6.8：必修課進度比照上方 Gate 卡 ── */
+.tos-map-course .tos-kpi {
+  width: 100%;
+  background: var(--background-primary);
+  border-color: transparent;
+}
+
+.tos-map-course .tos-kpi.is-complete {
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+/* ── v0.6.9：策略聖經編輯區 ── */
+.tos-editor-strat {
+  border-top: 1px dashed var(--background-modifier-border);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tos-editor-strat:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.tos-editor-strat-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #34d399;
+}
+
+.tos-editor-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tos-editor-sublabel {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.tos-editor-label {
+  flex: 0 0 84px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ── v0.7.0：Gate 四條放在同一張卡、同一個區塊 ── */
+.tos-gate-block {
+  padding: 14px 16px;
+}
+
+.tos-gate-block .tos-gate-grid {
+  gap: 0;
+}
+
+.tos-gate-block .tos-gate-grid .tos-kpi {
+  background: transparent;
+  border: none;
+  border-left: 1px solid var(--background-modifier-border);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0 14px;
+}
+
+.tos-gate-block .tos-gate-grid .tos-kpi:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+
+.tos-gate-block .tos-gate-grid .tos-kpi:hover {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.tos-gate-block .tos-gate-grid .tos-kpi:hover .tos-kpi-val {
+  color: #7dd3fc;
+}
+
+/* ── v0.7.1：編輯視窗易讀性 ── */
+.tos-editor {
+  min-width: min(720px, 90vw);
+}
+
+.tos-editor-body {
+  gap: 16px;
+  padding-right: 8px;
+}
+
+.tos-editor-section {
+  gap: 10px;
+  padding: 12px 14px;
+}
+
+.tos-editor-head {
+  position: sticky;
+  top: -12px;
+  z-index: 2;
+  padding: 8px 0 6px;
+  background: var(--background-secondary);
+  border-bottom: 1px solid var(--background-modifier-border);
+  font-size: 0.94rem;
+}
+
+.tos-editor-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.tos-editor-field {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tos-editor-field-label {
+  font-size: 0.72rem;
+  line-height: 1.2;
+  color: var(--text-muted);
+}
+
+.tos-editor-field input,
+.tos-editor-row input {
+  width: 100%;
+  font-size: 0.9rem;
+  padding: 5px 7px;
+}
+
+.tos-editor-del {
+  margin-bottom: 1px;
+}
+
+.tos-editor-strat > summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: #34d399;
+  padding: 6px 0;
+  list-style-position: inside;
+}
+
+.tos-editor-strat-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+/* ── v0.7.2：編輯視窗放大、兩欄排列減少捲動 ── */
+.modal:has(.tos-editor) {
+  width: min(1100px, 96vw);
+  max-width: none;
+}
+
+.tos-editor-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  max-height: calc(88vh - 170px);
+  overflow-y: auto;
+  align-items: start;
+}
+
+.tos-editor-body > .tos-editor-section:has(details) {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+  .tos-editor-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── v0.7.3：編輯視窗比照策略聖經外觀 ── */
+.tos-editor {
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.tos-editor .tos-editor-section {
+  padding: 16px 18px;
+  gap: 12px;
+  border-radius: 12px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+}
+
+.tos-editor .tos-editor-head {
+  position: static;
+  top: auto;
+  padding: 0 0 10px 10px;
+  border-left: 3px solid #10b981;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: transparent;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #34d399;
+}
+
+.tos-editor .tos-editor-sublabel,
+.tos-editor .tos-editor-field-label {
+  font-size: 0.8rem;
+}
+
+.tos-editor .tos-editor-strat > summary {
+  padding: 6px 0 6px 10px;
+  border-left: 3px solid #10b981;
+  font-size: 0.96rem;
+}
+
+.tos-editor .tos-editor-strat-title {
+  color: #34d399;
+}
+
+.tos-editor .tos-editor-foot {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.tos-editor .tos-editor-foot button {
+  padding: 6px 16px;
+  font-size: 0.9rem;
+}
+
+/* ── v0.7.4：原版面直接編輯 ── */
+.tos-wrap .tos-editable {
+  outline: 1px dashed rgba(56, 189, 248, 0.45);
+  border-radius: 4px;
+  padding: 0 2px;
+  min-width: 20px;
+  cursor: text;
+}
+
+.tos-wrap .tos-editable:hover {
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.tos-wrap .tos-editable:focus {
+  outline: 2px solid #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.tos-ext-btn.tos-edit-on {
+  color: #38bdf8;
+  border-color: #38bdf8;
+  border-style: solid;
+}
+
+.tos-wrap.is-editing .tos-card {
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.16);
+}
+
+/* ── v0.7.5：疫苗處方 2/3 左｜違紀 1/3 右 ── */
+.tos-vac-grid {
+  grid-template-columns: 2fr 1fr;
+}
+
+/* ── v0.7.6：編輯視窗單欄、大標題可收合 ── */
+.tos-editor-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(88vh - 170px);
+}
+
+.tos-editor .tos-editor-section > .tos-editor-head {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.tos-editor .tos-editor-section > .tos-editor-head::before {
+  content: "▸";
+  flex: 0 0 auto;
+  margin-right: 6px;
+  color: var(--text-muted);
+}
+
+.tos-editor .tos-editor-section[open] > .tos-editor-head::before {
+  content: "▾";
+}
+
+.tos-editor .tos-editor-head > span:first-of-type {
+  flex: 1 1 auto;
+}
+
+.tos-editor .tos-editor-section[open] {
+  padding-bottom: 14px;
+}
+
+.tos-editor-sec-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 10px;
+}
+
+/* ── v0.7.7：編輯視窗自適應寬度 ── */
+.modal:has(.tos-editor) {
+  width: min(1100px, 94vw);
+  max-width: 94vw;
+}
+
+.tos-editor {
+  width: 100%;
+  min-width: 0;
+}
+
+.tos-editor-body {
+  max-height: min(72vh, calc(88vh - 170px));
+}
+
+@media (max-width: 760px) {
+  .modal:has(.tos-editor) {
+    width: 96vw;
+    max-width: 96vw;
+  }
+
+  .tos-editor-body {
+    max-height: calc(100vh - 220px);
+  }
+
+  .tos-editor-row {
+    flex-wrap: wrap;
+  }
+
+  .tos-editor-field {
+    flex: 1 1 100%;
+  }
+
+  .tos-editor-label {
+    flex: 1 1 100%;
+  }
+}
+
+/* ── v0.7.8：編輯視窗大綱模式（三層縮排＋引導線） ── */
+.tos-editor-tools {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+
+.tos-editor-sec-body {
+  margin-left: 4px;
+  padding-left: 14px;
+  border-left: 2px solid rgba(56, 189, 248, 0.2);
+}
+
+.tos-editor-strat-body {
+  margin-left: 2px;
+  padding-left: 14px;
+  border-left: 2px solid rgba(56, 189, 248, 0.14);
+}
+
+.tos-editor .tos-editor-strat > .tos-editor-head,
+.tos-editor .tos-editor-strat-title {
+  font-size: 0.92rem;
+  border-left-width: 2px;
+}
+
+.tos-editor .tos-editor-strat {
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.tos-editor .tos-editor-strat:last-child {
+  border-bottom: 0;
+}
+
+/* ── v0.7.9：展開後依內容自適應寬度 ── */
+.tos-editor .tos-editor-row {
+  flex-wrap: wrap;
+}
+
+.tos-editor .tos-editor-field {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.tos-editor .tos-editor-field input {
+  width: 100%;
+}
+
+/* 長文字欄位給更大基準寬度 */
+.tos-editor .tos-f-def,
+.tos-editor .tos-f-rx,
+.tos-editor .tos-f-desc,
+.tos-editor .tos-f-txt,
+.tos-editor .tos-f-v,
+.tos-editor .tos-f-rule,
+.tos-editor .tos-f-path,
+.tos-editor .tos-f-moc {
+  flex: 2 1 280px;
+}
+
+/* 短欄位只留必要寬度 */
+.tos-editor .tos-f-tag,
+.tos-editor .tos-f-key,
+.tos-editor .tos-f-k,
+.tos-editor .tos-f-name,
+.tos-editor .tos-f-head,
+.tos-editor .tos-f-label {
+  flex: 1 1 120px;
+}
+
+.tos-editor .tos-editor-grid {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+/* ── v0.8.0：編輯視窗 textarea 自動長高 ── */
+.tos-editor textarea {
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 7px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  resize: none;
+  overflow: hidden;
+  field-sizing: content;
+}
+
+/* ── v0.8.1：疫苗處方卡標題列＋寫疫苗條款按鈕 ── */
+.tos-card-hdr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tos-card-hdr > .tos-card-title {
+  flex: 1 1 auto;
+  margin: 0;
+}
+
+.tos-card-hdr-btn {
+  flex: 0 0 auto;
+  font-size: 0.78rem;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+
+/* ── v0.8.2：進階編輯面板升級（搜尋/固定儲存列/排序/未存提示） ── */
+.tos-editor {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 40px);
+}
+
+.tos-editor-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.tos-editor-foot {
+  position: sticky;
+  bottom: 0;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px 4px;
+  margin-top: 12px;
+  background: var(--modal-background, var(--background-primary));
+  border-top: 1px solid var(--background-modifier-border);
+  z-index: 5;
+}
+
+.tos-editor-dirty {
+  flex: 1 1 auto;
+  font-size: 0.82rem;
+  color: var(--text-warning, #e5a100);
+  min-height: 1em;
+}
+
+.tos-editor-tools {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.tos-editor-search {
+  flex: 1 1 260px;
+  min-width: 180px;
+  margin-right: 6px;
+}
+
+.tos-editor-search:focus {
+  outline: 2px solid #38bdf8;
+  outline-offset: 1px;
+}
+
+.tos-editor-row.tos-search-hide,
+.tos-editor-strat.tos-search-hide,
+.tos-editor-section.tos-search-hide {
+  display: none !important;
+}
+
+.tos-editor-row.tos-search-hit {
+  background: rgba(56, 189, 248, 0.1);
+  border-radius: 6px;
+}
+
+.tos-editor-move {
+  flex: 0 0 auto;
+  width: 26px;
+  padding: 0;
+  font-size: 0.8rem;
+}
+
+.tos-editor-del.is-armed {
+  width: auto;
+  min-width: 52px;
+  padding: 0 6px;
+  color: #fff;
+  background: #dc2626;
+  border-color: #dc2626;
+}
+
+/* ── v0.8.3：搜尋比對欄位值（0721 等單欄 textarea） ── */
+.tos-editor-row.tos-search-hit { outline: 1px solid rgba(56,189,248,.45); }
+
+/* ── v0.8.4：0721 單欄 textarea 全寬、放大好編 ── */
+.tos-editor .tos-f-text { flex: 1 1 100%; }
+.tos-editor .tos-f-text textarea { width: 100%; min-height: 52px; font-size: 0.95rem; line-height: 1.6; padding: 8px 10px; }
+.tos-editor .tos-editor-row:has(.tos-f-text) { align-items: flex-start; }
+.tos-editor .tos-editor-row:has(.tos-f-text) .tos-editor-del,
+.tos-editor .tos-editor-row:has(.tos-f-text) .tos-editor-move { margin-top: 22px; }
+
+/* ── v0.8.5：取消搜尋（搜尋框/命中樣式 CSS 保留不影響版面） ── */
+.tos-editor-search { display: none; }
+
+/* ── v0.8.6：textarea 高度上限（全部展開不爆版） ── */
+.tos-editor textarea {
+  max-height: 28vh;
+  field-sizing: fixed;
+}
+
+.tos-editor textarea.tos-ta-capped {
+  overflow-y: auto;
+  resize: vertical;
+}
+
+/* 全展開時整個內容區仍只在自身內捲動（覆蓋舊 grid 版殘留） */
+.tos-editor .tos-editor-body {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* ── v0.8.7：時框階梯列改緊湊（同行並排、固定高度） ── */
+.tos-editor .tos-editor-sub .tos-editor-row {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tos-editor .tos-editor-sub .tos-editor-row input:first-child {
+  flex: 0 0 130px;
+}
+
+.tos-editor .tos-editor-sub .tos-editor-row input:last-child {
+  flex: 1 1 auto;
+}
+
+.tos-editor .tos-editor-sub input {
+  height: 30px;
+  padding: 3px 8px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+/* 時框階梯改成可收合小節，預設收起不佔全展開高度 */
+.tos-editor .tos-ladder-sec > summary {
+  padding: 4px 0 4px 8px;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.tos-editor .tos-ladder-sec[open] > summary { color: #34d399; }
+
+.tos-editor textarea {
+  max-height: 18vh;
+}
+
+/* ── v0.8.8：全部展開高度總檢 ── */
+/* 1) 短欄位一律單行（path/moc/label/title/sub/pill） */
+.tos-editor .tos-f-path,
+.tos-editor .tos-f-moc,
+.tos-editor .tos-f-label,
+.tos-editor .tos-f-title,
+.tos-editor .tos-f-sub,
+.tos-editor .tos-f-pill {
+  flex: 1 1 160px;
+}
+
+.tos-editor input[type="text"],
+.tos-editor input[type="number"] {
+  height: 30px;
+  padding: 3px 8px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+/* 2) 長欄位：最高 96px、框內捲 */
+.tos-editor textarea {
+  max-height: 96px;
+  min-height: 30px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  padding: 4px 8px;
+  overflow-y: hidden;
+}
+
+.tos-editor textarea.tos-ta-capped {
+  overflow-y: auto;
+}
+
+/* 3) textField 標籤列緊湊 */
+.tos-editor .tos-editor-row {
+  align-items: flex-start;
+}
+
+.tos-editor .tos-editor-label {
+  margin-top: 5px;
+}
+
+/* 4) 區塊與列間距收緊 */
+.tos-editor .tos-editor-section {
+  padding: 12px 14px;
+}
+
+.tos-editor .tos-editor-head {
+  padding-bottom: 6px;
+}
+
+.tos-editor .tos-editor-sec-body {
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.tos-editor .tos-editor-rows {
+  gap: 5px;
+}
+
+.tos-editor .tos-editor-strat-body {
+  gap: 8px;
+}
+
+.tos-editor .tos-editor-strat > summary {
+  padding: 4px 0 4px 10px;
+}
+
+/* 5) 策略三軌預設收起：全部展開仍只展開策略區塊、軌保持收起 */
+.tos-editor .tos-editor-strat:not(.tos-force-open) {
+  flex: 0 0 auto;
+}
+
+/* ── v0.8.9：全部展開高度+寬度總檢 ── */
+/* 寬度：長文字欄給更寬基準，短欄同行不換行 */
+.tos-editor .tos-f-def,
+.tos-editor .tos-f-rx,
+.tos-editor .tos-f-desc,
+.tos-editor .tos-f-txt,
+.tos-editor .tos-f-v {
+  flex: 3 1 300px;
+  min-width: 220px;
+}
+
+.tos-editor .tos-f-tag,
+.tos-editor .tos-f-k,
+.tos-editor .tos-f-name,
+.tos-editor .tos-f-head {
+  flex: 0 0 140px;
+}
+
+.tos-editor .tos-f-text {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.tos-editor .tos-f-text textarea {
+  min-height: 30px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  padding: 5px 8px;
+  max-height: 72px;
+}
+
+/* 寬列表同行並排（疫苗三欄、是非題、策略長文） */
+.tos-editor .tos-list-wide .tos-editor-row {
+  flex-wrap: nowrap;
+}
+
+.tos-editor .tos-list-wide .tos-editor-row .tos-editor-field {
+  align-self: flex-start;
+}
+
+/* 高度：長欄最高 72px（約3行），超過框內捲 */
+.tos-editor textarea {
+  max-height: 72px;
+}
+
+.tos-editor .tos-editor-cell textarea {
+  max-height: 72px;
+}
+
+/* Gate 四格一排，避免兩列高度 */
+.tos-editor .tos-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .tos-editor .tos-editor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tos-editor .tos-list-wide .tos-editor-row {
+    flex-wrap: wrap;
+  }
+
+  .tos-editor .tos-f-def,
+  .tos-editor .tos-f-rx,
+  .tos-editor .tos-f-desc,
+  .tos-editor .tos-f-txt,
+  .tos-editor .tos-f-v {
+    min-width: 160px;
+  }
+}
+
+/* ── v0.9.0：依工作區（容器）寬度最佳自適應 ──
+   原理：面板(.tos-editor)=container，用 @container 依面板寬度切換，
+   不依賴視窗寬度。寬→兩欄+同行；窄→單欄+上下排。高度一律用 vh 夾限。 */
+.tos-editor {
+  container-type: inline-size;
+  container-name: tos-ed;
+}
+
+/* 高度：依視窗夾限，面板本身不被撐高 */
+.tos-editor .tos-editor-body {
+  max-height: calc(100dvh - 210px);
+}
+
+.tos-editor textarea {
+  max-height: clamp(56px, 10dvh, 76px);
+}
+
+.tos-editor .tos-f-text textarea {
+  max-height: clamp(52px, 9dvh, 68px);
+}
+
+/* ── 寬面板（≥980px）：區塊兩欄、長欄同行 ── */
+@container tos-ed (min-width: 980px) {
+  .tos-editor .tos-editor-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+
+  .tos-editor .tos-editor-body > .tos-editor-section:has(.tos-editor-strat),
+  .tos-editor .tos-editor-body > .tos-editor-section:has(.tos-editor-grid) {
+    grid-column: 1 / -1;
+  }
+
+  .tos-editor .tos-list-wide .tos-editor-row {
+    flex-wrap: nowrap;
+  }
+}
+
+/* ── 中寬（680–979px）：維持單欄，長欄同行按比例 ── */
+@container tos-ed (min-width: 680px) {
+  .tos-editor .tos-list-wide .tos-editor-row {
+    flex-wrap: nowrap;
+  }
+
+  .tos-editor .tos-f-def,
+  .tos-editor .tos-f-rx,
+  .tos-editor .tos-f-desc,
+  .tos-editor .tos-f-txt,
+  .tos-editor .tos-f-v {
+    flex: 3 1 0;
+    min-width: 0;
+  }
+
+  .tos-editor .tos-f-tag,
+  .tos-editor .tos-f-k,
+  .tos-editor .tos-f-name,
+  .tos-editor .tos-f-head {
+    flex: 0 0 clamp(96px, 18cqi, 150px);
+  }
+
+  .tos-editor .tos-editor-grid {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  }
+}
+
+/* ── 窄面板（<680px）：全部單欄上下排 ── */
+@container tos-ed (max-width: 679px) {
+  .tos-editor .tos-editor-body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tos-editor .tos-list-wide .tos-editor-row,
+  .tos-editor .tos-editor-row {
+    flex-wrap: wrap;
+  }
+
+  .tos-editor .tos-editor-field {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .tos-editor .tos-f-tag,
+  .tos-editor .tos-f-k,
+  .tos-editor .tos-f-name,
+  .tos-editor .tos-f-head {
+    flex: 1 1 100%;
+  }
+
+  .tos-editor .tos-editor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tos-editor .tos-editor-sub .tos-editor-row {
+    flex-wrap: wrap;
+  }
+
+  .tos-editor .tos-editor-sub .tos-editor-row input:first-child {
+    flex: 1 1 100%;
+  }
+}
+
+/* ── v0.9.1：每個區塊單欄（取消寬面板兩欄） ── */
+.tos-editor .tos-editor-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.tos-editor .tos-editor-body > .tos-editor-section {
+  grid-column: auto;
+  width: 100%;
+}
+
+/* ── v0.9.2：只保留進階編輯（原版面編輯樣式失效） ── */
+.tos-wrap .tos-editable { outline: none; }
+.tos-ext-btn.tos-edit-on { color: inherit; border-color: inherit; }
+
+/* ── v0.9.3：統一滑過綠框 ── */
+.tos-wrap {
+  --tos-green: #34d399;
+  --tos-green-bg: rgba(52, 211, 153, 0.10);
+  --tos-green-border: rgba(52, 211, 153, 0.65);
+}
+
+.theme-light .tos-wrap {
+  --tos-green: #047857;
+  --tos-green-bg: rgba(4, 120, 87, 0.08);
+  --tos-green-border: rgba(4, 120, 87, 0.55);
+}
+
+/* 按鈕、入場钮、文字鈕 */
+.tos-wrap button:not(:disabled):hover,
+.tos-wrap .tos-reset-txt:hover {
+  border-color: var(--tos-green-border);
+  background-color: var(--tos-green-bg);
+  box-shadow: 0 0 0 1px var(--tos-green-border);
+  color: var(--tos-green);
+}
+
+/* 可點列、清單、表格列、系列列 */
+.tos-wrap .tos-link-row:hover,
+.tos-wrap .tos-mini-row:hover,
+.tos-wrap .tos-series-row:hover,
+.tos-wrap .tos-db-table tbody tr:hover,
+.tos-wrap .tos-table tbody tr:hover,
+.tos-wrap .tos-gate-row:hover,
+.tos-wrap .tos-chk-row:hover,
+.tos-wrap .tos-law-item:hover {
+  background-color: var(--tos-green-bg);
+  box-shadow: inset 0 0 0 1px var(--tos-green-border);
+}
+
+/* 可點卡片與區塊 */
+.tos-wrap .tos-strat-chip:hover,
+.tos-wrap .tos-kpi:hover,
+.tos-wrap .tos-rx-card:hover,
+.tos-wrap .tos-lesson-box:hover,
+.tos-wrap .tos-kanban-item:hover,
+.tos-wrap .tos-card:hover {
+  border-color: var(--tos-green-border);
+  box-shadow: 0 0 0 1px var(--tos-green-border);
+}
+
+/* 日曆格、勾選項、篩選 pill */
+.tos-wrap .tos-cal-cell:hover,
+.tos-wrap .tos-check:hover,
+.tos-wrap .tos-filter-pill:hover {
+  background-color: var(--tos-green-bg);
+  border-color: var(--tos-green-border);
+}
+
+.tos-wrap button:focus-visible,
+.tos-wrap input:focus-visible,
+.tos-wrap select:focus-visible,
+.tos-wrap textarea:focus-visible {
+  outline: 2px solid var(--tos-green-border);
+  outline-offset: 2px;
+}
+
+/* 文字連結保持綠字（不加框，避免版面跳動） */
+.tos-wrap .tos-mistake-link:hover { color: var(--tos-green); }
+
+/* Gate 區塊內的 KPI 保持透明底，只顯示綠邊 */
+.tos-gate-block .tos-gate-grid .tos-kpi:hover {
+  background-color: transparent;
+  box-shadow: none;
+  border-left-color: var(--tos-green-border);
+}
+
+/* ── v0.9.4：只給可點選元素綠框（不可點卡片取消） ── */
+/* 取消上一版的卡片通則：非處方卡不可點，不得顯示綠框 */
+.tos-wrap .tos-card:hover {
+  border-color: inherit;
+  background-color: inherit;
+  box-shadow: none;
+}
+
+/* 文字連結不是方框：滑過只變綠字（維持） */
+.tos-wrap .tos-mistake-link:hover {
+  color: var(--tos-green);
+  text-decoration: underline;
+}
+
+/* 非互動列取消綠框：metrics 表一般列、kanban-item 容器、gate-heading */
+.tos-wrap .tos-table tbody tr:not(.tos-link-row):hover,
+.tos-wrap .tos-kanban-item:hover {
+  background-color: inherit;
+  box-shadow: none;
+}
+
+.tos-wrap .tos-kanban-item:hover {
+  border-color: inherit;
+}
+
+.tos-wrap .tos-gate-row-head:hover,
+.tos-wrap .tos-lesson-box:hover {
+  background-color: inherit;
+  box-shadow: none;
+}
+
+/* 只保留真正可點：處方卡、策略 chip、Gate KPI */
+.tos-wrap .tos-rx-card:hover,
+.tos-wrap .tos-strat-chip:hover,
+.tos-wrap .tos-kpi:not(.tos-gate-grid .tos-kpi):hover {
+  border-color: var(--tos-green-border);
+  box-shadow: 0 0 0 1px var(--tos-green-border);
+}
+
+/* Gate KPI 在地圖頁可點（有 onclick），保留綠邊但不加底色 */
+.tos-gate-block .tos-gate-grid .tos-kpi:hover,
+.tos-wrap .tos-gate-grid .tos-kpi:hover {
+  background-color: transparent;
+  box-shadow: none;
+  border-color: var(--tos-green-border);
+}
+
+/* 可點列維持：只限有 onclick 的列（tos-link-row、series-row、mini-row、chk-row） */
+.tos-wrap .tos-link-row:hover,
+.tos-wrap .tos-series-row:hover,
+.tos-wrap .tos-mini-row:hover,
+.tos-wrap .tos-chk-row:hover {
+  background-color: var(--tos-green-bg);
+  box-shadow: inset 0 0 0 1px var(--tos-green-border);
+}
+
+/* 日曆：只有有紀錄/DRC/今天的格可點（程式有 onclick，但空日期點了無動作） */
+.tos-wrap .tos-cal-cell.is-dim:hover,
+.tos-wrap .tos-cal-cell:not(.is-today):hover {
+  background-color: inherit;
+  border-color: inherit;
+}
+
+.tos-wrap .tos-cal-cell.is-today:hover {
+  background-color: var(--tos-green-bg);
+  border-color: var(--tos-green-border);
+}
+
+/* ── v0.9.5：統一綠框（單一套樣式，不留白框/藍框） ──
+   做法：所有可點元素共用同一個 :hover 宣告，寫在檔案最尾，
+   優先權最高，舊的藍/白規則不再出現。
+   視覺：一律 1px 綠邊 + 淺綠底 + 無外陰影（避免白光暈）。 */
+.tos-wrap {
+  --tos-gb: rgba(52, 211, 153, 0.65);
+  --tos-gbg: rgba(52, 211, 153, 0.10);
+}
+
+.theme-light .tos-wrap {
+  --tos-gb: rgba(4, 120, 87, 0.55);
+  --tos-gbg: rgba(4, 120, 87, 0.08);
+}
+
+/* 可點清單（與 main.js 有 onclick 的元素一一對應） */
+.tos-wrap button:not(:disabled):hover,
+.tos-wrap .tos-check:hover,
+.tos-wrap .tos-chk-row:hover,
+.tos-wrap .tos-link-row:hover,
+.tos-wrap .tos-series-row:hover,
+.tos-wrap .tos-mini-row:hover,
+.tos-wrap .tos-rx-card:hover,
+.tos-wrap .tos-strat-chip:hover,
+.tos-wrap .tos-gate-grid .tos-kpi:hover,
+.tos-wrap .tos-kpi:hover,
+.tos-wrap .tos-cal-cell:hover,
+.tos-wrap .tos-filter-pill:hover,
+.tos-wrap .tos-tab:hover {
+  border-color: var(--tos-gb);
+  background-color: var(--tos-gbg);
+  box-shadow: none;
+  outline: 1px solid var(--tos-gb);
+  outline-offset: -1px;
+  color: inherit;
+}
+
+/* 列用 inset 避免外框推版面（與卡片同一綠邊/綠底，只是向內畫） */
+.tos-wrap .tos-link-row:hover,
+.tos-wrap .tos-series-row:hover,
+.tos-wrap .tos-mini-row:hover {
+  box-shadow: inset 0 0 0 1px var(--tos-gb);
+  outline: none;
+}
+
+/* 一般表格列（可點的是連結列，已在上方；其餘列不框） */
+.tos-wrap .tos-table tbody tr:not(.tos-link-row):hover,
+.tos-wrap .tos-db-table tbody tr:not(.tos-link-row):hover {
+  background-color: inherit;
+  outline: none;
+  box-shadow: none;
+}
+
+/* 不可點卡片：一律不顯示任何框（含舊藍框） */
+.tos-wrap .tos-card:not(.tos-rx-card):hover,
+.tos-wrap .tos-kanban-item:hover,
+.tos-wrap .tos-lesson-box:hover,
+.tos-wrap .tos-gate-row-head:hover {
+  border-color: inherit;
+  background-color: inherit;
+  box-shadow: none;
+  outline: none;
+}
+
+/* 聚焦同綠框 */
+.tos-wrap button:focus-visible,
+.tos-wrap input:focus-visible,
+.tos-wrap select:focus-visible,
+.tos-wrap textarea:focus-visible {
+  outline: 1px solid var(--tos-gb);
+  outline-offset: -1px;
+  border-color: var(--tos-gb);
+}
+
+/* Gate KPI：透明底（同綠邊同 1px），只去底色 */
+.tos-wrap .tos-gate-grid .tos-kpi:hover {
+  background-color: transparent;
+}
+
+/* 文字連結：只綠字，不加框（避免文字方框推版面） */
+.tos-wrap .tos-mistake-link:hover {
+  color: #34d399;
+  outline: none;
+  box-shadow: none;
+}
+.theme-light .tos-wrap .tos-mistake-link:hover { color: #047857; }

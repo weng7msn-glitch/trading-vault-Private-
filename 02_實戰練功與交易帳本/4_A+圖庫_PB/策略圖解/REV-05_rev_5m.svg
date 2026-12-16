@@ -1,0 +1,643 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   class="tos-diag-svg"
+   viewBox="0 0 1200 675"
+   font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
+   version="1.1"
+   id="svg36"
+   sodipodi:docname="REV-05_rev_5m.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview36"
+     pagecolor="#1a1c26"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#1a1c26"
+     inkscape:zoom="1.2014815"
+     inkscape:cx="608.41554"
+     inkscape:cy="308.3693"
+     inkscape:window-width="1920"
+     inkscape:window-height="1046"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg36" />
+  <defs
+     id="defs3">
+    <linearGradient
+       id="rev05-ob-grad"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#089981"
+         stop-opacity="0.16"
+         id="stop1" />
+      <stop
+         offset="30%"
+         stop-color="#089981"
+         stop-opacity="0.46"
+         id="stop2" />
+      <stop
+         offset="100%"
+         stop-color="#089981"
+         stop-opacity="0.46"
+         id="stop3" />
+    </linearGradient>
+    <marker
+       id="rev05-arrow-green"
+       style="overflow:visible"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.7)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:#089981;fill-rule:evenodd;stroke:none"
+         id="path3" />
+    </marker>
+  </defs>
+  <!-- 降噪分隔線 -->
+  <line
+     x1="815"
+     y1="24"
+     x2="815"
+     y2="651"
+     stroke="#333333"
+     stroke-width="3"
+     stroke-opacity="0.65"
+     id="line3" />
+  <line
+     x1="836"
+     y1="358"
+     x2="1172"
+     y2="358"
+     stroke="#333333"
+     stroke-width="2"
+     stroke-opacity="0.65"
+     id="line4" />
+  <!-- ==================== 左欄：5M 破結構（BOS）回踩 OB / OTE ==================== -->
+  <text
+     x="415"
+     y="56"
+     fill="#ffffff"
+     font-size="32"
+     font-weight="800"
+     text-anchor="middle"
+     id="text4"><tspan
+   fill="#00ffff"
+   id="tspan4">5M</tspan> 破結構（BOS）回踩 OB / OTE</text>
+  <!-- 目標 TP ≥ 1:3R -->
+  <line
+     x1="48"
+     y1="118"
+     x2="780"
+     y2="118"
+     stroke="#089981"
+     stroke-width="2.4"
+     stroke-dasharray="8 6"
+     id="line5" />
+  <text
+     x="776"
+     y="108"
+     fill="#089981"
+     font-size="20px"
+     font-weight="700"
+     text-anchor="end"
+     id="text5"
+     style="fill:#089981;fill-opacity:1">目標 TP <tspan
+   style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Arial;-inkscape-font-specification:'Arial Bold';fill:#089981;fill-opacity:1"
+   id="tspan36">≥ 1:3R</tspan><tspan
+   style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Arial;-inkscape-font-specification:'Arial Bold'"
+   id="tspan37" /></text>
+  <!-- ① 5M BOS 破結構 -->
+  <line
+     x1="150"
+     y1="262"
+     x2="780"
+     y2="262"
+     stroke="#ffffff"
+     stroke-width="2.4"
+     stroke-dasharray="8 6"
+     id="line6"
+     style="fill:none;stroke:#ffffff;stroke-width:2;stroke-dasharray:6, 4;stroke-opacity:0.45" />
+  <text
+     x="776"
+     y="250"
+     fill="#e6e6e6"
+     font-size="20px"
+     font-weight="700"
+     text-anchor="end"
+     id="text6">① <tspan
+   fill="#00ffff"
+   id="tspan6">5M</tspan> BOS 破結構</text>
+  <!-- OB / OTE 漸層區與 50%/OTE 短虛線 -->
+  <rect
+     x="256"
+     y="392"
+     width="524"
+     height="122"
+     fill="url(#rev05-ob-grad)"
+     id="rect6" />
+  <line
+     x1="256"
+     y1="428"
+     x2="780"
+     y2="428"
+     stroke="#ffffff"
+     stroke-opacity="0.65"
+     stroke-width="1.8"
+     stroke-dasharray="4 4"
+     id="line7"
+     style="fill:none;fill-opacity:1;stroke:#089981;stroke-opacity:1;stroke-width:2.4;stroke-dasharray:8, 6" />
+  <text
+     x="774"
+     y="416"
+     fill="#089981"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text7">OB(<tspan
+   fill="#00ffff"
+   id="tspan7">3M</tspan>) / OTE 61.8~79%</text>
+  <!-- 外側 SL 實線 -->
+  <line
+     x1="220"
+     y1="576"
+     x2="780"
+     y2="576"
+     stroke="#f23645"
+     stroke-width="3"
+     id="line8" />
+  <text
+     x="776"
+     y="604"
+     fill="#f23645"
+     font-size="20px"
+     font-weight="700"
+     text-anchor="end"
+     id="text8">外側 SL（嚴禁縮窄湊數）</text>
+  <!-- 左欄 K 線波段 -->
+  <line
+     x1="101"
+     y1="306"
+     x2="101"
+     y2="424"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line9" />
+  <rect
+     x="88"
+     y="330"
+     width="26"
+     height="74"
+     fill="#f23645"
+     id="rect9" />
+  <line
+     x1="143"
+     y1="240"
+     x2="143"
+     y2="345"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line10" />
+  <rect
+     x="130"
+     y="262"
+     width="26"
+     height="68"
+     fill="#089981"
+     id="rect10" />
+  <line
+     x1="185"
+     y1="290"
+     x2="185"
+     y2="412"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line11" />
+  <rect
+     x="172"
+     y="310"
+     width="26"
+     height="78"
+     fill="#f23645"
+     id="rect11" />
+  <line
+     x1="227"
+     y1="368"
+     x2="227"
+     y2="488"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line12" />
+  <rect
+     x="214"
+     y="388"
+     width="26"
+     height="72"
+     fill="#f23645"
+     id="rect12" />
+  <line
+     x1="269"
+     y1="372"
+     x2="269"
+     y2="526"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line13" />
+  <rect
+     x="256"
+     y="392"
+     width="26"
+     height="98"
+     fill="#f23645"
+     id="rect13" />
+  <line
+     x1="311"
+     y1="265"
+     x2="311"
+     y2="428"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line14" />
+  <rect
+     x="298"
+     y="286"
+     width="26"
+     height="126"
+     fill="#089981"
+     id="rect14" />
+  <line
+     x1="353"
+     y1="152"
+     x2="353"
+     y2="302"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line15" />
+  <rect
+     x="340"
+     y="178"
+     width="26"
+     height="108"
+     fill="#089981"
+     id="rect15" />
+  <line
+     x1="395"
+     y1="184"
+     x2="395"
+     y2="292"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line16" />
+  <rect
+     x="382"
+     y="200"
+     width="26"
+     height="68"
+     fill="#f23645"
+     id="rect16" />
+  <line
+     x1="437"
+     y1="248"
+     x2="437"
+     y2="365"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line17" />
+  <rect
+     x="424"
+     y="268"
+     width="26"
+     height="74"
+     fill="#f23645"
+     id="rect17" />
+  <line
+     x1="479"
+     y1="322"
+     x2="479"
+     y2="452"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line18" />
+  <rect
+     x="466"
+     y="342"
+     width="26"
+     height="80"
+     fill="#f23645"
+     id="rect18" />
+  <line
+     x1="521"
+     y1="340"
+     x2="521"
+     y2="468"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line19" />
+  <rect
+     x="508"
+     y="360"
+     width="26"
+     height="74"
+     fill="#089981"
+     id="rect19" />
+  <!-- 推進箭頭（由回踩 K 上方 521,334 往目標 TP 斜指，完全避開右側 OB 文字） -->
+  <line
+     x1="521"
+     y1="334"
+     x2="588"
+     y2="146"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-dasharray="8 6"
+     marker-end="url(#rev05-arrow-green)"
+     id="line20" />
+  <!-- ② 掛 Limit 進場 ✅ -->
+  <circle
+     cx="521"
+     cy="432"
+     r="6"
+     fill="#ffffff"
+     id="circle20" />
+  <line
+     x1="520.96057"
+     y1="431.94611"
+     x2="582.85736"
+     y2="486.05389"
+     stroke="#ffffff"
+     stroke-width="1.84347"
+     id="line21"
+     style="stroke-width:2;stroke-dasharray:none" />
+  <text
+     x="588"
+     y="493"
+     fill="#e6e6e6"
+     font-size="20"
+     font-weight="700"
+     id="text21">② 掛 Limit 進場</text>
+  <circle
+     cx="756"
+     cy="486"
+     r="15"
+     fill="#4caf50"
+     id="circle21" />
+  <polyline
+     points="749.1,486.345 754.62,490.968 762.555,481.308"
+     fill="none"
+     stroke="#ffffff"
+     stroke-width="3.6"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="polyline21" />
+  <!-- ==================== 右欄：一票否決 ==================== -->
+  <text
+     x="1066.2367"
+     y="57.664612"
+     fill="#f23645"
+     font-size="32px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text22"
+     style="font-size:26.66666667px">一票否決</text>
+  <!-- 右上：不回踩起飛・不追高 -->
+  <line
+     x1="856"
+     y1="230"
+     x2="1144"
+     y2="230"
+     stroke="#ffffff"
+     stroke-width="2"
+     stroke-dasharray="8 6"
+     id="line24"
+     style="fill:none;stroke:#ffffff;stroke-width:2;stroke-dasharray:6, 4;stroke-opacity:0.45" />
+  <text
+     x="1142"
+     y="216"
+     fill="#e6e6e6"
+     font-size="18"
+     font-weight="700"
+     text-anchor="end"
+     id="text24">BOS</text>
+  <line
+     x1="889"
+     y1="228"
+     x2="889"
+     y2="305"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line25" />
+  <rect
+     x="880"
+     y="242"
+     width="18"
+     height="48"
+     fill="#f23645"
+     id="rect25" />
+  <line
+     x1="923"
+     y1="184"
+     x2="923"
+     y2="272"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line26" />
+  <rect
+     x="914"
+     y="198"
+     width="18"
+     height="62"
+     fill="#089981"
+     id="rect26" />
+  <line
+     x1="957"
+     y1="118"
+     x2="957"
+     y2="212"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line27" />
+  <rect
+     x="948"
+     y="132"
+     width="18"
+     height="68"
+     fill="#089981"
+     id="rect27" />
+  <line
+     x1="991"
+     y1="78"
+     x2="991"
+     y2="150"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line28" />
+  <rect
+     x="982"
+     y="92"
+     width="18"
+     height="46"
+     fill="#089981"
+     id="rect28" />
+  <circle
+     cx="1073.5031"
+     cy="107.72626"
+     r="26"
+     fill="#f23645"
+     id="circle28" />
+  <line
+     x1="1062.583"
+     y1="96.806267"
+     x2="1084.4231"
+     y2="118.64626"
+     stroke="#ffffff"
+     stroke-width="6.24"
+     stroke-linecap="round"
+     id="line29" />
+  <line
+     x1="1084.4231"
+     y1="96.806267"
+     x2="1062.583"
+     y2="118.64626"
+     stroke="#ffffff"
+     stroke-width="6.24"
+     stroke-linecap="round"
+     id="line30" />
+  <text
+     x="1008"
+     y="330"
+     fill="#e6e6e6"
+     font-size="20"
+     font-weight="700"
+     text-anchor="middle"
+     id="text30"
+     style="-inkscape-font-specification:'Microsoft JhengHei, PingFang TC, Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif, Bold';font-family:'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:18px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">不回踩起飛・不追高</text>
+  <!-- 右下：空間不足 / 禁縮損湊數 -->
+  <line
+     x1="856"
+     y1="438"
+     x2="1144"
+     y2="438"
+     stroke="#f23645"
+     stroke-width="2.4"
+     stroke-dasharray="8 6"
+     id="line31" />
+  <text
+     x="1142"
+     y="426"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text31">障礙 &lt; 1:1.2R</text>
+  <line
+     x1="889"
+     y1="492"
+     x2="889"
+     y2="580"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line32" />
+  <rect
+     x="880"
+     y="505"
+     width="18"
+     height="58"
+     fill="#f23645"
+     id="rect32" />
+  <line
+     x1="923"
+     y1="446"
+     x2="923"
+     y2="540"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line33" />
+  <rect
+     x="914"
+     y="462"
+     width="18"
+     height="66"
+     fill="#089981"
+     id="rect33" />
+  <line
+     x1="856"
+     y1="582"
+     x2="1010"
+     y2="582"
+     stroke="#f23645"
+     stroke-width="2.8"
+     id="line34" />
+  <text
+     x="1010"
+     y="574"
+     fill="#f23645"
+     font-size="18"
+     font-weight="700"
+     text-anchor="end"
+     id="text34">SL</text>
+  <circle
+     cx="1076"
+     cy="512"
+     r="26"
+     fill="#f23645"
+     id="circle34" />
+  <line
+     x1="1065.08"
+     y1="501.08"
+     x2="1086.92"
+     y2="522.92"
+     stroke="#ffffff"
+     stroke-width="6.24"
+     stroke-linecap="round"
+     id="line35" />
+  <line
+     x1="1086.92"
+     y1="501.08"
+     x2="1065.08"
+     y2="522.92"
+     stroke="#ffffff"
+     stroke-width="6.24"
+     stroke-linecap="round"
+     id="line36" />
+  <text
+     x="1008"
+     y="632"
+     fill="#e6e6e6"
+     font-size="20"
+     font-weight="700"
+     text-anchor="middle"
+     id="text36"
+     style="-inkscape-font-specification:'Microsoft JhengHei, PingFang TC, Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif, Bold';font-family:'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:18px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">空間不足 / 禁縮損湊數</text>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "skillId": "ah-init",
+  "locale": "zh-CN",
+  "paths": [
+    "references/主题笔记模板.md",
+    "references/永久笔记迁移格式.md",
+    "references/记忆系统初始化模板.md",
+    "references/领域页模板.md",
+    "references/HOME模板.md",
+    "references/kb-manifest模板.md",
+    "SKILL.md"
+  ]
+}

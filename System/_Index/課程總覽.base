@@ -1,0 +1,53 @@
+filters:
+  and:
+    - file.ext == "md"
+    - lesson_id
+    - '!file.hasTag("逐字稿")'
+properties:
+  file.name:
+    displayName: 筆記
+  course:
+    displayName: 課程
+  episode:
+    displayName: 集數
+  status:
+    displayName: 審核狀態
+  lesson_id:
+    displayName: 課程 ID
+  url:
+    displayName: 影片
+views:
+  - type: table
+    name: 全部筆記
+    order:
+      - file.name
+      - lesson_id
+      - episode
+      - status
+      - url
+    sort:
+      - property: lesson_id
+        direction: ASC
+      - property: episode
+        direction: DESC
+      - property: course_id
+        direction: ASC
+    columnSize:
+      note.episode: 98
+      note.url: 468
+  - type: table
+    name: 待審核
+    filters:
+      and:
+        - status == "organized"
+    order:
+      - file.name
+      - lesson_id
+      - episode
+      - status
+      - url
+    sort:
+      - property: course_id
+        direction: ASC
+      - property: episode
+        direction: ASC

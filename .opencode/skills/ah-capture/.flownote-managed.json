@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skillId": "ah-capture",
+  "locale": "zh-CN",
+  "paths": [
+    "references/response-templates.md",
+    "references/routing-and-edge-cases.md",
+    "references/write-update-rules.md",
+    "SKILL.md"
+  ]
+}

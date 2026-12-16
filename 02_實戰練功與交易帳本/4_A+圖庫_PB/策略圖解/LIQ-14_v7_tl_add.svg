@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   class="tos-diag-svg"
+   viewBox="0 0 1200 675"
+   font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
+   version="1.1"
+   id="svg27"
+   sodipodi:docname="LIQ-14_v7_tl_add.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     pagecolor="#1a1c26"
+     bordercolor="#333333"
+     borderopacity="0.65"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#1a1c26"
+     id="namedview1"
+     inkscape:showpageshadow="2"
+     inkscape:current-layer="svg27" />
+  <defs
+     id="defs5">
+    <marker
+       id="liq-arrow-green"
+       style="overflow:visible"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.68)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:#089981;fill-rule:evenodd;stroke:none"
+         id="path1" />
+    </marker>
+    <marker
+       id="liq-arrow-red"
+       style="overflow:visible"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.68)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:#f23645;fill-rule:evenodd;stroke:none"
+         id="path2" />
+    </marker>
+    <linearGradient
+       id="liq-green-zone"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#089981"
+         stop-opacity="0.14"
+         id="stop2" />
+      <stop
+         offset="100%"
+         stop-color="#089981"
+         stop-opacity="0.34"
+         id="stop3" />
+    </linearGradient>
+    <linearGradient
+       id="liq-red-ob"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#f23645"
+         stop-opacity="0.16"
+         id="stop4" />
+      <stop
+         offset="100%"
+         stop-color="#f23645"
+         stop-opacity="0.42"
+         id="stop5" />
+    </linearGradient>
+  </defs>
+  <line
+     x1="66"
+     y1="502"
+     x2="289.73062"
+     y2="502"
+     stroke="#089981"
+     stroke-width="2.10079"
+     stroke-dasharray="8, 5"
+     id="line5"
+     style="fill:none;fill-opacity:1;stroke:#089981;stroke-width:2.6;stroke-linecap:square;stroke-miterlimit:20;stroke-dasharray:5.2, 5.2;stroke-dashoffset:0;stroke-opacity:1;paint-order:fill markers stroke" />
+  <path
+     d="M 90,466 Q 540,206 1050,252"
+     fill="none"
+     stroke="#ffffff"
+     stroke-width="3.2"
+     id="path5" />
+  <path
+     d="M 90,506 Q 560,286 1050,216"
+     fill="none"
+     stroke="#f23645"
+     stroke-width="3.4"
+     id="path6" />
+  <line
+     x1="382.36411"
+     y1="497.76562"
+     x2="382.36411"
+     y2="449.76559"
+     stroke="#089981"
+     stroke-width="3.2"
+     marker-end="url(#liq-arrow-green)"
+     id="line6" />
+  <line
+     x1="582.95264"
+     y1="444.00998"
+     x2="582.95264"
+     y2="382.00998"
+     stroke="#089981"
+     stroke-width="3.2"
+     marker-end="url(#liq-arrow-green)"
+     id="line7" />
+  <line
+     x1="121"
+     y1="426"
+     x2="121"
+     y2="508"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line8" />
+  <rect
+     x="110"
+     y="440"
+     width="22"
+     height="58"
+     fill="#089981"
+     id="rect8" />
+  <line
+     x1="220"
+     y1="364"
+     x2="220"
+     y2="418"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line9" />
+  <rect
+     x="210"
+     y="378"
+     width="20"
+     height="28"
+     fill="#089981"
+     id="rect9" />
+  <line
+     x1="254"
+     y1="370"
+     x2="254"
+     y2="422"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line10" />
+  <rect
+     x="244"
+     y="384"
+     width="20"
+     height="26"
+     fill="#f23645"
+     id="rect10" />
+  <line
+     x1="289"
+     y1="288"
+     x2="289"
+     y2="392"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line11" />
+  <rect
+     x="278"
+     y="302"
+     width="22"
+     height="78"
+     fill="#089981"
+     id="rect11" />
+  <line
+     x1="420"
+     y1="258"
+     x2="420"
+     y2="310"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line12" />
+  <rect
+     x="410"
+     y="272"
+     width="20"
+     height="26"
+     fill="#089981"
+     id="rect12" />
+  <line
+     x1="454"
+     y1="264"
+     x2="454"
+     y2="314"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line13" />
+  <rect
+     x="444"
+     y="278"
+     width="20"
+     height="24"
+     fill="#f23645"
+     id="rect13" />
+  <line
+     x1="489"
+     y1="178"
+     x2="489"
+     y2="286"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line14" />
+  <rect
+     x="478"
+     y="192"
+     width="22"
+     height="82"
+     fill="#089981"
+     id="rect14" />
+  <line
+     x1="631"
+     y1="162"
+     x2="631"
+     y2="238"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line15" />
+  <rect
+     x="620"
+     y="176"
+     width="22"
+     height="48"
+     fill="#f23645"
+     id="rect15" />
+  <line
+     x1="681"
+     y1="198"
+     x2="681"
+     y2="282"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line16" />
+  <rect
+     x="670"
+     y="212"
+     width="22"
+     height="56"
+     fill="#f23645"
+     id="rect16" />
+  <line
+     x1="731"
+     y1="230"
+     x2="731"
+     y2="320"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line17" />
+  <rect
+     x="720"
+     y="244"
+     width="22"
+     height="62"
+     fill="#f23645"
+     id="rect17" />
+  <circle
+     cx="886"
+     cy="244"
+     r="7"
+     fill="#ffffff"
+     id="circle17" />
+  <circle
+     cx="289"
+     cy="302"
+     r="6"
+     fill="#089981"
+     id="circle18"
+     style="fill:#ffffff" />
+  <circle
+     cx="489"
+     cy="192"
+     r="6"
+     fill="#089981"
+     id="circle19"
+     style="fill:#ffffff" />
+  <line
+     x1="886"
+     y1="243.65228"
+     x2="886"
+     y2="318"
+     stroke="#f23645"
+     stroke-width="2.4"
+     id="line19"
+     style="fill:none;stroke:#ffffff;stroke-width:2;stroke-dasharray:none" />
+  <text
+     x="600"
+     y="52"
+     fill="#ffffff"
+     font-size="32"
+     font-weight="800"
+     text-anchor="middle"
+     id="text19">職業 10/20 EMA 滾動加倉（僅穩盈個人帳・首選 <tspan
+   fill="#00ffff"
+   id="tspan19">15M</tspan>）</text>
+  <text
+     x="68"
+     y="530"
+     fill="#089981"
+     font-size="18px"
+     font-weight="800"
+     id="text20">前提：底倉已推 BE</text>
+  <text
+     x="280"
+     y="280"
+     fill="#089981"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="end"
+     id="text21">加倉 ①（獨立 1:2R）</text>
+  <text
+     x="480"
+     y="172"
+     fill="#089981"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="end"
+     id="text22">加倉 ②（獨立 1:2R）</text>
+  <text
+     x="470"
+     y="482"
+     fill="#089981"
+     font-size="18px"
+     font-weight="800"
+     id="text23">全倉止損沿 20EMA 外側上移</text>
+  <text
+     x="1056"
+     y="260"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="700"
+     id="text24">10 EMA</text>
+  <text
+     x="1056"
+     y="222"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="800"
+     id="text25">20 EMA</text>
+  <text
+     x="834"
+     y="344"
+     fill="#f23645"
+     font-size="21px"
+     font-weight="800"
+     id="text26"
+     style="font-size:20px">10/20 交叉 → 全部手動平倉</text>
+  <g
+     id="g27"
+     transform="translate(40.288574)">
+    <circle
+       cx="280"
+       cy="622"
+       r="14"
+       fill="#f23645"
+       id="circle26" />
+    <line
+       x1="274.12"
+       y1="616.12"
+       x2="285.88"
+       y2="627.88"
+       stroke="#ffffff"
+       stroke-width="3.36"
+       stroke-linecap="round"
+       id="line26" />
+    <line
+       x1="285.88"
+       y1="616.12"
+       x2="274.12"
+       y2="627.88"
+       stroke="#ffffff"
+       stroke-width="3.36"
+       stroke-linecap="round"
+       id="line27" />
+    <text
+       x="304"
+       y="629"
+       fill="#f23645"
+       font-size="19px"
+       font-weight="800"
+       id="text27">自營機構考核嚴禁加倉（判單邊押注違規）；未收盤破位不提前加</text>
+  </g>
+  <path
+     style="fill:none;fill-opacity:1;stroke:#089981;stroke-width:2.6;stroke-linecap:square;stroke-miterlimit:20;stroke-dasharray:5.2, 5.2;stroke-dashoffset:0;stroke-opacity:1;paint-order:fill markers stroke"
+     d="m 290.14483,501.56146 v -81.21702 h 178.91284 v -67.09231 h 220.6984"
+     id="path27" />
+</svg>

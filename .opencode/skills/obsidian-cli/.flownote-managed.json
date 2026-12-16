@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "skillId": "obsidian-cli",
+  "locale": "zh-CN",
+  "paths": [
+    "SKILL.md"
+  ]
+}

@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   class="tos-diag-svg"
+   viewBox="0 0 1200 675"
+   font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
+   version="1.1"
+   id="svg20"
+   sodipodi:docname="LIQ-12_v7_tl_rr.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     pagecolor="#1a1c26"
+     bordercolor="#333333"
+     borderopacity="0.65"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#1a1c26"
+     id="namedview1"
+     inkscape:showpageshadow="2"
+     inkscape:current-layer="svg20"
+     showguides="true">
+    <sodipodi:guide
+       position="6.6584464,114.02589"
+       orientation="0,-1"
+       id="guide20"
+       inkscape:locked="false" />
+  </sodipodi:namedview>
+  <defs
+     id="defs5">
+    <marker
+       id="liq-arrow-green"
+       style="overflow:visible"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.68)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:#089981;fill-rule:evenodd;stroke:none"
+         id="path1" />
+    </marker>
+    <marker
+       id="liq-arrow-red"
+       style="overflow:visible"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.68)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:#f23645;fill-rule:evenodd;stroke:none"
+         id="path2" />
+    </marker>
+    <linearGradient
+       id="liq-green-zone"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#089981"
+         stop-opacity="0.14"
+         id="stop2" />
+      <stop
+         offset="100%"
+         stop-color="#089981"
+         stop-opacity="0.34"
+         id="stop3" />
+    </linearGradient>
+    <linearGradient
+       id="liq-red-ob"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#f23645"
+         stop-opacity="0.16"
+         id="stop4" />
+      <stop
+         offset="100%"
+         stop-color="#f23645"
+         stop-opacity="0.42"
+         id="stop5" />
+    </linearGradient>
+  </defs>
+  <text
+     x="600"
+     y="54"
+     fill="#ffffff"
+     font-size="32"
+     font-weight="800"
+     text-anchor="middle"
+     id="text5">外側止損留白防甩尾 ＆ 打損嚴禁原地重進</text>
+  <line
+     x1="28"
+     y1="84"
+     x2="1172"
+     y2="84"
+     stroke="#333333"
+     stroke-width="2"
+     stroke-opacity="0.65"
+     id="line5" />
+  <line
+     x1="600"
+     y1="84"
+     x2="600"
+     y2="610"
+     stroke="#333333"
+     stroke-width="3"
+     stroke-opacity="0.65"
+     id="line6" />
+  <text
+     x="300"
+     y="138"
+     fill="#ffffff"
+     font-size="24"
+     font-weight="800"
+     text-anchor="middle"
+     id="text6">① 外側安全損留呼吸空間</text>
+  <line
+     x1="80"
+     y1="254"
+     x2="540"
+     y2="254"
+     stroke="#089981"
+     stroke-width="2.6"
+     id="line7" />
+  <line
+     x1="80"
+     y1="336"
+     x2="540"
+     y2="336"
+     stroke="#f23645"
+     stroke-opacity="0.6"
+     stroke-width="2"
+     stroke-dasharray="6, 5"
+     id="line8" />
+  <line
+     x1="193"
+     y1="302"
+     x2="193"
+     y2="476"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line9" />
+  <rect
+     x="180"
+     y="388"
+     width="26"
+     height="76"
+     fill="#f23645"
+     id="rect9" />
+  <line
+     x1="263"
+     y1="342"
+     x2="263"
+     y2="538"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line10" />
+  <rect
+     x="250"
+     y="418"
+     width="26"
+     height="108"
+     fill="#f23645"
+     id="rect10" />
+  <text
+     x="504"
+     y="240"
+     fill="#089981"
+     font-size="19px"
+     font-weight="800"
+     text-anchor="end"
+     id="text10">安全損（≥ 1:1.3R 不切激進損）</text>
+  <circle
+     cx="524"
+     cy="233"
+     r="13"
+     fill="#4caf50"
+     id="circle10" />
+  <polyline
+     points="518.02,189.29 522.80,193.31 529.69,184.94"
+     fill="none"
+     stroke="#ffffff"
+     stroke-width="3.12"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="polyline10"
+     transform="translate(0,44)" />
+  <text
+     x="504"
+     y="322"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text11">死貼影線極限（易被甩尾掃掉）</text>
+  <circle
+     cx="524"
+     cy="315"
+     r="13"
+     fill="#f23645"
+     id="circle11" />
+  <line
+     x1="518.53998"
+     y1="309.53998"
+     x2="529.46002"
+     y2="320.45999"
+     stroke="#ffffff"
+     stroke-width="3.12"
+     stroke-linecap="round"
+     id="line11" />
+  <line
+     x1="529.46002"
+     y1="309.53998"
+     x2="518.53998"
+     y2="320.45999"
+     stroke="#ffffff"
+     stroke-width="3.12"
+     stroke-linecap="round"
+     id="line12" />
+  <text
+     x="300"
+     y="618"
+     fill="#089981"
+     font-size="20px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text12">留足緩衝空間防微觀甩尾洗盤</text>
+  <text
+     x="900"
+     y="138"
+     fill="#ffffff"
+     font-size="24"
+     font-weight="800"
+     text-anchor="middle"
+     id="text13">② 被掃停手，等全新形態再看</text>
+  <line
+     x1="660"
+     y1="318"
+     x2="1120"
+     y2="318"
+     stroke="#f23645"
+     stroke-width="2.4"
+     stroke-dasharray="8 6"
+     id="line13"
+     style="stroke:#f23645;stroke-width:2;stroke-dasharray:6, 5;stroke-opacity:0.6" />
+  <line
+     x1="742"
+     y1="322"
+     x2="742"
+     y2="412"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line14" />
+  <rect
+     x="730"
+     y="338"
+     width="24"
+     height="62"
+     fill="#f23645"
+     id="rect14" />
+  <line
+     x1="812"
+     y1="222"
+     x2="812"
+     y2="356"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line15" />
+  <rect
+     x="800"
+     y="236"
+     width="24"
+     height="108"
+     fill="#089981"
+     id="rect15" />
+  <circle
+     cx="864"
+     cy="284"
+     r="24"
+     fill="#f23645"
+     id="circle15" />
+  <line
+     x1="853.91998"
+     y1="273.91998"
+     x2="874.08002"
+     y2="294.08002"
+     stroke="#ffffff"
+     stroke-width="5.76"
+     stroke-linecap="round"
+     id="line16" />
+  <line
+     x1="874.08002"
+     y1="273.91998"
+     x2="853.91998"
+     y2="294.08002"
+     stroke="#ffffff"
+     stroke-width="5.76"
+     stroke-linecap="round"
+     id="line17" />
+  <line
+     x1="982"
+     y1="362"
+     x2="982"
+     y2="470"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line18" />
+  <rect
+     x="970"
+     y="378"
+     width="24"
+     height="78"
+     fill="#f23645"
+     id="rect18" />
+  <circle
+     cx="1046"
+     cy="418"
+     r="18"
+     fill="#4caf50"
+     id="circle18" />
+  <polyline
+     points="1037.72,356.41 1044.34,361.96 1053.87,350.37"
+     fill="none"
+     stroke="#ffffff"
+     stroke-width="4.32"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="polyline18"
+     transform="translate(0,62)" />
+  <text
+     x="1116"
+     y="304"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="end"
+     id="text18">原位打損（複合重複清掃）</text>
+  <text
+     x="900"
+     y="560"
+     fill="#f23645"
+     font-size="21px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text19">嚴禁同位或更高處連續硬補單</text>
+  <text
+     x="900"
+     y="618"
+     fill="#089981"
+     font-size="20px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text20">耐心等全新結構形態確立才重新評估</text>
+</svg>

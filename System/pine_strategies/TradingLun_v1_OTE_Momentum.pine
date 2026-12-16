@@ -1,0 +1,236 @@
+//@version=6
+// 《交易倫》Phase 2 首條 Pine v6 量化策略：EMA50 動能回流 OTE（零重繪・含真實成本）
+// 規則對齊：System/00_AI_最新規則憲法_Allen.md & 完整版 AI 交易教學（第 5 節）
+strategy(
+     title = "TradingLun v1: EMA50 Momentum OTE",
+     shorttitle = "TL-v1-OTE",
+     overlay = true,
+     initial_capital = 10000,
+     default_qty_type = strategy.fixed,
+     default_qty_value = 1,
+     commission_type = strategy.commission.percent,
+     commission_value = 0.02,
+     slippage = 2,
+     pyramiding = 0,
+     calc_on_every_tick = false,
+     process_orders_on_close = false,
+     max_boxes_count = 400,
+     max_lines_count = 400
+ )
+
+// ============================================================================
+// 1. A/B 對照核心開關（供 MCP 自動跑組 A1 / A2 / B / C）
+// ============================================================================
+gAB = "01. A/B 實測開關（對照組）"
+rrTarget     = input.float(2.0,  "目標盈虧比 (R)", minval = 1.0, maxval = 10.0, step = 0.5, group = gAB)
+useEodClose  = input.bool(false, "當日強制平倉（紐約 16:45 不留隔夜）", group = gAB)
+useHtfEma    = input.bool(false, "1H EMA50 零重繪同向共振濾網", group = gAB)
+useBeRule    = input.bool(false, "29課風控：+1.0R 自動推平價保護 (BE)", group = gAB)
+useHalfRisk  = input.bool(false, "29課風控：+0.8R 先砍半風險至 -0.5R", group = gAB)
+riskPct      = input.float(1.0,  "單筆固定風險 (%)", minval = 0.2, maxval = 5.0, step = 0.1, group = gAB)
+
+// ============================================================================
+// 2. 《交易倫量化辭典 v1》參數（釘死口語定義，防 AI 翻譯斷層）
+// ============================================================================
+gRule = "02. 量化辭典參數"
+emaLen          = input.int(50,    "核心均線 EMA", minval = 10, group = gRule)
+atrLen          = input.int(14,    "ATR 週期", minval = 5, group = gRule)
+impAtrMult      = input.float(1.2, "單根強實體門檻 (x ATR)", minval = 0.5, step = 0.1, group = gRule)
+impMultiAtr     = input.float(2.0, "連續3根推進門檻 (x ATR)", minval = 0.8, step = 0.1, group = gRule)
+maxWickRatio    = input.float(0.35,"強實體最大影線佔比", minval = 0.1, maxval = 0.8, step = 0.05, group = gRule)
+bosLen          = input.int(10,    "破結構擺動週期 (BOS)", minval = 3, group = gRule)
+originLookback  = input.int(6,     "脈衝起點回看根數", minval = 3, maxval = 20, group = gRule)
+oteStart        = input.float(0.618, "OTE 起始位", minval = 0.382, maxval = 0.75, step = 0.001, group = gRule)
+oteEnd          = input.float(0.786, "OTE 結束位", minval = 0.65,  maxval = 0.90, step = 0.001, group = gRule)
+maxPullbackBars = input.int(20,    "最大回調等待根數", minval = 3, maxval = 60, group = gRule)
+rsiLen          = input.int(14,    "RSI 週期", minval = 3, group = gRule)
+rsiLongMin      = input.float(55.0,"多單 RSI 下限", minval = 40, maxval = 70, group = gRule)
+rsiShortMax     = input.float(45.0,"空單 RSI 上限", minval = 30, maxval = 60, group = gRule)
+slBufAtr        = input.float(0.2, "止損緩衝 (x ATR)", minval = 0.0, maxval = 1.0, step = 0.05, group = gRule)
+showVisuals     = input.bool(true, "繪製 EMA50 與金色 OTE 框（供箭頭抽查）", group = gRule)
+
+// ============================================================================
+// 3. 基礎指標與 1H 零重繪高時框讀取
+// ============================================================================
+ema50 = ta.ema(close, emaLen)
+atr   = ta.atr(atrLen)
+rsi   = ta.rsi(close, rsiLen)
+
+// 嚴格讀取前一根「已收盤」1H K 線與 EMA50，100% 零重繪
+[htfC, htfEma] = request.security(syminfo.tickerid, "60", [close[1], ta.ema(close, emaLen)[1]], barmerge.gaps_off, barmerge.lookahead_on)
+htfBullOk = not useHtfEma or (htfC > htfEma)
+htfBearOk = not useHtfEma or (htfC < htfEma)
+
+plot(showVisuals ? ema50 : na, "EMA 50", color = color.new(#f23645, 0), linewidth = 2)
+
+// ============================================================================
+// 4. 強動能釋放（Impulse）狀態機
+// ============================================================================
+body      = math.abs(close - open)
+candleRng = high - low
+wickRatio = candleRng > 0 ? (candleRng - body) / candleRng : 1.0
+
+hhPrev = ta.highest(high, bosLen)[1]
+llPrev = ta.lowest(low, bosLen)[1]
+lowOrig  = ta.lowest(low, originLookback)
+highOrig = ta.highest(high, originLookback)
+
+bullSingle = close > open and body >= impAtrMult * atr and wickRatio <= maxWickRatio
+bullMulti  = close > open and close > open[2] and (close - open[2]) >= impMultiAtr * atr
+isBullImp  = (bullSingle or bullMulti) and close > hhPrev and close > ema50
+
+bearSingle = close < open and body >= impAtrMult * atr and wickRatio <= maxWickRatio
+bearMulti  = close < open and close < open[2] and (open[2] - close) >= impMultiAtr * atr
+isBearImp  = (bearSingle or bearMulti) and close < llPrev and close < ema50
+
+var int   impDir     = 0     // 1 = 多頭脈衝, -1 = 空頭脈衝, 0 = 無
+var float impOrigin  = na
+var float impExtreme = na
+var int   impBar     = na
+var bool  impUsed    = false
+
+// 更新脈衝波狀態（僅於空倉時捕捉新脈衝）
+if isBullImp
+    if impDir == 1 and not impUsed and (bar_index - impBar) <= 5
+        impExtreme := math.max(impExtreme, high)
+        impBar     := bar_index
+    else
+        impDir     := 1
+        impOrigin  := lowOrig
+        impExtreme := high
+        impBar     := bar_index
+        impUsed    := false
+else if isBearImp
+    if impDir == -1 and not impUsed and (bar_index - impBar) <= 5
+        impExtreme := math.min(impExtreme, low)
+        impBar     := bar_index
+    else
+        impDir     := -1
+        impOrigin  := highOrig
+        impExtreme := low
+        impBar     := bar_index
+        impUsed    := false
+else if impDir == 1 and not impUsed
+    if high > impExtreme and (bar_index - impBar) <= 4
+        impExtreme := high
+        impBar     := bar_index
+    if close < impOrigin or (bar_index - impBar) > maxPullbackBars
+        impDir := 0
+else if impDir == -1 and not impUsed
+    if low < impExtreme and (bar_index - impBar) <= 4
+        impExtreme := low
+        impBar     := bar_index
+    if close > impOrigin or (bar_index - impBar) > maxPullbackBars
+        impDir := 0
+
+// ============================================================================
+// 5. OTE（0.618 ~ 0.786）回踩 ＋ 右側反轉確認
+// ============================================================================
+impSpan = impDir != 0 ? math.abs(impExtreme - impOrigin) : 0.0
+validSpan = impSpan >= 1.5 * atr
+
+oteBullTop = impDir == 1  ? impExtreme - impSpan * oteStart : na
+oteBullBot = impDir == 1  ? impExtreme - impSpan * oteEnd   : na
+oteBearBot = impDir == -1 ? impExtreme + impSpan * oteStart : na
+oteBearTop = impDir == -1 ? impExtreme + impSpan * oteEnd   : na
+
+// 右側反轉 K 線定義（陽吞陰 / 陰吞陽，或明顯長影線拒絕並順向收盤）
+lowerWick = math.min(open, close) - low
+upperWick = high - math.max(open, close)
+bullRevBar = close > open and (
+     (close[1] < open[1] and close >= open[1]) or
+     (lowerWick >= body * 0.8 and close >= (high + low) * 0.5)
+ )
+bearRevBar = close < open and (
+     (close[1] > open[1] and close <= open[1]) or
+     (upperWick >= body * 0.8 and close <= (high + low) * 0.5)
+ )
+
+// 紐約時間 EOD 過濾（16:30 後不開新倉，16:45 強平）
+nyHour = hour(time, "America/New_York")
+nyMin  = minute(time, "America/New_York")
+isNearEod = useEodClose and (nyHour == 16 and nyMin >= 30 or nyHour == 17)
+isForceEod = useEodClose and (nyHour == 16 and nyMin >= 45)
+
+barsSinceImp = not na(impBar) ? (bar_index - impBar) : 999
+
+longTouchOte  = impDir == 1  and not impUsed and validSpan and barsSinceImp >= 2 and barsSinceImp <= maxPullbackBars and low <= oteBullTop and close >= impOrigin
+shortTouchOte = impDir == -1 and not impUsed and validSpan and barsSinceImp >= 2 and barsSinceImp <= maxPullbackBars and high >= oteBearBot and close <= impOrigin
+
+longCond  = strategy.position_size == 0 and not isNearEod and longTouchOte  and bullRevBar and close > ema50 and rsi >= rsiLongMin  and htfBullOk
+shortCond = strategy.position_size == 0 and not isNearEod and shortTouchOte and bearRevBar and close < ema50 and rsi <= rsiShortMax and htfBearOk
+
+// ============================================================================
+// 6. 固定風險倉位計算 ＋ 動態風控（-0.5R / BE / 1:RR / EOD）
+// ============================================================================
+var float activeEntry = na
+var float activeSl    = na
+var float activeTp    = na
+var float activeR     = na
+var bool  movedHalf   = false
+var bool  movedBe     = false
+
+if longCond
+    float slPx = math.min(impOrigin, low) - slBufAtr * atr
+    float rDist = close - slPx
+    if rDist > syminfo.mintick * 5
+        float tpPx = close + rDist * rrTarget
+        float riskCash = strategy.equity * (riskPct / 100.0)
+        float qty = math.max(1.0, math.floor(riskCash / rDist))
+        strategy.entry("Long", strategy.long, qty = qty, comment = "OTE多")
+        strategy.exit("LongExit", from_entry = "Long", stop = slPx, limit = tpPx, comment_profit = "TP", comment_loss = "SL")
+        activeEntry := close
+        activeSl    := slPx
+        activeTp    := tpPx
+        activeR     := rDist
+        movedHalf   := false
+        movedBe     := false
+        impUsed     := true
+        if showVisuals
+            box.new(impBar, oteBullTop, bar_index + 6, oteBullBot, border_color = color.new(#ffd54f, 15), bgcolor = color.new(#ffd54f, 78), text = "OTE多", text_size = size.tiny, text_color = color.new(#ffd54f, 0))
+
+if shortCond
+    float slPx = math.max(impOrigin, high) + slBufAtr * atr
+    float rDist = slPx - close
+    if rDist > syminfo.mintick * 5
+        float tpPx = close - rDist * rrTarget
+        float riskCash = strategy.equity * (riskPct / 100.0)
+        float qty = math.max(1.0, math.floor(riskCash / rDist))
+        strategy.entry("Short", strategy.short, qty = qty, comment = "OTE空")
+        strategy.exit("ShortExit", from_entry = "Short", stop = slPx, limit = tpPx, comment_profit = "TP", comment_loss = "SL")
+        activeEntry := close
+        activeSl    := slPx
+        activeTp    := tpPx
+        activeR     := rDist
+        movedHalf   := false
+        movedBe     := false
+        impUsed     := true
+        if showVisuals
+            box.new(impBar, oteBearTop, bar_index + 6, oteBearBot, border_color = color.new(#ff8a65, 15), bgcolor = color.new(#ff8a65, 78), text = "OTE空", text_size = size.tiny, text_color = color.new(#ff8a65, 0))
+
+// 持倉中動態風控（+0.8R 砍半至 -0.5R；+1.0R 推至平價保護 BE）
+if strategy.position_size > 0 and not na(activeR)
+    float curEntry = strategy.position_avg_price
+    if useBeRule and not movedBe and high >= curEntry + activeR
+        activeSl := curEntry
+        movedBe  := true
+        strategy.exit("LongExit", from_entry = "Long", stop = activeSl, limit = activeTp, comment_profit = "TP", comment_loss = "BE")
+    else if useHalfRisk and not movedHalf and not movedBe and high >= curEntry + activeR * 0.8
+        activeSl  := curEntry - activeR * 0.5
+        movedHalf := true
+        strategy.exit("LongExit", from_entry = "Long", stop = activeSl, limit = activeTp, comment_profit = "TP", comment_loss = "-0.5R")
+
+if strategy.position_size < 0 and not na(activeR)
+    float curEntry = strategy.position_avg_price
+    if useBeRule and not movedBe and low <= curEntry - activeR
+        activeSl := curEntry
+        movedBe  := true
+        strategy.exit("ShortExit", from_entry = "Short", stop = activeSl, limit = activeTp, comment_profit = "TP", comment_loss = "BE")
+    else if useHalfRisk and not movedHalf and not movedBe and low <= curEntry - activeR * 0.8
+        activeSl  := curEntry + activeR * 0.5
+        movedHalf := true
+        strategy.exit("ShortExit", from_entry = "Short", stop = activeSl, limit = activeTp, comment_profit = "TP", comment_loss = "-0.5R")
+
+// 當日強平（不留隔夜）
+if isForceEod and strategy.position_size != 0
+    strategy.close_all(comment = "EOD")
