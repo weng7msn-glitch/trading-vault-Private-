@@ -1,9 +1,0 @@
-{
-  "id": "trading-os-workbench",
-  "name": "Trading OS Workbench",
-  "version": "0.7.0",
-  "minAppVersion": "1.4.0",
-  "description": "Trading Vault 原生極簡操控工作台（進度推進、0721濾網、算倉、一鍵建卡、DRC 結算）",
-  "author": "Antigravity",
-  "isDesktopOnly": false
-}

@@ -2,7 +2,7 @@
 type: workbench_ai_sync
 plugin_id: trading-os-workbench
 version: 2.0.0
-updated_at: "2026/12/16 11:23:48"
+updated_at: "2026/12/16 12:49:14"
 ---
 
 # 🤖 Trading OS Workbench 外掛完整更新狀態（AI 同步檔）
@@ -15,7 +15,7 @@ updated_at: "2026/12/16 11:23:48"
 
 - **外掛名稱**：Trading OS Workbench（`trading-os-workbench`）
 - **目前版本**：`v2.0.0`
-- **最後同步時間（台北）**：2026/12/16 11:23:48
+- **最後同步時間（台北）**：2026/12/16 12:49:14
 - **原始碼工作區**：`c:\Users\eric\.gemini\test\trading-os-workbench`
 - **Obsidian 安裝路徑**：`C:\Trading Vault\.obsidian\plugins\trading-os-workbench`
 - **建置指令**：`npm run build (node esbuild.config.mjs production)` ｜ `npm run dev (node esbuild.config.mjs)` ｜ `npm run typecheck (tsc --noEmit --skipLibCheck)` ｜ `npm run test (vitest run)` ｜ `npm run sync:gemini (node scripts/sync-gemini-status.mjs)` ｜ `npm run release:zip (node scripts/pack-release.mjs)`
@@ -125,7 +125,7 @@ updated_at: "2026/12/16 11:23:48"
 
 ## 5. 最近 Git 變更紀錄
 
-- （未初始化 git 或無法讀取 git log）
+- `58e254f` 2026-12-16｜chore: initialize v2.0.0 baseline (diagram zoom, horizontal caption, slate theme)
 
 ---
 
@@ -153,4 +153,4 @@ updated_at: "2026/12/16 11:23:48"
 | `src/view/strategy-diagram-data.ts` | 2194 |
 | `src/view/strategy-diagrams.ts` | 854 |
 | `src/view/theme-engine.ts` | 224 |
-| `src/workbench-runtime.ts` | 5147 |
+| `src/workbench-runtime.ts` | 5206 |
