@@ -284,7 +284,7 @@
      x="900"
      y="56"
      fill="#ffffff"
-     font-size="32px"
+     font-size="28px"
      font-weight="800"
      text-anchor="middle"
      id="text13"
@@ -292,7 +292,7 @@
    style="fill:#00ffff"
    id="tspan30">1H</tspan> EMA50 <tspan
    style="fill:#ffffff"
-   id="tspan29">＋ 未測 OB</tspan></text>
+   id="tspan29">（踩 OB 質量更高）</tspan></text>
   <!-- 1H EMA50 紅線（略下移與回踩點留出清晰距離） -->
   <path
      d="m 645,490 q 255,-20 505,-76"
@@ -318,7 +318,7 @@
      font-size="18px"
      font-weight="700"
      text-anchor="end"
-     id="text15">未測 OB</text>
+     id="text15">未測 OB（加分）</text>
   <!-- 右欄 K 線：創造 OB 推進 → 回踩 1H EMA50 ＋ 未測 OB 共識 -->
   <line
      x1="688"
@@ -485,7 +485,7 @@
      fill="#e6e6e6"
      font-size="18px"
      font-weight="700"
-     id="text24">共識反轉</text>
+     id="text24">高質量反轉</text>
   <!-- 底部紅禁令 -->
   <g
      id="g27"
@@ -521,5 +521,5 @@
      fill="#f23645"
      font-size="20px"
      font-weight="700"
-     id="text26">未見力竭反轉前，不提前掛單</text>
+     id="text26">未見煞車力竭前，不盲目進場</text>
 </svg>
