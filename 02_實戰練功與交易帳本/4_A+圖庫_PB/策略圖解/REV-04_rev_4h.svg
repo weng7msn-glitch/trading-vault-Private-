@@ -292,7 +292,7 @@
    style="fill:#00ffff"
    id="tspan30">1H</tspan> EMA50 <tspan
    style="fill:#ffffff"
-   id="tspan29">（踩 OB 質量更高）</tspan></text>
+   id="tspan29">（疊加 OB 質量更高）</tspan></text>
   <!-- 1H EMA50 紅線（略下移與回調點留出清晰距離） -->
   <path
      d="m 645,490 q 255,-20 505,-76"
