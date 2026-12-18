@@ -380,25 +380,25 @@
    fill="#00ffff"
    id="tspan23">5M</tspan>）</text>
   <circle
-     cx="682"
-     cy="558"
+     cx="716.1347"
+     cy="556.63843"
      r="13"
      fill="#f23645"
      id="circle24" />
   <line
-     x1="676.54"
-     y1="552.54"
-     x2="687.46"
-     y2="563.46"
+     x1="710.67468"
+     y1="551.17841"
+     x2="721.59473"
+     y2="562.09845"
      stroke="#ffffff"
      stroke-width="3.12"
      stroke-linecap="round"
      id="line24" />
   <line
-     x1="687.46"
-     y1="552.54"
-     x2="676.54"
-     y2="563.46"
+     x1="721.59473"
+     y1="551.17841"
+     x2="710.67468"
+     y2="562.09845"
      stroke="#ffffff"
      stroke-width="3.12"
      stroke-linecap="round"
@@ -412,5 +412,5 @@
      text-anchor="middle"
      id="text25">若 <tspan
    fill="#00ffff"
-   id="tspan25">1H</tspan> 止損過大毀賠率 → 等回踩或棄單</text>
+   id="tspan25">1H</tspan> 止損過大毀賠率 → 等回調或棄單</text>
 </svg>

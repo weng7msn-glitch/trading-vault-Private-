@@ -373,7 +373,7 @@
      font-weight="800"
      text-anchor="middle"
      id="text20">情境 ② OB 屢觸不彈（動能消耗）</text>
-  <!-- 多次回踩 OB 卻無法衝出（置於 K 線上影線上方空白） -->
+  <!-- 多次回調 OB 卻無法衝出（置於 K 線上影線上方空白） -->
   <text
      x="890"
      y="246"
@@ -381,7 +381,7 @@
      font-size="20"
      font-weight="800"
      text-anchor="middle"
-     id="text21">多次回踩 OB 卻無法衝出</text>
+     id="text21">多次回調 OB 卻無法衝出</text>
   <!-- 未測 OB 區 -->
   <rect
      x="656"
@@ -390,7 +390,7 @@
      height="84"
      fill="url(#rev13-ob)"
      id="rect21" />
-  <!-- K 線：多次回踩 OB 耗盡動能後跌破 -->
+  <!-- K 線：多次回調 OB 耗盡動能後跌破 -->
   <line
      x1="700"
      y1="266"

@@ -89,7 +89,7 @@
      stroke-width="2"
      stroke-opacity="0.65"
      id="line4" />
-  <!-- ==================== 左欄：5M 破結構（BOS）回踩 OB / OTE ==================== -->
+  <!-- ==================== 左欄：5M 破結構（BOS）回調 OB / OTE ==================== -->
   <text
      x="415"
      y="56"
@@ -99,7 +99,7 @@
      text-anchor="middle"
      id="text4"><tspan
    fill="#00ffff"
-   id="tspan4">5M</tspan> 破結構（BOS）回踩 OB / OTE</text>
+   id="tspan4">5M</tspan> 破結構（BOS）回調 OB / OTE</text>
   <!-- 目標 TP ≥ 1:3R -->
   <line
      x1="48"
@@ -367,7 +367,7 @@
      height="74"
      fill="#089981"
      id="rect19" />
-  <!-- 推進箭頭（由回踩 K 上方 521,334 往目標 TP 斜指，完全避開右側 OB 文字） -->
+  <!-- 推進箭頭（由回調 K 上方 521,334 往目標 TP 斜指，完全避開右側 OB 文字） -->
   <line
      x1="521"
      y1="334"
@@ -425,7 +425,7 @@
      text-anchor="middle"
      id="text22"
      style="font-size:26.66666667px">一票否決</text>
-  <!-- 右上：不回踩起飛・不追高 -->
+  <!-- 右上：不回調起飛・不追高 -->
   <line
      x1="856"
      y1="230"
@@ -540,7 +540,7 @@
      font-weight="700"
      text-anchor="middle"
      id="text30"
-     style="-inkscape-font-specification:'Microsoft JhengHei, PingFang TC, Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif, Bold';font-family:'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:18px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">不回踩起飛・不追高</text>
+     style="-inkscape-font-specification:'Microsoft JhengHei, PingFang TC, Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif, Bold';font-family:'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:18px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">不回調起飛・不追高</text>
   <!-- 右下：空間不足 / 禁縮損湊數 -->
   <line
      x1="856"

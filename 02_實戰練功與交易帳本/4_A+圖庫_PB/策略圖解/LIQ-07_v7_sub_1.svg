@@ -74,9 +74,9 @@
   <text x="576" y="400" fill="#089981" font-size="19" font-weight="800">D 進場</text>
   <circle cx="656" cy="393" r="13" fill="#4caf50"/><polyline points="650.02,393.29 654.80,397.31 661.69,388.94" fill="none" stroke="#ffffff" stroke-width="3.12" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="660" y="564" fill="#089981" font-size="18" font-weight="800" text-anchor="end">TP：下方未測 SSL（≥ 1:2R）</text>
-  <text x="932" y="206" fill="#e6e6e6" font-size="18" font-weight="800">QM 回踩左側影線</text>
+  <text x="932" y="206" fill="#e6e6e6" font-size="18" font-weight="800">QM 回調左側影線</text>
   <text x="932" y="346" fill="#e6e6e6" font-size="18" font-weight="800">W 掃／頭肩雙掃收回</text>
   <text x="932" y="504" fill="#089981" font-size="18" font-weight="800">U 轉＋橫盤壓縮（≤50%）</text>
   <circle cx="280" cy="622" r="14" fill="#f23645"/><line x1="274.12" y1="616.12" x2="285.88" y2="627.88" stroke="#ffffff" stroke-width="3.36" stroke-linecap="round"/><line x1="285.88" y1="616.12" x2="274.12" y2="627.88" stroke="#ffffff" stroke-width="3.36" stroke-linecap="round"/>
-  <text x="304" y="629" fill="#f23645" font-size="19" font-weight="800">壓縮回踩 &gt; 50% 必棄・大 K 走遠不追・打損不原地重進</text>
+  <text x="304" y="629" fill="#f23645" font-size="19" font-weight="800">壓縮回調 &gt; 50% 必棄・大 K 走遠不追・打損不原地重進</text>
 </svg>

@@ -430,7 +430,7 @@
      fill="#e6e6e6"
      font-size="18px"
      font-weight="700"
-     id="text32">③ 回踩掛限價</text>
+     id="text32">③ 回調掛限價</text>
   <line
      x1="738.87054"
      y1="85.207031"
@@ -590,7 +590,7 @@
      font-size="20px"
      font-weight="700"
      text-anchor="middle"
-     id="text30">不回踩起飛・不追高</text>
+     id="text30">不回調起飛・不追高</text>
   <path
      d="m 791.34313,589.65911 q 162.65165,-13.3321 334.63567,-47.99558"
      fill="none"

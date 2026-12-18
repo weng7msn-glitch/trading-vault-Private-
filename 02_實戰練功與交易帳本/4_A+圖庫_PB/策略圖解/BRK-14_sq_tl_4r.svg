@@ -253,7 +253,8 @@
      cy="168"
      r="6"
      fill="#089981"
-     id="circle13" />
+     id="circle13"
+     style="fill:#ffffff" />
   <!-- 右欄：均線追蹤與盤整離場 ✅ -->
   <text
      x="875"
@@ -306,7 +307,7 @@
      id="text15"
      style="fill:#e6e6e6">大起飛跟 <tspan
    style="fill:#00ffff"
-   id="tspan2">M15</tspan> <tspan
+   id="tspan2">M15</tspan><tspan
    style="fill:#2962ff;fill-opacity:1"
    id="tspan3">EMA21</tspan></text>
   <line

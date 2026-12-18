@@ -37,7 +37,7 @@
      stroke-width="2.62172"
      stroke-opacity="0.65"
      id="line1" />
-  <!-- ==================== 左欄：4H 雖回踩均線 ==================== -->
+  <!-- ==================== 左欄：4H 雖回調均線 ==================== -->
   <text
      x="301.66412"
      y="56"
@@ -47,7 +47,7 @@
      text-anchor="middle"
      id="text1"><tspan
    fill="#00ffff"
-   id="tspan1">4H</tspan> 雖 回踩均線</text>
+   id="tspan1">4H</tspan> 雖 回調均線</text>
   <!-- 4H EMA50 紅線 -->
   <path
      d="M48 492 Q300 468 554 422"
@@ -184,7 +184,7 @@
      font-weight="700"
      id="text8">① <tspan
    fill="#00ffff"
-   id="tspan8">4H</tspan> 回踩均線</text>
+   id="tspan8">4H</tspan> 回調均線</text>
   <!-- ==================== 右欄：1H 實體已跌破 EMA50 ❌ ==================== -->
   <text
      x="898.28473"

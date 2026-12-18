@@ -293,7 +293,7 @@
    id="tspan30">1H</tspan> EMA50 <tspan
    style="fill:#ffffff"
    id="tspan29">（踩 OB 質量更高）</tspan></text>
-  <!-- 1H EMA50 紅線（略下移與回踩點留出清晰距離） -->
+  <!-- 1H EMA50 紅線（略下移與回調點留出清晰距離） -->
   <path
      d="m 645,490 q 255,-20 505,-76"
      fill="none"
@@ -319,7 +319,7 @@
      font-weight="700"
      text-anchor="end"
      id="text15">未測 OB（加分）</text>
-  <!-- 右欄 K 線：創造 OB 推進 → 回踩 1H EMA50 ＋ 未測 OB 共識 -->
+  <!-- 右欄 K 線：創造 OB 推進 → 回調 1H EMA50 ＋ 未測 OB 共識 -->
   <line
      x1="688"
      y1="262"
