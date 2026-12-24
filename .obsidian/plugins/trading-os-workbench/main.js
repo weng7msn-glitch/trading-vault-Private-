@@ -2291,7 +2291,7 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
     this.interactCleanup = attachModalDragAndAspectResize({
       modalEl: this.modalEl,
       stageEl: stage,
-      ignoreDragSelector: "video, button, .modal-close-button, .tos-video-resize-handle",
+      ignoreDragSelector: "video, button, input, .tos-video-overlay-caption, .modal-close-button, .tos-video-resize-handle",
       getMediaAspect: () => video.videoWidth > 0 && video.videoHeight > 0 ? video.videoWidth / video.videoHeight : 16 / 9,
       minStageWidth: 360
     });
@@ -2469,6 +2469,7 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
         inp.type = "text";
         inp.className = "tos-video-overlay-input";
         inp.value = item.text.replace(/\n/g, " ");
+        inp.onmousedown = (ev) => ev.stopPropagation();
         inp.onclick = (ev) => ev.stopPropagation();
         const finish = async (save) => {
           if (el.dataset.editing !== "1") return;
@@ -7413,7 +7414,6 @@ var DEFAULT_STRATEGIES = [
       { lbl: "\u65E5\u5167\u7B49\u50F9", diagramKey: "v7_tf_intra", steps: [["\u5916\u90E8\u5340\u9593", "4H \u5169\u9EDE"], ["\u8A02\u55AE\u6D41", "30M \u65B9\u5411"], ["\u53F3\u5074\u9032\u5834", "5M\uFF08\u52A0\u5009\u770B 15M\uFF09"]] }
     ],
     specs: [
-      { k: "\u5716\u8868\u898F\u683C", v: "**\u7D14\u50F9\u683C\u884C\u70BA\uFF08\u7121 EMA50\uFF09**\uFF1B\u5148\u5BEB\u597D 2\uFF5E3 \u7A2E\u5287\u672C\u8A2D\u8B66\u5831\uFF0C\u5C08\u6CE8\u5167\u5916\u90E8\u6D41\u52D5\u6027" },
       { k: "\u5340\u9593\u8207\u5BB9\u932F", v: "D1 \u756B\u73FE\u50F9\u4E0A\u4E0B\u5169\u9EDE\uFF0B**PMH/L\u3001PDH/L**\uFF1B\u5167\u90E8\u6D41\u52D5\u6027**\u6846\u9078\u6574\u500B\u5BB9\u932F\u5340\u584A**\uFF08\u4E0D\u756B\u55AE\u7DDA\uFF09" },
       { k: "\u9AD8\u968E\u52A0\u5009", v: "**10 / 20 EMA** \u50C5\u9650\u7A69\u76C8\u500B\u4EBA\u5E33\uFF08\u9996\u9078 15M\uFF09\uFF1B\u81EA\u71DF\u8003\u6838{red:\u56B4\u7981\u52A0\u5009}\uFF08\u9632\u5224\u55AE\u908A\u62BC\u6CE8\uFF09" }
     ],
@@ -11590,7 +11590,6 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
     this.videoName = "";
     this.dirty = false;
     this.autoFollow = true;
-    this.editMode = false;
     this.activeIdx = -1;
     this.rowEls = [];
     this.undoStack = [];
@@ -11840,6 +11839,7 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       inp.className = "tos-video-overlay-input";
       inp.style.setProperty("font-size", `${Math.max(14, this.overlayFontSize - 1)}px`, "important");
       inp.value = item.text.replace(/\n/g, " ");
+      inp.onmousedown = (ev) => ev.stopPropagation();
       inp.onclick = (ev) => ev.stopPropagation();
 
       const finish = async (save) => {
@@ -12026,14 +12026,6 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       this.autoFollow = !this.autoFollow;
       followBtn.textContent = this.autoFollow ? "🔒 跟隨中" : "🔓 自由捲動";
     };
-    const editModeBtn = btnGroup.createEl("button", { text: this.editMode ? "🛠 精修:開" : "🛠 精修:關" });
-    editModeBtn.title = "開啟後常駐顯示每句時間微調與增減區塊；關閉時點選該句才會展開";
-    editModeBtn.onclick = () => {
-      this.editMode = !this.editMode;
-      editModeBtn.textContent = this.editMode ? "🛠 精修:開" : "🛠 精修:關";
-      root.classList.toggle("is-edit-mode", this.editMode);
-    };
-    root.classList.toggle("is-edit-mode", this.editMode);
 
     const panelSel = btnGroup.createEl("select", { cls: "tos-sub-font-sel" });
     panelSel.title = "右側面板字級";

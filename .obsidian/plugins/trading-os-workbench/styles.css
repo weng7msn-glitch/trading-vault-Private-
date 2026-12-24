@@ -10528,6 +10528,7 @@ body.theme-light .tos-stepper-vis-hint {
 .tos-tl-bullet.is-sub { padding-left: 16px; }
 
 /* === [TOS] Subtitle Block Controls & Search Jump === */
+.tos-video-overlay-input { user-select: text !important; -webkit-user-select: text !important; cursor: text !important; }
 .tos-sub-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .tos-sub-row-tools { display: none; align-items: center; gap: 4px; flex-wrap: wrap; padding-left: 2px; }
 .tos-sub-root.is-edit-mode .tos-sub-row-tools,
