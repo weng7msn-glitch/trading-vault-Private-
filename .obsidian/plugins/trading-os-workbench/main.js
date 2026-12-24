@@ -6101,7 +6101,8 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
       const cell = container.createDiv({ cls: `tos-editor-field tos-f-${f}` });
       cell.createEl("small", { cls: "tos-editor-field-label", text: labels[f] || f });
       if (f === "videoSource") {
-        const defSpec = obj.diagramKey ? DIAG_SPECS[obj.diagramKey] : null;
+        const diagKey = String(obj.diagramKey || obj.key || "").trim();
+        const defSpec = (diagKey && STRATEGY_DIAGRAMS[diagKey]) || (obj.name ? Object.values(STRATEGY_DIAGRAMS).find((s) => s.title && s.title.includes(obj.name)) : null);
         const defLabel = defSpec?.source?.label || "";
         const wrap = cell.createDiv({ cls: "tos-vs-editor" });
         const chipsBox = wrap.createDiv({ cls: "tos-vs-rows" });
