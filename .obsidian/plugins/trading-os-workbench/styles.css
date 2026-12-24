@@ -10542,7 +10542,6 @@ body.theme-light .tos-stepper-vis-hint {
 .modal-container.tos-modal-nonblocking .modal-bg { pointer-events: none; background: rgba(0, 0, 0, 0.22); }
 .modal-container.tos-modal-nonblocking .modal { pointer-events: auto; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55); }
 
-.tos-diag-edit-btn { right: 122px !important; }
 /* === [TOS] Visual Video Source Editor === */
 .tos-f-videoSource { grid-column: 1 / -1; flex: 1 1 100%; width: 100%; }
 .tos-vs-hint { display: block; font-size: 11px; color: var(--text-muted); margin: 2px 0 6px 0; }
@@ -10559,3 +10558,128 @@ body.theme-light .tos-stepper-vis-hint {
 .tos-vs-topic { flex: 1; min-width: 140px; }
 .tos-vs-add-btn { padding: 3px 10px !important; height: auto !important; cursor: pointer; }
 .tos-vs-raw { font-size: 11.5px !important; opacity: 0.85; }
+
+/* === [TOS] Restored DiagramZoomModal 判/做/禁 Inline Editor === */
+.tos-diag-edit-btn,
+.tos-diag-reset-btn,
+.tos-diag-fs-btn {
+  position: absolute;
+  top: 10px;
+  right: 44px;
+  z-index: 20;
+  height: 26px;
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--background-modifier-border) 88%, transparent);
+  background: color-mix(in srgb, var(--background-secondary) 80%, transparent);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+
+.tos-diag-edit-btn {
+  right: 122px;
+}
+
+.tos-diag-reset-btn {
+  right: 194px;
+  color: #f59e0b;
+  border-color: color-mix(in srgb, #f59e0b 45%, transparent);
+}
+
+.tos-diag-edit-btn.is-active {
+  border-color: #089981;
+  color: #089981;
+  background: color-mix(in srgb, #089981 12%, var(--background-secondary));
+}
+
+.tos-diag-edit-btn:hover,
+.tos-diag-reset-btn:hover,
+.tos-diag-fs-btn:hover {
+  border-color: var(--tos-cyan);
+  color: var(--text-normal);
+  background: color-mix(in srgb, var(--background-primary) 92%, transparent);
+}
+
+.tos-diag-edit-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 0;
+}
+
+.tos-diag-edit-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tos-diag-edit-lbl {
+  flex: 0 0 38px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  color: var(--text-muted);
+}
+
+.tos-diag-edit-lbl.is-judge {
+  color: #089981;
+  border-color: rgba(8, 153, 129, 0.45);
+}
+
+.tos-diag-edit-lbl.is-act {
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.tos-diag-edit-lbl.is-ban {
+  color: #f23645;
+  border-color: rgba(242, 54, 69, 0.45);
+}
+
+.tos-diag-edit-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 30px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  color: var(--text-normal);
+  font-size: 13px;
+}
+
+.tos-diag-edit-input:focus {
+  border-color: var(--tos-cyan);
+  outline: none;
+}
+
+
+/* 方案 A：圖文靜默微防呆提示 */
+.tos-diag-audit-hint {
+  margin-top: 8px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.1);
+  color: #fbbf24;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+body.theme-light .tos-diag-audit-hint {
+  color: #b45309;
+}
+

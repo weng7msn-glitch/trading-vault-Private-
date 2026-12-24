@@ -1931,10 +1931,99 @@ var STRATEGY_DIAGRAMS = {
     source: { label: "\u{1F4FA} v7.0_day4 \xB7 00:00", notePath: NOTE_V7_D4 }
   }
 };
+var DIAG_META_OVERRIDES = {};
+var DIAG_META_LOADED = false;
+async function loadGlobalDiagMetaOverrides(app) {
+  try {
+    const adapter = app?.vault?.adapter;
+    if (!adapter || !(await adapter.exists(STEPPER_CONFIG_PATH))) {
+      DIAG_META_LOADED = true;
+      return;
+    }
+    const raw = String(await adapter.read(STEPPER_CONFIG_PATH));
+    const parsed = raw.trim() ? JSON.parse(raw) : {};
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      const next = {};
+      for (const [k, v] of Object.entries(parsed)) {
+        if (k.startsWith("diagMeta::") && v && typeof v === "object") {
+          next[k.slice("diagMeta::".length)] = {
+            title: typeof v.title === "string" ? v.title : void 0,
+            caption: typeof v.caption === "string" ? v.caption : void 0,
+            guardrail: typeof v.guardrail === "string" ? v.guardrail : void 0
+          };
+        }
+      }
+      DIAG_META_OVERRIDES = next;
+    }
+  } catch {
+  } finally {
+    DIAG_META_LOADED = true;
+  }
+}
+async function saveGlobalDiagMetaOverride(app, diagramKey, patch) {
+  if (!diagramKey) return;
+  const base = STRATEGY_DIAGRAMS[diagramKey] || {};
+  const cur = { ...(DIAG_META_OVERRIDES[diagramKey] || {}) };
+  for (const field of ["title", "caption", "guardrail"]) {
+    if (field in patch) {
+      const val = typeof patch[field] === "string" ? patch[field].trim() : "";
+      const defVal = String(base[field] || "").trim();
+      if (!val || val === defVal) {
+        delete cur[field];
+      } else {
+        cur[field] = val;
+      }
+    }
+  }
+  if (Object.keys(cur).length === 0) {
+    delete DIAG_META_OVERRIDES[diagramKey];
+  } else {
+    DIAG_META_OVERRIDES[diagramKey] = cur;
+  }
+  try {
+    const adapter = app?.vault?.adapter;
+    if (adapter) {
+      let parsed = {};
+      if (await adapter.exists(STEPPER_CONFIG_PATH)) {
+        const raw = String(await adapter.read(STEPPER_CONFIG_PATH));
+        const obj = raw.trim() ? JSON.parse(raw) : {};
+        if (!obj || typeof obj !== "object" || Array.isArray(obj)) {
+          throw new Error("stepper-config.json 格式錯誤，取消寫入");
+        }
+        parsed = obj;
+      }
+      const storeKey = `diagMeta::${diagramKey}`;
+      if (Object.keys(cur).length === 0) {
+        delete parsed[storeKey];
+      } else {
+        parsed[storeKey] = cur;
+      }
+      await adapter.write(STEPPER_CONFIG_PATH, JSON.stringify(parsed, null, 2) + "\n");
+    }
+  } catch (e) {
+    new import_obsidian3.Notice(`\u5BEB\u5165 ${STEPPER_CONFIG_PATH} \u5931\u6557\uFF1A${e?.message || e}`);
+  }
+  try {
+    window.dispatchEvent(new CustomEvent("tos:diag-meta-updated", { detail: { diagramKey } }));
+  } catch {
+  }
+}
+function applyDiagMetaOverride(diagramKey, baseSpec) {
+  if (!baseSpec) return baseSpec;
+  const ov = diagramKey ? DIAG_META_OVERRIDES[diagramKey] : null;
+  if (!ov) return baseSpec;
+  return {
+    ...baseSpec,
+    title: typeof ov.title === "string" && ov.title.trim() ? ov.title : baseSpec.title,
+    caption: typeof ov.caption === "string" && ov.caption.trim() ? ov.caption : baseSpec.caption,
+    guardrail: typeof ov.guardrail === "string" && ov.guardrail.trim() ? ov.guardrail : baseSpec.guardrail
+  };
+}
 function resolveDiagramSpec(item) {
   if (!item) return null;
   const key = String(item.diagramKey || item.key || "").trim();
-  const base = key ? STRATEGY_DIAGRAMS[key] : void 0;
+  const rawBase = key ? STRATEGY_DIAGRAMS[key] : void 0;
+  const base = applyDiagMetaOverride(key, rawBase);
   const customCap = String(item.caption || "").trim();
   const customImg = String(item.image || "").trim();
   if (!base && !customCap && !customImg) return null;
@@ -2647,6 +2736,120 @@ function buildTrackDiagramSeries(activeSpec, fallbackKey = "") {
   });
   return list.length > 0 ? list : [{ diagramKey: fallbackKey, spec: activeSpec }];
 }
+function checkFormatIssues(text) {
+  const s = String(text || "");
+  let depth = 0;
+  for (const ch of s) {
+    if (ch === "{") depth++;
+    else if (ch === "}") depth--;
+    if (depth < 0) return "括號不對稱";
+  }
+  if (depth !== 0) return "大括號未閉合";
+  if (/\bD1\b/.test(s)) return "含舊寫法 D1";
+  return "";
+}
+function auditDiagramConsistency(imgCode, svgText, judgeText, actText, banText, isEditing = false) {
+  const issues = [];
+  const code = String(imgCode || "").toUpperCase();
+  const svgPlain = String(svgText || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const jPlain = stripDiagFmt(judgeText);
+  const aPlain = stripDiagFmt(actText);
+  const bPlain = stripDiagFmt(banText);
+  const allCapPlain = `${jPlain} ${aPlain} ${bPlain}`;
+  if (/\bD1\b/.test(allCapPlain) || /\bD1\b/.test(svgPlain)) {
+    issues.push("含舊寫法 D1（應統一為 1D）");
+  }
+  if (code.startsWith("REV-") && /\bEMA\s*20\b|\b200\s*SMA\b|\bEMA\s*200\b/i.test(`${jPlain} ${aPlain}`)) {
+    issues.push("REV 判/做欄不可混入 EMA20 或 200均線");
+  }
+  if (code.startsWith("BRK-") && /\bEMA\s*50\b/i.test(`${jPlain} ${aPlain}`) && !/200SMA|8\/21/i.test(`${jPlain} ${aPlain}`)) {
+    issues.push("BRK 圖說疑似誤植 EMA50（應為 8/21 EMA 或 200SMA）");
+  }
+  if (isEditing) {
+    const segChecks = [
+      ["判", jPlain],
+      ["做", aPlain],
+      ["禁", bPlain]
+    ];
+    for (const [lbl, txt] of segChecks) {
+      if (txt.length > 52) {
+        issues.push(`「${lbl}」偏長 (${txt.length}字)，實戰恐難 3 秒掃讀`);
+      }
+    }
+  }
+  return issues;
+}
+function renderSmartFormatBar(host, getTargetEl, onAfterEdit, opts = {}) {
+  const bar = host.createDiv({ cls: "tos-fmt-bar" });
+  const btns = [
+    { label: "\u{1F534} \u7D05", pre: "{red:", suf: "}", title: "\u9078\u5B57\u4E0A\u7D05\u8272\uFF08\u8B66\u793A / EMA50\uFF09" },
+    { label: "\u{1F7E2} \u7DA0", pre: "{green:", suf: "}", title: "\u9078\u5B57\u4E0A\u7DA0\u8272\uFF08\u901A\u904E / \u6B62\u76C8\uFF09" },
+    { label: "\u{1F7E1} \u7425\u73C0", pre: "{amber:", suf: "}", title: "\u9078\u5B57\u4E0A\u7425\u73C0\u8272\uFF08\u91CD\u9EDE\u63D0\u9192\uFF09" },
+    { label: "\u{1F535} \u9752", pre: "{cyan:", suf: "}", title: "\u9078\u5B57\u4E0A\u9752\u8272\uFF08\u6642\u6846 / \u7D50\u69CB\uFF09" },
+    { label: "\u{1F7E3} \u7D2B", pre: "{purple:", suf: "}", title: "\u9078\u5B57\u4E0A\u7D2B\u8272\uFF08Pivot / \u6A1E\u8EF8\uFF09" },
+    { label: "B \u7C97\u9AD4", pre: "**", suf: "**", title: "\u9078\u5B57\u52A0\u7C97" }
+  ];
+  for (const b of btns) {
+    const btn = bar.createEl("button", { cls: "tos-fmt-btn", text: b.label, title: b.title });
+    btn.type = "button";
+    btn.onmousedown = (ev) => ev.preventDefault();
+    btn.onclick = (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      const target = getTargetEl();
+      if (target && wrapInputSelection(target, b.pre, b.suf)) {
+        onAfterEdit?.(target);
+      }
+    };
+  }
+  if (opts.showTfQuick) {
+    for (const tf of ["1D", "4H", "1H", "5M"]) {
+      const tb = bar.createEl("button", { cls: "tos-fmt-btn is-tf", text: `[${tf}]`, title: `\u63D2\u5165 [${tf}] \u6A19\u7C64` });
+      tb.type = "button";
+      tb.onmousedown = (ev) => ev.preventDefault();
+      tb.onclick = (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        const target = getTargetEl();
+        if (target && wrapInputSelection(target, `[${tf}] `, "")) {
+          onAfterEdit?.(target);
+        }
+      };
+    }
+  }
+  const fixD1Btn = bar.createEl("button", { cls: "tos-fmt-btn", text: "\u2728 D1\u21921D", title: "\u4E00\u9375\u5C07 D1 \u898F\u7BC4\u70BA 1D" });
+  fixD1Btn.type = "button";
+  fixD1Btn.onmousedown = (ev) => ev.preventDefault();
+  fixD1Btn.onclick = (ev) => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    const target = getTargetEl();
+    if (target && typeof target.value === "string") {
+      target.value = target.value.replace(/\bD1\b/g, "1D");
+      target.dispatchEvent(new Event("input", { bubbles: true }));
+      onAfterEdit?.(target);
+    }
+  };
+  const warnEl = bar.createSpan({ cls: "tos-fmt-warn" });
+  warnEl.style.display = "none";
+  const savePill = bar.createSpan({ cls: "tos-fmt-save-pill is-saved", text: "\u2713 \u5DF2\u540C\u6B65\u5B58\u6A94" });
+  return {
+    bar,
+    setWarn: (msg) => {
+      if (msg) {
+        warnEl.textContent = `\u26A0\uFE0F ${msg}`;
+        warnEl.style.display = "";
+      } else {
+        warnEl.style.display = "none";
+      }
+    },
+    setSaveState: (saving) => {
+      savePill.textContent = saving ? "\u25CF \u5132\u5B58\u4E2D..." : "\u2713 \u5DF2\u540C\u6B65\u5B58\u6A94";
+      savePill.classList.toggle("is-saving", saving);
+      savePill.classList.toggle("is-saved", !saving);
+    }
+  };
+}
 var DiagramZoomModal = class extends import_obsidian3.Modal {
   constructor(app, title, spec, imgSrc = "", openNotePath, displayCaption, series, initialIdx = 0) {
     super(app);
@@ -2660,6 +2863,8 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
     __publicField(this, "outsideClickHandler", null);
     __publicField(this, "keydownHandler", null);
     __publicField(this, "isFullscreen", false);
+    __publicField(this, "isEditing", false);
+    __publicField(this, "saveTimer", null);
     this.title = title;
     this.spec = spec;
     this.imgSrc = imgSrc;
@@ -2684,31 +2889,13 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
     } catch {
       this.isFullscreen = false;
     }
+    const editBtn = this.modalEl.createEl("button", { cls: "tos-diag-edit-btn" });
+    editBtn.type = "button";
+    const resetBtn = this.modalEl.createEl("button", { cls: "tos-diag-reset-btn", text: "\u21BA \u9084\u539F" });
+    resetBtn.type = "button";
+    resetBtn.title = "\u9084\u539F\u6B64\u5716\u8AAA\u70BA\u7A0B\u5F0F\u9810\u8A2D\u5167\u5BB9";
     const fsBtn = this.modalEl.createEl("button", { cls: "tos-diag-fs-btn" });
     fsBtn.type = "button";
-    const editBtn = this.modalEl.createEl("button", { cls: "tos-diag-fs-btn tos-diag-edit-btn", text: "✏️ 編輯" });
-    editBtn.type = "button";
-    editBtn.title = "關閉放大並開啟對應卡片的編輯模式";
-    editBtn.onclick = (ev) => {
-      ev.stopPropagation();
-      const entry = this.series[this.activeIdx];
-      const code = String(entry?.spec?.imgCode || this.spec?.imgCode || "");
-      const isRight = /^(REV-(0[6-9]|1[0-3])|BRK-(0[7-9]|1[0-5])|LIQ-(0[7-9]|1[0-5]))$/.test(code);
-      const sec = isRight ? "strat_right" : "strat_left";
-      this.close();
-      const view = this.app?.workspace?.getLeavesOfType?.(VIEW_TYPE_TOS)?.[0]?.view;
-      if (view && typeof view.openUnifiedEditor === "function") {
-        view.openUnifiedEditor({
-          mode: "card",
-          tabId: "strategy",
-          cardId: sec,
-          cardLabel: isRight ? "🎯 子招式戰績、持倉時間軸" : "📺 看盤結構、原課硬標準",
-          titleKey: isRight ? "card_strat_right" : "card_strat_left",
-          editorSection: sec,
-          activeStrategyId: view.activeStrategyId
-        });
-      }
-    };
     const applyFullscreen = (on, persist = true) => {
       this.isFullscreen = on;
       this.modalEl.classList.toggle("is-fullscreen", on);
@@ -2732,13 +2919,25 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
       applyFullscreen(!this.isFullscreen);
     };
     applyFullscreen(this.isFullscreen, false);
+    const updateHeaderBtns = (entry) => {
+      const hasKey = Boolean(entry?.diagramKey && STRATEGY_DIAGRAMS[entry.diagramKey]);
+      editBtn.style.display = hasKey ? "" : "none";
+      editBtn.classList.toggle("is-active", this.isEditing);
+      editBtn.textContent = this.isEditing ? "\u2713 \u5B8C\u6210" : "\u270F\uFE0F \u7DE8\u8F2F";
+      editBtn.title = this.isEditing ? "\u5B8C\u6210\u7DE8\u8F2F\u4E26\u540C\u6B65\u5132\u5B58" : "\u7DE8\u8F2F\u6A19\u984C\u8207\u5224/\u505A/\u7981\u4E0B\u6587\uFF08\u4E09\u7AEF\u540C\u6B65\uFF09";
+      const hasOv = Boolean(hasKey && DIAG_META_OVERRIDES[entry.diagramKey]);
+      resetBtn.style.display = this.isEditing && hasOv ? "" : "none";
+      this.modalEl.classList.toggle("is-editing", this.isEditing);
+    };
     let imgEl = null;
     const renderCurrent = (idx) => {
       const len = this.series.length;
       if (len === 0) return;
       this.activeIdx = (idx % len + len) % len;
       const entry = this.series[this.activeIdx];
-      const baseSpec = entry.spec;
+      const baseSpecRaw = entry.diagramKey && STRATEGY_DIAGRAMS[entry.diagramKey] ? STRATEGY_DIAGRAMS[entry.diagramKey] : entry.spec;
+      const baseSpec = entry.diagramKey ? applyDiagMetaOverride(entry.diagramKey, baseSpecRaw) : entry.spec;
+      entry.spec = baseSpec;
       const itemStub = entry.diagramKey ? { diagramKey: entry.diagramKey } : void 0;
       const resolvedImg = this.activeIdx === 0 && !entry.diagramKey ? this.imgSrc : resolveAutoImagePath(this.app, itemStub, baseSpec);
       const resolvedSvg = !resolvedImg ? resolveAutoSvgContent(this.app, itemStub, baseSpec) : "";
@@ -2748,6 +2947,7 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
       const codePrefix = activeSpec.imgCode ? `${activeSpec.imgCode}\uFF5C` : "";
       const posSuffix = len > 1 ? ` (${this.activeIdx + 1}/${len})` : "";
       this.setTitle(`${codePrefix}${activeSpec.title}${posSuffix}`);
+      updateHeaderBtns(entry);
       mediaBox.empty();
       imgEl = null;
       if (resolvedImg) {
@@ -2760,19 +2960,166 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
       const rawCap = entry.diagramKey ? resolvedImg ? sanitizeCaptionForCustomImage(activeSpec.caption) : activeSpec.caption : this.displayCaption || activeSpec.caption;
       const capLines = String(rawCap || "").split(/[；]/).map((s) => s.trim()).filter(Boolean);
       const guardrailText = activeSpec.guardrail ? String(activeSpec.guardrail).replace(/[；]+/g, " \uFF5C ").trim() : "";
-      let triLines;
-      if (guardrailText && !capLines.some((l) => l.startsWith("\u7981\uFF1A"))) {
-        triLines = [...capLines.slice(0, 2), `\u7981\uFF1A${guardrailText}`];
-      } else {
-        triLines = capLines.slice(0, 3);
-      }
       capEl.empty();
-      if (triLines.length > 0) {
+      if (this.isEditing && entry.diagramKey) {
         body.style.display = "";
-        renderHighlightedCaption(capEl, triLines.join("\uFF1B"));
+        const panel = capEl.createDiv({ cls: "tos-diag-edit-panel" });
+        let lastInp = null;
+        const previewBox = panel.createDiv({ cls: "tos-diag-edit-preview" });
+        const fmtCtrl = renderSmartFormatBar(panel, () => lastInp);
+        panel.insertBefore(fmtCtrl.bar, previewBox);
+        let judgeVal = "";
+        let actVal = "";
+        let banVal = guardrailText;
+        const extraSegs = [];
+        for (const seg of capLines) {
+          if (seg.startsWith("\u5224\uFF1A") || seg.startsWith("\u5224:")) {
+            const v = seg.replace(/^\u5224[:\uFF1A]\s*/, "").trim();
+            judgeVal = judgeVal ? `${judgeVal}\uFF1B${v}` : v;
+          } else if (seg.startsWith("\u505A\uFF1A") || seg.startsWith("\u505A:")) {
+            const v = seg.replace(/^\u505A[:\uFF1A]\s*/, "").trim();
+            actVal = actVal ? `${actVal}\uFF1B${v}` : v;
+          } else if (seg.startsWith("\u7981\uFF1A") || seg.startsWith("\u7981:")) {
+            const v = seg.replace(/^\u7981[:\uFF1A]\s*/, "").trim();
+            if (!banVal) banVal = v;
+          } else {
+            extraSegs.push(seg);
+          }
+        }
+        if (extraSegs.length > 0 && !judgeVal) {
+          judgeVal = extraSegs.join("\uFF1B");
+        }
+        const tRow = panel.createDiv({ cls: "tos-diag-edit-row" });
+        tRow.createSpan({ cls: "tos-diag-edit-lbl is-title", text: "\u6A19\u984C" });
+        const titleInp = tRow.createEl("input", { cls: "tos-diag-edit-input", type: "text" });
+        titleInp.value = activeSpec.title || "";
+        titleInp.placeholder = "\u8F38\u5165\u5716\u8AAA\u6A19\u984C...";
+        const jRow = panel.createDiv({ cls: "tos-diag-edit-row" });
+        jRow.createSpan({ cls: "tos-diag-edit-lbl is-judge", text: "\u5224" });
+        const jInp = jRow.createEl("input", { cls: "tos-diag-edit-input", type: "text" });
+        jInp.value = judgeVal;
+        jInp.placeholder = "\u5224\u65B7\u689D\u4EF6\uFF08\u7559\u7A7A\u5247\u4E0D\u986F\u793A\u300C\u5224\u300D\u6B04\uFF09...";
+        const aRow = panel.createDiv({ cls: "tos-diag-edit-row" });
+        aRow.createSpan({ cls: "tos-diag-edit-lbl is-act", text: "\u505A" });
+        const aInp = aRow.createEl("input", { cls: "tos-diag-edit-input", type: "text" });
+        aInp.value = actVal;
+        aInp.placeholder = "\u57F7\u884C\u52D5\u4F5C\uFF08\u7559\u7A7A\u5247\u4E0D\u986F\u793A\u300C\u505A\u300D\u6B04\uFF09...";
+        const bRow = panel.createDiv({ cls: "tos-diag-edit-row" });
+        bRow.createSpan({ cls: "tos-diag-edit-lbl is-ban", text: "\u7981" });
+        const bInp = bRow.createEl("input", { cls: "tos-diag-edit-input", type: "text" });
+        bInp.value = banVal;
+        bInp.placeholder = "\u7D05\u7DDA\u7981\u5C65\uFF08\u7559\u7A7A\u5247\u4E0D\u986F\u793A\u300C\u7981\u300D\u6B04\uFF09...";
+        lastInp = jInp;
+        const refreshLivePreview = () => {
+          const segs = [];
+          if (jInp.value.trim()) segs.push(`\u5224\uFF1A${jInp.value.trim()}`);
+          if (aInp.value.trim()) segs.push(`\u505A\uFF1A${aInp.value.trim()}`);
+          if (bInp.value.trim()) segs.push(`\u7981\uFF1A${bInp.value.trim()}`);
+          previewBox.empty();
+          if (segs.length) {
+            renderHighlightedCaption(previewBox, segs.join("\uFF1B"));
+          } else {
+            previewBox.createSpan({ cls: "tos-muted", text: "\u5373\u6642\u9810\u89BD\u5340" });
+          }
+          const fmtIssue = [titleInp.value, jInp.value, aInp.value, bInp.value].map(checkFormatIssues).find(Boolean) || "";
+          const auditIssues = auditDiagramConsistency(activeSpec.imgCode, activeSpec.svg, jInp.value, aInp.value, bInp.value, true);
+          fmtCtrl.setWarn(fmtIssue || auditIssues[0] || "");
+        };
+        refreshLivePreview();
+        const commitEdit = (immediate = false) => {
+          const capSegs = [];
+          if (jInp.value.trim()) capSegs.push(`\u5224\uFF1A${jInp.value.trim()}`);
+          if (aInp.value.trim()) capSegs.push(`\u505A\uFF1A${aInp.value.trim()}`);
+          const patch = {
+            title: titleInp.value.trim(),
+            caption: capSegs.join("\uFF1B"),
+            guardrail: bInp.value.trim()
+          };
+          this.setTitle(`${codePrefix}${patch.title || activeSpec.title}${posSuffix}`);
+          refreshLivePreview();
+          if (this.saveTimer !== null) window.clearTimeout(this.saveTimer);
+          fmtCtrl.setSaveState(true);
+          if (immediate) {
+            this.saveTimer = null;
+            void saveGlobalDiagMetaOverride(this.app, entry.diagramKey, patch).then(() => {
+              fmtCtrl.setSaveState(false);
+              updateHeaderBtns(entry);
+            });
+          } else {
+            this.saveTimer = window.setTimeout(() => {
+              this.saveTimer = null;
+              void saveGlobalDiagMetaOverride(this.app, entry.diagramKey, patch).then(() => {
+                fmtCtrl.setSaveState(false);
+                updateHeaderBtns(entry);
+              });
+            }, 350);
+          }
+        };
+        [titleInp, jInp, aInp, bInp].forEach((inp) => {
+          inp.onfocus = () => {
+            lastInp = inp;
+          };
+          inp.oninput = () => commitEdit(false);
+          inp.onblur = () => commitEdit(true);
+          inp.onkeydown = (ev) => {
+            if ((ev.ctrlKey || ev.metaKey) && ev.key === "Enter") {
+              ev.preventDefault();
+              commitEdit(true);
+              this.isEditing = false;
+              renderCurrent(this.activeIdx);
+            }
+          };
+        });
+        panel.appendChild(previewBox);
       } else {
-        body.style.display = "none";
+        let triLines;
+        if (guardrailText && !capLines.some((l) => l.startsWith("\u7981\uFF1A"))) {
+          triLines = [...capLines.slice(0, 2), `\u7981\uFF1A${guardrailText}`];
+        } else {
+          triLines = capLines.slice(0, 3);
+        }
+        if (triLines.length > 0) {
+          body.style.display = "";
+          renderHighlightedCaption(capEl, triLines.join("；"));
+          const rawAll = `${activeSpec.title || ""} ${triLines.join(" ")}`;
+          const fmtIssue = checkFormatIssues(rawAll);
+          const jSeg = triLines.find((l) => l.startsWith("判："))?.replace(/^判：/, "") || "";
+          const aSeg = triLines.find((l) => l.startsWith("做："))?.replace(/^做：/, "") || "";
+          const bSeg = triLines.find((l) => l.startsWith("禁："))?.replace(/^禁：/, "") || "";
+          const auditIssues = auditDiagramConsistency(activeSpec.imgCode, activeSpec.svg, jSeg, aSeg, bSeg, false);
+          const hintMsg = fmtIssue || auditIssues[0] || "";
+          if (hintMsg) {
+            const hint = capEl.createDiv({ cls: "tos-diag-audit-hint" });
+            hint.textContent = `⚠️ 圖文微防呆：${hintMsg}${entry.diagramKey ? "（點右上 ✏️ 可快速修正）" : ""}`;
+          }
+        } else {
+          body.style.display = "none";
+        }
       }
+    };
+    editBtn.onclick = (ev) => {
+      ev.stopPropagation();
+      this.isEditing = !this.isEditing;
+      if (this.isEditing && this.isFullscreen) {
+        applyFullscreen(false, false);
+      }
+      renderCurrent(this.activeIdx);
+    };
+    resetBtn.onclick = (ev) => {
+      ev.stopPropagation();
+      const entry = this.series[this.activeIdx];
+      if (!entry?.diagramKey) return;
+      if (this.saveTimer !== null) {
+        window.clearTimeout(this.saveTimer);
+        this.saveTimer = null;
+      }
+      void saveGlobalDiagMetaOverride(this.app, entry.diagramKey, {
+        title: "",
+        caption: "",
+        guardrail: ""
+      }).then(() => {
+        renderCurrent(this.activeIdx);
+      });
     };
     if (this.series.length > 1) {
       const prevBtn = stage.createEl("button", { cls: "tos-diag-nav-btn is-prev", text: "\u2039" });
@@ -2819,7 +3166,7 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
       if (window.getSelection()?.toString()) {
         return;
       }
-      if (target.closest("svg, img.tos-diag-zoom-img") || target.closest("button") || target.closest(".modal-title")) {
+      if (target.closest("svg, img.tos-diag-zoom-img") || target.closest("button") || target.closest(".modal-title") || target.closest(".tos-diag-edit-panel, input, textarea")) {
         return;
       }
       this.close();
@@ -2827,6 +3174,10 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
     this.modalEl.addEventListener("click", this.outsideClickHandler);
   }
   onClose() {
+    if (this.saveTimer !== null) {
+      window.clearTimeout(this.saveTimer);
+      this.saveTimer = null;
+    }
     if (this.keydownHandler) {
       window.removeEventListener("keydown", this.keydownHandler);
       this.keydownHandler = null;
@@ -2835,8 +3186,10 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
       this.modalEl.removeEventListener("click", this.outsideClickHandler);
       this.outsideClickHandler = null;
     }
+    this.modalEl.querySelector(".tos-diag-edit-btn")?.remove();
+    this.modalEl.querySelector(".tos-diag-reset-btn")?.remove();
     this.modalEl.querySelector(".tos-diag-fs-btn")?.remove();
-    this.modalEl.classList.remove("is-fullscreen");
+    this.modalEl.classList.remove("is-fullscreen", "is-editing");
     this.containerEl?.removeClass("tos-diag-zoom-backdrop");
     this.contentEl.empty();
   }
@@ -8008,6 +8361,7 @@ var TradingOSView = class extends import_obsidian8.ItemView {
     ];
   }
   async onOpen() {
+    await loadGlobalDiagMetaOverrides(this.app);
     await this.render();
     this.clockTimer = window.setInterval(() => {
       if (this.isViewVisible()) this.updateClockDom();
