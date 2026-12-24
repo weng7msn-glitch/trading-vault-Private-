@@ -12091,19 +12091,27 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       const replIn = findRow.createEl("input", { type: "text", placeholder: "替換為..." });
       const replBtn = findRow.createEl("button", { text: "全部取代" });
 
+      const buildExactRx = (q, globalFlag = false) => {
+        const esc = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const lead = /^[A-Za-z0-9_]/.test(q) ? "(?<![A-Za-z0-9_])" : "";
+        const trail = /[A-Za-z0-9_]$/.test(q) ? "(?![A-Za-z0-9_])" : "";
+        return new RegExp(lead + esc + trail, globalFlag ? "g" : "");
+      };
+
       const jumpMatch = (dir) => {
-        const q = findIn.value.trim().toLowerCase();
+        const q = findIn.value.trim();
         if (!q) {
           matchCntEl.textContent = "";
           return;
         }
+        const rx = buildExactRx(q, false);
         const matches = [];
         for (let i = 0; i < this.items.length; i++) {
-          if (this.items[i].text.toLowerCase().includes(q)) matches.push(i);
+          if (rx.test(this.items[i].text)) matches.push(i);
         }
         if (!matches.length) {
           matchCntEl.textContent = "0/0";
-          new _obsSub.Notice(`未找到「${findIn.value.trim()}」`);
+          new _obsSub.Notice(`未找到「${q}」`);
           return;
         }
         if (this._lastSearchQ !== q) {
@@ -12144,12 +12152,14 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
         const q = findIn.value;
         const r = replIn.value;
         if (!q) return;
+        const rxTest = buildExactRx(q, false);
+        const rxRep = buildExactRx(q, true);
         let cnt = 0;
         let pushed = false;
         for (let i = 0; i < this.items.length; i++) {
-          if (this.items[i].text.includes(q)) {
+          if (rxTest.test(this.items[i].text)) {
             if (!pushed) { this.pushUndo(); pushed = true; }
-            this.items[i].text = this.items[i].text.split(q).join(r);
+            this.items[i].text = this.items[i].text.replace(rxRep, () => r);
             cnt++;
             const ta = this.rowEls[i]?.querySelector("textarea");
             if (ta) ta.value = this.items[i].text;
