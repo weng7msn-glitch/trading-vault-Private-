@@ -678,7 +678,7 @@
      fill="#f23645"
      font-size="26.67"
      font-weight="800"
-     id="text21">禁追高 / 禁放寬 1:3R</text>
+     id="text21">禁追高 / 直接貫穿無假破</text>
   <!-- 上格：不回調起飛不追高 -->
   <line
      x1="806"
@@ -799,7 +799,7 @@
      font-size="18px"
      font-weight="800"
      text-anchor="end"
-     id="text27">未回調 OB 禁追</text>
+     id="text27">亞盤邊界 / 樞軸線</text>
   <line
      x1="868.02081"
      y1="432"
@@ -845,7 +845,7 @@
      font-size="19px"
      font-weight="700"
      text-anchor="middle"
-     id="text29">無共識不硬湊</text>
+     id="text29">未回 OB 不硬追</text>
   <text
      x="299.90466"
      y="585.79108"
