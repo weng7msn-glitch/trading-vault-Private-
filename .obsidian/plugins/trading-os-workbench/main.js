@@ -11575,9 +11575,9 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       el.style.transform = "translateX(-50%)";
     };
 
-    el.ondblclick = (e) => {
+    el.onclick = (e) => {
       e.stopPropagation();
-      if (el.dataset.editing === "1") return;
+      if (dragged || el.dataset.editing === "1") return;
       const idx = this.activeIdx;
       if (idx < 0 || idx >= this.items.length) return;
       if (this.videoEl && !this.videoEl.paused) this.videoEl.pause();
