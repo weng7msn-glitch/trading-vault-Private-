@@ -8126,6 +8126,19 @@ var TradingOSView = class extends import_obsidian8.ItemView {
       }
     }
     mutator(cur);
+    if (!cur.diagrams || typeof cur.diagrams !== "object") {
+      const fallbackDiag = {};
+      for (const [dk, dv] of Object.entries(STRATEGY_DIAGRAMS)) {
+        fallbackDiag[dk] = {
+          imgCode: dv.imgCode || "",
+          title: dv.title || "",
+          caption: dv.caption || "",
+          guardrail: dv.guardrail || "",
+          source: dv.source ? { label: dv.source.label || "", notePath: dv.source.notePath || "" } : { label: "", notePath: "" }
+        };
+      }
+      cur.diagrams = fallbackDiag;
+    }
     const txt = JSON.stringify(cur, null, 2);
     if (f instanceof import_obsidian8.TFile) await this.app.vault.modify(f, txt);
     else await this.app.vault.create(CONFIG_PATH, txt);
