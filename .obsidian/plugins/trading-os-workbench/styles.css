@@ -10531,8 +10531,7 @@ body.theme-light .tos-stepper-vis-hint {
 .tos-video-overlay-input { user-select: text !important; -webkit-user-select: text !important; cursor: text !important; }
 .tos-sub-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .tos-sub-row-tools { display: none; align-items: center; gap: 4px; flex-wrap: wrap; padding-left: 2px; }
-.tos-sub-root.is-edit-mode .tos-sub-row-tools,
-.tos-sub-row:focus-within .tos-sub-row-tools { display: flex; }
+.tos-sub-body:focus-within .tos-sub-row-tools { display: flex; }
 .tos-sub-range-lbl { font-family: var(--font-monospace); font-size: 10.5px; color: var(--text-muted); margin-right: 2px; }
 .tos-sub-mini-btn { font-size: 10.5px !important; padding: 1px 5px !important; height: auto !important; line-height: 1.35 !important; border-radius: 4px; cursor: pointer; opacity: 0.85; }
 .tos-sub-mini-btn:hover { opacity: 1; background: var(--interactive-accent); color: var(--text-on-accent); }

@@ -7427,23 +7427,6 @@ var DEFAULT_STRATEGIES = [
     links: [
       { label: "\u26A1 v5_day3 \u58D3\u7E2E\u7834\u4F4D", path: "Allen/Allen_\u6B63\u8AB2/v5.0/v5.0_day3_\u52D5\u80FD\u58D3\u7E2E\u7834\u4F4D\uFF08\u6574\u7406\uFF09.md" },
       { label: "\u{1F525} 0721 \u4E09\u5927\u8DEF\u5F91", path: "Allen/\u56DE\u653E\u300A\u76F4\u64AD\u4EA4\u6613\u300B+ \u300A\u4EA4\u6613\u89E3\u5256\u300B/2026 \u7B2C\u4E09\u5B63\u5EA6/\u300A\u4EA4\u6613\u76F4\u64AD\u300B0721 - \u65B0\u898F\u5247 - \u52D5\u80FD\u56DE\u6D41 & \u52D5\u80FD\u58D3\u7E2E\u7834\u58DE(\u6574\u7406).md" },
-      { label: "\u{1F48E} 0724 1:1.2 \u7D00\u5F8B", path: "Allen/\u56DE\u653E\u300A\u76F4\u64AD\u4EA4\u6613\u300B+ \u300A\u4EA4\u6613\u89E3\u5256\u300B/2026 \u7B2C\u4E09\u5B63\u5EA6/\u300A\u4EA4\u6613\u89E3\u5256\u300B0724 - A+ \u4EA4\u6613(\u6574\u7406).md" }
-    ]
-  },
-  {
-    id: "v7",
-    title: "\u{1F4A7} v7.0 \u6D41\u52D5\u6027\u7CFB\u7D71",
-    sub: "\u7D14\u50F9\u683C\u884C\u70BA\uFF1AD1/4H \u5B9A\u5340\u9593 \u2192 1H/30M \u8A02\u55AE\u6D41 \u2192 \u5916\u5074\u53F3\u5074\u9032\u5834",
-    pill: "\u7D14\u50F9\u683C\u884C\u70BA\uFF5C\u767E\u55AE\u8A66\u7149",
-    pillCls: "alt",
-    keys: ["\u6D41\u52D5\u6027"],
-    defaultSetup: "\u6D41\u52D5\u6027\uFF08\u516D\u5927\u5F62\u614B\uFF09",
-    rule: "\u{1F4CC} \u539F\u8AB2\u9435\u5F8B\uFF1A\u5C6C 6.0 \u5F8C\u7368\u7ACB\u53E6\u62DB\uFF08\u524D 90 \u5929\u4E3B\u653B\u52D5\u80FD\u56DE\u6D41\u52FF\u6DF7\u7528\uFF09\uFF1B\u7121 EMA50\uFF08\u7A69\u76C8\u500B\u4EBA\u5E33\u52A0\u5009\u7528 10/20 EMA\uFF09\uFF1B\u7981\u4E2D\u8EF8\u8207\u55AE\u770B PDH/PDL\u3002",
-    ladders: [
-      { lbl: "\u6A19\u6E96\u96D9\u6642\u6846", diagramKey: "v7_tf_std", steps: [["\u5916\u90E8\u5340\u9593", "D1 \u5169\u9EDE\uFF0BPMH/L\xB7PDH/L"], ["\u8A02\u55AE\u6D41", "1H \u65B9\u5411"], ["\u53F3\u5074\u9032\u5834", "15M/5M\uFF08\u6216 1H \u7D93\u5178 K\uFF09"]] },
-      { lbl: "\u65E5\u5167\u7B49\u50F9", diagramKey: "v7_tf_intra", steps: [["\u5916\u90E8\u5340\u9593", "4H \u5169\u9EDE"], ["\u8A02\u55AE\u6D41", "30M \u65B9\u5411"], ["\u53F3\u5074\u9032\u5834", "5M\uFF08\u52A0\u5009\u770B 15M\uFF09"]] }
-    ],
-    specs: [
       { k: "\u5340\u9593\u8207\u5BB9\u932F", v: "D1 \u756B\u73FE\u50F9\u4E0A\u4E0B\u5169\u9EDE\uFF0B**PMH/L\u3001PDH/L**\uFF1B\u5167\u90E8\u6D41\u52D5\u6027**\u6846\u9078\u6574\u500B\u5BB9\u932F\u5340\u584A**\uFF08\u4E0D\u756B\u55AE\u7DDA\uFF09" },
       { k: "\u9AD8\u968E\u52A0\u5009", v: "**10 / 20 EMA** \u50C5\u9650\u7A69\u76C8\u500B\u4EBA\u5E33\uFF08\u9996\u9078 15M\uFF09\uFF1B\u81EA\u71DF\u8003\u6838{red:\u56B4\u7981\u52A0\u5009}\uFF08\u9632\u5224\u55AE\u908A\u62BC\u6CE8\uFF09" }
     ],
@@ -12197,6 +12180,7 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       const tsBtn = row.createEl("button", { text: tosFmtMmSs(it.startSec), cls: "tos-sub-ts" });
       tsBtn.title = "點擊跳轉影片至此句";
       tsBtn.onclick = () => {
+        tsBtn.blur();
         if (document.activeElement && this.contentEl?.contains(document.activeElement)) {
           document.activeElement.blur?.();
         }
