@@ -2686,6 +2686,29 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
     }
     const fsBtn = this.modalEl.createEl("button", { cls: "tos-diag-fs-btn" });
     fsBtn.type = "button";
+    const editBtn = this.modalEl.createEl("button", { cls: "tos-diag-fs-btn tos-diag-edit-btn", text: "✏️ 編輯" });
+    editBtn.type = "button";
+    editBtn.title = "關閉放大並開啟對應卡片的編輯模式";
+    editBtn.onclick = (ev) => {
+      ev.stopPropagation();
+      const entry = this.series[this.activeIdx];
+      const code = String(entry?.spec?.imgCode || this.spec?.imgCode || "");
+      const isRight = /^(REV-(0[6-9]|1[0-3])|BRK-(0[7-9]|1[0-5])|LIQ-(0[7-9]|1[0-5]))$/.test(code);
+      const sec = isRight ? "strat_right" : "strat_left";
+      this.close();
+      const view = this.app?.workspace?.getLeavesOfType?.(VIEW_TYPE_TOS)?.[0]?.view;
+      if (view && typeof view.openUnifiedEditor === "function") {
+        view.openUnifiedEditor({
+          mode: "card",
+          tabId: "strategy",
+          cardId: sec,
+          cardLabel: isRight ? "🎯 子招式戰績、持倉時間軸" : "📺 看盤結構、原課硬標準",
+          titleKey: isRight ? "card_strat_right" : "card_strat_left",
+          editorSection: sec,
+          activeStrategyId: view.activeStrategyId
+        });
+      }
+    };
     const applyFullscreen = (on, persist = true) => {
       this.isFullscreen = on;
       this.modalEl.classList.toggle("is-fullscreen", on);
