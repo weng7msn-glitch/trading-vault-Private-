@@ -11471,7 +11471,7 @@ ${block}`;
     }
     const tlSec = rightPanel.createDiv({ cls: "tos-strat-block" });
     if (!showTl) tlSec.style.display = "none";
-    tlSec.createDiv({ cls: "tos-sec-title", text: uiTitle("sec_strat_tl", "\u9032\u5834\u3001\u6301\u5009\u7BA1\u7406\u6642\u9593\u8EF8") });
+    tlSec.createDiv({ cls: "tos-sec-title", text: uiTitle("sec_strat_tl", "\u57F7\u884C\u8207\u6301\u5009\u6642\u9593\u8EF8") });
     const timeline = tlSec.createDiv({ cls: "tos-timeline tos-tl-cards" });
     cur.timeline.forEach((rawT, idx) => {
       const t = withDiag(rawT);
