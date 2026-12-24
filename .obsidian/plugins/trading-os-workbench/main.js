@@ -11383,6 +11383,9 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
     this.autoFollow = true;
     this.activeIdx = -1;
     this.rowEls = [];
+    this.undoStack = [];
+    this._searchMatches = [];
+    this._searchCursor = -1;
     this.overlayEl = null;
     this.showOverlay = localStorage.getItem("tos_sub_overlay") !== "false";
     this.panelFontSize = Number(localStorage.getItem("tos_sub_panel_fs") || 14);
@@ -11636,6 +11639,7 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
         if (el.dataset.editing !== "1") return;
         el.dataset.editing = "0";
         if (save) {
+          this.pushUndo();
           if (inp.value.trim() !== "") item.text = inp.value;
           item.startSec = Math.max(0, curStart);
           item.endSec = Math.max(item.startSec + 0.2, curEnd);
@@ -11700,6 +11704,9 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
     this.videoName = title;
     this.dirty = false;
     this.activeIdx = -1;
+    this.undoStack = [];
+    this._searchMatches = [];
+    this._searchCursor = -1;
 
     let raw = "";
     if (vaultFile) {
@@ -11771,6 +11778,35 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
     new _obsSub.Notice(`✅ 已儲存並同步字幕（${savedTargets.join(" + ")}，共 ${this.items.length} 句）`);
   }
 
+  pushUndo() {
+    const snap = this.items.map((it) => ({ ...it }));
+    this.undoStack.push(snap);
+    if (this.undoStack.length > 50) this.undoStack.shift();
+    this._updateUndoBtn();
+  }
+
+  undoLast() {
+    if (!this.undoStack || !this.undoStack.length) {
+      new _obsSub.Notice("沒有可回復的修改紀錄");
+      return;
+    }
+    this.items = this.undoStack.pop();
+    this.dirty = true;
+    this.render();
+    if (this.activeIdx >= 0 && this.activeIdx < this.items.length) {
+      this._updateOverlayText(this.activeIdx);
+    }
+    new _obsSub.Notice(`↩ 已回復上一步（剩餘 ${this.undoStack.length} 步紀錄）`);
+  }
+
+  _updateUndoBtn() {
+    if (this.undoBtnEl) {
+      const n = this.undoStack ? this.undoStack.length : 0;
+      this.undoBtnEl.textContent = n > 0 ? `↩ 復原(${n})` : "↩ 復原";
+      this.undoBtnEl.disabled = n === 0;
+    }
+  }
+
   _updateSaveBtn() {
     if (this.saveBtnEl) {
       this.saveBtnEl.textContent = this.dirty ? "💾 儲存修改 *" : "💾 已同步";
@@ -11822,25 +11858,9 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       if (this.overlayEl) this.overlayEl.style.setProperty("font-size", `${this.overlayFontSize}px`, "important");
     };
     this.contentEl.style.setProperty("--tos-sub-fs", `${this.panelFontSize}px`);
-    const shiftAll = (delta) => {
-      if (!this.items.length) return;
-      for (let i = 0; i < this.items.length; i++) {
-        const it = this.items[i];
-        it.startSec = Math.max(0, it.startSec + delta);
-        it.endSec = Math.max(it.startSec + 0.2, it.endSec + delta);
-        it.tsLine = `${tosFmtSrtTs(it.startSec)} --> ${tosFmtSrtTs(it.endSec)}`;
-        const tsB = this.rowEls[i]?.querySelector(".tos-sub-ts");
-        if (tsB) tsB.textContent = tosFmtMmSs(it.startSec);
-      }
-      this.dirty = true;
-      this._updateSaveBtn();
-      this._handleTimeUpdate();
-      new _obsSub.Notice(`⏱ 已將整片字幕平移 ${delta > 0 ? "+" : ""}${delta}s，請按 Ctrl+S 儲存`);
-    };
-    const shM = btnGroup.createEl("button", { text: "⏱ 整片 -0.5s" });
-    shM.onclick = () => shiftAll(-0.5);
-    const shP = btnGroup.createEl("button", { text: "⏱ 整片 +0.5s" });
-    shP.onclick = () => shiftAll(0.5);
+    this.undoBtnEl = btnGroup.createEl("button", { text: "↩ 復原" });
+    this._updateUndoBtn();
+    this.undoBtnEl.onclick = () => this.undoLast();
     const ovBtn = btnGroup.createEl("button", { text: this.showOverlay ? "📺 畫面字幕:開" : "📺 畫面字幕:關" });
     ovBtn.onclick = () => {
       this.showOverlay = !this.showOverlay;
@@ -11853,19 +11873,74 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
     this._updateSaveBtn();
     this.saveBtnEl.onclick = () => void this.saveChanges();
 
-    // 批次搜尋取代列
+    // 批次搜尋跳轉與取代列
     if (this.items.length) {
       const findRow = topbar.createDiv({ cls: "tos-sub-find-row" });
-      const findIn = findRow.createEl("input", { type: "text", placeholder: "尋找錯字..." });
+      const findIn = findRow.createEl("input", { type: "text", placeholder: "搜尋關鍵字 / 錯字..." });
+      const matchCntEl = findRow.createSpan({ cls: "tos-sub-match-cnt", text: "" });
+      const prevBtn = findRow.createEl("button", { text: "⬆", title: "跳至上一筆" });
+      const nextBtn = findRow.createEl("button", { text: "⬇", title: "跳至下一筆（並同步影片）" });
       const replIn = findRow.createEl("input", { type: "text", placeholder: "替換為..." });
       const replBtn = findRow.createEl("button", { text: "全部取代" });
+
+      const jumpMatch = (dir) => {
+        const q = findIn.value.trim().toLowerCase();
+        if (!q) {
+          matchCntEl.textContent = "";
+          return;
+        }
+        const matches = [];
+        for (let i = 0; i < this.items.length; i++) {
+          if (this.items[i].text.toLowerCase().includes(q)) matches.push(i);
+        }
+        if (!matches.length) {
+          matchCntEl.textContent = "0/0";
+          new _obsSub.Notice(`未找到「${findIn.value.trim()}」`);
+          return;
+        }
+        if (this._lastSearchQ !== q) {
+          this._lastSearchQ = q;
+          this._searchCursor = dir >= 0 ? 0 : matches.length - 1;
+        } else {
+          this._searchCursor = (this._searchCursor + dir + matches.length) % matches.length;
+        }
+        const targetIdx = matches[this._searchCursor];
+        matchCntEl.textContent = `${this._searchCursor + 1}/${matches.length}`;
+
+        if (this.activeIdx >= 0 && this.rowEls[this.activeIdx]) {
+          this.rowEls[this.activeIdx].classList.remove("is-active");
+        }
+        this.activeIdx = targetIdx;
+        const rowEl = this.rowEls[targetIdx];
+        if (rowEl) {
+          rowEl.classList.add("is-active");
+          rowEl.scrollIntoView({ block: "center", behavior: "smooth" });
+        }
+        if (this.videoEl) {
+          this.videoEl.currentTime = this.items[targetIdx].startSec;
+        }
+        this._updateOverlayText(targetIdx);
+      };
+
+      prevBtn.onclick = () => jumpMatch(-1);
+      nextBtn.onclick = () => jumpMatch(1);
+      findIn.oninput = () => { this._lastSearchQ = ""; matchCntEl.textContent = ""; };
+      findIn.onkeydown = (ev) => {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          jumpMatch(ev.shiftKey ? -1 : 1);
+        }
+      };
+
       replBtn.onclick = () => {
         const q = findIn.value;
         const r = replIn.value;
         if (!q) return;
         let cnt = 0;
+        let pushed = false;
         for (let i = 0; i < this.items.length; i++) {
           if (this.items[i].text.includes(q)) {
+            if (!pushed) { this.pushUndo(); pushed = true; }
             this.items[i].text = this.items[i].text.split(q).join(r);
             cnt++;
             const ta = this.rowEls[i]?.querySelector("textarea");
@@ -11875,6 +11950,7 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
         if (cnt > 0) {
           this.dirty = true;
           this._updateSaveBtn();
+          if (this.activeIdx >= 0) this._updateOverlayText(this.activeIdx);
           new _obsSub.Notice(`🔍 已替換 ${cnt} 句中的「${q}」，請按 Ctrl+S 儲存`);
         } else {
           new _obsSub.Notice(`未找到「${q}」`);
@@ -11892,8 +11968,9 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
     this.rowEls = [];
 
     this.items.forEach((it, idx) => {
-      const row = listEl.createDiv({ cls: "tos-sub-row" });
-      const tsBtn = row.createEl("button", { text: tosFmtMmSs(it.startSec), cls: "tos-sub-ts" });
+      const row = listEl.createDiv({ cls: "tos-sub-row tos-sub-row-col" });
+      const headBar = row.createDiv({ cls: "tos-sub-row-head" });
+      const tsBtn = headBar.createEl("button", { text: `${tosFmtMmSs(it.startSec)}→${tosFmtMmSs(it.endSec)}`, cls: "tos-sub-ts" });
       tsBtn.title = "點擊跳轉影片至此句";
       tsBtn.onclick = () => {
         if (this.videoEl) {
@@ -11902,10 +11979,76 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
         }
       };
 
+      const adjRowTime = (ds, de) => {
+        this.pushUndo();
+        it.startSec = Math.max(0, it.startSec + ds);
+        it.endSec = Math.max(it.startSec + 0.2, it.endSec + de);
+        it.tsLine = `${tosFmtSrtTs(it.startSec)} --> ${tosFmtSrtTs(it.endSec)}`;
+        tsBtn.textContent = `${tosFmtMmSs(it.startSec)}→${tosFmtMmSs(it.endSec)}`;
+        this.dirty = true;
+        this._updateSaveBtn();
+      };
+      const mkMini = (lbl, title, fn) => {
+        const b = headBar.createEl("button", { text: lbl, cls: "tos-sub-mini-btn" });
+        b.title = title;
+        b.onclick = fn;
+        return b;
+      };
+      mkMini("起-", "開始時間 -0.5s", () => adjRowTime(-0.5, 0));
+      mkMini("起+", "開始時間 +0.5s", () => adjRowTime(0.5, 0));
+      mkMini("迄-", "結束時間 -0.5s", () => adjRowTime(0, -0.5));
+      mkMini("迄+", "結束時間 +0.5s", () => adjRowTime(0, 0.5));
+
+      mkMini("+", "在此句下方新增時間區塊", () => {
+        this.pushUndo();
+        const nextIt = this.items[idx + 1];
+        let ns = it.endSec;
+        let ne = nextIt ? Math.min(nextIt.startSec, ns + 2.0) : ns + 2.0;
+        if (ne - ns < 0.4) {
+          const mid = (it.startSec + it.endSec) / 2;
+          ns = mid;
+          ne = it.endSec;
+          it.endSec = Math.max(it.startSec + 0.2, mid);
+          it.tsLine = `${tosFmtSrtTs(it.startSec)} --> ${tosFmtSrtTs(it.endSec)}`;
+        }
+        const newItem = {
+          startSec: ns,
+          endSec: Math.max(ns + 0.4, ne),
+          tsLine: `${tosFmtSrtTs(ns)} --> ${tosFmtSrtTs(Math.max(ns + 0.4, ne))}`,
+          text: ""
+        };
+        this.items.splice(idx + 1, 0, newItem);
+        this.dirty = true;
+        this.render();
+        setTimeout(() => this.rowEls[idx + 1]?.querySelector("textarea")?.focus(), 20);
+      });
+
+      mkMini("✕", "刪除此時間區塊", () => {
+        if (this.items.length <= 1) {
+          new _obsSub.Notice("至少需保留一條字幕");
+          return;
+        }
+        this.pushUndo();
+        this.items.splice(idx, 1);
+        this.dirty = true;
+        this.render();
+      });
+
       const ta = row.createEl("textarea", { cls: "tos-sub-input" });
       ta.value = it.text;
       ta.rows = Math.max(1, it.text.split("\n").length);
+      let focusUndoPushed = false;
+      ta.onfocus = () => { focusUndoPushed = false; };
+      ta.ondblclick = (ev) => {
+        ev.preventDefault();
+        ta.blur();
+        void this.saveChanges();
+      };
       ta.oninput = () => {
+        if (!focusUndoPushed) {
+          this.pushUndo();
+          focusUndoPushed = true;
+        }
         it.text = ta.value;
         if (idx === this.activeIdx) this._updateOverlayText(idx);
         ta.rows = Math.max(1, ta.value.split("\n").length);

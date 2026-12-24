@@ -10526,3 +10526,10 @@ body.theme-light .tos-stepper-vis-hint {
 }
 
 .tos-tl-bullet.is-sub { padding-left: 16px; }
+
+/* === [TOS] Subtitle Block Controls & Search Jump === */
+.tos-sub-row-col { flex-direction: column; align-items: stretch; gap: 4px; }
+.tos-sub-row-head { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.tos-sub-mini-btn { font-size: 10.5px !important; padding: 1px 5px !important; height: auto !important; line-height: 1.35 !important; border-radius: 4px; cursor: pointer; opacity: 0.85; }
+.tos-sub-mini-btn:hover { opacity: 1; background: var(--interactive-accent); color: var(--text-on-accent); }
+.tos-sub-match-cnt { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
