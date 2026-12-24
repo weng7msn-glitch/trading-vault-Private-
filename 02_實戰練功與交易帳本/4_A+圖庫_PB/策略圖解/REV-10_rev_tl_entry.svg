@@ -155,7 +155,7 @@
        xlink:href="#linearGradient33"
        id="linearGradient21"
        gradientUnits="userSpaceOnUse"
-       gradientTransform="matrix(0.86185918,0,0,1.252708,-25.033476,-344.40873)"
+       gradientTransform="matrix(0.86185918,0,0,1.252708,-123.03348,-346.40873)"
        x1="115.22453"
        y1="362.69247"
        x2="462.46411"
@@ -175,7 +175,7 @@
        xlink:href="#linearGradient33"
        id="linearGradient23"
        gradientUnits="userSpaceOnUse"
-       gradientTransform="matrix(0.86185918,0,0,1.252708,343.61962,-83.167217)"
+       gradientTransform="matrix(0.86185918,0,0,1.252708,323.61962,-83.167217)"
        x1="115.22453"
        y1="362.69247"
        x2="462.46411"
@@ -312,11 +312,9 @@
      fill="#989898"
      font-size="26.67px"
      font-weight="800"
-     id="text4"><tspan
+     id="text4">下單執行｜<tspan
    style="fill:#00ffff"
-   id="tspan15">5M</tspan> 等待交易形態 <tspan
-   style="fill:#4caf50;fill-opacity:1"
-   id="tspan27">⬆</tspan> 高質量</text>
+   id="tspan15">OB/OTE</tspan> 掛單＆亞盤加分</text>
   <!-- 5M BOS -->
   <line
      x1="436.5687"
@@ -390,8 +388,8 @@
        y="364.04974"
        style="fill:url(#linearGradient1);fill-opacity:1;stroke:none;stroke-width:2;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:8, 6;stroke-dashoffset:0;paint-order:fill markers stroke">⍟ ➔ 當出現 亞盤高/低點</tspan></text>
   <text
-     x="215.01158"
-     y="218.07268"
+     x="117.01158"
+     y="216.07268"
      fill="#e6e6e6"
      font-size="19px"
      font-weight="800"
@@ -399,8 +397,8 @@
      style="fill:url(#linearGradient21);fill-opacity:1;stroke:none;stroke-width:2;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:8, 6;stroke-dashoffset:0;paint-order:fill markers stroke"><tspan
        sodipodi:role="line"
        id="tspan18-4"
-       x="215.01158"
-       y="218.07268"
+       x="117.01158"
+       y="216.07268"
        style="fill:url(#linearGradient21);fill-opacity:1;stroke:none;stroke-width:2;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:8, 6;stroke-dashoffset:0;paint-order:fill markers stroke">⍟ a. 無假突破（常規）</tspan></text>
   <text
      x="309.62894"
@@ -416,7 +414,7 @@
        y="426.07596"
        style="fill:url(#linearGradient22);fill-opacity:1;stroke:none;stroke-width:2;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:8, 6;stroke-dashoffset:0;paint-order:fill markers stroke">⍟ b. 假突破</tspan></text>
   <text
-     x="583.66467"
+     x="563.66467"
      y="479.31421"
      fill="#e6e6e6"
      font-size="19px"
@@ -425,7 +423,7 @@
      style="fill:url(#linearGradient23);fill-opacity:1;stroke:none;stroke-width:2;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:8, 6;stroke-dashoffset:0;paint-order:fill markers stroke"><tspan
        sodipodi:role="line"
        id="tspan18-4-0-8"
-       x="583.66467"
+       x="563.66467"
        y="479.31421"
        style="fill:url(#linearGradient23);fill-opacity:1;stroke:none;stroke-width:2;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:8, 6;stroke-dashoffset:0;paint-order:fill markers stroke">⍟ 最理想狀況（加分）</tspan></text>
   <g
@@ -680,7 +678,7 @@
      fill="#f23645"
      font-size="26.67"
      font-weight="800"
-     id="text21">禁追高 / 未力竭不切</text>
+     id="text21">禁追高 / 禁縮損湊數</text>
   <!-- 上格：不回調起飛不追高 -->
   <line
      x1="806"
@@ -801,9 +799,7 @@
      font-size="18px"
      font-weight="800"
      text-anchor="end"
-     id="text27"><tspan
-   fill="#00ffff"
-   id="tspan26">4H/1H</tspan> EMA50</text>
+     id="text27">空間不足 1:3R</text>
   <line
      x1="868.02081"
      y1="432"
@@ -841,7 +837,7 @@
      font-size="20px"
      font-weight="800"
      text-anchor="middle"
-     id="text28">未見長影 / 吞噬</text>
+     id="text28">硬縮止損 (EU &lt; 5p)</text>
   <text
      x="1044"
      y="476"
@@ -849,9 +845,7 @@
      font-size="19px"
      font-weight="700"
      text-anchor="middle"
-     id="text29">不切入 <tspan
-   fill="#00ffff"
-   id="tspan28">5M</tspan></text>
+     id="text29">直接放棄不湊單</text>
   <text
      x="299.90466"
      y="585.79108"
