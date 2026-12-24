@@ -3172,25 +3172,6 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
         const bInp = bRow.createEl("input", { cls: "tos-diag-edit-input", type: "text" });
         bInp.value = banVal;
         bInp.placeholder = "\u7D05\u7DDA\u7981\u5C65\uFF08\u7559\u7A7A\u5247\u4E0D\u986F\u793A\u300C\u7981\u300D\u6B04\uFF09...";
-        const sRow = panel.createDiv({ cls: "tos-diag-edit-row" });
-        sRow.createSpan({ cls: "tos-diag-edit-lbl is-src", text: "跳轉" });
-        const sHost = sRow.createDiv({ cls: "tos-diag-edit-input" });
-        sHost.style.padding = "6px 8px";
-        renderVideoSourceEditor(sHost, {
-          getValue: () => activeSpec.source?.label || "",
-          setValue: (next) => {
-            const nextVal = next || "";
-            if (!activeSpec.source) activeSpec.source = { label: "", notePath: "" };
-            activeSpec.source.label = nextVal;
-            fmtCtrl.setSaveState(true);
-            void saveGlobalDiagMetaOverride(this.app, entry.diagramKey, { sourceLabel: nextVal }).then(() => {
-              fmtCtrl.setSaveState(false);
-              updateHeaderBtns(entry);
-            });
-          },
-          defaultValue: "",
-          notePath: activeSpec.source?.notePath || ""
-        });
         lastInp = jInp;
         const refreshLivePreview = () => {
           const segs = [];
