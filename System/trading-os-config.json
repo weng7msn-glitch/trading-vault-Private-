@@ -56,7 +56,7 @@
     },
     {
       "tag": "#錯_障礙空間不足",
-      "def": "前方月 Pivot／D1 EMA50 卡位，保本空間 < 1:1.2 或 < 1:3R",
+      "def": "前方月 Pivot／1D EMA50 卡位，保本空間 < 1:1.2 或 < 1:3R",
       "rx": "先量 TP 與障礙距離再掛單，空間不夠堅決放棄"
     },
     {
@@ -209,10 +209,10 @@
       "checks": [
         {
           "key": "rev_d1",
-          "tag": "D1",
+          "tag": "1D",
           "cls": "",
-          "title": "D1 純強動能 K（無障礙）？",
-          "txt": "前根收盤在極端前 1/3（剔除釘型／吞噬／包覆／晨星夜星／高重疊）；前方無 **D1 EMA50／月 Pivot／緊通道**卡位（0918）→ 空間乾淨才往下看"
+          "title": "1D 純強動能 K（無障礙）？",
+          "txt": "前根收盤在極端前 1/3（剔除釘型／吞噬／包覆／晨星夜星／高重疊）；前方無 **1D EMA50／月 Pivot／緊通道**卡位（0918）→ 空間乾淨才往下看"
         },
         {
           "key": "rev_1h",
@@ -226,14 +226,14 @@
           "tag": "共識",
           "cls": "",
           "title": "屬新三大招＋4H/1H 煞車力竭？",
-          "txt": "4H 屬新 1/2/3 招（淘汰 38% 舊第三招）；4H（1~2 根）與 1H 見長影線／釘形／吞噬煞車即屬高勝率（踩 **1H/4H OB** 反轉質量更高）"
+          "txt": "4H（1~2 根）與 1H 見長影線／釘形／吞噬煞車即屬高勝率（踩 **1H/4H OB** 反轉質量更高）；4H 屬新 1/2/3 招（淘汰 38% 舊第三招）"
         },
         {
           "key": "rev_5m",
           "tag": "否決",
           "cls": "veto",
           "title": "5M 破結構回調 OB/OTE 且 ≥ 1:3R？",
-          "txt": "等 5M 破結構（BOS）回調未測 **OB（可切 3M）／OTE 61.8%~79%**，歐美 SL ≥ **5 點**（創高用反向 **1.272**，0504）→ {red:嚴禁縮損湊 1:3R}"
+          "txt": "等 5M 破結構（BOS）回調未測 **OB（可切 3M）／OTE 61.8%~79%**，EUR/USD (EU) SL ≥ **5 pips**（創高用反向 **1.272**，0504）→ {red:嚴禁縮損湊 1:3R}"
         }
       ],
       "subSetups": [
@@ -275,8 +275,8 @@
         {
           "cls": "",
           "diagramKey": "rev_tl_entry",
-          "head": "進場執行（OB / OTE）",
-          "desc": "4H / 1H 煞車力竭後，切 5M 等破結構（BOS）→ 直接掛限價在未測 **OB（可切 3M）** 或 **OTE 61.8%~79%**；若有亞盤假突破則勝率大幅加分"
+          "head": "進場執行（⬆ 交易質量）",
+          "desc": "5M 若有以下形態，盈虧比、勝率最好：\n一、前提要有強動能釋放，後等待\na. 阻力位置（BOS）\nb. 回調 → **OB（可切 3M）** 或 **OTE 61.8%~79%**（代價：錯過一些交易）\nc. 搭配 EMA50、樞軸線（變超級強；可無）\n二、若有亞盤（假）突破則勝率大幅加分"
         },
         {
           "cls": "guard",
@@ -314,7 +314,17 @@
           "label": "⏱️ 1030 / 1103",
           "path": "Allen/回放《直播交易》+ 《交易解剖》/2026 第四季度/《交易直播》1103 - 看 我如何管理A+級別的交易(整理).md"
         }
-      ]
+      ],
+      "sizerGuide": {
+        "leftLabel": "🛡️ 浮盈 +1R（止損推一半）",
+        "leftR": 1,
+        "leftRiskMult": -0.5,
+        "leftDesc": "最多只虧 {usd}",
+        "rightLabel": "🎯 目標 1:3R（全部止盈）",
+        "rightR": 3,
+        "rightDesc": "全平賺 {usd}",
+        "ruleNote": "📌 碰到第 1 個 Pivot 立刻將止損推至成本價 (BE)｜動能回流嚴禁提前平倉一部分"
+      }
     },
     {
       "id": "squeeze",
@@ -496,14 +506,14 @@
     {
       "id": "v7",
       "title": "💧 v7.0 流動性系統",
-      "sub": "純價格行為：D1/4H 定區間 → 1H/30M 訂單流 → 外側右側進場",
+      "sub": "純價格行為：1D/4H 定區間 → 1H/30M 訂單流 → 外側右側進場",
       "pill": "純價格行為｜百單試煉",
       "pillCls": "alt",
       "keys": [
         "流動性"
       ],
       "defaultSetup": "流動性（六大形態）",
-      "rule": "📌 原課鐵律：屬 6.0 後獨立另招（前 90 天主攻動能回流勿混用）；無 EMA50（穩盈個人帳加倉用 10/20 EMA）；禁中軸與單看 PDH/PDL。",
+      "rule": "📌 原課鐵律：獨立招（前 90 天主攻動能回流勿混用）；無 EMA50（穩盈個人帳加倉用 10/20 EMA）；禁中軸與單看 PDH/PDL。",
       "ladders": [
         {
           "lbl": "標準雙時框",
@@ -511,7 +521,7 @@
           "steps": [
             [
               "外部區間",
-              "D1 兩點＋PMH/L·PDH/L"
+              "1D 兩點＋PMH/L·PDH/L"
             ],
             [
               "訂單流",
@@ -549,7 +559,7 @@
         },
         {
           "k": "區間與容錯",
-          "v": "D1 畫現價上下兩點＋**PMH/L、PDH/L**；內部流動性**框選整個容錯區塊**（不畫單線）"
+          "v": "1D 畫現價上下兩點＋**PMH/L、PDH/L**；內部流動性**框選整個容錯區塊**（不畫單線）"
         },
         {
           "k": "高階加倉",
@@ -561,8 +571,8 @@
           "key": "v7_range",
           "tag": "區間",
           "cls": "",
-          "title": "D1 外部區間＋1H Order Flow 對齊？",
-          "txt": "D1 外部區間＋1H Order Flow（或 4H+30M）單一方向不雙刷；1H 混亂或積累期跳過 → {red:禁單看 PDH/PDL 或週線定偏向}"
+          "title": "1D 外部區間＋1H Order Flow 對齊？",
+          "txt": "1D 外部區間＋1H Order Flow（或 4H+30M）單一方向不雙刷；1H 混亂或積累期跳過 → {red:禁單看 PDH/PDL 或週線定偏向}"
         },
         {
           "key": "v7_outer",
@@ -743,7 +753,9 @@
     "GBPUSD",
     "USDJPY"
   ],
-  "uiTitles": {},
+  "uiTitles": {
+    "card_intel_ctrl": "📡 每日即時作戰資訊"
+  },
   "cardLayouts": {
     "strategy": [
       {
@@ -795,31 +807,31 @@
       {
         "id": "ops_gate",
         "hidden": false,
-        "span": "1/2",
+        "span": "1/3",
         "order": 0
       },
       {
         "id": "ops_sizer",
         "hidden": false,
-        "span": "1/2",
+        "span": "1/3",
         "order": 1
+      },
+      {
+        "id": "ops_drc",
+        "hidden": false,
+        "span": "1/3",
+        "order": 2
       },
       {
         "id": "ops_rx",
         "hidden": false,
         "span": "2/3",
-        "order": 2
+        "order": 3
       },
       {
         "id": "ops_viol",
         "hidden": false,
         "span": "1/3",
-        "order": 3
-      },
-      {
-        "id": "ops_drc",
-        "hidden": false,
-        "span": "full",
         "order": 4
       },
       {
@@ -876,6 +888,38 @@
       },
       {
         "id": "stats_right",
+        "hidden": false,
+        "span": "1/2",
+        "order": 4
+      }
+    ],
+    "map": [
+      {
+        "id": "map_gates",
+        "hidden": false,
+        "span": "full",
+        "order": 0
+      },
+      {
+        "id": "map_series",
+        "hidden": false,
+        "span": "1/2",
+        "order": 1
+      },
+      {
+        "id": "map_links",
+        "hidden": false,
+        "span": "1/3",
+        "order": 2
+      },
+      {
+        "id": "map_hw",
+        "hidden": false,
+        "span": "1/2",
+        "order": 3
+      },
+      {
+        "id": "map_pb",
         "hidden": false,
         "span": "1/2",
         "order": 4

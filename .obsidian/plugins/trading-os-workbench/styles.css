@@ -10524,3 +10524,5 @@ body.theme-light .tos-stepper-vis-hint {
   text-align: center;
   outline: none;
 }
+
+.tos-tl-bullet.is-sub { padding-left: 16px; }
