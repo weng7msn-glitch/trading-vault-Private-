@@ -10548,7 +10548,8 @@ body.theme-light .tos-stepper-vis-hint {
 .tos-vs-editor { display: flex; flex-direction: column; gap: 6px; width: 100%; }
 .tos-vs-rows { display: flex; flex-direction: column; gap: 4px; }
 .tos-vs-row { display: flex; gap: 6px; align-items: center; }
-.tos-vs-del { padding: 2px 7px !important; height: auto !important; cursor: pointer; font-size: 11px; color: var(--text-muted); }
+.tos-vs-move, .tos-vs-del { padding: 2px 7px !important; height: auto !important; cursor: pointer; font-size: 11px; color: var(--text-muted); }
+.tos-vs-move:disabled { opacity: 0.3; cursor: default; }
 .tos-vs-del:hover { color: var(--text-error); }
 .tos-vs-rst { font-size: 11px !important; padding: 1px 7px !important; height: auto !important; min-height: 0 !important; cursor: pointer; }
 .tos-vs-empty { font-size: 11.5px; color: var(--text-muted); }

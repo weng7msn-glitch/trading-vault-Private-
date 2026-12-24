@@ -6580,6 +6580,20 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
                   entries[idx].topic = topicIn.value.trim().replace(/[|·/]/g, " ");
                   commitEntries(entries);
                 };
+                const mkMove = (lbl, dir, disabled) => {
+                  const mb = rowEl.createEl("button", { type: "button", cls: "tos-vs-move", text: lbl });
+                  mb.title = dir < 0 ? "上移" : "下移";
+                  mb.disabled = disabled;
+                  mb.onclick = () => {
+                    const j = idx + dir;
+                    if (j < 0 || j >= entries.length) return;
+                    [entries[idx], entries[j]] = [entries[j], entries[idx]];
+                    commitEntries(entries);
+                    renderChips();
+                  };
+                };
+                mkMove("↑", -1, idx === 0);
+                mkMove("↓", 1, idx === entries.length - 1);
                 const delBtn = rowEl.createEl("button", { type: "button", cls: "tos-vs-del", text: "✕" });
                 delBtn.title = "移除此跳轉";
                 delBtn.onclick = () => {
