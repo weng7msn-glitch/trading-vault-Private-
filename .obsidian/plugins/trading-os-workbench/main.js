@@ -2897,9 +2897,10 @@ function renderDiagramDrawer(parent, app, item, openNotePath, onCloseDrawer) {
   }
   const resolvedImgSrc = resolveAutoImagePath(app, item, spec);
   const resolvedSvg = !resolvedImgSrc ? resolveAutoSvgContent(app, item, spec) : "";
-  const customSource = item?.videoSource && String(item.videoSource).trim()
-    ? { ...(spec.source || {}), label: String(item.videoSource).trim() }
-    : spec.source;
+  const rawVs = item?.videoSource ? String(item.videoSource).trim() : "";
+  const customSource = rawVs === "__NONE__"
+    ? null
+    : (rawVs ? { ...(spec.source || {}), label: rawVs } : spec.source);
   const activeSpec = {
     ...(resolvedSvg ? { ...spec, svg: resolvedSvg } : spec),
     ...(customSource ? { source: customSource } : {})
@@ -5985,7 +5986,7 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
       title,
       ["tag", "cls", "title", "txt", "caption", "image", "videoSource"],
       st.checks || (st.checks = []),
-      { tag: "\u6A19\u7C64", cls: "\u5C64\u7D1A\u8272\u8ABF", title: "\u4ECA\u65E5\u4F5C\u6230\u7CBE\u7C21\u554F\u53E5", txt: "\u8056\u7D93\u539F\u8AB2\u8AAA\u660E", caption: "\u81EA\u8A02\u5716\u8AAA(\u9078\u586B)", image: "Vault\u622A\u5716\u8DEF\u5F91(\u9078\u586B)", videoSource: "補跳轉連結(選填，例: 29課·09:30 / 0918·03:45)" },
+      { tag: "\u6A19\u7C64", cls: "\u5C64\u7D1A\u8272\u8ABF", title: "\u4ECA\u65E5\u4F5C\u6230\u7CBE\u7C21\u554F\u53E5", txt: "\u8056\u7D93\u539F\u8AB2\u8AAA\u660E", caption: "\u81EA\u8A02\u5716\u8AAA(\u9078\u586B)", image: "Vault\u622A\u5716\u8DEF\u5F91(\u9078\u586B)", videoSource: "編輯跳轉連結（可增減時間戳／留空用預設）" },
       () => ({ key: "ck_" + Date.now().toString(36), tag: "\u898F\u5247", title: "", txt: "", cls: "" }),
       {
         cls: {
@@ -6006,7 +6007,7 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
       "\u5B50\u62DB\u5F0F\uFF08\u9023\u52D5\u5E33\u672C\u6230\u7E3E\uFF09",
       ["name", "keys", "ban", "desc", "caption", "image", "videoSource"],
       st.subSetups || (st.subSetups = []),
-      { name: "\u62DB\u5F0F\u540D\u7A31", keys: "\u5E33\u672C\u914D\u5C0D\u95DC\u9375\u5B57(\u9017\u865F\u5206)", ban: "\u7981\u505A", desc: "\u7D50\u69CB\u91CD\u9EDE\u8AAA\u660E", caption: "\u81EA\u8A02\u5716\u8AAA(\u9078\u586B)", image: "Vault\u622A\u5716\u8DEF\u5F91(\u9078\u586B)", videoSource: "補跳轉連結(選填，例: 29課·09:30 / 0918·03:45)" },
+      { name: "\u62DB\u5F0F\u540D\u7A31", keys: "\u5E33\u672C\u914D\u5C0D\u95DC\u9375\u5B57(\u9017\u865F\u5206)", ban: "\u7981\u505A", desc: "\u7D50\u69CB\u91CD\u9EDE\u8AAA\u660E", caption: "\u81EA\u8A02\u5716\u8AAA(\u9078\u586B)", image: "Vault\u622A\u5716\u8DEF\u5F91(\u9078\u586B)", videoSource: "編輯跳轉連結（可增減時間戳／留空用預設）" },
       () => ({ name: "", desc: "", keys: [], ban: false }),
       { keys: { type: "csv" }, ban: { type: "checkbox" } },
       openDefault
@@ -6018,7 +6019,7 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
       "\u6301\u5009\u6642\u9593\u8EF8",
       ["head", "cls", "desc", "caption", "image", "videoSource"],
       st.timeline || (st.timeline = []),
-      { head: "\u7BC0\u9EDE", cls: "\u968E\u6BB5\u8272\u8ABF", desc: "\u8AAA\u660E\uFF08\u5206\u865F \uFF1B \u81EA\u52D5\u5206\u6BB5\uFF09", caption: "\u81EA\u8A02\u5716\u8AAA(\u9078\u586B)", image: "Vault\u622A\u5716\u8DEF\u5F91(\u9078\u586B)", videoSource: "補跳轉連結(選填，例: 29課·09:30 / 0918·03:45)" },
+      { head: "\u7BC0\u9EDE", cls: "\u968E\u6BB5\u8272\u8ABF", desc: "\u8AAA\u660E\uFF08\u5206\u865F \uFF1B \u81EA\u52D5\u5206\u6BB5\uFF09", caption: "\u81EA\u8A02\u5716\u8AAA(\u9078\u586B)", image: "Vault\u622A\u5716\u8DEF\u5F91(\u9078\u586B)", videoSource: "編輯跳轉連結（可增減時間戳／留空用預設）" },
       () => ({ head: "", desc: "", cls: "" }),
       {
         cls: {
@@ -6099,7 +6100,118 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
       const ft = fieldTypes[f] || {};
       const cell = container.createDiv({ cls: `tos-editor-field tos-f-${f}` });
       cell.createEl("small", { cls: "tos-editor-field-label", text: labels[f] || f });
-      if (ft.type === "select") {
+      if (f === "videoSource") {
+        const defSpec = obj.diagramKey ? DIAG_SPECS[obj.diagramKey] : null;
+        const defLabel = defSpec?.source?.label || "";
+        const wrap = cell.createDiv({ cls: "tos-vs-editor" });
+        const chipsBox = wrap.createDiv({ cls: "tos-vs-chips" });
+        const addBar = wrap.createDiv({ cls: "tos-vs-add-bar" });
+        const rawIn = wrap.createEl("input", {
+          type: "text",
+          cls: "tos-vs-raw",
+          value: obj[f] || defLabel,
+          placeholder: defLabel || "例：📺 29課 · 09:30 / 0918 解剖 · 03:45"
+        });
+
+        const getEffective = () => (obj[f] && String(obj[f]).trim()) ? String(obj[f]).trim() : defLabel;
+
+        const parseEntries = (labelStr) => {
+          const entries = [];
+          for (const seg of String(labelStr || "").split("/").map((s) => s.trim()).filter(Boolean)) {
+            const clean = seg.replace(/^📺\s*/, "").trim();
+            const times = clean.match(/\b\d{1,2}:\d{2}(?::\d{2})?\b/g) || [];
+            const course = clean.replace(/\b\d{1,2}:\d{2}(?::\d{2})?\b/g, "").replace(/[·\s]+$/g, "").replace(/^[·\s]+/g, "").trim();
+            if (times.length) {
+              for (const t of times) entries.push({ course: course || "29課", time: t });
+            } else if (clean) {
+              entries.push({ course: clean, time: "" });
+            }
+          }
+          return entries;
+        };
+
+        const rebuildLabel = (entries) => {
+          if (!entries.length) return "";
+          const groups = [];
+          for (const e of entries) {
+            const last = groups[groups.length - 1];
+            if (last && last.course === e.course && e.time) {
+              last.times.push(e.time);
+            } else {
+              groups.push({ course: e.course, times: e.time ? [e.time] : [] });
+            }
+          }
+          return "📺 " + groups.map((g) => g.times.length ? `${g.course} · ${g.times.join(" · ")}` : g.course).join(" / ");
+        };
+
+        const renderChips = () => {
+          chipsBox.empty();
+          const curStr = getEffective();
+          const entries = parseEntries(curStr);
+          if (!entries.length) {
+            chipsBox.createSpan({ cls: "tos-vs-empty", text: "（尚無跳轉連結）" });
+          } else {
+            entries.forEach((ent, idx) => {
+              const chip = chipsBox.createSpan({ cls: "tos-vs-chip" });
+              chip.createSpan({ text: ent.time ? `${ent.course} · ${ent.time}` : ent.course });
+              const delBtn = chip.createEl("button", { type: "button", cls: "tos-vs-del", text: "✕" });
+              delBtn.title = "移除此跳轉";
+              delBtn.onclick = () => {
+                entries.splice(idx, 1);
+                const next = rebuildLabel(entries);
+                obj[f] = next || "__NONE__";
+                rawIn.value = next;
+                renderChips();
+              };
+            });
+          }
+          if (obj[f] && defLabel && obj[f] !== defLabel) {
+            const rst = chipsBox.createEl("button", { type: "button", cls: "tos-vs-rst", text: "↩ 還原預設" });
+            rst.onclick = () => {
+              delete obj[f];
+              rawIn.value = defLabel;
+              renderChips();
+            };
+          }
+        };
+
+        const courseSel = addBar.createEl("select", { cls: "tos-select tos-vs-sel" });
+        for (const h of SEGMENT_NOTE_HINTS) {
+          courseSel.createEl("option", { value: h.short, text: h.short });
+        }
+        const timeIn = addBar.createEl("input", { type: "text", cls: "tos-vs-time", placeholder: "MM:SS (如 03:45)" });
+        const addBtn = addBar.createEl("button", { type: "button", cls: "tos-vs-add-btn", text: "+ 加入" });
+        const doAdd = () => {
+          const tm = timeIn.value.trim();
+          if (!/^\d{1,2}:\d{2}(:\d{2})?$/.test(tm)) {
+            new Obsidian.Notice("請輸入正確時間格式（例如 03:45 或 1:35:38）");
+            return;
+          }
+          const entries = parseEntries(getEffective());
+          entries.push({ course: courseSel.value, time: tm });
+          const next = rebuildLabel(entries);
+          obj[f] = next;
+          rawIn.value = next;
+          timeIn.value = "";
+          renderChips();
+        };
+        addBtn.onclick = doAdd;
+        timeIn.onkeydown = (ev) => {
+          if (ev.key === "Enter") { ev.preventDefault(); doAdd(); }
+        };
+
+        rawIn.oninput = () => {
+          const v = rawIn.value.trim();
+          if (!v && defLabel) {
+            delete obj[f];
+          } else {
+            obj[f] = v;
+          }
+          renderChips();
+        };
+
+        renderChips();
+      } else if (ft.type === "select") {
         const sel = cell.createEl("select", { cls: "tos-select" });
         for (const op of ft.options || []) {
           const o = sel.createEl("option", { value: op.v, text: op.t });
