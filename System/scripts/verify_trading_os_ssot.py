@@ -46,6 +46,13 @@ def main():
             elif not TS_RE.search(src_label):
                 errors.append(f"diagrams.{k} ({code}) source.label 缺少時間戳: {src_label}")
 
+
+            # 2c. Caption segments must start with 判：/做：/禁：
+            cap = str(meta.get("caption") or "").strip()
+            for seg in [p.strip() for p in cap.split("；") if p.strip()]:
+                if not (seg.startswith("判：") or seg.startswith("做：") or seg.startswith("禁：")):
+                    errors.append(f"diagrams.{k} ({code}) caption 分段缺少 判/做/禁 前綴: {seg}")
+
         orphans = sorted(f for f in svg_files if f.endswith(".svg") and f not in expected_svgs)
         if orphans:
             errors.append(f"發現未被引用的孤兒 SVG: {orphans}")
