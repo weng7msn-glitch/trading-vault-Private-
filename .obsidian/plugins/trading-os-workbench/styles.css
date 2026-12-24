@@ -10543,6 +10543,8 @@ body.theme-light .tos-stepper-vis-hint {
 .modal-container.tos-modal-nonblocking .modal { pointer-events: auto; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55); }
 
 /* === [TOS] Visual Video Source Editor === */
+.tos-f-videoSource { grid-column: 1 / -1; flex: 1 1 100%; width: 100%; }
+.tos-vs-hint { display: block; font-size: 11px; color: var(--text-muted); margin: 2px 0 6px 0; }
 .tos-vs-editor { display: flex; flex-direction: column; gap: 6px; width: 100%; }
 .tos-vs-rows { display: flex; flex-direction: column; gap: 4px; }
 .tos-vs-row { display: flex; gap: 6px; align-items: center; }

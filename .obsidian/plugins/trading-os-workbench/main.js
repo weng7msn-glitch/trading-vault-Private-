@@ -6104,6 +6104,7 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
         const diagKey = String(obj.diagramKey || obj.key || "").trim();
         const defSpec = (diagKey && STRATEGY_DIAGRAMS[diagKey]) || (obj.name ? Object.values(STRATEGY_DIAGRAMS).find((s) => s.title && s.title.includes(obj.name)) : null);
         const defLabel = defSpec?.source?.label || "";
+        cell.createEl("small", { cls: "tos-vs-hint", text: "💡 留空或按「還原預設」即使用系統預設跳轉連結；新增／修改後請按右下角「儲存」。" });
         const wrap = cell.createDiv({ cls: "tos-vs-editor" });
         const chipsBox = wrap.createDiv({ cls: "tos-vs-rows" });
         const addBar = wrap.createDiv({ cls: "tos-vs-add-bar" });
@@ -6346,9 +6347,9 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
           }
           const actionsEl = bar.createDiv({ cls: "tos-ed-card-actions" });
           appendActions(actionsEl);
-          const mediaFields = fields.filter((f) => f === "caption" || f === "image");
+          const mediaFields = ["videoSource", "caption", "image"].filter((f) => fields.includes(f));
           const longFields = fields.filter((f) => LONG_FIELDS.has(f));
-          const topFields = fields.filter((f) => !LONG_FIELDS.has(f) && f !== "caption" && f !== "image");
+          const topFields = fields.filter((f) => !LONG_FIELDS.has(f) && f !== "caption" && f !== "image" && f !== "videoSource");
           if (topFields.length > 0) {
             const topFieldsEl = row.createDiv({ cls: "tos-ed-card-top-fields" });
             for (const f of topFields) renderCell(topFieldsEl, obj, f);
