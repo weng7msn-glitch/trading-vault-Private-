@@ -1974,6 +1974,9 @@ async function saveGlobalDiagMetaOverride(app, diagramKey, patch) {
       }
     }
   }
+  if ("sourceLabel" in patch && typeof patch.sourceLabel === "string") {
+    base.source = { ...(base.source || {}), label: patch.sourceLabel.trim() };
+  }
   STRATEGY_DIAGRAMS[diagramKey] = base;
   try {
     const adapter = app?.vault?.adapter;
@@ -2001,6 +2004,172 @@ async function saveGlobalDiagMetaOverride(app, diagramKey, patch) {
     window.dispatchEvent(new CustomEvent("tos:diag-meta-updated", { detail: { diagramKey } }));
   } catch {
   }
+}
+function renderVideoSourceEditor(container, opts) {
+  const { getValue, setValue, defaultValue = "", notePath = "", onChange } = opts;
+  const wrap = container.createDiv({ cls: "tos-vs-editor" });
+  const chipsBox = wrap.createDiv({ cls: "tos-vs-rows" });
+  const addBar = wrap.createDiv({ cls: "tos-vs-add-bar" });
+
+  const getEffective = () => {
+    const v = getValue();
+    return (v && String(v).trim()) ? String(v).trim() : defaultValue;
+  };
+
+  const parseEntries = (labelStr) => {
+    const entries = [];
+    const resolved = resolveDiagramVideoJumps({ label: labelStr, notePath });
+    const topicByPair = new Map(resolved.map((r) => [`${r.courseLabel}#${r.timeLabel}`, r.topic]));
+    for (const seg of String(labelStr || "").split("/").map((s) => s.trim()).filter(Boolean)) {
+      const clean = seg.replace(/^📺\s*/, "").trim();
+      const rawCourse = clean.replace(/\b\d{1,2}:\d{2}(?::\d{2})?(?:\|[^·/]+)?\b/g, "").replace(/[·\s]+$/g, "").replace(/^[·\s]+/g, "").trim();
+      const matchedHint = SEGMENT_NOTE_HINTS.find((h) => rawCourse.includes(h.kw) || rawCourse === h.short);
+      const course = matchedHint ? matchedHint.short : (rawCourse || "29課");
+      const rx = /\b(\d{1,2}:\d{2}(?::\d{2})?)(?:\|([^·/]+))?/g;
+      let mm;
+      let foundAny = false;
+      while ((mm = rx.exec(clean)) !== null) {
+        foundAny = true;
+        const tm = mm[1];
+        const explicitTopic = mm[2] ? mm[2].trim() : "";
+        const autoTopic = topicByPair.get(`${course}#${tm}`) || "";
+        entries.push({
+          course,
+          time: tm,
+          topic: explicitTopic || (autoTopic !== course && autoTopic !== "課程重點片段" ? autoTopic : "")
+        });
+      }
+      if (!foundAny && clean) {
+        entries.push({ course, time: "", topic: "" });
+      }
+    }
+    return entries;
+  };
+
+  const rebuildLabel = (entries) => {
+    if (!entries.length) return "";
+    const groups = [];
+    for (const e of entries) {
+      const token = e.time ? (e.topic ? `${e.time}|${e.topic}` : e.time) : "";
+      const last = groups[groups.length - 1];
+      if (last && last.course === e.course && token) {
+        last.tokens.push(token);
+      } else {
+        groups.push({ course: e.course, tokens: token ? [token] : [] });
+      }
+    }
+    return "📺 " + groups.map((g) => g.tokens.length ? `${g.course} · ${g.tokens.join(" · ")}` : g.course).join(" / ");
+  };
+
+  const commitEntries = (entries) => {
+    const next = rebuildLabel(entries);
+    setValue(next);
+    if (onChange) onChange(next);
+  };
+
+  const renderChips = () => {
+    chipsBox.empty();
+    const curStr = getEffective();
+    if (curStr === "__NONE__") {
+      chipsBox.createSpan({ cls: "tos-vs-empty", text: "（已清空所有跳轉連結）" });
+    } else {
+      const entries = parseEntries(curStr);
+      if (!entries.length) {
+        chipsBox.createSpan({ cls: "tos-vs-empty", text: "（尚無跳轉連結）" });
+      } else {
+        entries.forEach((ent, idx) => {
+          const rowEl = chipsBox.createDiv({ cls: "tos-vs-row" });
+          const cSel = rowEl.createEl("select", { cls: "tos-select tos-vs-sel" });
+          let hasOpt = false;
+          for (const h of SEGMENT_NOTE_HINTS) {
+            const opt = cSel.createEl("option", { value: h.short, text: h.short });
+            if (h.short === ent.course) { opt.selected = true; hasOpt = true; }
+          }
+          if (!hasOpt && ent.course) {
+            const opt = cSel.createEl("option", { value: ent.course, text: ent.course });
+            opt.selected = true;
+          }
+          const tIn = rowEl.createEl("input", { type: "text", cls: "tos-vs-time", value: ent.time, placeholder: "MM:SS" });
+          const topicIn = rowEl.createEl("input", { type: "text", cls: "tos-vs-topic", value: ent.topic || "", placeholder: "主題說明(選填)" });
+          cSel.onchange = () => {
+            entries[idx].course = cSel.value;
+            commitEntries(entries);
+          };
+          tIn.oninput = () => {
+            entries[idx].time = tIn.value.trim();
+            commitEntries(entries);
+          };
+          topicIn.oninput = () => {
+            entries[idx].topic = topicIn.value.trim().replace(/[|·/]/g, " ");
+            commitEntries(entries);
+          };
+          const mkMove = (lbl, dir, disabled) => {
+            const mb = rowEl.createEl("button", { type: "button", cls: "tos-vs-move", text: lbl });
+            mb.title = dir < 0 ? "上移" : "下移";
+            mb.disabled = disabled;
+            mb.onclick = () => {
+              const j = idx + dir;
+              if (j < 0 || j >= entries.length) return;
+              [entries[idx], entries[j]] = [entries[j], entries[idx]];
+              commitEntries(entries);
+              renderChips();
+            };
+          };
+          mkMove("↑", -1, idx === 0);
+          mkMove("↓", 1, idx === entries.length - 1);
+          const delBtn = rowEl.createEl("button", { type: "button", cls: "tos-vs-del", text: "✕" });
+          delBtn.title = "移除此跳轉";
+          delBtn.onclick = () => {
+            entries.splice(idx, 1);
+            commitEntries(entries);
+            renderChips();
+          };
+        });
+      }
+    }
+    const rawCur = getValue();
+    if (rawCur && defaultValue && rawCur !== defaultValue) {
+      const rst = chipsBox.createEl("button", { type: "button", cls: "tos-vs-rst", text: "↩ 還原預設" });
+      rst.onclick = () => {
+        setValue("");
+        if (onChange) onChange("");
+        renderChips();
+      };
+    }
+  };
+
+  const courseSel = addBar.createEl("select", { cls: "tos-select tos-vs-sel" });
+  for (const h of SEGMENT_NOTE_HINTS) {
+    courseSel.createEl("option", { value: h.short, text: h.short });
+  }
+  const timeIn = addBar.createEl("input", { type: "text", cls: "tos-vs-time", placeholder: "MM:SS" });
+  const topicAddIn = addBar.createEl("input", { type: "text", cls: "tos-vs-topic", placeholder: "主題說明(選填)" });
+  const addBtn = addBar.createEl("button", { type: "button", cls: "tos-vs-add-btn", text: "+ 加入" });
+  const doAdd = () => {
+    const tm = timeIn.value.trim();
+    if (!/^\d{1,2}:\d{2}(:\d{2})?$/.test(tm)) {
+      new import_obsidian3.Notice("請輸入正確時間格式（例如 03:45 或 1:35:38）");
+      return;
+    }
+    const curStr = getEffective();
+    const entries = curStr === "__NONE__" ? [] : parseEntries(curStr);
+    entries.push({
+      course: courseSel.value,
+      time: tm,
+      topic: topicAddIn.value.trim().replace(/[|·/]/g, " ")
+    });
+    commitEntries(entries);
+    timeIn.value = "";
+    topicAddIn.value = "";
+    renderChips();
+  };
+  addBtn.onclick = doAdd;
+  timeIn.onkeydown = (ev) => {
+    if (ev.key === "Enter") { ev.preventDefault(); doAdd(); }
+  };
+
+  renderChips();
+  return wrap;
 }
 function applyDiagMetaOverride(diagramKey, baseSpec) {
   if (!baseSpec) return baseSpec;
@@ -3003,6 +3172,25 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
         const bInp = bRow.createEl("input", { cls: "tos-diag-edit-input", type: "text" });
         bInp.value = banVal;
         bInp.placeholder = "\u7D05\u7DDA\u7981\u5C65\uFF08\u7559\u7A7A\u5247\u4E0D\u986F\u793A\u300C\u7981\u300D\u6B04\uFF09...";
+        const sRow = panel.createDiv({ cls: "tos-diag-edit-row" });
+        sRow.createSpan({ cls: "tos-diag-edit-lbl is-src", text: "跳轉" });
+        const sHost = sRow.createDiv({ cls: "tos-diag-edit-input" });
+        sHost.style.padding = "6px 8px";
+        renderVideoSourceEditor(sHost, {
+          getValue: () => activeSpec.source?.label || "",
+          setValue: (next) => {
+            const nextVal = next || "";
+            if (!activeSpec.source) activeSpec.source = { label: "", notePath: "" };
+            activeSpec.source.label = nextVal;
+            fmtCtrl.setSaveState(true);
+            void saveGlobalDiagMetaOverride(this.app, entry.diagramKey, { sourceLabel: nextVal }).then(() => {
+              fmtCtrl.setSaveState(false);
+              updateHeaderBtns(entry);
+            });
+          },
+          defaultValue: "",
+          notePath: activeSpec.source?.notePath || ""
+        });
         lastInp = jInp;
         const refreshLivePreview = () => {
           const segs = [];
@@ -6476,168 +6664,20 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
         const defSpec = (diagKey && STRATEGY_DIAGRAMS[diagKey]) || (obj.name ? Object.values(STRATEGY_DIAGRAMS).find((s) => s.title && s.title.includes(obj.name)) : null);
         const defLabel = defSpec?.source?.label || "";
         cell.createEl("small", { cls: "tos-vs-hint", text: "💡 留空或按「還原預設」即使用系統預設跳轉連結；新增／修改後請按右下角「儲存」。" });
-        const wrap = cell.createDiv({ cls: "tos-vs-editor" });
-        const chipsBox = wrap.createDiv({ cls: "tos-vs-rows" });
-        const addBar = wrap.createDiv({ cls: "tos-vs-add-bar" });
-
-        const getEffective = () => (obj[f] && String(obj[f]).trim()) ? String(obj[f]).trim() : defLabel;
-
-        const parseEntries = (labelStr) => {
-          const entries = [];
-          const resolved = resolveDiagramVideoJumps({ label: labelStr, notePath: defSpec?.source?.notePath });
-          const topicByPair = new Map(resolved.map((r) => [`${r.courseLabel}#${r.timeLabel}`, r.topic]));
-          for (const seg of String(labelStr || "").split("/").map((s) => s.trim()).filter(Boolean)) {
-            const clean = seg.replace(/^📺\s*/, "").trim();
-            const rawCourse = clean.replace(/\b\d{1,2}:\d{2}(?::\d{2})?(?:\|[^·/]+)?\b/g, "").replace(/[·\s]+$/g, "").replace(/^[·\s]+/g, "").trim();
-            const matchedHint = SEGMENT_NOTE_HINTS.find((h) => rawCourse.includes(h.kw) || rawCourse === h.short);
-            const course = matchedHint ? matchedHint.short : (rawCourse || "29課");
-            const rx = /\b(\d{1,2}:\d{2}(?::\d{2})?)(?:\|([^·/]+))?/g;
-            let mm;
-            let foundAny = false;
-            while ((mm = rx.exec(clean)) !== null) {
-              foundAny = true;
-              const tm = mm[1];
-              const explicitTopic = mm[2] ? mm[2].trim() : "";
-              const autoTopic = topicByPair.get(`${course}#${tm}`) || "";
-              entries.push({
-                course,
-                time: tm,
-                topic: explicitTopic || (autoTopic !== course && autoTopic !== "課程重點片段" ? autoTopic : "")
-              });
-            }
-            if (!foundAny && clean) {
-              entries.push({ course, time: "", topic: "" });
-            }
-          }
-          return entries;
-        };
-
-        const rebuildLabel = (entries) => {
-          if (!entries.length) return "";
-          const groups = [];
-          for (const e of entries) {
-            const token = e.time ? (e.topic ? `${e.time}|${e.topic}` : e.time) : "";
-            const last = groups[groups.length - 1];
-            if (last && last.course === e.course && token) {
-              last.tokens.push(token);
-            } else {
-              groups.push({ course: e.course, tokens: token ? [token] : [] });
-            }
-          }
-          return "📺 " + groups.map((g) => g.tokens.length ? `${g.course} · ${g.tokens.join(" · ")}` : g.course).join(" / ");
-        };
-
-        const commitEntries = (entries) => {
-          const next = rebuildLabel(entries);
-          if (!next) {
-            obj[f] = "__NONE__";
-          } else if (defLabel && next === defLabel) {
-            delete obj[f];
-          } else {
-            obj[f] = next;
-          }
-        };
-
-        const renderChips = () => {
-          chipsBox.empty();
-          const curStr = getEffective();
-          if (curStr === "__NONE__") {
-            chipsBox.createSpan({ cls: "tos-vs-empty", text: "（已清空所有跳轉連結）" });
-          } else {
-            const entries = parseEntries(curStr);
-            if (!entries.length) {
-              chipsBox.createSpan({ cls: "tos-vs-empty", text: "（尚無跳轉連結）" });
-            } else {
-              entries.forEach((ent, idx) => {
-                const rowEl = chipsBox.createDiv({ cls: "tos-vs-row" });
-                const cSel = rowEl.createEl("select", { cls: "tos-select tos-vs-sel" });
-                let hasOpt = false;
-                for (const h of SEGMENT_NOTE_HINTS) {
-                  const opt = cSel.createEl("option", { value: h.short, text: h.short });
-                  if (h.short === ent.course) { opt.selected = true; hasOpt = true; }
-                }
-                if (!hasOpt && ent.course) {
-                  const opt = cSel.createEl("option", { value: ent.course, text: ent.course });
-                  opt.selected = true;
-                }
-                const tIn = rowEl.createEl("input", { type: "text", cls: "tos-vs-time", value: ent.time, placeholder: "MM:SS" });
-                const topicIn = rowEl.createEl("input", { type: "text", cls: "tos-vs-topic", value: ent.topic || "", placeholder: "主題說明(選填)" });
-                cSel.onchange = () => {
-                  entries[idx].course = cSel.value;
-                  commitEntries(entries);
-                };
-                tIn.oninput = () => {
-                  entries[idx].time = tIn.value.trim();
-                  commitEntries(entries);
-                };
-                topicIn.oninput = () => {
-                  entries[idx].topic = topicIn.value.trim().replace(/[|·/]/g, " ");
-                  commitEntries(entries);
-                };
-                const mkMove = (lbl, dir, disabled) => {
-                  const mb = rowEl.createEl("button", { type: "button", cls: "tos-vs-move", text: lbl });
-                  mb.title = dir < 0 ? "上移" : "下移";
-                  mb.disabled = disabled;
-                  mb.onclick = () => {
-                    const j = idx + dir;
-                    if (j < 0 || j >= entries.length) return;
-                    [entries[idx], entries[j]] = [entries[j], entries[idx]];
-                    commitEntries(entries);
-                    renderChips();
-                  };
-                };
-                mkMove("↑", -1, idx === 0);
-                mkMove("↓", 1, idx === entries.length - 1);
-                const delBtn = rowEl.createEl("button", { type: "button", cls: "tos-vs-del", text: "✕" });
-                delBtn.title = "移除此跳轉";
-                delBtn.onclick = () => {
-                  entries.splice(idx, 1);
-                  commitEntries(entries);
-                  renderChips();
-                };
-              });
-            }
-          }
-          if (obj[f] && defLabel && obj[f] !== defLabel) {
-            const rst = chipsBox.createEl("button", { type: "button", cls: "tos-vs-rst", text: "↩ 還原預設" });
-            rst.onclick = () => {
+        renderVideoSourceEditor(cell, {
+          getValue: () => obj[f] || "",
+          setValue: (next) => {
+            if (!next) {
+              obj[f] = "__NONE__";
+            } else if (defLabel && next === defLabel) {
               delete obj[f];
-              renderChips();
-            };
-          }
-        };
-
-        const courseSel = addBar.createEl("select", { cls: "tos-select tos-vs-sel" });
-        for (const h of SEGMENT_NOTE_HINTS) {
-          courseSel.createEl("option", { value: h.short, text: h.short });
-        }
-        const timeIn = addBar.createEl("input", { type: "text", cls: "tos-vs-time", placeholder: "MM:SS" });
-        const topicAddIn = addBar.createEl("input", { type: "text", cls: "tos-vs-topic", placeholder: "主題說明(選填)" });
-        const addBtn = addBar.createEl("button", { type: "button", cls: "tos-vs-add-btn", text: "+ 加入" });
-        const doAdd = () => {
-          const tm = timeIn.value.trim();
-          if (!/^\d{1,2}:\d{2}(:\d{2})?$/.test(tm)) {
-            new Obsidian.Notice("請輸入正確時間格式（例如 03:45 或 1:35:38）");
-            return;
-          }
-          const curStr = getEffective();
-          const entries = curStr === "__NONE__" ? [] : parseEntries(curStr);
-          entries.push({
-            course: courseSel.value,
-            time: tm,
-            topic: topicAddIn.value.trim().replace(/[|·/]/g, " ")
-          });
-          commitEntries(entries);
-          timeIn.value = "";
-          topicAddIn.value = "";
-          renderChips();
-        };
-        addBtn.onclick = doAdd;
-        timeIn.onkeydown = (ev) => {
-          if (ev.key === "Enter") { ev.preventDefault(); doAdd(); }
-        };
-
-        renderChips();
+            } else {
+              obj[f] = next;
+            }
+          },
+          defaultValue: defLabel,
+          notePath: defSpec?.source?.notePath || ""
+        });
       } else if (ft.type === "select") {
         const sel = cell.createEl("select", { cls: "tos-select" });
         for (const op of ft.options || []) {
