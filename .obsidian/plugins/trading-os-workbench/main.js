@@ -11381,6 +11381,7 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
     this.videoName = "";
     this.dirty = false;
     this.autoFollow = true;
+    this.editMode = false;
     this.activeIdx = -1;
     this.rowEls = [];
     this.undoStack = [];
@@ -11833,6 +11834,14 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       this.autoFollow = !this.autoFollow;
       followBtn.textContent = this.autoFollow ? "🔒 跟隨中" : "🔓 自由捲動";
     };
+    const editModeBtn = btnGroup.createEl("button", { text: this.editMode ? "🛠 精修:開" : "🛠 精修:關" });
+    editModeBtn.title = "開啟後常駐顯示每句時間微調與增減區塊；關閉時點選該句才會展開";
+    editModeBtn.onclick = () => {
+      this.editMode = !this.editMode;
+      editModeBtn.textContent = this.editMode ? "🛠 精修:開" : "🛠 精修:關";
+      root.classList.toggle("is-edit-mode", this.editMode);
+    };
+    root.classList.toggle("is-edit-mode", this.editMode);
 
     const panelSel = btnGroup.createEl("select", { cls: "tos-sub-font-sel" });
     panelSel.title = "右側面板字級";
@@ -11968,9 +11977,8 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
     this.rowEls = [];
 
     this.items.forEach((it, idx) => {
-      const row = listEl.createDiv({ cls: "tos-sub-row tos-sub-row-col" });
-      const headBar = row.createDiv({ cls: "tos-sub-row-head" });
-      const tsBtn = headBar.createEl("button", { text: `${tosFmtMmSs(it.startSec)}→${tosFmtMmSs(it.endSec)}`, cls: "tos-sub-ts" });
+      const row = listEl.createDiv({ cls: "tos-sub-row" });
+      const tsBtn = row.createEl("button", { text: tosFmtMmSs(it.startSec), cls: "tos-sub-ts" });
       tsBtn.title = "點擊跳轉影片至此句";
       tsBtn.onclick = () => {
         if (this.videoEl) {
@@ -11979,17 +11987,43 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
         }
       };
 
+      const body = row.createDiv({ cls: "tos-sub-body" });
+      const ta = body.createEl("textarea", { cls: "tos-sub-input" });
+      ta.value = it.text;
+      ta.rows = Math.max(1, it.text.split("\n").length);
+      let focusUndoPushed = false;
+      ta.onfocus = () => { focusUndoPushed = false; };
+      ta.ondblclick = (ev) => {
+        ev.preventDefault();
+        ta.blur();
+        void this.saveChanges();
+      };
+      ta.oninput = () => {
+        if (!focusUndoPushed) {
+          this.pushUndo();
+          focusUndoPushed = true;
+        }
+        it.text = ta.value;
+        if (idx === this.activeIdx) this._updateOverlayText(idx);
+        ta.rows = Math.max(1, ta.value.split("\n").length);
+        this.dirty = true;
+        this._updateSaveBtn();
+      };
+
+      const toolsBar = body.createDiv({ cls: "tos-sub-row-tools" });
+      const rangeLbl = toolsBar.createSpan({ text: `${tosFmtMmSs(it.startSec)}→${tosFmtMmSs(it.endSec)}`, cls: "tos-sub-range-lbl" });
       const adjRowTime = (ds, de) => {
         this.pushUndo();
         it.startSec = Math.max(0, it.startSec + ds);
         it.endSec = Math.max(it.startSec + 0.2, it.endSec + de);
         it.tsLine = `${tosFmtSrtTs(it.startSec)} --> ${tosFmtSrtTs(it.endSec)}`;
-        tsBtn.textContent = `${tosFmtMmSs(it.startSec)}→${tosFmtMmSs(it.endSec)}`;
+        tsBtn.textContent = tosFmtMmSs(it.startSec);
+        rangeLbl.textContent = `${tosFmtMmSs(it.startSec)}→${tosFmtMmSs(it.endSec)}`;
         this.dirty = true;
         this._updateSaveBtn();
       };
       const mkMini = (lbl, title, fn) => {
-        const b = headBar.createEl("button", { text: lbl, cls: "tos-sub-mini-btn" });
+        const b = toolsBar.createEl("button", { text: lbl, cls: "tos-sub-mini-btn" });
         b.title = title;
         b.onclick = fn;
         return b;
@@ -11998,7 +12032,6 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       mkMini("起+", "開始時間 +0.5s", () => adjRowTime(0.5, 0));
       mkMini("迄-", "結束時間 -0.5s", () => adjRowTime(0, -0.5));
       mkMini("迄+", "結束時間 +0.5s", () => adjRowTime(0, 0.5));
-
       mkMini("+", "在此句下方新增時間區塊", () => {
         this.pushUndo();
         const nextIt = this.items[idx + 1];
@@ -12022,7 +12055,6 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
         this.render();
         setTimeout(() => this.rowEls[idx + 1]?.querySelector("textarea")?.focus(), 20);
       });
-
       mkMini("✕", "刪除此時間區塊", () => {
         if (this.items.length <= 1) {
           new _obsSub.Notice("至少需保留一條字幕");
@@ -12034,27 +12066,6 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
         this.render();
       });
 
-      const ta = row.createEl("textarea", { cls: "tos-sub-input" });
-      ta.value = it.text;
-      ta.rows = Math.max(1, it.text.split("\n").length);
-      let focusUndoPushed = false;
-      ta.onfocus = () => { focusUndoPushed = false; };
-      ta.ondblclick = (ev) => {
-        ev.preventDefault();
-        ta.blur();
-        void this.saveChanges();
-      };
-      ta.oninput = () => {
-        if (!focusUndoPushed) {
-          this.pushUndo();
-          focusUndoPushed = true;
-        }
-        it.text = ta.value;
-        if (idx === this.activeIdx) this._updateOverlayText(idx);
-        ta.rows = Math.max(1, ta.value.split("\n").length);
-        this.dirty = true;
-        this._updateSaveBtn();
-      };
       this.rowEls.push(row);
     });
   }
