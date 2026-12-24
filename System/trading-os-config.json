@@ -928,5 +928,437 @@
       }
     ]
   },
-  "customModules": []
+  "customModules": [],
+  "diagrams": {
+    "rev_tf_4": {
+      "imgCode": "REV-01",
+      "title": "標準四分屏｜1D / 4H / 1H / 5M 與唯一紅 EMA50",
+      "caption": "判：1D/4H/1H/5M 統一紐約時區，僅留唯一紅 EMA50；做：5M 開日週月樞軸線（僅留 P 線，關 S/R）與 Killzones",
+      "guardrail": "嚴禁掛 EMA20 或 200 干擾視覺判斷。",
+      "source": {
+        "label": "📺 29課 · 01:11",
+        "notePath": "Allen/交易倫_交易清單/29_動能回流_最新更新（整理）.md"
+      }
+    },
+    "rev_sub_1": {
+      "imgCode": "REV-06",
+      "title": "新第一招｜1H＋4H 同時回調 EMA50",
+      "caption": "判：1H 回調 EMA50 且 4H 同時回調 EMA50；做：等 5M 破結構（BOS）確認後進場",
+      "guardrail": "",
+      "source": {
+        "label": "📺 29課・動能回流最新更新 · 02:47",
+        "notePath": "Allen/交易倫_交易清單/29_動能回流_最新更新（整理）.md"
+      }
+    },
+    "rev_sub_2": {
+      "imgCode": "REV-07",
+      "title": "新第二招｜1H 回調 EMA50、4H 在順勢側",
+      "caption": "判：4H 維持在 EMA50 順勢側（僅節奏放慢），1H 回調 EMA50；做：順日線趨勢延伸目標",
+      "guardrail": "",
+      "source": {
+        "label": "📺 29課・動能回流最新更新 · 02:47 / v5_day2 · 29:21",
+        "notePath": "Allen/Allen_正課/v5.0/v5.0_day2_動能回流（完整版）（整理）.md"
+      }
+    },
+    "rev_sub_3": {
+      "imgCode": "REV-08",
+      "title": "新第三招｜1H 回調 EMA50、4H 在反側（偏逆勢）",
+      "caption": "判：1H 回調 EMA50 但 4H 仍在 EMA50 反側（偏逆勢）；做：保守止盈設於 4H EMA50 或日線結構",
+      "guardrail": "偏逆勢結構，抵 4H EMA50 或日線結構宜保守止盈。",
+      "source": {
+        "label": "📺 29課・動能回流最新更新 · 02:47 / v5_day2 · 45:03",
+        "notePath": "Allen/Allen_正課/v5.0/v5.0_day2_動能回流（完整版）（整理）.md"
+      }
+    },
+    "rev_sub_ban": {
+      "imgCode": "REV-09",
+      "title": "原第三招｜永久淘汰（勝率 38%）",
+      "caption": "判：4H 雖碰 EMA50 但 1H 實體已跌破 EMA50（勝率約 38%，10 筆虧 6.5 筆）",
+      "guardrail": "見 1H 實體跌破 EMA50，無條件跳過。",
+      "source": {
+        "label": "📺 29課・動能回流最新更新 · 02:47",
+        "notePath": "Allen/交易倫_交易清單/29_動能回流_最新更新（整理）.md"
+      }
+    },
+    "rev_d1": {
+      "imgCode": "REV-02",
+      "title": "D1 純強動能 K 線（視覺三分法）",
+      "caption": "判：前根已收盤日 K 收極端前 1/3（拿掉釘型／吞噬／包覆／晨星夜星／高重疊）；做：確認前方無 D1 EMA50／月樞軸線障礙",
+      "guardrail": "夾在 D1 EMA50 與月樞軸線間屬尷尬卡位，直接觀望。",
+      "source": {
+        "label": "📺 0721 直播新規 · 03:02 · 09:19 / 0918 解剖 · 03:45",
+        "notePath": "Allen/回放《直播交易》+ 《交易解剖》/2026 第三季度/《交易直播》0721 - 新規則 - 動能回流 & 動能壓縮破壞(整理).md"
+      }
+    },
+    "rev_1h": {
+      "imgCode": "REV-03",
+      "title": "0721 新規｜1H 回調不碰昨日高低位",
+      "caption": "判：1H 強動能釋放後低動能回調 EMA50，全程留在昨日高低位（PDH/PDL）內",
+      "guardrail": "回調前先碰到或突破昨日高低位，直接跳過。",
+      "source": {
+        "label": "📺 0721 直播新規 · 04:59",
+        "notePath": "Allen/回放《直播交易》+ 《交易解剖》/2026 第三季度/《交易直播》0721 - 新規則 - 動能回流 & 動能壓縮破壞(整理).md"
+      }
+    },
+    "rev_4h": {
+      "imgCode": "REV-04",
+      "title": "4H / 1H 煞車力竭（疊加 OB 更佳）",
+      "caption": "判：1H 回調 EMA50 時，4H（1～2 根）與 1H 見長影線／釘形／吞噬即屬高勝率（在 1H OB / 4H 結構位反轉質量更高）；禁：未見煞車力竭前不盲目進場",
+      "guardrail": "",
+      "source": {
+        "label": "📺 29課 · 06:57",
+        "notePath": "Allen/交易倫_交易清單/29_動能回流_最新更新（整理）.md"
+      }
+    },
+    "rev_5m": {
+      "imgCode": "REV-05",
+      "title": "5M BOS 破結構 + OB / OTE ≥ 1:3R",
+      "caption": "判：5M 強動能 BOS 且前方空間 ≥ 1:3R；做：回調未測 OB（可切 3M）或 OTE 61.8%～79% 掛限價",
+      "guardrail": "不回調直接起飛不追高；前方障礙拉不出 1:1~1.2R 或靠縮窄止損湊數一律跳過。",
+      "source": {
+        "label": "📺 29課 · 09:30 / v5_day2 · 16:36",
+        "notePath": "Allen/交易倫_交易清單/29_動能回流_最新更新（整理）.md"
+      }
+    },
+    "rev_tl_entry": {
+      "imgCode": "REV-10",
+      "title": "下單執行｜OB/OTE 掛單規格與亞盤假突破加分",
+      "caption": "做：確認 5M BOS 回調觸及未測 OB（可切 3M）或 OTE 61.8%～79% 掛限價，停損放結構外（EU ≥ 5 pips）；有亞盤假突破為高勝率加分",
+      "guardrail": "嚴禁為湊 1:3R 硬縮止損；不回調直接起飛不追高。",
+      "source": {
+        "label": "📺 29課 · 09:30 · 13:02",
+        "notePath": "Allen/交易倫_交易清單/29_動能回流_最新更新（整理）.md"
+      }
+    },
+    "rev_tl_be": {
+      "imgCode": "REV-11",
+      "title": "風險砍半至 -0.5R（倉位不變・拉近止損）",
+      "caption": "做：達 0.8~1.0R、連三次受阻或退化為通道內小通道時拉近止損砍半至 -0.5R（倉位不變）；禁：動能回流嚴禁過早部分平倉",
+      "guardrail": "動能回流嚴禁過早部分平倉，避免稀釋大 R 倍數。",
+      "source": {
+        "label": "📺 v5_day4 · 47:49 / 29課 · 11:06 / 1103 直播 · 50:04",
+        "notePath": "Allen/回放《直播交易》+ 《交易解剖》/2026 第四季度/《交易直播》1103 - 看 我如何管理A+級別的交易(整理).md"
+      }
+    },
+    "rev_tl_trail": {
+      "imgCode": "REV-12",
+      "title": "平價保護（BE）與 1H EMA50 三階移動止損",
+      "caption": "做：觸首個 Pivot 樞軸線推平價保護（BE）；做：沿 1H EMA50 後方移損，大浮盈緊追 1H 結構前低／高",
+      "guardrail": "不設固定止盈天花板，交給移動止損直到打破 1H 結構才離場。",
+      "source": {
+        "label": "📺 v5_day2 · 22:32 · 24:14 · 1:35:38",
+        "notePath": "Allen/Allen_正課/v5.0/v5.0_day2_動能回流（完整版）（整理）.md"
+      }
+    },
+    "rev_tl_time_exit": {
+      "imgCode": "REV-13",
+      "title": "8 小時時間止損｜橫盤無動能主動離場",
+      "caption": "判：進場後連走 8 根 1H 無動能，或 OB 屢觸無法衝出；做：立即主動手動平倉保本離場",
+      "guardrail": "久盤先掃損再飛的機率遠高於離場後直接飛，勿減半硬扛。",
+      "source": {
+        "label": "📺 0724 解剖 · 10:09 / 1030 解剖 · 05:40",
+        "notePath": "Allen/回放《直播交易》+ 《交易解剖》/2026 第三季度/《交易解剖》0724 - A+ 交易(整理).md"
+      }
+    },
+    "sq_sub_1": {
+      "imgCode": "BRK-07",
+      "title": "① 內縮直破昨高低（0721 最高勝算）",
+      "caption": "判：PDH/PDL 內形成 15～100 根窄幅壓縮（≥3 觸）；做：強動能大實體撕裂最長影線直接破出",
+      "guardrail": "",
+      "source": {
+        "label": "📺 0721 直播新規 · 21:36 | ① 昨高低內強動能直破（最高質量）",
+        "notePath": "Allen/回放《直播交易》+ 《交易解剖》/2026 第三季度/《交易直播》0721 - 新規則 - 動能回流 & 動能壓縮破壞(整理).md"
+      }
+    },
+    "sq_sub_2": {
+      "imgCode": "BRK-08",
+      "title": "② 外側二次壓縮再破位",
+      "caption": "判：先衝出 PDH/PDL 外側形成 3～5 根以上窄箱；做：確認緊貼 8EMA 蓄力後再破位",
+      "guardrail": "",
+      "source": {
+        "label": "📺 0721 直播新規 · 23:04 | ② 昨高低外側二次壓縮再破位",
+        "notePath": "Allen/回放《直播交易》+ 《交易解剖》/2026 第三季度/《交易直播》0721 - 新規則 - 動能回流 & 動能壓縮破壞(整理).md"
+      }
+    },
+    "sq_sub_3": {
+      "imgCode": "BRK-09",
+      "title": "③ 假破回內壓縮反轉（1:4）",
+      "caption": "判：衝破 PDH/PDL 後強動能跌回內部壓縮，且第 2 時框貼 8EMA 無障；做：第 1 時框碰 8/21 EMA 順排抓 1:4 反轉",
+      "guardrail": "",
+      "source": {
+        "label": "📺 0721 直播新規 · 23:39 | ③ 假突破回內壓縮反轉",
+        "notePath": "Allen/回放《直播交易》+ 《交易解剖》/2026 第三季度/《交易直播》0721 - 新規則 - 動能回流 & 動能壓縮破壞(整理).md"
+      }
+    },
+    "sq_sub_4": {
+      "imgCode": "BRK-10",
+      "title": "逆大框短打（止盈鎖死 OB）",
+      "caption": "判：第 3／4 時框均線反向，進場前量至最近反向 OB；做：空間 ≥ 1:2R 方可短打",
+      "guardrail": "逆大框距離 OB 不足 1:2R 一律放棄。",
+      "source": {
+        "label": "📺 v5_day3_動能壓縮破位 · 1:10:42 | 逆勢短打儘快出場 · 1:07:06 | Order Block 止盈",
+        "notePath": "Allen/Allen_正課/v5.0/v5.0_day3_動能壓縮破位（整理）.md"
+      }
+    },
+    "sq_sub_ban": {
+      "imgCode": "BRK-11",
+      "title": "純內部震盪（100% 跳過）",
+      "caption": "判：全程卡在 PDH/PDL 內來回震盪，且遠離 8EMA 貼臉 4H 200SMA",
+      "guardrail": "嚴禁在昨日高低內對賭區間邊界，100% 跳過。",
+      "source": {
+        "label": "📺 0721 直播新規 · 21:16 | 壓縮破位須在昨高低外 / v5_day3_動能壓縮破位 · 10:39 | 不符清單跳過 · 1:03:34 | 貼 200SMA 擋路",
+        "notePath": "Allen/回放《直播交易》+ 《交易解剖》/2026 第三季度/《交易直播》0721 - 新規則 - 動能回流 & 動能壓縮破壞(整理).md"
+      }
+    },
+    "sq_path": {
+      "imgCode": "BRK-03",
+      "title": "0721 三大合法路徑檢核",
+      "caption": "判：只做昨高內直破、昨高外二次壓縮、假破回內反轉；做：進場前必對齊三路徑之一",
+      "guardrail": "",
+      "source": {
+        "label": "📺 0721 直播新規 · 21:16 | 昨高低內直破 · 23:04 | 外側二次壓縮 · 23:39 | 假破回內反轉",
+        "notePath": "Allen/回放《直播交易》+ 《交易解剖》/2026 第三季度/《交易直播》0721 - 新規則 - 動能回流 & 動能壓縮破壞(整理).md"
+      }
+    },
+    "sq_box": {
+      "imgCode": "BRK-04",
+      "title": "15～100 根窄箱 ＋ 8/21 EMA 順排",
+      "caption": "判：Shift 量測 15～100 根 K（≥3 次觸碰）；做：入場與第 1/2 框 8/21 EMA 順排且緊貼 8EMA",
+      "guardrail": "",
+      "source": {
+        "label": "📺 v5_day3_動能壓縮破位 · 05:46 | 15～100 根窄箱休息站 · 10:39 | 8/21 EMA 順排檢核",
+        "notePath": "Allen/Allen_正課/v5.0/v5.0_day3_動能壓縮破位（整理）.md"
+      }
+    },
+    "sq_brk": {
+      "imgCode": "BRK-05",
+      "title": "大實體撕裂最長影線（突破強度 Gate）",
+      "caption": "判：突破 K 須以大實體收盤徹底超越區間最長影線；禁：收 Pinbar 或虛破不進場，絕不追單",
+      "guardrail": "",
+      "source": {
+        "label": "📺 v5_day3_動能壓縮破位 · 16:12 | 破壞須超越最長影線 · 1:15:59 | 收盤留長影線秒出",
+        "notePath": "Allen/Allen_正課/v5.0/v5.0_day3_動能壓縮破位（整理）.md"
+      }
+    },
+    "sq_obs": {
+      "imgCode": "BRK-06",
+      "title": "數據避雷 ＋ 避開 4H 200SMA",
+      "caption": "判：進場後 0.5～1 小時須避開重大數據（美指等 09:30 後）；禁：遠離 8EMA 卻貼近 4H 200SMA",
+      "guardrail": "破位單止損須避開所有 EMA200 之外，防回調掃流動性。",
+      "source": {
+        "label": "📺 v5_day3_動能壓縮破位 · 18:46 | 避開大數據與 9:30 後 · 1:03:34 | 200SMA 擋路評估 / 1030 解剖 · 38:16 | 儘可能避開 200SMA",
+        "notePath": "Allen/回放《直播交易》+ 《交易解剖》/2026 第四季度/《交易解剖》1030 - 大家都有各自的觀點(整理).md"
+      }
+    },
+    "sq_tl_limit": {
+      "imgCode": "BRK-12",
+      "title": "0721 掛單 2K / 1:1.2 撤單鐵律",
+      "caption": "做：收盤掛 Limit 後僅等 2 根 K 線；禁：未成交前已先抵 1:1.2 目標立即撤單",
+      "guardrail": "",
+      "source": {
+        "label": "📺 v5_day3_動能壓縮破位 · 37:27 | 0.04 / 4 的倍數手數 / 0721 直播新規 · 22:17 | 收盤掛 Limit · 1:05:01 | 逾 2K 未成交撤單",
+        "notePath": "Allen/回放《直播交易》+ 《交易解剖》/2026 第三季度/《交易解剖》0724 - A+ 交易(整理).md"
+      }
+    },
+    "sq_tl_be": {
+      "imgCode": "BRK-13",
+      "title": "+1.2R 零風險點 ＋ 4R 斐波鎖利",
+      "caption": "做：觸 +1.2R 先平 25% 並移損鎖 +0.3R；做：4R 斐波鎖 75%，大起飛改跟 M15 EMA21",
+      "guardrail": "",
+      "source": {
+        "label": "📺 v5_day3_動能壓縮破位 · 24:04 | +1.2R 降風險推止損 / 0724 A+ 覆盤 · 25:14 | 未達 1:1.2 不減險",
+        "notePath": "Allen/Allen_正課/v5.0/v5.0_day3_動能壓縮破位（整理）.md"
+      }
+    },
+    "sq_tf_5m": {
+      "imgCode": "BRK-01",
+      "title": "5M 起步｜由下而上 5 時框分工",
+      "caption": "做：5M 找 15～100 根窄箱 → 15M/1H 驗 8/21 EMA 順排貼 8EMA → 4H/1D 定止盈與障礙",
+      "guardrail": "5M 短線嚴禁過夜；98% 人禁用 1M，必與動能回流獨立帳戶。",
+      "source": {
+        "label": "📺 v5_day3_動能壓縮破位 · 01:11 | 5M/1M 起步 5 時框分工 · 54:35 | 3/4 時框確認無障礙",
+        "notePath": "Allen/Allen_正課/v5.0/v5.0_day3_動能壓縮破位（整理）.md"
+      }
+    },
+    "sq_tf_15m": {
+      "imgCode": "BRK-02",
+      "title": "15M 起步｜新手推薦 5 時框節奏",
+      "caption": "做：15M 找壓縮 → 1H/4H 驗 8/21 EMA 順排 → 1D/1W 定目標（限價 79% 不回調禁追單）",
+      "guardrail": "",
+      "source": {
+        "label": "📺 v5_day3_動能壓縮破位 · 1:00:41 | 15M+1H+4H 時框示範 · 1:59:13 | 新手建議從 15M 開始",
+        "notePath": "Allen/Allen_正課/v5.0/v5.0_day3_動能壓縮破位（整理）.md"
+      }
+    },
+    "sq_tl_4r": {
+      "imgCode": "BRK-14",
+      "title": "4R 斐波分段鎖利與四大主觀處置",
+      "caption": "做：<4R 斐波鎖 25%（長 K 鎖中點）、>4R 鎖 75% 或清倉；做：大起飛跟 M15 EMA21，K 飛走平 25% 跟 8EMA，盤整手動走",
+      "guardrail": "",
+      "source": {
+        "label": "📺 v5_day3_動能壓縮破位 · 28:25 | < 4R 鎖 25% · 50:20 | 斐波 0.25/0.6/0.75 · 52:17 | > 4R 鎖 75%",
+        "notePath": "Allen/Allen_正課/v5.0/v5.0_day3_動能壓縮破位（整理）.md"
+      }
+    },
+    "sq_tl_rule": {
+      "imgCode": "BRK-15",
+      "title": "不過夜、停盤熔斷與獨立分帳紅線",
+      "caption": "禁：1M/5M 嚴禁過夜（AXI 須滿 3 分鐘）；禁：日連虧 3 / 週 5 / 月 10 強制停盤（BE 不算），雙策略獨立分帳",
+      "guardrail": "",
+      "source": {
+        "label": "📺 v5_day3_動能壓縮破位 · 2:10:47 | 連虧三單停盤 · 2:12:57 | 5M/1M 不過夜 · 2:16:03 | Axi 持滿 3 分鐘",
+        "notePath": "Allen/Allen_正課/v5.0/v5.0_day3_動能壓縮破位（整理）.md"
+      }
+    },
+    "v7_sub_1": {
+      "imgCode": "LIQ-07",
+      "title": "六大微觀形態（PO3 / 雙掃）",
+      "caption": "判：A 外部累積 → M 掃蕩洗盤 → D 破位確認（壓縮回調最佳 38.2%~48%，超 50% 必棄）；做：延遲入場等 D 段破位，大 K 走遠即棄",
+      "guardrail": "同位被打損嚴禁原位重進，必等新形態。",
+      "source": {
+        "label": "📺 v7.0_day3 · 05:12 | 第一種形態起點 · 19:13 | PO3 形態 · 23:28 | 六大形態總結",
+        "notePath": "Allen/Allen_正課/v7.0/v7.0_day3_交易型態 & 加倉系統（整理）.md"
+      }
+    },
+    "v7_sub_2": {
+      "imgCode": "LIQ-08",
+      "title": "大實體真破位（Breakout）",
+      "caption": "判：單根強動能大實體衝出流動性邊界站穩；做：順破位方向看向下個未測試流動性池",
+      "guardrail": "",
+      "source": {
+        "label": "📺 v7.0_day3 · 07:37 | 等待真破位入場 · 18:41 | 大實體破位跟進",
+        "notePath": "Allen/Allen_正課/v7.0/v7.0_day3_交易型態 & 加倉系統（整理）.md"
+      }
+    },
+    "v7_sub_3": {
+      "imgCode": "LIQ-09",
+      "title": "1H 經典 K 簡化（不看 5M 微觀）",
+      "caption": "判：價格處於 1H 流動性外側；做：退回 1H 等 Pin Bar、吞噬、晨星或夜星收盤確認（止損過大則等回調或棄單）",
+      "guardrail": "",
+      "source": {
+        "label": "📺 v7.0_day3 · 20:30 | 吞噬 / 強動能 K 線 / v7.0_day5 · 08:15 | 1H 釘形與吞噬簡化",
+        "notePath": "Allen/Allen_正課/v7.0/v7.0_day3_交易型態 & 加倉系統（整理）.md"
+      }
+    },
+    "v7_sub_4": {
+      "imgCode": "LIQ-10",
+      "title": "高階 10/20 EMA 加倉形態（觸發辨識）",
+      "caption": "判：底倉已推 BE 後，出現 10/20 EMA「壓縮 → 收盤破位」觸發條件；做：僅限穩盈個人帳（首選 15M）",
+      "guardrail": "自營機構考核嚴禁同向加倉，避免單邊重倉違規。",
+      "source": {
+        "label": "📺 v7.0_day3 · 1:00:04 | 10/20 EMA 加倉形態規則",
+        "notePath": "Allen/Allen_正課/v7.0/v7.0_day3_交易型態 & 加倉系統（整理）.md"
+      }
+    },
+    "v7_sub_ban": {
+      "imgCode": "LIQ-11",
+      "title": "中軸內耗 / 單看 PDH（嚴禁）",
+      "caption": "判：僅 BSL/SSL 流動性外側為合法出手區",
+      "guardrail": "禁於 50% 箱體中軸內耗、單看 PDH/PDL 或以週線定日內偏向。",
+      "source": {
+        "label": "📺 v7.0_day1 · 1:00:35 | 不進中軸只做外側 / v7.0_day3 · 30:04 | 外側流動性區塊",
+        "notePath": "Allen/Allen_正課/v7.0/v7.0_day1_內部 & 外部流動性（整理）.md"
+      }
+    },
+    "v7_range": {
+      "imgCode": "LIQ-03",
+      "title": "D1 外部區間 ＋ 1H Order Flow",
+      "caption": "判：1D 畫定現價上下兩點與 PMH/PDH 區間；做：搭配 1H（或 4H+30M）單一 Order Flow（混亂或積累期跳過）",
+      "guardrail": "",
+      "source": {
+        "label": "📺 v7.0_day1 · 23:08 | 內外部流動性定義 / v7.0_day2 · 06:02 | D1 區間 · 10:08 | 1H Order Flow",
+        "notePath": "Allen/Allen_正課/v7.0/v7.0_day1_內部 & 外部流動性（整理）.md"
+      }
+    },
+    "v7_outer": {
+      "imgCode": "LIQ-04",
+      "title": "外側黃金法則（不進中軸）",
+      "caption": "判：價格明確觸及 {red:BSL/SSL} 流動性外側；做：只等右側拉回或真破位，中軸內禁區不出手",
+      "guardrail": "",
+      "source": {
+        "label": "📺 v7.0_day1 · 1:00:35 | 只在流動性外側找機會 / v7.0_day3 · 30:04 | 外側壓制做單",
+        "notePath": "Allen/Allen_正課/v7.0/v7.0_day1_內部 & 外部流動性（整理）.md"
+      }
+    },
+    "v7_pat": {
+      "imgCode": "LIQ-05",
+      "title": "右側實體確認（不接飛刀 Gate）",
+      "caption": "判：先寫劇本等警報，掃蕩後必等右側實體收回或真破位（形態見子招式）；禁：絕不左側盲猜摸頂底",
+      "guardrail": "",
+      "source": {
+        "label": "📺 v7.0_day3 · 18:41 | 破位後右側確認入場 · 23:28 | 六大形態總結",
+        "notePath": "Allen/Allen_正課/v7.0/v7.0_day3_交易型態 & 加倉系統（整理）.md"
+      }
+    },
+    "v7_rr": {
+      "imgCode": "LIQ-06",
+      "title": "外側止損反推入場 ≥ 1:2R",
+      "caption": "判：先定外側安全止損，至對側流動性須 ≥ 1:2R；做：安全損門檻 ≥ 1:1.3R",
+      "guardrail": "",
+      "source": {
+        "label": "📺 v7.0_day3 · 07:52 | 激進 vs 安全止損 / v7.0_day4 · 11:39 | 1:2 盈虧比門檻",
+        "notePath": "Allen/Allen_正課/v7.0/v7.0_day3_交易型態 & 加倉系統（整理）.md"
+      }
+    },
+    "v7_tl_rr": {
+      "imgCode": "LIQ-12",
+      "title": "止損留白防甩尾＆不原地重進",
+      "caption": "判：安全損達 1:1.3R 不切激進損；做：外側止損留呼吸空間防掃蕩，打損停手等新形態",
+      "guardrail": "",
+      "source": {
+        "label": "📺 v7.0_day3 · 13:50 | 止損留呼吸空間防甩尾 · 39:28 | 破位止損放法",
+        "notePath": "Allen/Allen_正課/v7.0/v7.0_day3_交易型態 & 加倉系統（整理）.md"
+      }
+    },
+    "v7_tf_std": {
+      "imgCode": "LIQ-01",
+      "title": "標準雙時框｜D1 區間 ＋ 1H 訂單流",
+      "caption": "做：1D 兩點定區間 → 1H 定單一 Order Flow → {green:15M/5M} 或 1H 經典 K 於外側進場",
+      "guardrail": "禁只看 PDH/PDL 或週線定日內偏向 ｜ 1H 混亂或積累期直接跳過。",
+      "source": {
+        "label": "📺 v7.0_day2 · 06:02 | D1 內外部交易區間 · 17:01 | 1H Order Flow 判斷偏向",
+        "notePath": "Allen/Allen_正課/v7.0/v7.0_day2_交易區間 & 判斷偏向（整理）.md"
+      }
+    },
+    "v7_tf_intra": {
+      "imgCode": "LIQ-02",
+      "title": "日內等價｜4H 區間 ＋ 30M 訂單流 ＋ 5M",
+      "caption": "做：4H 定區間 → 30M 定 Order Flow → 5M 右側進場（高階 EMA 加倉首選 15M）",
+      "guardrail": "",
+      "source": {
+        "label": "📺 v7.0_day2 · 42:00 | 4H 配合 30M 找 Order Flow · 1:03:23 | 日內交易時框節奏",
+        "notePath": "Allen/Allen_正課/v7.0/v7.0_day2_交易區間 & 判斷偏向（整理）.md"
+      }
+    },
+    "v7_tl_be": {
+      "imgCode": "LIQ-13",
+      "title": "動態保本（BE）與遇阻分批落袋",
+      "caption": "做：飛離成本或遇 PMH/PML 阻礙推 BE；做：反側掃蕩不創新高（如 3R→2.2R）分批落袋",
+      "guardrail": "",
+      "source": {
+        "label": "📺 v7.0_day2 · 14:19 | 分批管理與平價保護 (BE) · 26:01 | 遇阻掃蕩不創新高",
+        "notePath": "Allen/Allen_正課/v7.0/v7.0_day2_交易區間 & 判斷偏向（整理）.md"
+      }
+    },
+    "v7_tl_add": {
+      "imgCode": "LIQ-14",
+      "title": "加倉風控與 10/20 EMA 交叉全平",
+      "caption": "做：每筆加倉視為獨立交易（初設 1:2R），止損移動至 20EMA 外；一旦見 10/20 EMA 交叉立即全部平倉",
+      "guardrail": "自營考核嚴禁使用加倉系統；壓縮未收盤確認不提前加。",
+      "source": {
+        "label": "📺 v7.0_day3 · 1:01:44 | 加倉風控與移損 · 1:03:12 | 10/20 EMA 交叉全平",
+        "notePath": "Allen/Allen_正課/v7.0/v7.0_day3_交易型態 & 加倉系統（整理）.md"
+      }
+    },
+    "v7_tl_100": {
+      "imgCode": "LIQ-15",
+      "title": "百筆小真倉試煉｜機率大腦重塑",
+      "caption": "做：固定風險（如 1%）以小真倉跑滿 100 筆（連虧 10 單減半、中途換策略歸零）；做：滿百筆再做 EV 分級加碼",
+      "guardrail": "嚴禁拿模擬倉或重播刷單充數。",
+      "source": {
+        "label": "📺 v7.0_day4 · 05:22 | 百筆交易實證 · 27:33 | 100 筆機率大腦挑戰開始",
+        "notePath": "Allen/Allen_正課/v7.0/v7.0_day4_概率系統框架（整理）.md"
+      }
+    }
+  }
 }

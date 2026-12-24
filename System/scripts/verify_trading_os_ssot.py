@@ -1,0 +1,85 @@
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+
+VAULT = r"c:\Trading Vault"
+CONFIG_PATH = os.path.join(VAULT, "System", "trading-os-config.json")
+STEPPER_PATH = os.path.join(VAULT, "System", "stepper-config.json")
+MAIN_JS_PATH = os.path.join(VAULT, ".obsidian", "plugins", "trading-os-workbench", "main.js")
+SVG_DIR = os.path.join(VAULT, "02_實戰練功與交易帳本", "4_A+圖庫_PB", "策略圖解")
+
+TS_RE = re.compile(r"\b\d{1,2}:\d{2}(?::\d{2})?\b")
+
+
+def main():
+    errors = []
+
+    # 1. JSON & diagrams <-> SVG 1:1 check
+    with open(CONFIG_PATH, "r", encoding="utf-8") as f:
+        cfg = json.load(f)
+
+    diagrams = cfg.get("diagrams", {})
+    if not isinstance(diagrams, dict) or len(diagrams) == 0:
+        errors.append("trading-os-config.json 缺少 diagrams 區塊")
+    else:
+        svg_files = sorted(os.listdir(SVG_DIR)) if os.path.isdir(SVG_DIR) else []
+        svg_set = set(svg_files)
+        expected_svgs = set()
+        for k, meta in diagrams.items():
+            code = str(meta.get("imgCode") or "").strip()
+            if not code:
+                errors.append(f"diagrams.{k} 缺少 imgCode")
+                continue
+            expected_name = f"{code}_{k}.svg"
+            if expected_name not in svg_set:
+                errors.append(f"缺少對應實體 SVG: {expected_name}")
+            else:
+                expected_svgs.add(expected_name)
+
+            # 2. Timestamp format check in source.label
+            src_label = str((meta.get("source") or {}).get("label") or "").strip()
+            if not src_label:
+                errors.append(f"diagrams.{k} ({code}) source.label 為空")
+            elif not TS_RE.search(src_label):
+                errors.append(f"diagrams.{k} ({code}) source.label 缺少時間戳: {src_label}")
+
+        orphans = sorted(f for f in svg_files if f.endswith(".svg") and f not in expected_svgs)
+        if orphans:
+            errors.append(f"發現未被引用的孤兒 SVG: {orphans}")
+
+    # 2b. Check checks[].videoSource timestamps
+    for s in cfg.get("strategies", []):
+        sid = s.get("id")
+        for ck in s.get("checks", []):
+            vs = str(ck.get("videoSource") or "").strip()
+            if vs and not TS_RE.search(vs):
+                errors.append(f"{sid}.checks[{ck.get('key')}] videoSource 缺少時間戳: {vs}")
+
+    # 3. Ensure stepper-config.json has no residual diagMeta:: keys
+    if os.path.exists(STEPPER_PATH):
+        with open(STEPPER_PATH, "r", encoding="utf-8") as f:
+            stp = json.load(f)
+        residual = [k for k in stp.keys() if k.startswith("diagMeta::")]
+        if residual:
+            errors.append(f"stepper-config.json 仍有未遷移的 diagMeta 覆寫: {residual}")
+
+    # 4. Syntax check main.js
+    res = subprocess.run(["node", "--check", MAIN_JS_PATH], check=False, capture_output=True, text=True)
+    if res.returncode != 0:
+        errors.append(f"node --check main.js 失敗: {res.stderr.strip()}")
+
+    if errors:
+        print(f"[FAIL] SSOT 防呆檢查發現 {len(errors)} 項問題：")
+        for e in errors:
+            print("  -", e)
+        return 1
+
+    print(f"[PASS] SSOT 單一事實來源防呆檢查全數通過！(diagrams={len(diagrams)}, SVG 1:1 對應無孤兒, stepper 無殘留, main.js 語法 OK)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

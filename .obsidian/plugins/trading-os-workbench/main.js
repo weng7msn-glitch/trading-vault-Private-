@@ -1936,25 +1936,28 @@ var DIAG_META_LOADED = false;
 async function loadGlobalDiagMetaOverrides(app) {
   try {
     const adapter = app?.vault?.adapter;
-    if (!adapter || !(await adapter.exists(STEPPER_CONFIG_PATH))) {
+    if (!adapter || !(await adapter.exists(CONFIG_PATH))) {
       DIAG_META_LOADED = true;
       return;
     }
-    const raw = String(await adapter.read(STEPPER_CONFIG_PATH));
+    const raw = String(await adapter.read(CONFIG_PATH));
     const parsed = raw.trim() ? JSON.parse(raw) : {};
-    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-      const next = {};
-      for (const [k, v] of Object.entries(parsed)) {
-        if (k.startsWith("diagMeta::") && v && typeof v === "object") {
-          next[k.slice("diagMeta::".length)] = {
-            title: typeof v.title === "string" ? v.title : void 0,
-            caption: typeof v.caption === "string" ? v.caption : void 0,
-            guardrail: typeof v.guardrail === "string" ? v.guardrail : void 0
+    if (parsed && typeof parsed === "object" && parsed.diagrams && typeof parsed.diagrams === "object") {
+      for (const [k, v] of Object.entries(parsed.diagrams)) {
+        if (!v || typeof v !== "object" || !STRATEGY_DIAGRAMS[k]) continue;
+        if (typeof v.title === "string" && v.title.trim()) STRATEGY_DIAGRAMS[k].title = v.title.trim();
+        if (typeof v.caption === "string" && v.caption.trim()) STRATEGY_DIAGRAMS[k].caption = v.caption.trim();
+        if (typeof v.guardrail === "string") STRATEGY_DIAGRAMS[k].guardrail = v.guardrail.trim();
+        if (v.source && typeof v.source === "object") {
+          STRATEGY_DIAGRAMS[k].source = {
+            ...(STRATEGY_DIAGRAMS[k].source || {}),
+            ...(typeof v.source.label === "string" ? { label: v.source.label } : {}),
+            ...(typeof v.source.notePath === "string" ? { notePath: v.source.notePath } : {})
           };
         }
       }
-      DIAG_META_OVERRIDES = next;
     }
+    DIAG_META_OVERRIDES = {};
   } catch {
   } finally {
     DIAG_META_LOADED = true;
@@ -1963,45 +1966,36 @@ async function loadGlobalDiagMetaOverrides(app) {
 async function saveGlobalDiagMetaOverride(app, diagramKey, patch) {
   if (!diagramKey) return;
   const base = STRATEGY_DIAGRAMS[diagramKey] || {};
-  const cur = { ...(DIAG_META_OVERRIDES[diagramKey] || {}) };
   for (const field of ["title", "caption", "guardrail"]) {
     if (field in patch) {
       const val = typeof patch[field] === "string" ? patch[field].trim() : "";
-      const defVal = String(base[field] || "").trim();
-      if (!val || val === defVal) {
-        delete cur[field];
-      } else {
-        cur[field] = val;
+      if (val || field === "guardrail") {
+        base[field] = val;
       }
     }
   }
-  if (Object.keys(cur).length === 0) {
-    delete DIAG_META_OVERRIDES[diagramKey];
-  } else {
-    DIAG_META_OVERRIDES[diagramKey] = cur;
-  }
+  STRATEGY_DIAGRAMS[diagramKey] = base;
   try {
     const adapter = app?.vault?.adapter;
-    if (adapter) {
-      let parsed = {};
-      if (await adapter.exists(STEPPER_CONFIG_PATH)) {
-        const raw = String(await adapter.read(STEPPER_CONFIG_PATH));
-        const obj = raw.trim() ? JSON.parse(raw) : {};
-        if (!obj || typeof obj !== "object" || Array.isArray(obj)) {
-          throw new Error("stepper-config.json 格式錯誤，取消寫入");
-        }
-        parsed = obj;
+    if (adapter && (await adapter.exists(CONFIG_PATH))) {
+      const raw = String(await adapter.read(CONFIG_PATH));
+      const parsed = raw.trim() ? JSON.parse(raw) : {};
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        throw new Error("trading-os-config.json 格式錯誤，取消寫入");
       }
-      const storeKey = `diagMeta::${diagramKey}`;
-      if (Object.keys(cur).length === 0) {
-        delete parsed[storeKey];
-      } else {
-        parsed[storeKey] = cur;
-      }
-      await adapter.write(STEPPER_CONFIG_PATH, JSON.stringify(parsed, null, 2) + "\n");
+      if (!parsed.diagrams || typeof parsed.diagrams !== "object") parsed.diagrams = {};
+      const prev = parsed.diagrams[diagramKey] || {};
+      parsed.diagrams[diagramKey] = {
+        imgCode: base.imgCode || prev.imgCode || diagramKey,
+        title: base.title || prev.title || "",
+        caption: base.caption || prev.caption || "",
+        guardrail: typeof base.guardrail === "string" ? base.guardrail : (prev.guardrail || ""),
+        source: base.source || prev.source || { label: "", notePath: "" }
+      };
+      await adapter.write(CONFIG_PATH, JSON.stringify(parsed, null, 2) + "\n");
     }
   } catch (e) {
-    new import_obsidian3.Notice(`\u5BEB\u5165 ${STEPPER_CONFIG_PATH} \u5931\u6557\uFF1A${e?.message || e}`);
+    new import_obsidian3.Notice(`寫入 ${CONFIG_PATH} 失敗：${e?.message || e}`);
   }
   try {
     window.dispatchEvent(new CustomEvent("tos:diag-meta-updated", { detail: { diagramKey } }));
