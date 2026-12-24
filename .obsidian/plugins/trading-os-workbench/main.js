@@ -2257,6 +2257,7 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
     contentEl.empty();
     contentEl.addClass("tos-video-jump-modal");
     this.modalEl.addClass("tos-video-jump-shell");
+    this.containerEl?.addClass?.("tos-modal-nonblocking");
     const cur = this.jumps[this.activeIdx];
     if (!cur) return;
     const head = contentEl.createDiv({ cls: "tos-video-jump-head" });

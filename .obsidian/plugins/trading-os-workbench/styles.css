@@ -10536,3 +10536,8 @@ body.theme-light .tos-stepper-vis-hint {
 .tos-sub-mini-btn { font-size: 10.5px !important; padding: 1px 5px !important; height: auto !important; line-height: 1.35 !important; border-radius: 4px; cursor: pointer; opacity: 0.85; }
 .tos-sub-mini-btn:hover { opacity: 1; background: var(--interactive-accent); color: var(--text-on-accent); }
 .tos-sub-match-cnt { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+
+/* === [TOS] Non-blocking VideoJumpModal for Side-by-Side Subtitle Editing === */
+.modal-container.tos-modal-nonblocking { pointer-events: none; }
+.modal-container.tos-modal-nonblocking .modal-bg { pointer-events: none; background: rgba(0, 0, 0, 0.22); }
+.modal-container.tos-modal-nonblocking .modal { pointer-events: auto; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55); }
