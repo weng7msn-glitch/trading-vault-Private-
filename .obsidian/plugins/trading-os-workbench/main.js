@@ -6104,14 +6104,8 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
         const defSpec = obj.diagramKey ? DIAG_SPECS[obj.diagramKey] : null;
         const defLabel = defSpec?.source?.label || "";
         const wrap = cell.createDiv({ cls: "tos-vs-editor" });
-        const chipsBox = wrap.createDiv({ cls: "tos-vs-chips" });
+        const chipsBox = wrap.createDiv({ cls: "tos-vs-rows" });
         const addBar = wrap.createDiv({ cls: "tos-vs-add-bar" });
-        const rawIn = wrap.createEl("input", {
-          type: "text",
-          cls: "tos-vs-raw",
-          value: obj[f] || defLabel,
-          placeholder: defLabel || "例：📺 29課 · 09:30 / 0918 解剖 · 03:45"
-        });
 
         const getEffective = () => (obj[f] && String(obj[f]).trim()) ? String(obj[f]).trim() : defLabel;
 
@@ -6120,11 +6114,13 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
           for (const seg of String(labelStr || "").split("/").map((s) => s.trim()).filter(Boolean)) {
             const clean = seg.replace(/^📺\s*/, "").trim();
             const times = clean.match(/\b\d{1,2}:\d{2}(?::\d{2})?\b/g) || [];
-            const course = clean.replace(/\b\d{1,2}:\d{2}(?::\d{2})?\b/g, "").replace(/[·\s]+$/g, "").replace(/^[·\s]+/g, "").trim();
+            const rawCourse = clean.replace(/\b\d{1,2}:\d{2}(?::\d{2})?\b/g, "").replace(/[·\s]+$/g, "").replace(/^[·\s]+/g, "").trim();
+            const matchedHint = SEGMENT_NOTE_HINTS.find((h) => rawCourse.includes(h.kw) || rawCourse === h.short);
+            const course = matchedHint ? matchedHint.short : (rawCourse || "29課");
             if (times.length) {
-              for (const t of times) entries.push({ course: course || "29課", time: t });
+              for (const t of times) entries.push({ course, time: t });
             } else if (clean) {
-              entries.push({ course: clean, time: "" });
+              entries.push({ course, time: "" });
             }
           }
           return entries;
@@ -6144,32 +6140,62 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
           return "📺 " + groups.map((g) => g.times.length ? `${g.course} · ${g.times.join(" · ")}` : g.course).join(" / ");
         };
 
+        const commitEntries = (entries) => {
+          const next = rebuildLabel(entries);
+          if (!next) {
+            obj[f] = "__NONE__";
+          } else if (defLabel && next === defLabel) {
+            delete obj[f];
+          } else {
+            obj[f] = next;
+          }
+        };
+
         const renderChips = () => {
           chipsBox.empty();
           const curStr = getEffective();
-          const entries = parseEntries(curStr);
-          if (!entries.length) {
-            chipsBox.createSpan({ cls: "tos-vs-empty", text: "（尚無跳轉連結）" });
+          if (curStr === "__NONE__") {
+            chipsBox.createSpan({ cls: "tos-vs-empty", text: "（已清空所有跳轉連結）" });
           } else {
-            entries.forEach((ent, idx) => {
-              const chip = chipsBox.createSpan({ cls: "tos-vs-chip" });
-              chip.createSpan({ text: ent.time ? `${ent.course} · ${ent.time}` : ent.course });
-              const delBtn = chip.createEl("button", { type: "button", cls: "tos-vs-del", text: "✕" });
-              delBtn.title = "移除此跳轉";
-              delBtn.onclick = () => {
-                entries.splice(idx, 1);
-                const next = rebuildLabel(entries);
-                obj[f] = next || "__NONE__";
-                rawIn.value = next;
-                renderChips();
-              };
-            });
+            const entries = parseEntries(curStr);
+            if (!entries.length) {
+              chipsBox.createSpan({ cls: "tos-vs-empty", text: "（尚無跳轉連結）" });
+            } else {
+              entries.forEach((ent, idx) => {
+                const rowEl = chipsBox.createDiv({ cls: "tos-vs-row" });
+                const cSel = rowEl.createEl("select", { cls: "tos-select tos-vs-sel" });
+                let hasOpt = false;
+                for (const h of SEGMENT_NOTE_HINTS) {
+                  const opt = cSel.createEl("option", { value: h.short, text: h.short });
+                  if (h.short === ent.course) { opt.selected = true; hasOpt = true; }
+                }
+                if (!hasOpt && ent.course) {
+                  const opt = cSel.createEl("option", { value: ent.course, text: ent.course });
+                  opt.selected = true;
+                }
+                const tIn = rowEl.createEl("input", { type: "text", cls: "tos-vs-time", value: ent.time, placeholder: "MM:SS" });
+                cSel.onchange = () => {
+                  entries[idx].course = cSel.value;
+                  commitEntries(entries);
+                };
+                tIn.oninput = () => {
+                  entries[idx].time = tIn.value.trim();
+                  commitEntries(entries);
+                };
+                const delBtn = rowEl.createEl("button", { type: "button", cls: "tos-vs-del", text: "✕" });
+                delBtn.title = "移除此跳轉";
+                delBtn.onclick = () => {
+                  entries.splice(idx, 1);
+                  commitEntries(entries);
+                  renderChips();
+                };
+              });
+            }
           }
           if (obj[f] && defLabel && obj[f] !== defLabel) {
             const rst = chipsBox.createEl("button", { type: "button", cls: "tos-vs-rst", text: "↩ 還原預設" });
             rst.onclick = () => {
               delete obj[f];
-              rawIn.value = defLabel;
               renderChips();
             };
           }
@@ -6179,7 +6205,7 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
         for (const h of SEGMENT_NOTE_HINTS) {
           courseSel.createEl("option", { value: h.short, text: h.short });
         }
-        const timeIn = addBar.createEl("input", { type: "text", cls: "tos-vs-time", placeholder: "MM:SS (如 03:45)" });
+        const timeIn = addBar.createEl("input", { type: "text", cls: "tos-vs-time", placeholder: "新增時間 MM:SS" });
         const addBtn = addBar.createEl("button", { type: "button", cls: "tos-vs-add-btn", text: "+ 加入" });
         const doAdd = () => {
           const tm = timeIn.value.trim();
@@ -6187,27 +6213,16 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
             new Obsidian.Notice("請輸入正確時間格式（例如 03:45 或 1:35:38）");
             return;
           }
-          const entries = parseEntries(getEffective());
+          const curStr = getEffective();
+          const entries = curStr === "__NONE__" ? [] : parseEntries(curStr);
           entries.push({ course: courseSel.value, time: tm });
-          const next = rebuildLabel(entries);
-          obj[f] = next;
-          rawIn.value = next;
+          commitEntries(entries);
           timeIn.value = "";
           renderChips();
         };
         addBtn.onclick = doAdd;
         timeIn.onkeydown = (ev) => {
           if (ev.key === "Enter") { ev.preventDefault(); doAdd(); }
-        };
-
-        rawIn.oninput = () => {
-          const v = rawIn.value.trim();
-          if (!v && defLabel) {
-            delete obj[f];
-          } else {
-            obj[f] = v;
-          }
-          renderChips();
         };
 
         renderChips();

@@ -10544,9 +10544,9 @@ body.theme-light .tos-stepper-vis-hint {
 
 /* === [TOS] Visual Video Source Editor === */
 .tos-vs-editor { display: flex; flex-direction: column; gap: 6px; width: 100%; }
-.tos-vs-chips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-.tos-vs-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px; font-size: 11.5px; background: hsla(var(--interactive-accent-hsl), 0.16); border: 1px solid hsla(var(--interactive-accent-hsl), 0.45); color: var(--text-normal); }
-.tos-vs-del { background: transparent !important; border: none !important; padding: 0 2px !important; height: auto !important; min-height: 0 !important; cursor: pointer; font-size: 11px; color: var(--text-muted); line-height: 1; }
+.tos-vs-rows { display: flex; flex-direction: column; gap: 4px; }
+.tos-vs-row { display: flex; gap: 6px; align-items: center; }
+.tos-vs-del { padding: 2px 7px !important; height: auto !important; cursor: pointer; font-size: 11px; color: var(--text-muted); }
 .tos-vs-del:hover { color: var(--text-error); }
 .tos-vs-rst { font-size: 11px !important; padding: 1px 7px !important; height: auto !important; min-height: 0 !important; cursor: pointer; }
 .tos-vs-empty { font-size: 11.5px; color: var(--text-muted); }
