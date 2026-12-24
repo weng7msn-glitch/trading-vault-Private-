@@ -1,0 +1,9 @@
+{
+  "id": "trading-os-workbench",
+  "name": "Trading OS Workbench",
+  "version": "2.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "專業交易員 Obsidian 操控工作台：原課三軌聯動、開倉閘門、獨立算倉、財經日曆、帳本看板、自由卡片編排與外觀主題。",
+  "author": "Antigravity",
+  "isDesktopOnly": false
+}

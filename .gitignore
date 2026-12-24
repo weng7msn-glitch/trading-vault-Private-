@@ -4,8 +4,16 @@
 .cursor/rules/course-notes.mdc
 .windsurf/rules/course-notes.md
 
-# Obsidian 本地狀態、外掛與暫存區
-.obsidian/
+# Obsidian 本地狀態、外掛與暫存區（僅例外納管 trading-os-workbench 核心程式碼）
+.obsidian/*
+!.obsidian/plugins/
+.obsidian/plugins/*
+!.obsidian/plugins/trading-os-workbench/
+.obsidian/plugins/trading-os-workbench/*
+!.obsidian/plugins/trading-os-workbench/main.js
+!.obsidian/plugins/trading-os-workbench/srt-quickfix.js
+!.obsidian/plugins/trading-os-workbench/styles.css
+!.obsidian/plugins/trading-os-workbench/manifest.json
 .trash/
 .dashboard-backup/
 .cloud-attachments/
@@ -21,6 +29,7 @@ _run_*.py
 *.tmp
 Thumbs.db
 .DS_Store
+desktop.ini
 *.db
 *.sqlite*
 *.mp4
@@ -42,3 +51,8 @@ Thumbs.db
 02_實戰練功與交易帳本/實戰特訓總控儀表板.md
 02_實戰練功與交易帳本/4_A+圖庫_PB/_策略圖解_備份/
 System/latest_briefing.md
+
+# Web Export 打包產物與本機密鑰
+System/web_export/dist/
+System/web_export/.env
+System/web_export/.wrangler/
