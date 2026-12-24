@@ -272,6 +272,18 @@ var TradingOSSettingTab = class extends BaseSettingTab {
     };
     containerEl.createEl("h2", { text: "\u2694\uFE0F Trading OS Workbench \u8A2D\u5B9A" });
     containerEl.createEl("h3", { text: "\u{1F3E0} \u555F\u52D5\u8207\u5DE5\u4F5C\u5340\u6574\u5408" });
+    new SettingCtor(containerEl).setName("啟用 SRT 字幕快修面板").setDesc("開啟後於左側欄顯示字幕快修按鈕並支援邊看影片邊改字；關閉則隱藏按鈕與面板。").addToggle(
+      (t) => t.setValue(s.enableSubtitleEditor !== false).onChange(async (v) => {
+        s.enableSubtitleEditor = v;
+        if (this.plugin._subtitleRibbonEl) {
+          this.plugin._subtitleRibbonEl.style.display = v ? "" : "none";
+        }
+        if (!v) {
+          this.plugin.app.workspace.detachLeavesOfType?.(VIEW_TYPE_SUBTITLE_EDITOR);
+        }
+        await saveAndRefresh();
+      })
+    );
     new SettingCtor(containerEl).setName("\u555F\u52D5 Obsidian \u6642\u81EA\u52D5\u958B\u555F\u5DE5\u4F5C\u53F0").setDesc("\u958B\u555F Vault \u5B8C\u6210\u8F09\u5165\u5F8C\uFF0C\u81EA\u52D5\u986F\u793A Trading OS \u5DE5\u4F5C\u53F0\u4F5C\u70BA\u9996\u9801\u3002").addToggle(
       (t) => t.setValue(Boolean(s.openOnStartup)).onChange(async (v) => {
         s.openOnStartup = v;
@@ -11926,9 +11938,16 @@ var TradingOSWorkbenchPlugin = class extends import_obsidian9.Plugin {
     this.registerView(VIEW_TYPE_TOS, (leaf) => new TradingOSView(leaf, this));
     this.registerView(VIEW_TYPE_SUBTITLE_EDITOR, (leaf) => new TosSubtitleEditorView(leaf, this));
     if (typeof this.addRibbonIcon === "function") {
-      this.addRibbonIcon("captions", "打開字幕快修面板（邊看邊改）", () => {
+      this._subtitleRibbonEl = this.addRibbonIcon("captions", "打開字幕快修面板（邊看邊改）", () => {
+        if (this.settings.enableSubtitleEditor === false) {
+          new Obsidian.Notice("字幕快修面板已於設定中關閉");
+          return;
+        }
         this.activateSubtitleEditor();
       });
+      if (this._subtitleRibbonEl && this.settings.enableSubtitleEditor === false) {
+        this._subtitleRibbonEl.style.display = "none";
+      }
     }
     if (typeof this.addCommand === "function") {
       this.addCommand({
