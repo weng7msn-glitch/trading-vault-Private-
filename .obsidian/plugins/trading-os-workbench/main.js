@@ -2291,7 +2291,7 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
     this.interactCleanup = attachModalDragAndAspectResize({
       modalEl: this.modalEl,
       stageEl: stage,
-      ignoreDragSelector: "video, button, input, .tos-video-overlay-caption, .modal-close-button, .tos-video-resize-handle",
+      ignoreDragSelector: "video, button, input, .tos-video-overlay-cap, .tos-video-overlay-caption, .modal-close-button, .tos-video-resize-handle",
       getMediaAspect: () => video.videoWidth > 0 && video.videoHeight > 0 ? video.videoWidth / video.videoHeight : 16 / 9,
       minStageWidth: 360
     });
@@ -2419,36 +2419,57 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
       modalCapItems = raw ? tosParseSrt(raw) : [];
       if (!modalCapItems.length) return;
 
+      const csStage = window.getComputedStyle(stage);
+      if (csStage.position === "static") stage.style.position = "relative";
       const el = document.createElement("div");
-      el.className = "tos-video-overlay-caption";
-      el.style.display = "none";
-      el.title = "點一下改字｜Enter 或點兩下存檔續播｜按住拖曳";
-      const savedPos = localStorage.getItem("tos_sub_overlay_pos");
-      if (savedPos) {
-        try {
-          const p = JSON.parse(savedPos);
-          el.style.left = p.left; el.style.top = p.top;
-          el.style.bottom = "auto"; el.style.transform = "none";
-        } catch {}
-      }
+      el.className = "tos-video-overlay-cap";
+      let savedPos = null;
+      try { savedPos = JSON.parse(localStorage.getItem("tos_sub_overlay_pos") || "null"); } catch {}
+      const posCss = savedPos && typeof savedPos.leftPct === "number" && typeof savedPos.topPct === "number"
+        ? `left:${savedPos.leftPct}%;top:${savedPos.topPct}%;transform:translate(-50%,-50%)`
+        : "bottom:64px;left:50%;transform:translateX(-50%)";
+      el.style.cssText = [
+        "display:none",
+        "position:absolute",
+        posCss,
+        "width:fit-content",
+        "height:fit-content",
+        "max-width:88%",
+        "padding:6px 14px",
+        "border-radius:6px",
+        "background:rgba(0,0,0,0.8)",
+        "color:#ffffff",
+        "text-align:center",
+        "z-index:9999",
+        "cursor:grab",
+        "line-height:1.45",
+        "text-shadow:0 1px 3px rgba(0,0,0,0.95)",
+        "box-shadow:0 2px 12px rgba(0,0,0,0.5)",
+        "user-select:none"
+      ].join(";");
+      el.title = "拖曳可自由移動（雙擊還原置中）；點一下改字";
       let dragged = false;
       el.onmousedown = (e) => {
         if (e.button !== 0 || el.dataset.editing === "1") return;
-        const sx = e.clientX, sy = e.clientY;
-        const rect = el.getBoundingClientRect();
-        const hostRect = stage.getBoundingClientRect();
-        const origLeft = rect.left - hostRect.left;
-        const origTop = rect.top - hostRect.top;
+        e.preventDefault();
+        e.stopPropagation();
         dragged = false;
+        const startX = e.clientX, startY = e.clientY;
+        const hostRect = stage.getBoundingClientRect();
+        const elRect = el.getBoundingClientRect();
+        const origCx = elRect.left + elRect.width / 2 - hostRect.left;
+        const origCy = elRect.top + elRect.height / 2 - hostRect.top;
         const onMove = (me) => {
-          const dx = me.clientX - sx, dy = me.clientY - sy;
+          const dx = me.clientX - startX, dy = me.clientY - startY;
           if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
             dragged = true;
-            el.style.left = `${origLeft + dx}px`;
-            el.style.top = `${origTop + dy}px`;
+            const leftPct = Math.max(8, Math.min(92, (origCx + dx) / Math.max(1, hostRect.width) * 100));
+            const topPct = Math.max(8, Math.min(92, (origCy + dy) / Math.max(1, hostRect.height) * 100));
             el.style.bottom = "auto";
-            el.style.transform = "none";
-            localStorage.setItem("tos_sub_overlay_pos", JSON.stringify({ left: el.style.left, top: el.style.top }));
+            el.style.left = `${leftPct.toFixed(2)}%`;
+            el.style.top = `${topPct.toFixed(2)}%`;
+            el.style.transform = "translate(-50%,-50%)";
+            localStorage.setItem("tos_sub_overlay_pos", JSON.stringify({ leftPct, topPct }));
           }
         };
         const onUp = () => {
@@ -2457,6 +2478,15 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
         };
         window.addEventListener("mousemove", onMove);
         window.addEventListener("mouseup", onUp);
+      };
+      el.ondblclick = (e) => {
+        if (el.dataset.editing === "1") return;
+        e.stopPropagation();
+        localStorage.removeItem("tos_sub_overlay_pos");
+        el.style.top = "auto";
+        el.style.bottom = "64px";
+        el.style.left = "50%";
+        el.style.transform = "translateX(-50%)";
       };
       el.onclick = (e) => {
         e.stopPropagation();
@@ -11764,6 +11794,8 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       "display:none",
       "position:absolute",
       posCss,
+      "width:fit-content",
+      "height:fit-content",
       "max-width:88%",
       "padding:6px 14px",
       "border-radius:6px",
