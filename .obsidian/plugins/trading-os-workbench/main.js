@@ -3725,6 +3725,11 @@ ${jumps.map((j) => `\u2022 ${j.courseLabel} ${j.timeLabel}\uFF1A${j.topic}`).joi
       ta.rows = Math.max(2, items.length + 1);
       ta.value = items.join("\n");
       ta.placeholder = "\u6BCF\u884C\u4E00\u689D\u9805\u76EE...";
+      ta.ondblclick = (ev) => {
+        ev.preventDefault();
+        ta.blur();
+        void this.saveChanges();
+      };
       ta.oninput = () => {
         const lines = ta.value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
         this.updateStageOverride(field, lines);
@@ -11328,6 +11333,18 @@ function tosBuildSrt(items) {
   return items.map((it, idx) => `${idx + 1}\n${it.tsLine}\n${it.text}\n`).join("\n") + "\n";
 }
 
+
+function tosFmtSrtTs(sec) {
+  const msTotal = Math.max(0, Math.round(sec * 1000));
+  const h = Math.floor(msTotal / 3600000);
+  const m = Math.floor((msTotal % 3600000) / 60000);
+  const s = Math.floor((msTotal % 60000) / 1000);
+  const ms = msTotal % 1000;
+  const p2 = (n) => String(n).padStart(2, "0");
+  const p3 = (n) => String(n).padStart(3, "0");
+  return `${p2(h)}:${p2(m)}:${p2(s)},${p3(ms)}`;
+}
+
 function tosFmtMmSs(sec) {
   const s = Math.max(0, Math.floor(sec));
   const h = Math.floor(s / 3600);
@@ -11350,7 +11367,12 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
     this.autoFollow = true;
     this.activeIdx = -1;
     this.rowEls = [];
+    this.overlayEl = null;
+    this.showOverlay = localStorage.getItem("tos_sub_overlay") !== "false";
+    this.panelFontSize = Number(localStorage.getItem("tos_sub_panel_fs") || 14);
+    this.overlayFontSize = Number(localStorage.getItem("tos_sub_overlay_fs") || 18);
     this._onTimeUpdate = this._handleTimeUpdate.bind(this);
+    this._syncTimer = null;
   }
   getViewType() { return VIEW_TYPE_SUBTITLE_EDITOR; }
   getDisplayText() { return this.videoName ? `字幕快修：${this.videoName}` : "字幕快修面板"; }
@@ -11367,24 +11389,59 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
   }
 
   onClose() {
+    if (this._syncTimer) { clearInterval(this._syncTimer); this._syncTimer = null; }
+    this._removeOverlay();
     if (this.videoEl) {
       this.videoEl.removeEventListener("timeupdate", this._onTimeUpdate);
+      this.videoEl.removeEventListener("seeked", this._onTimeUpdate);
       this.videoEl = null;
     }
   }
 
-  _findActiveVideoEl() {
-    const videos = Array.from(document.querySelectorAll("video"));
-    if (!videos.length) return null;
-    const playing = videos.find((v) => !v.paused && v.currentSrc);
-    return playing || videos.find((v) => v.currentSrc) || videos[0];
+  _findVideosDeep(rootNode, acc = []) {
+    if (!rootNode) return acc;
+    if (rootNode.querySelectorAll) {
+      for (const v of rootNode.querySelectorAll("video")) acc.push(v);
+      for (const el of rootNode.querySelectorAll("*")) {
+        if (el.shadowRoot) this._findVideosDeep(el.shadowRoot, acc);
+      }
+    }
+    return acc;
+  }
+  _findActiveMediaContext() {
+    // 1. 優先從 Obsidian Workspace 找出開啟中的影片葉片 (Media Extended / mp4)
+    let targetLeaf = null;
+    let leafUrl = "";
+    this.app.workspace.iterateAllLeaves((leaf) => {
+      const vs = leaf.getViewState?.();
+      const st = vs?.state || {};
+      const cand = st.url || st.src || st.file || "";
+      if (typeof cand === "string" && /\.mp4/i.test(cand)) {
+        targetLeaf = leaf;
+        leafUrl = cand;
+      } else if (vs?.type && /media/i.test(vs.type) && !targetLeaf) {
+        targetLeaf = leaf;
+        leafUrl = cand;
+      }
+    });
+    // 2. 在目標葉片內 (含 Shadow DOM) 尋找 <video>，找不到再掃全文件
+    let videos = targetLeaf?.view?.containerEl ? this._findVideosDeep(targetLeaf.view.containerEl) : [];
+    if (!videos.length) videos = this._findVideosDeep(document);
+    const playing = videos.find((v) => !v.paused && (v.currentSrc || v.src));
+    const videoEl = playing || videos.find((v) => v.currentSrc || v.src) || videos[0] || null;
+    let src = leafUrl || videoEl?.currentSrc || videoEl?.src || "";
+    if (!src && targetLeaf?.getDisplayText) {
+      const dt = targetLeaf.getDisplayText();
+      if (/\.mp4$/i.test(dt)) src = dt;
+    }
+    return { videoEl, src };
   }
 
   async _resolveSrtForVideoSrc(src) {
     if (!src) return { vaultFile: null, gdrivePath: null, title: "" };
     let decodedSrc = "";
     try { decodedSrc = decodeURIComponent(src).toLowerCase(); } catch { decodedSrc = src.toLowerCase(); }
-    const title = decodedSrc.split("/").pop()?.replace(/\.[^.]+$/, "") || "未知影片";
+    const title = decodedSrc.split("/").pop()?.split("\\").pop()?.split("#")[0]?.replace(/\.[^.]+$/, "") || "未知影片";
 
     let gdrivePath = null;
     if (src.startsWith("file:///")) {
@@ -11418,12 +11475,209 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
     return { vaultFile, gdrivePath, title };
   }
 
+  _removeOverlay() {
+    if (this.overlayEl) {
+      this.overlayEl.remove();
+      this.overlayEl = null;
+    }
+  }
+  _findLightDomHost(el) {
+    let cur = el;
+    while (cur) {
+      const root = cur.getRootNode?.();
+      if (root && root instanceof ShadowRoot && root.host) {
+        cur = root.host;
+      } else if (cur.classList?.contains("view-content") || cur.classList?.contains("workspace-leaf-content")) {
+        return cur;
+      } else {
+        cur = cur.parentElement;
+      }
+    }
+    return el.parentElement;
+  }
+  _ensureOverlay() {
+    this._removeOverlay();
+    if (!this.videoEl || !this.showOverlay) return;
+    const host = this._findLightDomHost(this.videoEl);
+    if (!host) return;
+    const cs = window.getComputedStyle(host);
+    if (cs.position === "static") host.style.position = "relative";
+    const el = document.createElement("div");
+    el.className = "tos-video-overlay-cap";
+
+    let savedPos = null;
+    try { savedPos = JSON.parse(localStorage.getItem("tos_sub_overlay_pos") || "null"); } catch {}
+    const posCss = savedPos && typeof savedPos.leftPct === "number" && typeof savedPos.topPct === "number"
+      ? `left:${savedPos.leftPct}%;top:${savedPos.topPct}%;transform:translate(-50%,-50%)`
+      : "bottom:64px;left:50%;transform:translateX(-50%)";
+
+    el.style.cssText = [
+      "display:none",
+      "position:absolute",
+      posCss,
+      "max-width:88%",
+      "padding:6px 14px",
+      "border-radius:6px",
+      "background:rgba(0,0,0,0.8)",
+      "color:#ffffff",
+      "text-align:center",
+      "z-index:9999",
+      "cursor:grab",
+      "line-height:1.45",
+      "text-shadow:0 1px 3px rgba(0,0,0,0.95)",
+      "box-shadow:0 2px 12px rgba(0,0,0,0.5)",
+      "user-select:none"
+    ].join(";");
+    el.style.setProperty("font-size", `${this.overlayFontSize}px`, "important");
+    el.title = "拖曳可自由移動（雙擊還原置中）；輕點即可暫停並改字";
+
+    let dragged = false;
+    el.onmousedown = (e) => {
+      if (e.button !== 0 || el.dataset.editing === "1") return;
+      e.preventDefault();
+      e.stopPropagation();
+      dragged = false;
+      const startX = e.clientX, startY = e.clientY;
+      const hostRect = host.getBoundingClientRect();
+      const elRect = el.getBoundingClientRect();
+      const origCx = elRect.left + elRect.width / 2 - hostRect.left;
+      const origCy = elRect.top + elRect.height / 2 - hostRect.top;
+      el.style.cursor = "grabbing";
+
+      const onMove = (mv) => {
+        const dx = mv.clientX - startX;
+        const dy = mv.clientY - startY;
+        if (!dragged && Math.hypot(dx, dy) > 4) dragged = true;
+        if (!dragged) return;
+        const leftPct = Math.max(5, Math.min(95, ((origCx + dx) / hostRect.width) * 100));
+        const topPct = Math.max(5, Math.min(95, ((origCy + dy) / hostRect.height) * 100));
+        el.style.bottom = "auto";
+        el.style.left = `${leftPct.toFixed(2)}%`;
+        el.style.top = `${topPct.toFixed(2)}%`;
+        el.style.transform = "translate(-50%,-50%)";
+        localStorage.setItem("tos_sub_overlay_pos", JSON.stringify({ leftPct, topPct }));
+      };
+      const onUp = () => {
+        window.removeEventListener("mousemove", onMove);
+        window.removeEventListener("mouseup", onUp);
+        el.style.cursor = "grab";
+      };
+      window.addEventListener("mousemove", onMove);
+      window.addEventListener("mouseup", onUp);
+    };
+
+    el.ondblclick = (e) => {
+      e.stopPropagation();
+      localStorage.removeItem("tos_sub_overlay_pos");
+      el.style.top = "auto";
+      el.style.bottom = "64px";
+      el.style.left = "50%";
+      el.style.transform = "translateX(-50%)";
+    };
+
+    el.ondblclick = (e) => {
+      e.stopPropagation();
+      if (el.dataset.editing === "1") return;
+      const idx = this.activeIdx;
+      if (idx < 0 || idx >= this.items.length) return;
+      if (this.videoEl && !this.videoEl.paused) this.videoEl.pause();
+      el.dataset.editing = "1";
+      el.textContent = "";
+
+      const item = this.items[idx];
+      let curStart = item.startSec;
+      let curEnd = item.endSec;
+
+      const inp = document.createElement("input");
+      inp.type = "text";
+      inp.className = "tos-video-overlay-input";
+      inp.style.setProperty("font-size", `${Math.max(14, this.overlayFontSize - 1)}px`, "important");
+      inp.value = item.text.replace(/\n/g, " ");
+      inp.onclick = (ev) => ev.stopPropagation();
+
+      const timeBar = document.createElement("div");
+      timeBar.style.cssText = "display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px;font-size:11px;color:#d1d5db;flex-wrap:wrap;";
+      timeBar.onclick = (ev) => ev.stopPropagation();
+      timeBar.ondblclick = (ev) => ev.stopPropagation();
+
+      const startLbl = document.createElement("span");
+      const endLbl = document.createElement("span");
+      const refreshTimeLbls = () => {
+        startLbl.textContent = `起 ${tosFmtMmSs(curStart)}.${Math.floor((curStart % 1) * 10)}`;
+        endLbl.textContent = `迄 ${tosFmtMmSs(curEnd)}.${Math.floor((curEnd % 1) * 10)}`;
+      };
+      refreshTimeLbls();
+
+      const mkAdjBtn = (txt, fn) => {
+        const b = document.createElement("button");
+        b.textContent = txt;
+        b.style.cssText = "font-size:11px;padding:1px 6px;border-radius:4px;cursor:pointer;background:#374151;color:#fff;border:1px solid #4b5563;";
+        b.onclick = (ev) => { ev.stopPropagation(); fn(); refreshTimeLbls(); };
+        return b;
+      };
+
+      const finish = async (save) => {
+        if (el.dataset.editing !== "1") return;
+        el.dataset.editing = "0";
+        if (save) {
+          if (inp.value.trim() !== "") item.text = inp.value;
+          item.startSec = Math.max(0, curStart);
+          item.endSec = Math.max(item.startSec + 0.2, curEnd);
+          item.tsLine = `${tosFmtSrtTs(item.startSec)} --> ${tosFmtSrtTs(item.endSec)}`;
+          const ta = this.rowEls[idx]?.querySelector("textarea");
+          if (ta) ta.value = item.text;
+          const tsB = this.rowEls[idx]?.querySelector(".tos-sub-ts");
+          if (tsB) tsB.textContent = tosFmtMmSs(item.startSec);
+          await this.saveChanges();
+        }
+        this._updateOverlayText(idx);
+        if (this.videoEl) void this.videoEl.play();
+      };
+
+      timeBar.appendChild(mkAdjBtn("起-0.5s", () => { curStart = Math.max(0, curStart - 0.5); }));
+      timeBar.appendChild(startLbl);
+      timeBar.appendChild(mkAdjBtn("起+0.5s", () => { curStart = Math.min(curEnd - 0.2, curStart + 0.5); }));
+      timeBar.appendChild(mkAdjBtn("迄-0.5s", () => { curEnd = Math.max(curStart + 0.2, curEnd - 0.5); }));
+      timeBar.appendChild(endLbl);
+      timeBar.appendChild(mkAdjBtn("迄+0.5s", () => { curEnd = curEnd + 0.5; }));
+      timeBar.appendChild(mkAdjBtn("✔完成", () => { void finish(true); }));
+      timeBar.appendChild(mkAdjBtn("✖取消", () => { void finish(false); }));
+
+      inp.ondblclick = (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        void finish(true);
+      };
+      inp.onkeydown = (ev) => {
+        ev.stopPropagation();
+        if (ev.key === "Enter") { ev.preventDefault(); void finish(true); }
+        else if (ev.key === "Escape") { ev.preventDefault(); void finish(false); }
+      };
+      el.appendChild(inp);
+      el.appendChild(timeBar);
+      inp.focus();
+    };
+    host.appendChild(el);
+    this.overlayEl = el;
+  }
+  _updateOverlayText(idx) {
+    if (!this.overlayEl || this.overlayEl.dataset.editing === '1') return;
+    if (!this.showOverlay || idx < 0 || idx >= this.items.length) {
+      this.overlayEl.style.display = "none";
+      return;
+    }
+    this.overlayEl.textContent = this.items[idx].text;
+    this.overlayEl.style.setProperty("font-size", `${this.overlayFontSize}px`, "important");
+    this.overlayEl.style.display = "block";
+  }
   async detectAndLoad() {
+    this._removeOverlay();
     if (this.videoEl) {
       this.videoEl.removeEventListener("timeupdate", this._onTimeUpdate);
     }
-    this.videoEl = this._findActiveVideoEl();
-    const src = this.videoEl?.currentSrc || this.videoEl?.src || "";
+    const ctx = this._findActiveMediaContext();
+    this.videoEl = ctx.videoEl;
+    const src = ctx.src || "";
     const { vaultFile, gdrivePath, title } = await this._resolveSrtForVideoSrc(src);
     this.vaultSrtFile = vaultFile;
     this.gdriveSrtPath = gdrivePath;
@@ -11438,11 +11692,17 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       try { raw = require("fs").readFileSync(gdrivePath, "utf8"); } catch {}
     }
     this.items = raw ? tosParseSrt(raw) : [];
+    if (this._syncTimer) { clearInterval(this._syncTimer); this._syncTimer = null; }
     if (this.videoEl) {
       this.videoEl.addEventListener("timeupdate", this._onTimeUpdate);
+      this.videoEl.addEventListener("seeked", this._onTimeUpdate);
+      this._syncTimer = window.setInterval(() => {
+        if (this.videoEl && !this.videoEl.paused) this._handleTimeUpdate();
+      }, 50);
     }
     this.render();
     this.leaf?.updateHeader?.();
+    this._ensureOverlay();
     if (this.videoEl) this._handleTimeUpdate();
   }
 
@@ -11455,6 +11715,9 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
         found = i;
         break;
       }
+    }
+    if (found !== this.activeIdx) {
+      this._updateOverlayText(found);
     }
     if (found !== -1 && found !== this.activeIdx) {
       if (this.activeIdx >= 0 && this.rowEls[this.activeIdx]) {
@@ -11519,6 +11782,57 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       followBtn.textContent = this.autoFollow ? "🔒 跟隨中" : "🔓 自由捲動";
     };
 
+    const panelSel = btnGroup.createEl("select", { cls: "tos-sub-font-sel" });
+    panelSel.title = "右側面板字級";
+    for (const [sz, lbl] of [[12, "面板 12px"], [14, "面板 14px"], [16, "面板 16px"], [18, "面板 18px"], [21, "面板 21px"]]) {
+      const opt = panelSel.createEl("option", { value: String(sz), text: lbl });
+      if (sz === this.panelFontSize) opt.selected = true;
+    }
+    panelSel.onchange = () => {
+      this.panelFontSize = Number(panelSel.value) || 14;
+      localStorage.setItem("tos_sub_panel_fs", String(this.panelFontSize));
+      this.contentEl.style.setProperty("--tos-sub-fs", `${this.panelFontSize}px`);
+    };
+
+    const ovSel = btnGroup.createEl("select", { cls: "tos-sub-font-sel" });
+    ovSel.title = "影片畫面浮動字幕字級";
+    for (const [sz, lbl] of [[14, "畫面 14px"], [16, "畫面 16px"], [18, "畫面 18px"], [21, "畫面 21px"], [24, "畫面 24px"], [28, "畫面 28px"]]) {
+      const opt = ovSel.createEl("option", { value: String(sz), text: lbl });
+      if (sz === this.overlayFontSize) opt.selected = true;
+    }
+    ovSel.onchange = () => {
+      this.overlayFontSize = Number(ovSel.value) || 18;
+      localStorage.setItem("tos_sub_overlay_fs", String(this.overlayFontSize));
+      if (this.overlayEl) this.overlayEl.style.setProperty("font-size", `${this.overlayFontSize}px`, "important");
+    };
+    this.contentEl.style.setProperty("--tos-sub-fs", `${this.panelFontSize}px`);
+    const shiftAll = (delta) => {
+      if (!this.items.length) return;
+      for (let i = 0; i < this.items.length; i++) {
+        const it = this.items[i];
+        it.startSec = Math.max(0, it.startSec + delta);
+        it.endSec = Math.max(it.startSec + 0.2, it.endSec + delta);
+        it.tsLine = `${tosFmtSrtTs(it.startSec)} --> ${tosFmtSrtTs(it.endSec)}`;
+        const tsB = this.rowEls[i]?.querySelector(".tos-sub-ts");
+        if (tsB) tsB.textContent = tosFmtMmSs(it.startSec);
+      }
+      this.dirty = true;
+      this._updateSaveBtn();
+      this._handleTimeUpdate();
+      new _obsSub.Notice(`⏱ 已將整片字幕平移 ${delta > 0 ? "+" : ""}${delta}s，請按 Ctrl+S 儲存`);
+    };
+    const shM = btnGroup.createEl("button", { text: "⏱ 整片 -0.5s" });
+    shM.onclick = () => shiftAll(-0.5);
+    const shP = btnGroup.createEl("button", { text: "⏱ 整片 +0.5s" });
+    shP.onclick = () => shiftAll(0.5);
+    const ovBtn = btnGroup.createEl("button", { text: this.showOverlay ? "📺 畫面字幕:開" : "📺 畫面字幕:關" });
+    ovBtn.onclick = () => {
+      this.showOverlay = !this.showOverlay;
+      localStorage.setItem("tos_sub_overlay", String(this.showOverlay));
+      ovBtn.textContent = this.showOverlay ? "📺 畫面字幕:開" : "📺 畫面字幕:關";
+      this._ensureOverlay();
+      if (this.activeIdx >= 0) this._updateOverlayText(this.activeIdx);
+    };
     this.saveBtnEl = btnGroup.createEl("button", { text: "💾 已同步" });
     this._updateSaveBtn();
     this.saveBtnEl.onclick = () => void this.saveChanges();
@@ -11577,6 +11891,7 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       ta.rows = Math.max(1, it.text.split("\n").length);
       ta.oninput = () => {
         it.text = ta.value;
+        if (idx === this.activeIdx) this._updateOverlayText(idx);
         ta.rows = Math.max(1, ta.value.split("\n").length);
         this.dirty = true;
         this._updateSaveBtn();
@@ -11725,7 +12040,7 @@ var TradingOSWorkbenchPlugin = class extends import_obsidian9.Plugin {
     const { workspace } = this.app;
     let leaf = workspace.getLeavesOfType?.(VIEW_TYPE_SUBTITLE_EDITOR)?.[0];
     if (!leaf) {
-      leaf = workspace.getLeaf("split", "vertical");
+      leaf = workspace.getRightLeaf(false) || workspace.getLeaf("split", "horizontal");
       await leaf.setViewState({ type: VIEW_TYPE_SUBTITLE_EDITOR, active: true });
     } else if (leaf.view && typeof leaf.view.detectAndLoad === 'function') {
       await leaf.view.detectAndLoad();

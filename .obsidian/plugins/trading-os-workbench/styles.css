@@ -10481,8 +10481,46 @@ body.theme-light .tos-stepper-vis-hint {
 .tos-sub-row { display: flex; align-items: flex-start; gap: 8px; padding: 4px 6px; border-radius: 6px; border: 1px solid transparent; }
 .tos-sub-row:hover { background: var(--background-secondary); }
 .tos-sub-row.is-active { background: hsla(var(--interactive-accent-hsl), 0.14); border-color: var(--interactive-accent); }
-.tos-sub-ts { flex-shrink: 0; font-family: var(--font-monospace); font-size: 11px; padding: 2px 6px; border-radius: 4px; background: var(--background-modifier-hover); color: var(--text-accent); cursor: pointer; margin-top: 2px; }
+.tos-sub-ts { flex-shrink: 0; font-family: var(--font-monospace); font-size: calc(var(--tos-sub-fs, 14px) - 2px); padding: 2px 6px; border-radius: 4px; background: var(--background-modifier-hover); color: var(--text-accent); cursor: pointer; margin-top: 2px; }
 .tos-sub-ts:hover { background: var(--interactive-accent); color: var(--text-on-accent); }
-.tos-sub-input { flex: 1; resize: none; border: none; background: transparent; color: var(--text-normal); font-size: 13px; line-height: 1.45; padding: 2px 4px; width: 100%; }
+.tos-sub-font-sel { font-size: 12px; padding: 3px 6px; border-radius: 4px; cursor: pointer; }
+.tos-sub-input { flex: 1; resize: none; border: none; background: transparent; color: var(--text-normal); font-size: var(--tos-sub-fs, 14px); line-height: 1.45; padding: 2px 4px; width: 100%; }
 .tos-sub-input:focus { outline: none; background: var(--background-primary); border-radius: 4px; box-shadow: 0 0 0 1px var(--interactive-accent); }
 .tos-sub-empty { padding: 24px; text-align: center; color: var(--text-muted); font-size: 13px; }
+
+.tos-video-overlay-cap {
+  position: absolute;
+  bottom: 54px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 86%;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.76);
+  color: #ffffff;
+  font-size: calc(var(--tos-sub-fs, 14px) + 4px);
+  line-height: 1.45;
+  text-align: center;
+  z-index: 40;
+  cursor: pointer;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.15s ease;
+  user-select: text;
+}
+.tos-video-overlay-cap:hover {
+  background: rgba(15, 23, 42, 0.92);
+  outline: 1px solid var(--interactive-accent);
+}
+
+.tos-video-overlay-input {
+  width: min(560px, 78vw);
+  font-size: calc(var(--tos-sub-fs, 14px) + 3px);
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--interactive-accent);
+  background: #111827;
+  color: #ffffff;
+  text-align: center;
+  outline: none;
+}
