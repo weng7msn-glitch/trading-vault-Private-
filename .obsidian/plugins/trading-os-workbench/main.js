@@ -2258,6 +2258,15 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
     contentEl.addClass("tos-video-jump-modal");
     this.modalEl.addClass("tos-video-jump-shell");
     this.containerEl?.addClass?.("tos-modal-nonblocking");
+    setTimeout(() => {
+      if (!this.isClosed) this.app?.keymap?.popScope?.(this.scope);
+    }, 0);
+    this.modalEl.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape") {
+        ev.stopPropagation();
+        this.close();
+      }
+    });
     const cur = this.jumps[this.activeIdx];
     if (!cur) return;
     const head = contentEl.createDiv({ cls: "tos-video-jump-head" });
@@ -11933,7 +11942,8 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       const el = this.rowEls[found];
       if (el) {
         el.classList.add("is-active");
-        if (this.autoFollow) {
+        const isEditingHere = this.contentEl?.contains(document.activeElement);
+        if (this.autoFollow && !isEditingHere) {
           el.scrollIntoView({ block: "center", behavior: "smooth" });
         }
       }
