@@ -2263,6 +2263,15 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
     const headLeft = head.createDiv({ cls: "tos-video-jump-head-left" });
     const titleEl = headLeft.createEl("h3", { text: `\u{1F3AC} ${getVideoDisplayName(cur.videoPath)}\uFF08${cur.timeLabel}\uFF09` });
     const headActions = head.createDiv({ cls: "tos-video-jump-actions" });
+    const subEnabled = this.app?.plugins?.plugins?.["trading-os-workbench"]?.settings?.enableSubtitleEditor !== false;
+    let modalSubShow = localStorage.getItem("tos_sub_overlay") !== "false";
+    let modalSubBtn = null;
+    if (subEnabled) {
+      modalSubBtn = headActions.createEl("button", {
+        cls: "tos-diag-action-btn",
+        text: modalSubShow ? "📺 字幕:開" : "📺 字幕:關"
+      });
+    }
     const extOpenBtn = headActions.createEl("button", { cls: "tos-diag-action-btn", text: "\u{1F4C2} \u5916\u90E8\u64AD\u653E" });
     extOpenBtn.onclick = () => openExternalVideo(this.jumps[this.activeIdx].videoPath);
     const stage = contentEl.createDiv({ cls: "tos-video-jump-stage" });
@@ -2304,9 +2313,197 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
       }
       return toObsidianLocalUrl(filePath);
     };
+    let modalCapItems = [];
+    let modalCapVaultFile = null;
+    let modalCapGdrivePath = null;
+    let modalCapActiveIdx = -1;
+    let modalCapEl = null;
+    let modalCapTimer = null;
+
+    const cleanupModalCap = () => {
+      if (modalCapTimer) { clearInterval(modalCapTimer); modalCapTimer = null; }
+      if (modalCapEl) { modalCapEl.remove(); modalCapEl = null; }
+      modalCapItems = [];
+      modalCapActiveIdx = -1;
+    };
+
+    const saveModalCap = async () => {
+      if (!modalCapItems.length) return;
+      const out = tosBuildSrt(modalCapItems);
+      const saved = [];
+      if (modalCapVaultFile) {
+        await this.app.vault.modify(modalCapVaultFile, out);
+        saved.push("Vault");
+      }
+      if (modalCapGdrivePath) {
+        try {
+          require("fs").writeFileSync(modalCapGdrivePath, out, "utf8");
+          saved.push("G:\\");
+        } catch {}
+      }
+      new import_obsidian3.Notice(`✅ 已同步字幕（${saved.join(" + ")}，共 ${modalCapItems.length} 句）`);
+    };
+
+    const renderModalCapText = (idx) => {
+      if (!modalCapEl || modalCapEl.dataset.editing === "1") return;
+      if (!modalSubShow || idx < 0 || idx >= modalCapItems.length) {
+        modalCapEl.style.display = "none";
+        return;
+      }
+      const fsPx = Number(localStorage.getItem("tos_sub_overlay_fs") || 18);
+      modalCapEl.textContent = modalCapItems[idx].text;
+      modalCapEl.style.setProperty("font-size", `${fsPx}px`, "important");
+      modalCapEl.style.display = "block";
+    };
+
+    const tickModalCap = () => {
+      if (!modalCapItems.length) return;
+      const t = video.currentTime;
+      let found = -1;
+      for (let i = 0; i < modalCapItems.length; i++) {
+        if (t >= modalCapItems[i].startSec && t <= modalCapItems[i].endSec + 0.3) {
+          found = i;
+          break;
+        }
+      }
+      if (found !== modalCapActiveIdx) {
+        modalCapActiveIdx = found;
+        renderModalCapText(found);
+      }
+    };
+
+    const setupModalCaptions = async (videoPath) => {
+      cleanupModalCap();
+      if (!subEnabled || !videoPath) return;
+      const subLeaf = this.app?.workspace?.getLeavesOfType?.(VIEW_TYPE_SUBTITLE_EDITOR)?.[0];
+      if (subLeaf?.view && typeof subLeaf.view.detectAndLoad === "function") {
+        await subLeaf.view.detectAndLoad();
+        return;
+      }
+      const fs = require("fs");
+      const candSrt = String(videoPath).replace(/\//g, "\\").replace(/\.[^.]+$/, ".srt");
+      modalCapGdrivePath = fs.existsSync(candSrt) ? candSrt : null;
+      const titleLow = String(videoPath).split("/").pop().split("\\").pop().replace(/\.[^.]+$/, "").toLowerCase();
+      modalCapVaultFile = null;
+      const mlFiles = this.app.vault.getFiles().filter((f) => f.path.startsWith("System/media-lib/") && f.extension === "md");
+      for (const mf of mlFiles) {
+        const fm = this.app.metadataCache.getFileCache(mf)?.frontmatter;
+        if (!fm?.video) continue;
+        let fmVid = "";
+        try { fmVid = decodeURIComponent(String(fm.video)).toLowerCase(); } catch { fmVid = String(fm.video).toLowerCase(); }
+        if (titleLow && fmVid.endsWith("/" + titleLow + ".mp4")) {
+          const caps = Array.isArray(fm.captions) ? fm.captions : (fm.captions ? [fm.captions] : []);
+          for (const c of caps) {
+            const m = String(c).match(/\[\[([^#\]]+\.srt)/i);
+            if (m) {
+              const dest = this.app.metadataCache.getFirstLinkpathDest(m[1], mf.path);
+              if (dest) { modalCapVaultFile = dest; break; }
+            }
+          }
+          if (modalCapVaultFile) break;
+        }
+      }
+      let raw = "";
+      if (modalCapVaultFile) raw = await this.app.vault.read(modalCapVaultFile);
+      else if (modalCapGdrivePath) { try { raw = fs.readFileSync(modalCapGdrivePath, "utf8"); } catch {} }
+      modalCapItems = raw ? tosParseSrt(raw) : [];
+      if (!modalCapItems.length) return;
+
+      const el = document.createElement("div");
+      el.className = "tos-video-overlay-caption";
+      el.style.display = "none";
+      el.title = "點一下改字｜Enter 或點兩下存檔續播｜按住拖曳";
+      const savedPos = localStorage.getItem("tos_sub_overlay_pos");
+      if (savedPos) {
+        try {
+          const p = JSON.parse(savedPos);
+          el.style.left = p.left; el.style.top = p.top;
+          el.style.bottom = "auto"; el.style.transform = "none";
+        } catch {}
+      }
+      let dragged = false;
+      el.onmousedown = (e) => {
+        if (e.button !== 0 || el.dataset.editing === "1") return;
+        const sx = e.clientX, sy = e.clientY;
+        const rect = el.getBoundingClientRect();
+        const hostRect = stage.getBoundingClientRect();
+        const origLeft = rect.left - hostRect.left;
+        const origTop = rect.top - hostRect.top;
+        dragged = false;
+        const onMove = (me) => {
+          const dx = me.clientX - sx, dy = me.clientY - sy;
+          if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+            dragged = true;
+            el.style.left = `${origLeft + dx}px`;
+            el.style.top = `${origTop + dy}px`;
+            el.style.bottom = "auto";
+            el.style.transform = "none";
+            localStorage.setItem("tos_sub_overlay_pos", JSON.stringify({ left: el.style.left, top: el.style.top }));
+          }
+        };
+        const onUp = () => {
+          window.removeEventListener("mousemove", onMove);
+          window.removeEventListener("mouseup", onUp);
+        };
+        window.addEventListener("mousemove", onMove);
+        window.addEventListener("mouseup", onUp);
+      };
+      el.onclick = (e) => {
+        e.stopPropagation();
+        if (dragged || el.dataset.editing === "1" || modalCapActiveIdx < 0) return;
+        if (!video.paused) video.pause();
+        el.dataset.editing = "1";
+        el.textContent = "";
+        const item = modalCapItems[modalCapActiveIdx];
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.className = "tos-video-overlay-input";
+        inp.value = item.text.replace(/\n/g, " ");
+        inp.onclick = (ev) => ev.stopPropagation();
+        const finish = async (save) => {
+          if (el.dataset.editing !== "1") return;
+          el.dataset.editing = "0";
+          if (save && inp.value.trim() !== "") {
+            item.text = inp.value;
+            await saveModalCap();
+          }
+          renderModalCapText(modalCapActiveIdx);
+          void video.play();
+        };
+        inp.ondblclick = (ev) => { ev.preventDefault(); ev.stopPropagation(); void finish(true); };
+        inp.onkeydown = (ev) => {
+          ev.stopPropagation();
+          if (ev.key === "Enter") { ev.preventDefault(); void finish(true); }
+          else if (ev.key === "Escape") { ev.preventDefault(); void finish(false); }
+        };
+        el.appendChild(inp);
+        inp.focus();
+      };
+      stage.appendChild(el);
+      modalCapEl = el;
+      modalCapTimer = window.setInterval(tickModalCap, 50);
+      tickModalCap();
+    };
+
+    if (modalSubBtn) {
+      modalSubBtn.onclick = () => {
+        modalSubShow = !modalSubShow;
+        localStorage.setItem("tos_sub_overlay", String(modalSubShow));
+        modalSubBtn.textContent = modalSubShow ? "📺 字幕:開" : "📺 字幕:關";
+        renderModalCapText(modalCapActiveIdx);
+        const subLeaf = this.app?.workspace?.getLeavesOfType?.(VIEW_TYPE_SUBTITLE_EDITOR)?.[0];
+        if (subLeaf?.view) {
+          subLeaf.view.showOverlay = modalSubShow;
+          subLeaf.view._updateOverlayText?.(subLeaf.view.activeIdx);
+        }
+      };
+    }
+
+    this._cleanupModalCap = cleanupModalCap;
     const loadTarget = (idx) => {
       this.activeIdx = idx;
       const target = this.jumps[idx];
+      video.dataset.tosVideoPath = target.videoPath;
       titleEl.textContent = `\u{1F3AC} ${getVideoDisplayName(target.videoPath)}\uFF08${target.timeLabel}\uFF09`;
       fallbackBox.style.display = "none";
       video.style.display = "block";
@@ -2318,6 +2515,7 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
           }
         } catch {
         }
+        void setupModalCaptions(target.videoPath);
         video.play().catch(() => {
         });
       };
@@ -2351,6 +2549,7 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
   }
   onClose() {
     this.isClosed = true;
+    this._cleanupModalCap?.();
     this.interactCleanup?.();
     this.interactCleanup = null;
     const video = this.contentEl.querySelector("video");
@@ -11429,7 +11628,15 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
     return acc;
   }
   _findActiveMediaContext() {
-    // 1. 優先從 Obsidian Workspace 找出開啟中的影片葉片 (Media Extended / mp4)
+    // 0. 若有開啟中的 SVG 跳轉影片視窗 (VideoJumpModal)，最優先綁定它
+    const jumpVid = document.querySelector(".tos-video-jump-player");
+    if (jumpVid && (jumpVid.dataset?.tosVideoPath || jumpVid.currentSrc || jumpVid.src)) {
+      return {
+        videoEl: jumpVid,
+        src: jumpVid.dataset?.tosVideoPath || jumpVid.currentSrc || jumpVid.src || ""
+      };
+    }
+    // 1. 從 Obsidian Workspace 找出開啟中的影片葉片 (Media Extended / mp4)
     let targetLeaf = null;
     let leafUrl = "";
     this.app.workspace.iterateAllLeaves((leaf) => {
@@ -11459,19 +11666,32 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
 
   async _resolveSrtForVideoSrc(src) {
     if (!src) return { vaultFile: null, gdrivePath: null, title: "" };
+    let normalizedSrc = String(src);
+    if (/^https?:\/\/127\.0\.0\.1:\d+\/video\?/.test(normalizedSrc)) {
+      try {
+        const u = new URL(normalizedSrc);
+        const f = u.searchParams.get("file");
+        if (f) normalizedSrc = f;
+      } catch {}
+    }
     let decodedSrc = "";
-    try { decodedSrc = decodeURIComponent(src).toLowerCase(); } catch { decodedSrc = src.toLowerCase(); }
+    try { decodedSrc = decodeURIComponent(normalizedSrc).toLowerCase(); } catch { decodedSrc = normalizedSrc.toLowerCase(); }
     const title = decodedSrc.split("/").pop()?.split("\\").pop()?.split("#")[0]?.replace(/\.[^.]+$/, "") || "未知影片";
 
     let gdrivePath = null;
-    if (src.startsWith("file:///")) {
-      try {
-        const fs = require("fs");
-        const mp4Path = decodeURIComponent(src.slice(8)).replace(/\//g, "\\");
+    try {
+      const fs = require("fs");
+      let mp4Path = "";
+      if (normalizedSrc.startsWith("file:///")) {
+        mp4Path = decodeURIComponent(normalizedSrc.slice(8)).replace(/\//g, "\\");
+      } else if (/^[a-zA-Z]:[\\/]/.test(normalizedSrc)) {
+        mp4Path = normalizedSrc.replace(/\//g, "\\");
+      }
+      if (mp4Path) {
         const candSrt = mp4Path.replace(/\.[^.]+$/, ".srt");
         if (fs.existsSync(candSrt)) gdrivePath = candSrt;
-      } catch {}
-    }
+      }
+    } catch {}
 
     let vaultFile = null;
     const mlFiles = this.app.vault.getFiles().filter((f) => f.path.startsWith("System/media-lib/") && f.extension === "md");
@@ -11507,7 +11727,7 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       const root = cur.getRootNode?.();
       if (root && root instanceof ShadowRoot && root.host) {
         cur = root.host;
-      } else if (cur.classList?.contains("view-content") || cur.classList?.contains("workspace-leaf-content")) {
+      } else if (cur.classList?.contains("tos-video-jump-stage") || cur.classList?.contains("view-content") || cur.classList?.contains("workspace-leaf-content")) {
         return cur;
       } else {
         cur = cur.parentElement;
@@ -11605,9 +11825,6 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       el.textContent = "";
 
       const item = this.items[idx];
-      let curStart = item.startSec;
-      let curEnd = item.endSec;
-
       const inp = document.createElement("input");
       inp.type = "text";
       inp.className = "tos-video-overlay-input";
@@ -11615,54 +11832,19 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       inp.value = item.text.replace(/\n/g, " ");
       inp.onclick = (ev) => ev.stopPropagation();
 
-      const timeBar = document.createElement("div");
-      timeBar.style.cssText = "display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px;font-size:11px;color:#d1d5db;flex-wrap:wrap;";
-      timeBar.onclick = (ev) => ev.stopPropagation();
-      timeBar.ondblclick = (ev) => ev.stopPropagation();
-
-      const startLbl = document.createElement("span");
-      const endLbl = document.createElement("span");
-      const refreshTimeLbls = () => {
-        startLbl.textContent = `起 ${tosFmtMmSs(curStart)}.${Math.floor((curStart % 1) * 10)}`;
-        endLbl.textContent = `迄 ${tosFmtMmSs(curEnd)}.${Math.floor((curEnd % 1) * 10)}`;
-      };
-      refreshTimeLbls();
-
-      const mkAdjBtn = (txt, fn) => {
-        const b = document.createElement("button");
-        b.textContent = txt;
-        b.style.cssText = "font-size:11px;padding:1px 6px;border-radius:4px;cursor:pointer;background:#374151;color:#fff;border:1px solid #4b5563;";
-        b.onclick = (ev) => { ev.stopPropagation(); fn(); refreshTimeLbls(); };
-        return b;
-      };
-
       const finish = async (save) => {
         if (el.dataset.editing !== "1") return;
         el.dataset.editing = "0";
         if (save) {
           this.pushUndo();
           if (inp.value.trim() !== "") item.text = inp.value;
-          item.startSec = Math.max(0, curStart);
-          item.endSec = Math.max(item.startSec + 0.2, curEnd);
-          item.tsLine = `${tosFmtSrtTs(item.startSec)} --> ${tosFmtSrtTs(item.endSec)}`;
           const ta = this.rowEls[idx]?.querySelector("textarea");
           if (ta) ta.value = item.text;
-          const tsB = this.rowEls[idx]?.querySelector(".tos-sub-ts");
-          if (tsB) tsB.textContent = tosFmtMmSs(item.startSec);
           await this.saveChanges();
         }
         this._updateOverlayText(idx);
         if (this.videoEl) void this.videoEl.play();
       };
-
-      timeBar.appendChild(mkAdjBtn("起-0.5s", () => { curStart = Math.max(0, curStart - 0.5); }));
-      timeBar.appendChild(startLbl);
-      timeBar.appendChild(mkAdjBtn("起+0.5s", () => { curStart = Math.min(curEnd - 0.2, curStart + 0.5); }));
-      timeBar.appendChild(mkAdjBtn("迄-0.5s", () => { curEnd = Math.max(curStart + 0.2, curEnd - 0.5); }));
-      timeBar.appendChild(endLbl);
-      timeBar.appendChild(mkAdjBtn("迄+0.5s", () => { curEnd = curEnd + 0.5; }));
-      timeBar.appendChild(mkAdjBtn("✔完成", () => { void finish(true); }));
-      timeBar.appendChild(mkAdjBtn("✖取消", () => { void finish(false); }));
 
       inp.ondblclick = (ev) => {
         ev.preventDefault();
@@ -11675,7 +11857,6 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
         else if (ev.key === "Escape") { ev.preventDefault(); void finish(false); }
       };
       el.appendChild(inp);
-      el.appendChild(timeBar);
       inp.focus();
     };
     host.appendChild(el);
