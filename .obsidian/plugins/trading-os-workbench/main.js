@@ -11481,25 +11481,9 @@ ${block}`;
       headRow.createSpan({ cls: "tos-tl-num", text: String(idx + 1) });
       headRow.createSpan({ cls: "tos-tl-head", text: t.head });
       const tlCaret = hasDiag ? headRow.createSpan({ cls: "tos-diag-caret", text: "\u25B8" }) : null;
-      const parts = String(t.desc || "").split(/\r?\n|；(?![^（(]*[）)])/).map((s) => s.trim()).filter(Boolean);
-      if (parts.length > 1) {
-        const ul = item.createDiv({ cls: "tos-tl-bullets" });
-        for (const p of parts) {
-          const isTopNum = /^[一二三四五六七八九十]+、/.test(p);
-          const isSubAlpha = /^[a-zA-Z]\.\s*/.test(p);
-          const line = ul.createDiv({ cls: `tos-tl-bullet${isSubAlpha ? " is-sub" : ""}` });
-          if (!isTopNum && !isSubAlpha) {
-            line.createSpan({ cls: "tos-tl-dot", text: "\xB7" });
-          }
-          const span = line.createSpan({ cls: "tos-tl-btxt" });
-          appendRich(span, p);
-          highlightPlainTextNodes(span);
-        }
-      } else {
-        const descEl = item.createDiv({ cls: "tos-tl-desc" });
-        appendRich(descEl, t.desc || "");
-        highlightPlainTextNodes(descEl);
-      }
+      const descEl = item.createDiv({ cls: "tos-tl-desc" });
+      appendRich(descEl, t.desc || "");
+      highlightPlainTextNodes(descEl);
       if (hasDiag) {
         item.onclick = () => {
           const isSame = activeRightHolder === item;
