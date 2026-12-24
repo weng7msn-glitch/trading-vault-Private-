@@ -11942,7 +11942,7 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       const el = this.rowEls[found];
       if (el) {
         el.classList.add("is-active");
-        const isEditingHere = this.contentEl?.contains(document.activeElement);
+        const isEditingHere = document.activeElement?.classList?.contains("tos-sub-input");
         if (this.autoFollow && !isEditingHere) {
           el.scrollIntoView({ block: "center", behavior: "smooth" });
         }
@@ -12165,9 +12165,13 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       const tsBtn = row.createEl("button", { text: tosFmtMmSs(it.startSec), cls: "tos-sub-ts" });
       tsBtn.title = "點擊跳轉影片至此句";
       tsBtn.onclick = () => {
+        if (document.activeElement && this.contentEl?.contains(document.activeElement)) {
+          document.activeElement.blur?.();
+        }
         if (this.videoEl) {
           this.videoEl.currentTime = it.startSec;
           void this.videoEl.play();
+          this._handleTimeUpdate();
         }
       };
 
