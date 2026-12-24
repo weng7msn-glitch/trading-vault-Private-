@@ -1365,6 +1365,14 @@ function resolveDiagramVideoJumps(source) {
       [`${NOTE_29}#02:47`]: "\u91CD\u7D44\u65B0\u4E09\u5927\u62DB\u8207\u780D\u9664\u820A\u4E09\u62DB",
       [`${NOTE_29}#06:18`]: "4H/1H \u715E\u8ECA\u529B\u7AED\u8207 OB \u9AD8\u8CEA\u91CF\u5171\u8B58",
       [`${NOTE_V5_D4}#47:49`]: "浮盈 0.8~1.0R 止損砍半原課出處",
+      [`${NOTE_29}#01:11`]: "四分屏定案與移除 EMA20",
+      [`${NOTE_29}#06:57`]: "4H/1H 煞車力竭與影線/吞噬",
+      [`${NOTE_V5_D2}#16:36`]: "1:3 盈虧比底線",
+      [`${NOTE_V5_D2}#22:32`]: "平價保護 (BE)",
+      [`${NOTE_V5_D2}#24:14`]: "1H EMA50 移動止損",
+      [`${NOTE_V5_D2}#1:35:38`]: "實戰案例移動止損",
+      [`${NOTE_0724}#10:09`]: "8 小時無動能時間止損",
+      [`${NOTE_1030_Q4}#05:40`]: "倫敦盤無動能拖至紐約盤",
       [`${NOTE_29}#09:30`]: "5M 強動能釋放 BOS、3M 抓 OB 與 OTE",
       [`${NOTE_29}#11:06`]: "\u9032\u5834\u555F\u52D5\u5F8C\u780D\u534A\u6B62\u640D\u81F3 -0.5R",
       [`${NOTE_29}#13:02`]: "亞盤高低點假突破加分共識",
@@ -1457,7 +1465,7 @@ var STRATEGY_DIAGRAMS = {
     ),
     caption: "\u5224\uFF1A1D/4H/1H/5M \u7D71\u4E00\u7D10\u7D04\u6642\u5340\uFF0C\u50C5\u7559\u552F\u4E00\u7D05 EMA50\uFF1B\u505A\uFF1A5M \u958B\u65E5\u9031\u6708\u6A1E\u8EF8\u7DDA\uFF08\u50C5\u7559 P \u7DDA\uFF0C\u95DC S/R\uFF09\u8207 Killzones",
     guardrail: "\u56B4\u7981\u639B EMA20 \u6216 200 \u5E72\u64FE\u8996\u89BA\u5224\u65B7\u3002",
-    source: { label: "\u{1F4FA} 29\u8AB2\u30FB\u52D5\u80FD\u56DE\u6D41\u6700\u65B0\u66F4\u65B0 \xB7 01:09", notePath: NOTE_29 }
+    source: { label: "\u{1F4FA} 29\u8AB2 \xB7 01:11", notePath: NOTE_29 }
   },
   rev_sub_1: {
     imgCode: "REV-06",
@@ -1538,7 +1546,7 @@ var STRATEGY_DIAGRAMS = {
       `<text x="300" y="64" fill="#ffffff" font-size="34" font-weight="800" text-anchor="middle">4H \u529B\u7AED\u8868\u614B\uFF081\uFF5E2 \u6839\uFF09</text><text x="546" y="472" fill="#f23645" font-size="20" font-weight="700" text-anchor="end">4H EMA50</text><line x1="247" y1="530" x2="365" y2="572" stroke="#ffffff" stroke-width="2.5"/><circle cx="247" cy="530" r="6" fill="#ffffff"/><text x="374" y="579" fill="#ffffff" font-size="21" font-weight="700">1\uFF5E2 \u6839\u9577\u5F71\u7DDA</text>` + badgeOk(554, 572, 15) + `<line x1="289" y1="322" x2="372" y2="270" stroke="#ffffff" stroke-width="2.5"/><circle cx="289" cy="322" r="6" fill="#ffffff"/><text x="380" y="277" fill="#ffffff" font-size="21" font-weight="700">\u5F37\u541E\u566C\u78BA\u8A8D</text>` + badgeOk(516, 270, 15) + `<text x="900" y="64" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">1H EMA50\uFF08\u758A\u52A0 OB \u8CEA\u91CF\u66F4\u9AD8\uFF09</text><text x="1146" y="446" fill="#f23645" font-size="20" font-weight="700" text-anchor="end">1H EMA50</text><text x="1126" y="396" fill="#ffffff" font-size="20" font-weight="700" text-anchor="end">\u672A\u6E2C OB\uFF08\u52A0\u5206\uFF09</text><line x1="982" y1="435" x2="1032" y2="518" stroke="#ffffff" stroke-width="2.5"/><circle cx="982" cy="435" r="6" fill="#ffffff"/><text x="1040" y="525" fill="#ffffff" font-size="21" font-weight="700">\u9AD8\u8CEA\u91CF\u53CD\u8F49\u9EDE</text>` + badgeOk(1172, 518, 15) + badgeNo(738, 609, 15) + `<text x="765" y="616" fill="#f23645" font-size="21" font-weight="700">\u672A\u898B\u715E\u8ECA\u529B\u7AED\u524D\uFF0C\u4E0D\u76F2\u76EE\u9032\u5834</text>`
     ),
     caption: "\u5224\uFF1A4H\uFF081\uFF5E2 \u6839\uFF09\u8207 1H \u540C\u6B65\u51FA\u73FE\u9577\u5F71\u7DDA\u6216\u541E\u566C K \u7DDA\u5373\u5C6C\u9AD8\u52DD\u7387\u6A5F\u6703\uFF08\u758A\u52A0 1H/4H OB \u8CEA\u91CF\u66F4\u9AD8\uFF09\uFF1B\u7981\uFF1A\u672A\u898B\u715E\u8ECA\u529B\u7AED\u524D\u4E0D\u76F2\u76EE\u9032\u5834",
-    source: { label: "\u{1F4FA} 29\u8AB2\u30FB\u52D5\u80FD\u56DE\u6D41\u6700\u65B0\u66F4\u65B0 \xB7 06:18", notePath: NOTE_29 }
+    source: { label: "\u{1F4FA} 29\u8AB2 \xB7 06:57", notePath: NOTE_29 }
   },
   rev_5m: {
     imgCode: "REV-05",
@@ -1550,7 +1558,7 @@ var STRATEGY_DIAGRAMS = {
     ),
     caption: "\u5224\uFF1A5M \u5F37\u52D5\u80FD BOS \u4E14\u524D\u65B9\u7A7A\u9593 \u2265 1:3R\uFF1B\u505A\uFF1A\u56DE\u8ABF\u672A\u6E2C OB\uFF08\u53EF\u5207 3M\uFF09\u6216 OTE 61.8%\uFF5E79% \u639B\u9650\u50F9",
     guardrail: "\u4E0D\u56DE\u8ABF\u76F4\u63A5\u8D77\u98DB\u4E0D\u8FFD\u9AD8\uFF1B\u524D\u65B9\u969C\u7919\u62C9\u4E0D\u51FA 1:1~1.2R \u6216\u9760\u7E2E\u7A84\u6B62\u640D\u6E4A\u6578\u4E00\u5F8B\u8DF3\u904E\u3002",
-    source: { label: "\u{1F4FA} 29\u8AB2\u30FB\u52D5\u80FD\u56DE\u6D41\u6700\u65B0\u66F4\u65B0 \xB7 08:49 / v5_day2 \xB7 15:01", notePath: NOTE_29 }
+    source: { label: "\u{1F4FA} 29\u8AB2 \xB7 09:30 / v5_day2 \xB7 16:36", notePath: NOTE_29 }
   },
   rev_tl_entry: {
     imgCode: "REV-10",
@@ -1588,7 +1596,7 @@ var STRATEGY_DIAGRAMS = {
     ),
     caption: "\u505A\uFF1A\u89F8\u9996\u500B Pivot \u6A1E\u8EF8\u7DDA\u63A8\u5E73\u50F9\u4FDD\u8B77\uFF08BE\uFF09\uFF1B\u505A\uFF1A\u6CBF 1H EMA50 \u5F8C\u65B9\u79FB\u640D\uFF0C\u5927\u6D6E\u76C8\u7DCA\u8FFD 1H \u7D50\u69CB\u524D\u4F4E\uFF0F\u9AD8",
     guardrail: "\u4E0D\u8A2D\u56FA\u5B9A\u6B62\u76C8\u5929\u82B1\u677F\uFF0C\u4EA4\u7D66\u79FB\u52D5\u6B62\u640D\u76F4\u5230\u6253\u7834 1H \u7D50\u69CB\u624D\u96E2\u5834\u3002",
-    source: { label: "\u{1F4FA} v5_day2 \xB7 21:02 / 1:34:00", notePath: NOTE_V5_D2 }
+    source: { label: "\u{1F4FA} v5_day2 \xB7 22:32 \xB7 24:14 \xB7 1:35:38", notePath: NOTE_V5_D2 }
   },
   rev_tl_time_exit: {
     imgCode: "REV-13",
@@ -1599,7 +1607,7 @@ var STRATEGY_DIAGRAMS = {
     ),
     caption: "\u5224\uFF1A\u9032\u5834\u5F8C\u9023\u8D70 8 \u6839 1H \u7121\u52D5\u80FD\uFF0C\u6216 OB \u5C62\u89F8\u7121\u6CD5\u885D\u51FA\uFF1B\u505A\uFF1A\u7ACB\u5373\u4E3B\u52D5\u624B\u52D5\u5E73\u5009\u4FDD\u672C\u96E2\u5834",
     guardrail: "\u4E45\u76E4\u5148\u6383\u640D\u518D\u98DB\u7684\u6A5F\u7387\u9060\u9AD8\u65BC\u96E2\u5834\u5F8C\u76F4\u63A5\u98DB\uFF0C\u52FF\u6E1B\u534A\u786C\u625B\u3002",
-    source: { label: "\u{1F4FA} 0724 \u89E3\u5256 \xB7 09:46 / 23:13", notePath: NOTE_0724 }
+    source: { label: "\u{1F4FA} 0724 \u89E3\u5256 \xB7 10:09 / 1030 \u89E3\u5256 \xB7 05:40", notePath: NOTE_0724 }
   },
   sq_sub_1: {
     imgCode: "BRK-07",
