@@ -10553,7 +10553,8 @@ body.theme-light .tos-stepper-vis-hint {
 .tos-vs-rst { font-size: 11px !important; padding: 1px 7px !important; height: auto !important; min-height: 0 !important; cursor: pointer; }
 .tos-vs-empty { font-size: 11.5px; color: var(--text-muted); }
 .tos-vs-add-bar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-.tos-vs-sel { flex: 1; min-width: 110px; }
-.tos-vs-time { width: 115px !important; flex: 0 0 auto !important; }
+.tos-vs-sel { flex: 0 0 130px; min-width: 100px; }
+.tos-vs-time { width: 88px !important; flex: 0 0 auto !important; }
+.tos-vs-topic { flex: 1; min-width: 140px; }
 .tos-vs-add-btn { padding: 3px 10px !important; height: auto !important; cursor: pointer; }
 .tos-vs-raw { font-size: 11.5px !important; opacity: 0.85; }

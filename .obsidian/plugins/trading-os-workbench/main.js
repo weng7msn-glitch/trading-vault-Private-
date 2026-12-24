@@ -1353,7 +1353,7 @@ function resolveDiagramVideoJumps(source) {
   if (!source || !source.label) return [];
   const rawSegments = source.label.split("/").map((s) => s.trim()).filter(Boolean);
   const results = [];
-  const tsRegex = /\b(\d{1,2}:\d{2}(?::\d{2})?)\b/g;
+  const tsRegex = /\b(\d{1,2}:\d{2}(?::\d{2})?)(?:\|([^·/]+))?/g;
   for (const seg of rawSegments) {
     const cleanSeg = seg.replace(/^📺\s*/, "").trim();
     const matchedHint = SEGMENT_NOTE_HINTS.find((h) => cleanSeg.includes(h.kw));
@@ -1422,7 +1422,8 @@ function resolveDiagramVideoJumps(source) {
     };
     while ((m = tsRegex.exec(cleanSeg)) !== null) {
       const timeLabel = m[1];
-      const topic = TIMESTAMP_TOPICS[`${notePath}#${timeLabel}`] || cleanSeg.split("\xB7")[0].trim() || "\u8AB2\u7A0B\u91CD\u9EDE\u7247\u6BB5";
+      const customTopic = m[2] ? m[2].trim() : "";
+      const topic = customTopic || TIMESTAMP_TOPICS[`${notePath}#${timeLabel}`] || cleanSeg.split("\xB7")[0].trim() || "\u8AB2\u7A0B\u91CD\u9EDE\u7247\u6BB5";
       results.push({
         courseLabel,
         timeLabel,
@@ -6113,16 +6114,29 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
 
         const parseEntries = (labelStr) => {
           const entries = [];
+          const resolved = resolveDiagramVideoJumps({ label: labelStr, notePath: defSpec?.source?.notePath });
+          const topicByPair = new Map(resolved.map((r) => [`${r.courseLabel}#${r.timeLabel}`, r.topic]));
           for (const seg of String(labelStr || "").split("/").map((s) => s.trim()).filter(Boolean)) {
             const clean = seg.replace(/^📺\s*/, "").trim();
-            const times = clean.match(/\b\d{1,2}:\d{2}(?::\d{2})?\b/g) || [];
-            const rawCourse = clean.replace(/\b\d{1,2}:\d{2}(?::\d{2})?\b/g, "").replace(/[·\s]+$/g, "").replace(/^[·\s]+/g, "").trim();
+            const rawCourse = clean.replace(/\b\d{1,2}:\d{2}(?::\d{2})?(?:\|[^·/]+)?\b/g, "").replace(/[·\s]+$/g, "").replace(/^[·\s]+/g, "").trim();
             const matchedHint = SEGMENT_NOTE_HINTS.find((h) => rawCourse.includes(h.kw) || rawCourse === h.short);
             const course = matchedHint ? matchedHint.short : (rawCourse || "29課");
-            if (times.length) {
-              for (const t of times) entries.push({ course, time: t });
-            } else if (clean) {
-              entries.push({ course, time: "" });
+            const rx = /\b(\d{1,2}:\d{2}(?::\d{2})?)(?:\|([^·/]+))?/g;
+            let mm;
+            let foundAny = false;
+            while ((mm = rx.exec(clean)) !== null) {
+              foundAny = true;
+              const tm = mm[1];
+              const explicitTopic = mm[2] ? mm[2].trim() : "";
+              const autoTopic = topicByPair.get(`${course}#${tm}`) || "";
+              entries.push({
+                course,
+                time: tm,
+                topic: explicitTopic || (autoTopic !== course && autoTopic !== "課程重點片段" ? autoTopic : "")
+              });
+            }
+            if (!foundAny && clean) {
+              entries.push({ course, time: "", topic: "" });
             }
           }
           return entries;
@@ -6132,14 +6146,15 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
           if (!entries.length) return "";
           const groups = [];
           for (const e of entries) {
+            const token = e.time ? (e.topic ? `${e.time}|${e.topic}` : e.time) : "";
             const last = groups[groups.length - 1];
-            if (last && last.course === e.course && e.time) {
-              last.times.push(e.time);
+            if (last && last.course === e.course && token) {
+              last.tokens.push(token);
             } else {
-              groups.push({ course: e.course, times: e.time ? [e.time] : [] });
+              groups.push({ course: e.course, tokens: token ? [token] : [] });
             }
           }
-          return "📺 " + groups.map((g) => g.times.length ? `${g.course} · ${g.times.join(" · ")}` : g.course).join(" / ");
+          return "📺 " + groups.map((g) => g.tokens.length ? `${g.course} · ${g.tokens.join(" · ")}` : g.course).join(" / ");
         };
 
         const commitEntries = (entries) => {
@@ -6176,12 +6191,17 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
                   opt.selected = true;
                 }
                 const tIn = rowEl.createEl("input", { type: "text", cls: "tos-vs-time", value: ent.time, placeholder: "MM:SS" });
+                const topicIn = rowEl.createEl("input", { type: "text", cls: "tos-vs-topic", value: ent.topic || "", placeholder: "主題說明(選填)" });
                 cSel.onchange = () => {
                   entries[idx].course = cSel.value;
                   commitEntries(entries);
                 };
                 tIn.oninput = () => {
                   entries[idx].time = tIn.value.trim();
+                  commitEntries(entries);
+                };
+                topicIn.oninput = () => {
+                  entries[idx].topic = topicIn.value.trim().replace(/[|·/]/g, " ");
                   commitEntries(entries);
                 };
                 const delBtn = rowEl.createEl("button", { type: "button", cls: "tos-vs-del", text: "✕" });
@@ -6207,7 +6227,8 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
         for (const h of SEGMENT_NOTE_HINTS) {
           courseSel.createEl("option", { value: h.short, text: h.short });
         }
-        const timeIn = addBar.createEl("input", { type: "text", cls: "tos-vs-time", placeholder: "新增時間 MM:SS" });
+        const timeIn = addBar.createEl("input", { type: "text", cls: "tos-vs-time", placeholder: "MM:SS" });
+        const topicAddIn = addBar.createEl("input", { type: "text", cls: "tos-vs-topic", placeholder: "主題說明(選填)" });
         const addBtn = addBar.createEl("button", { type: "button", cls: "tos-vs-add-btn", text: "+ 加入" });
         const doAdd = () => {
           const tm = timeIn.value.trim();
@@ -6217,9 +6238,14 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
           }
           const curStr = getEffective();
           const entries = curStr === "__NONE__" ? [] : parseEntries(curStr);
-          entries.push({ course: courseSel.value, time: tm });
+          entries.push({
+            course: courseSel.value,
+            time: tm,
+            topic: topicAddIn.value.trim().replace(/[|·/]/g, " ")
+          });
           commitEntries(entries);
           timeIn.value = "";
+          topicAddIn.value = "";
           renderChips();
         };
         addBtn.onclick = doAdd;
