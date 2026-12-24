@@ -312,9 +312,9 @@
      fill="#989898"
      font-size="26.67px"
      font-weight="800"
-     id="text4">下單執行｜<tspan
+     id="text4">質量加分｜<tspan
    style="fill:#00ffff"
-   id="tspan15">OB/OTE</tspan> 掛單＆亞盤加分</text>
+   id="tspan15">亞盤假突破</tspan> ＆ EMA50 共識</text>
   <!-- 5M BOS -->
   <line
      x1="436.5687"
@@ -678,7 +678,7 @@
      fill="#f23645"
      font-size="26.67"
      font-weight="800"
-     id="text21">禁追高 / 禁縮損湊數</text>
+     id="text21">禁追高 / 禁放寬 1:3R</text>
   <!-- 上格：不回調起飛不追高 -->
   <line
      x1="806"
@@ -799,7 +799,7 @@
      font-size="18px"
      font-weight="800"
      text-anchor="end"
-     id="text27">空間不足 1:3R</text>
+     id="text27">無回調不追高</text>
   <line
      x1="868.02081"
      y1="432"
@@ -837,7 +837,7 @@
      font-size="20px"
      font-weight="800"
      text-anchor="middle"
-     id="text28">硬縮止損 (EU &lt; 5p)</text>
+     id="text28">有亞盤假突破仍守</text>
   <text
      x="1044"
      y="476"
@@ -845,7 +845,7 @@
      font-size="19px"
      font-weight="700"
      text-anchor="middle"
-     id="text29">直接放棄不湊單</text>
+     id="text29">1:3R 與 OB/OTE</text>
   <text
      x="299.90466"
      y="585.79108"
