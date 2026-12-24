@@ -11376,21 +11376,9 @@ ${block}`;
       if (cleanTitle) {
         head.createSpan({ cls: "tos-rule-card-title", text: cleanTitle });
         if (hasDiag) caretEl = head.createSpan({ cls: "tos-diag-caret", text: "\u25B8" });
-        const parts = String(c.txt || "").split(/\r?\n|；/).map((s) => s.trim()).filter(Boolean);
-        if (parts.length > 1) {
-          const ul = card.createDiv({ cls: "tos-tl-bullets tos-rule-bullets" });
-          for (const p of parts) {
-            const line = ul.createDiv({ cls: "tos-tl-bullet" });
-            line.createSpan({ cls: "tos-tl-dot", text: "\xB7" });
-            const span = line.createSpan({ cls: "tos-tl-btxt" });
-            appendRich(span, p);
-            highlightPlainTextNodes(span);
-          }
-        } else {
-          const bodyEl = card.createDiv({ cls: "tos-rule-card-body" });
-          appendRich(bodyEl, c.txt || "");
-          highlightPlainTextNodes(bodyEl);
-        }
+        const bodyEl = card.createDiv({ cls: "tos-rule-card-body" });
+        appendRich(bodyEl, c.txt || "");
+        highlightPlainTextNodes(bodyEl);
       } else {
         const bodyEl = head.createSpan({ cls: "tos-chk-txt" });
         appendRich(bodyEl, c.txt || "");
