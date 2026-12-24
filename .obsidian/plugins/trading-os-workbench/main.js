@@ -11300,6 +11300,292 @@ async function ensureFolderRecursive(app, folderPath) {
     }
   }
 }
+
+// === [TOS] Interactive Subtitle Quick-Edit View ===
+var VIEW_TYPE_SUBTITLE_EDITOR = "tos-subtitle-editor-view";
+var _obsSub = require("obsidian");
+
+function tosParseSrt(content) {
+  const blocks = String(content || "").replace(/\r\n/g, "\n").trim().split(/\n\s*\n/);
+  const items = [];
+  for (const b of blocks) {
+    const lines = b.split("\n").map((l) => l.trim()).filter(Boolean);
+    if (lines.length < 2) continue;
+    const tsIdx = lines[1] && lines[1].includes("-->") ? 1 : (lines[0].includes("-->") ? 0 : -1);
+    if (tsIdx === -1) continue;
+    const tsLine = lines[tsIdx];
+    const m = tsLine.match(/(\d{2}):(\d{2}):(\d{2}),(\d{3})\s*-->\s*(\d{2}):(\d{2}):(\d{2}),(\d{3})/);
+    if (!m) continue;
+    const startSec = Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]) + Number(m[4]) / 1000;
+    const endSec = Number(m[5]) * 3600 + Number(m[6]) * 60 + Number(m[7]) + Number(m[8]) / 1000;
+    const text = lines.slice(tsIdx + 1).join("\n");
+    items.push({ tsLine, startSec, endSec, text });
+  }
+  return items;
+}
+
+function tosBuildSrt(items) {
+  return items.map((it, idx) => `${idx + 1}\n${it.tsLine}\n${it.text}\n`).join("\n") + "\n";
+}
+
+function tosFmtMmSs(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  const pad = (n) => String(n).padStart(2, "0");
+  return h > 0 ? `${h}:${pad(m)}:${pad(r)}` : `${pad(m)}:${pad(r)}`;
+}
+
+class TosSubtitleEditorView extends _obsSub.ItemView {
+  constructor(leaf, plugin) {
+    super(leaf);
+    this.plugin = plugin;
+    this.items = [];
+    this.vaultSrtFile = null;
+    this.gdriveSrtPath = null;
+    this.videoEl = null;
+    this.videoName = "";
+    this.dirty = false;
+    this.autoFollow = true;
+    this.activeIdx = -1;
+    this.rowEls = [];
+    this._onTimeUpdate = this._handleTimeUpdate.bind(this);
+  }
+  getViewType() { return VIEW_TYPE_SUBTITLE_EDITOR; }
+  getDisplayText() { return this.videoName ? `字幕快修：${this.videoName}` : "字幕快修面板"; }
+  getIcon() { return "captions"; }
+
+  async onOpen() {
+    this.registerDomEvent(this.contentEl, "keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        void this.saveChanges();
+      }
+    });
+    await this.detectAndLoad();
+  }
+
+  onClose() {
+    if (this.videoEl) {
+      this.videoEl.removeEventListener("timeupdate", this._onTimeUpdate);
+      this.videoEl = null;
+    }
+  }
+
+  _findActiveVideoEl() {
+    const videos = Array.from(document.querySelectorAll("video"));
+    if (!videos.length) return null;
+    const playing = videos.find((v) => !v.paused && v.currentSrc);
+    return playing || videos.find((v) => v.currentSrc) || videos[0];
+  }
+
+  async _resolveSrtForVideoSrc(src) {
+    if (!src) return { vaultFile: null, gdrivePath: null, title: "" };
+    let decodedSrc = "";
+    try { decodedSrc = decodeURIComponent(src).toLowerCase(); } catch { decodedSrc = src.toLowerCase(); }
+    const title = decodedSrc.split("/").pop()?.replace(/\.[^.]+$/, "") || "未知影片";
+
+    let gdrivePath = null;
+    if (src.startsWith("file:///")) {
+      try {
+        const fs = require("fs");
+        const mp4Path = decodeURIComponent(src.slice(8)).replace(/\//g, "\\");
+        const candSrt = mp4Path.replace(/\.[^.]+$/, ".srt");
+        if (fs.existsSync(candSrt)) gdrivePath = candSrt;
+      } catch {}
+    }
+
+    let vaultFile = null;
+    const mlFiles = this.app.vault.getFiles().filter((f) => f.path.startsWith("System/media-lib/") && f.extension === "md");
+    for (const mf of mlFiles) {
+      const fm = this.app.metadataCache.getFileCache(mf)?.frontmatter;
+      if (!fm || !fm.video) continue;
+      let fmVid = "";
+      try { fmVid = decodeURIComponent(String(fm.video)).toLowerCase(); } catch { fmVid = String(fm.video).toLowerCase(); }
+      if (fmVid === decodedSrc || (title && fmVid.endsWith("/" + title + ".mp4"))) {
+        const caps = Array.isArray(fm.captions) ? fm.captions : (fm.captions ? [fm.captions] : []);
+        for (const c of caps) {
+          const m = String(c).match(/\[\[([^#\]]+\.srt)/i);
+          if (m) {
+            const dest = this.app.metadataCache.getFirstLinkpathDest(m[1], mf.path);
+            if (dest) { vaultFile = dest; break; }
+          }
+        }
+        if (vaultFile) break;
+      }
+    }
+    return { vaultFile, gdrivePath, title };
+  }
+
+  async detectAndLoad() {
+    if (this.videoEl) {
+      this.videoEl.removeEventListener("timeupdate", this._onTimeUpdate);
+    }
+    this.videoEl = this._findActiveVideoEl();
+    const src = this.videoEl?.currentSrc || this.videoEl?.src || "";
+    const { vaultFile, gdrivePath, title } = await this._resolveSrtForVideoSrc(src);
+    this.vaultSrtFile = vaultFile;
+    this.gdriveSrtPath = gdrivePath;
+    this.videoName = title;
+    this.dirty = false;
+    this.activeIdx = -1;
+
+    let raw = "";
+    if (vaultFile) {
+      raw = await this.app.vault.read(vaultFile);
+    } else if (gdrivePath) {
+      try { raw = require("fs").readFileSync(gdrivePath, "utf8"); } catch {}
+    }
+    this.items = raw ? tosParseSrt(raw) : [];
+    if (this.videoEl) {
+      this.videoEl.addEventListener("timeupdate", this._onTimeUpdate);
+    }
+    this.render();
+    this.leaf?.updateHeader?.();
+    if (this.videoEl) this._handleTimeUpdate();
+  }
+
+  _handleTimeUpdate() {
+    if (!this.videoEl || !this.items.length) return;
+    const t = this.videoEl.currentTime;
+    let found = -1;
+    for (let i = 0; i < this.items.length; i++) {
+      if (t >= this.items[i].startSec && t <= this.items[i].endSec + 0.3) {
+        found = i;
+        break;
+      }
+    }
+    if (found !== -1 && found !== this.activeIdx) {
+      if (this.activeIdx >= 0 && this.rowEls[this.activeIdx]) {
+        this.rowEls[this.activeIdx].classList.remove("is-active");
+      }
+      this.activeIdx = found;
+      const el = this.rowEls[found];
+      if (el) {
+        el.classList.add("is-active");
+        if (this.autoFollow) {
+          el.scrollIntoView({ block: "center", behavior: "smooth" });
+        }
+      }
+    }
+  }
+
+  async saveChanges() {
+    if (!this.items.length) return;
+    const out = tosBuildSrt(this.items);
+    let savedTargets = [];
+    if (this.vaultSrtFile) {
+      await this.app.vault.modify(this.vaultSrtFile, out);
+      savedTargets.push("Vault");
+    }
+    if (this.gdriveSrtPath) {
+      try {
+        require("fs").writeFileSync(this.gdriveSrtPath, out, "utf8");
+        savedTargets.push("G:\\");
+      } catch (e) {
+        console.warn("[TOS] write G:\\ srt failed:", e);
+      }
+    }
+    this.dirty = false;
+    this._updateSaveBtn();
+    new _obsSub.Notice(`✅ 已儲存並同步字幕（${savedTargets.join(" + ")}，共 ${this.items.length} 句）`);
+  }
+
+  _updateSaveBtn() {
+    if (this.saveBtnEl) {
+      this.saveBtnEl.textContent = this.dirty ? "💾 儲存修改 *" : "💾 已同步";
+      this.saveBtnEl.classList.toggle("mod-cta", this.dirty);
+    }
+  }
+
+  render() {
+    const root = this.contentEl;
+    root.empty();
+    root.addClass("tos-sub-root");
+
+    // 頂部工具列
+    const topbar = root.createDiv({ cls: "tos-sub-topbar" });
+    const titleRow = topbar.createDiv({ cls: "tos-sub-title-row" });
+    titleRow.createSpan({ text: this.videoName ? `🎬 ${this.videoName}` : "⚠️ 未偵測到播放中的影片", cls: "tos-sub-title" });
+
+    const btnGroup = titleRow.createDiv({ cls: "tos-sub-btns" });
+    const detectBtn = btnGroup.createEl("button", { text: "🔄 偵測影片" });
+    detectBtn.onclick = () => void this.detectAndLoad();
+
+    const followBtn = btnGroup.createEl("button", { text: this.autoFollow ? "🔒 跟隨中" : "🔓 自由捲動" });
+    followBtn.onclick = () => {
+      this.autoFollow = !this.autoFollow;
+      followBtn.textContent = this.autoFollow ? "🔒 跟隨中" : "🔓 自由捲動";
+    };
+
+    this.saveBtnEl = btnGroup.createEl("button", { text: "💾 已同步" });
+    this._updateSaveBtn();
+    this.saveBtnEl.onclick = () => void this.saveChanges();
+
+    // 批次搜尋取代列
+    if (this.items.length) {
+      const findRow = topbar.createDiv({ cls: "tos-sub-find-row" });
+      const findIn = findRow.createEl("input", { type: "text", placeholder: "尋找錯字..." });
+      const replIn = findRow.createEl("input", { type: "text", placeholder: "替換為..." });
+      const replBtn = findRow.createEl("button", { text: "全部取代" });
+      replBtn.onclick = () => {
+        const q = findIn.value;
+        const r = replIn.value;
+        if (!q) return;
+        let cnt = 0;
+        for (let i = 0; i < this.items.length; i++) {
+          if (this.items[i].text.includes(q)) {
+            this.items[i].text = this.items[i].text.split(q).join(r);
+            cnt++;
+            const ta = this.rowEls[i]?.querySelector("textarea");
+            if (ta) ta.value = this.items[i].text;
+          }
+        }
+        if (cnt > 0) {
+          this.dirty = true;
+          this._updateSaveBtn();
+          new _obsSub.Notice(`🔍 已替換 ${cnt} 句中的「${q}」，請按 Ctrl+S 儲存`);
+        } else {
+          new _obsSub.Notice(`未找到「${q}」`);
+        }
+      };
+    }
+
+    if (!this.items.length) {
+      const empty = root.createDiv({ cls: "tos-sub-empty" });
+      empty.setText("請先打開任一課程影片分頁，再點擊上方「🔄 偵測影片」。");
+      return;
+    }
+
+    const listEl = root.createDiv({ cls: "tos-sub-list" });
+    this.rowEls = [];
+
+    this.items.forEach((it, idx) => {
+      const row = listEl.createDiv({ cls: "tos-sub-row" });
+      const tsBtn = row.createEl("button", { text: tosFmtMmSs(it.startSec), cls: "tos-sub-ts" });
+      tsBtn.title = "點擊跳轉影片至此句";
+      tsBtn.onclick = () => {
+        if (this.videoEl) {
+          this.videoEl.currentTime = it.startSec;
+          void this.videoEl.play();
+        }
+      };
+
+      const ta = row.createEl("textarea", { cls: "tos-sub-input" });
+      ta.value = it.text;
+      ta.rows = Math.max(1, it.text.split("\n").length);
+      ta.oninput = () => {
+        it.text = ta.value;
+        ta.rows = Math.max(1, ta.value.split("\n").length);
+        this.dirty = true;
+        this._updateSaveBtn();
+      };
+      this.rowEls.push(row);
+    });
+  }
+}
+
 var TradingOSWorkbenchPlugin = class extends import_obsidian9.Plugin {
   constructor() {
     super(...arguments);
@@ -11311,19 +11597,32 @@ var TradingOSWorkbenchPlugin = class extends import_obsidian9.Plugin {
     __publicField(this, "_replacingEmptyLeaf", false);
   }
   async onload() {
+    try {
+      this.registerExtensions(["srt"], "markdown");
+    } catch (e) {
+      console.warn("[TOS] register .srt extension skipped:", e);
+    }
     await this.loadSettings();
     syncVaultPaths(this.settings.paths);
     this.registerView(VIEW_TYPE_TOS, (leaf) => new TradingOSView(leaf, this));
+    this.registerView(VIEW_TYPE_SUBTITLE_EDITOR, (leaf) => new TosSubtitleEditorView(leaf, this));
+    if (typeof this.addRibbonIcon === "function") {
+      this.addRibbonIcon("captions", "打開字幕快修面板（邊看邊改）", () => {
+        this.activateSubtitleEditor();
+      });
+    }
+    if (typeof this.addCommand === "function") {
+      this.addCommand({
+        id: "open-subtitle-editor",
+        name: "打開字幕快修面板（邊看邊改）",
+        callback: () => { this.activateSubtitleEditor(); }
+      });
+    }
+
     if (typeof this.addRibbonIcon === "function") {
       this.addRibbonIcon("shield", "\u6253\u958B Trading OS \u64CD\u63A7\u5DE5\u4F5C\u53F0", () => {
         this.activateView();
       });
-      try {
-        const { initSrtQuickFix } = require(require("path").join(this.app.vault.adapter.basePath, ".obsidian/plugins/trading-os-workbench/srt-quickfix.js"));
-        initSrtQuickFix(this, import_obsidian9);
-      } catch (e) {
-        console.error("[SRT QuickFix] load failed:", e);
-      }
     }
     if (typeof this.addCommand === "function") {
       this.addCommand({
@@ -11421,6 +11720,18 @@ var TradingOSWorkbenchPlugin = class extends import_obsidian9.Plugin {
     };
     syncVaultPaths(this.settings.paths);
     await this.saveData(this.settings);
+  }
+  async activateSubtitleEditor() {
+    const { workspace } = this.app;
+    let leaf = workspace.getLeavesOfType?.(VIEW_TYPE_SUBTITLE_EDITOR)?.[0];
+    if (!leaf) {
+      leaf = workspace.getLeaf("split", "vertical");
+      await leaf.setViewState({ type: VIEW_TYPE_SUBTITLE_EDITOR, active: true });
+    } else if (leaf.view && typeof leaf.view.detectAndLoad === 'function') {
+      await leaf.view.detectAndLoad();
+    }
+    workspace.revealLeaf?.(leaf);
+    return leaf?.view || null;
   }
   async activateView() {
     const { workspace } = this.app;
