@@ -47,11 +47,18 @@ def main():
                 errors.append(f"diagrams.{k} ({code}) source.label 缺少時間戳: {src_label}")
 
 
-            # 2c. Caption segments must start with 判：/做：/禁：
+            # 2c. Every diagram must have complete 判 / 做 / 禁 (guardrail)
             cap = str(meta.get("caption") or "").strip()
-            for seg in [p.strip() for p in cap.split("；") if p.strip()]:
+            segs = [p.strip() for p in cap.split("；") if p.strip()]
+            for seg in segs:
                 if not (seg.startswith("判：") or seg.startswith("做：") or seg.startswith("禁：")):
                     errors.append(f"diagrams.{k} ({code}) caption 分段缺少 判/做/禁 前綴: {seg}")
+            if not any(s.startswith("判：") for s in segs):
+                errors.append(f"diagrams.{k} ({code}) 缺少「判：」欄")
+            if not any(s.startswith("做：") for s in segs):
+                errors.append(f"diagrams.{k} ({code}) 缺少「做：」欄")
+            if not str(meta.get("guardrail") or "").strip():
+                errors.append(f"diagrams.{k} ({code}) 缺少「禁」(guardrail) 欄")
 
         orphans = sorted(f for f in svg_files if f.endswith(".svg") and f not in expected_svgs)
         if orphans:
