@@ -2023,7 +2023,7 @@ async function loadGlobalDiagMetaOverrides(app) {
   }
 }
 async function saveGlobalDiagMetaOverride(app, diagramKey, patch) {
-  if (!diagramKey) return;
+  if (!diagramKey) return { ok: false, err: "缺少 diagramKey" };
   const base = STRATEGY_DIAGRAMS[diagramKey] || {};
   for (const field of ["title", "caption", "guardrail"]) {
     if (field in patch) {
@@ -2046,34 +2046,39 @@ async function saveGlobalDiagMetaOverride(app, diagramKey, patch) {
       raw = String(await app.vault.read(tf));
     } else if (adapter && (await adapter.exists(cfgPath))) {
       raw = String(await adapter.read(cfgPath));
+    } else {
+      throw new Error(`找不到設定檔 ${cfgPath}`);
     }
-    if (raw) {
-      const parsed = raw.trim() ? JSON.parse(raw) : {};
-      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-        throw new Error("trading-os-config.json 格式錯誤，取消寫入");
-      }
-      if (!parsed.diagrams || typeof parsed.diagrams !== "object") parsed.diagrams = {};
-      const prev = parsed.diagrams[diagramKey] || {};
-      parsed.diagrams[diagramKey] = {
-        imgCode: base.imgCode || prev.imgCode || diagramKey,
-        title: base.title || prev.title || "",
-        caption: base.caption || prev.caption || "",
-        guardrail: typeof base.guardrail === "string" ? base.guardrail : (prev.guardrail || ""),
-        source: base.source || prev.source || { label: "", notePath: "" }
-      };
-      const outTxt = JSON.stringify(parsed, null, 2) + "\n";
-      if (tf && typeof app.vault.modify === "function") {
-        await app.vault.modify(tf, outTxt);
-      } else if (adapter) {
-        await adapter.write(cfgPath, outTxt);
-      }
+    const parsed = raw.trim() ? JSON.parse(raw) : {};
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      throw new Error("trading-os-config.json 格式錯誤，取消寫入");
     }
+    if (!parsed.diagrams || typeof parsed.diagrams !== "object") parsed.diagrams = {};
+    const prev = parsed.diagrams[diagramKey] || {};
+    parsed.diagrams[diagramKey] = {
+      imgCode: base.imgCode || prev.imgCode || diagramKey,
+      title: base.title || prev.title || "",
+      caption: base.caption || prev.caption || "",
+      guardrail: typeof base.guardrail === "string" ? base.guardrail : (prev.guardrail || ""),
+      source: base.source || prev.source || { label: "", notePath: "" }
+    };
+    const outTxt = JSON.stringify(parsed, null, 2) + "\n";
+    if (tf && typeof app.vault.modify === "function") {
+      await app.vault.modify(tf, outTxt);
+    } else if (adapter) {
+      await adapter.write(cfgPath, outTxt);
+    } else {
+      throw new Error("無法存取 Vault 寫入介面");
+    }
+    try {
+      window.dispatchEvent(new CustomEvent("tos:diag-meta-updated", { detail: { diagramKey } }));
+    } catch {
+    }
+    return { ok: true };
   } catch (e) {
-    new import_obsidian3.Notice(`寫入 ${cfgPath} 失敗：${e?.message || e}`);
-  }
-  try {
-    window.dispatchEvent(new CustomEvent("tos:diag-meta-updated", { detail: { diagramKey } }));
-  } catch {
+    const msg = e?.message || String(e);
+    new import_obsidian3.Notice(`寫入 ${cfgPath} 失敗：${msg}`);
+    return { ok: false, err: msg };
   }
 }
 function renderVideoSourceEditor(container, opts) {
@@ -3090,7 +3095,12 @@ function renderSmartFormatBar(host, getTargetEl, onAfterEdit, opts = {}) {
         warnEl.style.display = "none";
       }
     },
-    setSaveState: (saving) => {
+    setSaveState: (saving, errMsg = "") => {
+      if (errMsg) {
+        savePill.textContent = `\u2715 \u5B58\u6A94\u5931\u6557\uFF1A${errMsg}`;
+        savePill.classList.remove("is-saving", "is-saved");
+        return;
+      }
       savePill.textContent = saving ? "\u25CF \u5132\u5B58\u4E2D..." : "\u2713 \u5DF2\u540C\u6B65\u5B58\u6A94";
       savePill.classList.toggle("is-saving", saving);
       savePill.classList.toggle("is-saved", !saving);
@@ -3532,15 +3542,15 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
           fmtCtrl.setSaveState(true);
           if (immediate) {
             this.saveTimer = null;
-            void saveGlobalDiagMetaOverride(this.app, entry.diagramKey, patch).then(() => {
-              fmtCtrl.setSaveState(false);
+            return saveGlobalDiagMetaOverride(this.app, entry.diagramKey, patch).then((res) => {
+              fmtCtrl.setSaveState(false, res && !res.ok ? res.err : "");
               updateHeaderBtns(entry);
             });
           } else {
             this.saveTimer = window.setTimeout(() => {
               this.saveTimer = null;
-              void saveGlobalDiagMetaOverride(this.app, entry.diagramKey, patch).then(() => {
-                fmtCtrl.setSaveState(false);
+              void saveGlobalDiagMetaOverride(this.app, entry.diagramKey, patch).then((res) => {
+                fmtCtrl.setSaveState(false, res && !res.ok ? res.err : "");
                 updateHeaderBtns(entry);
               });
             }, 350);
@@ -3589,10 +3599,10 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
         }
       }
     };
-    editBtn.onclick = (ev) => {
+    editBtn.onclick = async (ev) => {
       ev.stopPropagation();
       if (this.isEditing && typeof this._commitActiveEdit === "function") {
-        this._commitActiveEdit();
+        await this._commitActiveEdit();
       }
       this.isEditing = !this.isEditing;
       if (this.isEditing && this.isFullscreen) {
@@ -3825,7 +3835,7 @@ ${jumps.map((j) => `\u2022 ${j.courseLabel} ${j.timeLabel}\uFF1A${j.topic}`).joi
   if (media.parentElement === main) {
     media.onclick = (ev) => {
       ev.stopPropagation();
-      const series = buildTrackDiagramSeries(activeSpec, String(item?.diagramKey || ""));
+      const series = buildTrackDiagramSeries(activeSpec, String(item?.diagramKey || item?.key || ""));
       const initIdx = Math.max(
         0,
         series.findIndex((s) => s.spec.imgCode === activeSpec.imgCode || item?.diagramKey && s.diagramKey === item.diagramKey)
