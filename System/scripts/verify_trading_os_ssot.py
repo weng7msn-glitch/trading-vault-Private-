@@ -60,6 +60,10 @@ def main():
             if not str(meta.get("guardrail") or "").strip():
                 errors.append(f"diagrams.{k} ({code}) 缺少「禁」(guardrail) 欄")
 
+            # 2d. Each ' / ' segment must contain a valid timestamp (prevent accidental split on 8/21 etc.)
+            for seg in [s.strip() for s in src_label.split(" / ") if s.strip()]:
+                if not TS_RE.search(seg):
+                    errors.append(f"diagrams.{k} ({code}) 跳轉分段缺少時間戳: {seg}")
         orphans = sorted(f for f in svg_files if f.endswith(".svg") and f not in expected_svgs)
         if orphans:
             errors.append(f"發現未被引用的孤兒 SVG: {orphans}")

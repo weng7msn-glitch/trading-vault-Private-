@@ -1340,6 +1340,8 @@ var SEGMENT_NOTE_HINTS = [
   { kw: "v7.0_day1", notePath: NOTE_V7_D1, short: "v7.0_day1" },
   { kw: "v7.0_day2", notePath: NOTE_V7_D2, short: "v7.0_day2" },
   { kw: "v7.0_day3", notePath: NOTE_V7_D3, short: "v7.0_day3" },
+  { kw: "0504", notePath: "Allen/回放《直播交易》+ 《交易解剖》/2026 第二季度/《交易直播》0504 - 賺了一筆，虧了一筆(整理).md", short: "0504 直播" },
+  { kw: "1117", notePath: "Allen/回放《直播交易》+ 《交易解剖》/2025/《交易直播》1117 - 動能回流 完整流程(整理).md", short: "1117 直播" },
   { kw: "v7.0_day4", notePath: NOTE_V7_D4, short: "v7.0_day4" }
 ];
 function parseTimestampToSeconds(ts) {
@@ -1351,7 +1353,7 @@ function parseTimestampToSeconds(ts) {
 }
 function resolveDiagramVideoJumps(source) {
   if (!source || !source.label) return [];
-  const rawSegments = source.label.split("/").map((s) => s.trim()).filter(Boolean);
+  const rawSegments = source.label.split(/\s+\/\s+/).map((s) => s.trim()).filter(Boolean);
   const results = [];
   const tsRegex = /\b(\d{1,2}:\d{2}(?::\d{2})?)(?:\|([^·/]+))?/g;
   for (const seg of rawSegments) {
@@ -1438,7 +1440,7 @@ function resolveDiagramVideoJumps(source) {
 }
 function resolveDiagramNotes(source) {
   if (!source) return [];
-  const rawSegments = (source.label || "").split("/").map((s) => s.trim()).filter(Boolean);
+  const rawSegments = (source.label || "").split(/\s+\/\s+/).map((s) => s.trim()).filter(Boolean);
   const seen = /* @__PURE__ */ new Set();
   const out = [];
   for (const seg of rawSegments) {
@@ -2020,7 +2022,7 @@ function renderVideoSourceEditor(container, opts) {
     const entries = [];
     const resolved = resolveDiagramVideoJumps({ label: labelStr, notePath });
     const topicByPair = new Map(resolved.map((r) => [`${r.courseLabel}#${r.timeLabel}`, r.topic]));
-    for (const seg of String(labelStr || "").split("/").map((s) => s.trim()).filter(Boolean)) {
+    for (const seg of String(labelStr || "").split(/\s+\/\s+/).map((s) => s.trim()).filter(Boolean)) {
       const clean = seg.replace(/^📺\s*/, "").trim();
       const rawCourse = clean.replace(/\b\d{1,2}:\d{2}(?::\d{2})?(?:\|[^·/]+)?\b/g, "").replace(/[·\s]+$/g, "").replace(/^[·\s]+/g, "").trim();
       const matchedHint = SEGMENT_NOTE_HINTS.find((h) => rawCourse.includes(h.kw) || rawCourse === h.short);
@@ -2100,7 +2102,7 @@ function renderVideoSourceEditor(container, opts) {
             commitEntries(entries);
           };
           topicIn.oninput = () => {
-            entries[idx].topic = topicIn.value.trim().replace(/[|·/]/g, " ");
+            entries[idx].topic = topicIn.value.trim().replace(/[|·]/g, " ");
             commitEntries(entries);
           };
           const mkMove = (lbl, dir, disabled) => {
@@ -2156,7 +2158,7 @@ function renderVideoSourceEditor(container, opts) {
     entries.push({
       course: courseSel.value,
       time: tm,
-      topic: topicAddIn.value.trim().replace(/[|·/]/g, " ")
+      topic: topicAddIn.value.trim().replace(/[|·]/g, " ")
     });
     commitEntries(entries);
     timeIn.value = "";
@@ -2170,6 +2172,19 @@ function renderVideoSourceEditor(container, opts) {
 
   renderChips();
   return wrap;
+}
+function buildDiagramsSnapshot() {
+  const out = {};
+  for (const [dk, dv] of Object.entries(STRATEGY_DIAGRAMS)) {
+    out[dk] = {
+      imgCode: dv.imgCode || "",
+      title: dv.title || "",
+      caption: dv.caption || "",
+      guardrail: dv.guardrail || "",
+      source: dv.source ? { label: dv.source.label || "", notePath: dv.source.notePath || "" } : { label: "", notePath: "" }
+    };
+  }
+  return out;
 }
 function applyDiagMetaOverride(diagramKey, baseSpec) {
   if (!baseSpec) return baseSpec;
@@ -5569,7 +5584,8 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
       ledgerSymbols: (Array.isArray(this.data.ledgerSymbols) ? this.data.ledgerSymbols : []).map((x) => String(typeof x === "string" ? x : x?.symbol || "").trim().toUpperCase()).filter(Boolean),
       uiTitles: cleanTitles,
       cardLayouts: nextLayouts,
-      customModules: this.customModules
+      customModules: this.customModules,
+      diagrams: (this.data && typeof this.data.diagrams === "object") ? this.data.diagrams : buildDiagramsSnapshot()
     };
     try {
       const text = JSON.stringify(out, null, 2);
@@ -8126,19 +8142,7 @@ var TradingOSView = class extends import_obsidian8.ItemView {
       }
     }
     mutator(cur);
-    if (!cur.diagrams || typeof cur.diagrams !== "object") {
-      const fallbackDiag = {};
-      for (const [dk, dv] of Object.entries(STRATEGY_DIAGRAMS)) {
-        fallbackDiag[dk] = {
-          imgCode: dv.imgCode || "",
-          title: dv.title || "",
-          caption: dv.caption || "",
-          guardrail: dv.guardrail || "",
-          source: dv.source ? { label: dv.source.label || "", notePath: dv.source.notePath || "" } : { label: "", notePath: "" }
-        };
-      }
-      cur.diagrams = fallbackDiag;
-    }
+    if (!cur.diagrams || typeof cur.diagrams !== "object") cur.diagrams = buildDiagramsSnapshot();
     const txt = JSON.stringify(cur, null, 2);
     if (f instanceof import_obsidian8.TFile) await this.app.vault.modify(f, txt);
     else await this.app.vault.create(CONFIG_PATH, txt);
