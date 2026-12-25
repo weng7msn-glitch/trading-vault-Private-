@@ -101,8 +101,24 @@ def main():
         for sec in ("safe", "context", "synonyms"):
             if not isinstance(gl.get(sec), list):
                 errors.append(f"srt-glossary.json 缺少或格式錯誤: {sec}")
+        safe_wrongs = {str(r.get("wrong", "")).strip() for r in gl.get("safe", []) if isinstance(r, dict)}
+        ctx_wrongs = {str(r.get("wrong", "")).strip() for r in gl.get("context", []) if isinstance(r, dict)}
+        overlap = {w for w in (safe_wrongs & ctx_wrongs) if w}
+        if overlap:
+            errors.append(f"srt-glossary.json safe 與 context 重疊衝突: {sorted(overlap)}")
     else:
         errors.append("缺少 System/srt-glossary.json 自進化字幕字庫")
+
+    # 3c. Verify official SRT count in System/media-lib (exclude '_' dirs)
+    media_lib_dir = os.path.join(VAULT, "System", "media-lib")
+    official_srts = []
+    for root, dirs, files in os.walk(media_lib_dir):
+        dirs[:] = [d for d in dirs if not d.startswith("_")]
+        for fn in files:
+            if fn.lower().endswith(".srt"):
+                official_srts.append(os.path.join(root, fn))
+    if len(official_srts) < 200:
+        errors.append(f"System/media-lib 正式版 .srt 數量異常 ({len(official_srts)} < 200)")
 
     # 4. Syntax check main.js
     res = subprocess.run(["node", "--check", MAIN_JS_PATH], check=False, capture_output=True, text=True)
