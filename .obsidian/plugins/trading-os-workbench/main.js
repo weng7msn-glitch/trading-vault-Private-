@@ -11759,10 +11759,7 @@ ${block}`;
       const tdRes = tr.createEl("td");
       const ocInfo = outcomeBadgeMap[classifyTrade(t)];
       tdRes.createSpan({ cls: `tos-badge ${ocInfo.cls}`, text: ocInfo.text });
-      const tdSetup = tr.createEl("td");
-      const setupTxt = String(t.setup || "-");
-      const sCls = /回流|EMA50|REV/i.test(setupTxt) ? "is-rev" : /壓縮|破位|8\/21|BRK/i.test(setupTxt) ? "is-brk" : /流動|v7|LIQ/i.test(setupTxt) ? "is-liq" : "is-other";
-      tdSetup.createSpan({ cls: `tos-strat-pill ${sCls}`, text: setupTxt });
+      tr.createEl("td", { text: t.setup });
       tr.createEl("td", { text: t.grade });
       const pxText = t.isOpen ? `${t.entryPrice || "-"} (SL ${t.sl || "-"})` : `${t.entryPrice || "-"} \u2192 ${t.exitPrice || "-"}`;
       tr.createEl("td", { text: pxText });
@@ -13128,6 +13125,272 @@ function tosFmtMmSs(sec) {
   return h > 0 ? `${h}:${pad(m)}:${pad(r)}` : `${pad(m)}:${pad(r)}`;
 }
 
+function tosBuildExactRx(q, globalFlag = false) {
+  const esc = String(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const lead = /^[A-Za-z0-9_]/.test(q) ? "(?<![A-Za-z0-9_])" : "";
+  const trail = /[A-Za-z0-9_]$/.test(q) ? "(?![A-Za-z0-9_])" : "";
+  return new RegExp(lead + esc + trail, globalFlag ? "g" : "");
+}
+
+function tosExtractSubDiffPair(oldTxt, newTxt) {
+  const a = String(oldTxt || "").replace(/\r?\n/g, " ");
+  const b = String(newTxt || "").replace(/\r?\n/g, " ");
+  if (a === b) return null;
+  let p = 0;
+  const maxP = Math.min(a.length, b.length);
+  while (p < maxP && a[p] === b[p]) p++;
+  let s = 0;
+  const maxS = Math.min(a.length - p, b.length - p);
+  while (s < maxS && a[a.length - 1 - s] === b[b.length - 1 - s]) s++;
+  const wrong = a.slice(p, a.length - s).trim();
+  const right = b.slice(p, b.length - s).trim();
+  if (!wrong || !right || wrong === right) return null;
+  if (wrong.length > 16 || right.length > 24) return null;
+  if (/^[A-Za-z0-9_]+$/.test(wrong) && wrong.length < 2) return null;
+  if (a.length > 10 && wrong.length / a.length > 0.75) return null;
+  return { wrong, right };
+}
+
+async function tosSaveSrtGlossaryEntry(app, kind, entry) {
+  const adapter = app?.vault?.adapter;
+  if (!adapter) return { ok: false, err: "無法存取 Vault 檔案系統" };
+  let doc = {
+    _說明: "Trading Vault 自進化字幕校正字庫與快搜同義詞表（SSOT）。safe=無歧義可安全直替；context=需依前後文語境判斷，禁止盲目全庫取代；synonyms=快搜自動擴展群組。",
+    version: "1.0.0",
+    safe: [],
+    context: [],
+    synonyms: []
+  };
+  try {
+    if (await adapter.exists(SRT_GLOSSARY_PATH)) {
+      const parsed = JSON.parse(String(await adapter.read(SRT_GLOSSARY_PATH)));
+      if (parsed && typeof parsed === "object") doc = parsed;
+    }
+    if (!Array.isArray(doc.safe)) doc.safe = [];
+    if (!Array.isArray(doc.context)) doc.context = [];
+    if (!Array.isArray(doc.synonyms)) doc.synonyms = [];
+
+    const bucket = kind === "context" ? doc.context : doc.safe;
+    const otherBucket = kind === "context" ? doc.safe : doc.context;
+    const otherIdx = otherBucket.findIndex((r) => String(r?.wrong || "") === entry.wrong);
+    if (otherIdx !== -1) otherBucket.splice(otherIdx, 1);
+
+    const existIdx = bucket.findIndex((r) => String(r?.wrong || "") === entry.wrong);
+    let action = "added";
+    if (existIdx !== -1) {
+      bucket[existIdx].right = entry.right;
+      action = "updated";
+    } else if (kind === "context") {
+      bucket.push({ wrong: entry.wrong, right: entry.right, hint: entry.hint || "快修手動標註（需依語境判斷）" });
+    } else {
+      bucket.push({ wrong: entry.wrong, right: entry.right, note: entry.note || "快修邊改邊學" });
+    }
+    await adapter.write(SRT_GLOSSARY_PATH, JSON.stringify(doc, null, 2));
+    SRT_GLOSSARY_CACHE = { safe: doc.safe, context: doc.context, synonyms: doc.synonyms };
+    return { ok: true, action };
+  } catch (e) {
+    return { ok: false, err: String(e?.message || e) };
+  }
+}
+
+class SrtGlossaryApplyModal extends _obsSub.Modal {
+  constructor(app, editorView, glossary) {
+    super(app);
+    this.editorView = editorView;
+    this.glossary = glossary || { safe: [], context: [] };
+    this.matches = [];
+    this.selected = new Set();
+    this._scan();
+  }
+
+  _scan() {
+    const items = this.editorView.items || [];
+    const rules = [];
+    for (const r of (this.glossary.safe || [])) {
+      const w = String(r?.wrong || "").trim();
+      const right = String(r?.right || "").trim();
+      if (w && right && w !== right) rules.push({ kind: "safe", wrong: w, right, meta: r.note || "安全直替" });
+    }
+    for (const r of (this.glossary.context || [])) {
+      const w = String(r?.wrong || "").trim();
+      const right = String(r?.right || "").trim();
+      if (w && right && w !== right) rules.push({ kind: "context", wrong: w, right, meta: r.hint || "需依語境判斷" });
+    }
+    rules.sort((a, b) => b.wrong.length - a.wrong.length);
+
+    let uid = 0;
+    for (let i = 0; i < items.length; i++) {
+      const text = String(items[i].text || "");
+      if (!text) continue;
+      for (const rule of rules) {
+        const rx = tosBuildExactRx(rule.wrong, false);
+        if (!rx.exec(text)) continue;
+        const cntRx = tosBuildExactRx(rule.wrong, true);
+        const countInRow = (text.match(cntRx) || []).length;
+        const id = uid++;
+        this.matches.push({
+          id,
+          rowIdx: i,
+          startSec: items[i].startSec,
+          kind: rule.kind,
+          wrong: rule.wrong,
+          right: rule.right,
+          meta: rule.meta,
+          text,
+          countInRow
+        });
+        if (rule.kind === "safe") this.selected.add(id);
+      }
+    }
+  }
+
+  onOpen() {
+    this.modalEl.addClass("tos-glossary-modal");
+    this.titleEl.setText("🧹 套用字庫預覽");
+    this.renderBody();
+  }
+
+  onClose() {
+    this.contentEl.empty();
+  }
+
+  renderBody() {
+    const { contentEl } = this;
+    contentEl.empty();
+    if (!this.matches.length) {
+      contentEl.createDiv({ cls: "tos-sub-empty", text: "目前影片字幕未命中任何字庫待修項目，非常乾淨！" });
+      const foot = contentEl.createDiv({ cls: "tos-glossary-foot" });
+      foot.createEl("button", { text: "關閉" }).onclick = () => this.close();
+      return;
+    }
+
+    const safeCount = this.matches.filter((m) => m.kind === "safe").length;
+    const ctxCount = this.matches.length - safeCount;
+
+    const head = contentEl.createDiv({ cls: "tos-glossary-head" });
+    head.createDiv({
+      cls: "tos-glossary-summary",
+      text: `共掃描命中 ${this.matches.length} 處規則（安全 ${safeCount}・語境 ${ctxCount}）｜已勾選項目套用後支援「↩ 復原」`
+    });
+    const quick = head.createDiv({ cls: "tos-glossary-quick" });
+    const updateApplyBtn = () => {
+      if (this.applyBtn) {
+        const n = this.selected.size;
+        this.applyBtn.textContent = `套用已勾選 (${n} 處)`;
+        this.applyBtn.disabled = n === 0;
+      }
+    };
+    const syncCheckboxes = () => {
+      list.querySelectorAll("input[type='checkbox']").forEach((cb) => {
+        cb.checked = this.selected.has(Number(cb.dataset.mid));
+      });
+      updateApplyBtn();
+    };
+    quick.createEl("button", { text: "全選安全" }).onclick = () => {
+      this.selected.clear();
+      this.matches.forEach((m) => { if (m.kind === "safe") this.selected.add(m.id); });
+      syncCheckboxes();
+    };
+    quick.createEl("button", { text: "全選" }).onclick = () => {
+      this.matches.forEach((m) => this.selected.add(m.id));
+      syncCheckboxes();
+    };
+    quick.createEl("button", { text: "全取消" }).onclick = () => {
+      this.selected.clear();
+      syncCheckboxes();
+    };
+
+    const list = contentEl.createDiv({ cls: "tos-glossary-list" });
+    for (const m of this.matches) {
+      const row = list.createDiv({ cls: `tos-glossary-row ${m.kind === "context" ? "is-context" : "is-safe"}` });
+      const cb = row.createEl("input", { type: "checkbox" });
+      cb.dataset.mid = String(m.id);
+      cb.checked = this.selected.has(m.id);
+      cb.onchange = () => {
+        if (cb.checked) this.selected.add(m.id);
+        else this.selected.delete(m.id);
+        updateApplyBtn();
+      };
+
+      const body = row.createDiv({ cls: "tos-glossary-row-body" });
+      const meta = body.createDiv({ cls: "tos-glossary-row-meta" });
+      meta.createSpan({ text: `#${m.rowIdx + 1}`, cls: "tos-glossary-summary" });
+      const tsBtn = meta.createEl("button", { text: tosFmtMmSs(m.startSec), cls: "tos-glossary-ts" });
+      tsBtn.title = "點擊跳轉影片核對語境";
+      tsBtn.onclick = () => {
+        if (this.editorView.videoEl) {
+          this.editorView.videoEl.currentTime = m.startSec;
+        }
+        const rowEl = this.editorView.rowEls[m.rowIdx];
+        if (rowEl) rowEl.scrollIntoView({ block: "center", behavior: "smooth" });
+      };
+      meta.createSpan({
+        text: m.kind === "safe" ? "安全直替" : "需語境確認",
+        cls: `tos-glossary-kind ${m.kind === "safe" ? "is-safe" : "is-context"}`
+      });
+      if (m.countInRow > 1) meta.createSpan({ text: `本句 ×${m.countInRow}`, cls: "tos-glossary-summary" });
+      if (m.kind === "context") meta.createSpan({ text: `⚠ ${m.meta}`, cls: "tos-glossary-hint" });
+
+      const diffEl = body.createDiv({ cls: "tos-glossary-diff" });
+      const flat = m.text.replace(/\r?\n/g, " ");
+      const rx = tosBuildExactRx(m.wrong, false);
+      const hit = rx.exec(flat);
+      if (hit) {
+        const s = Math.max(0, hit.index - 18);
+        const e = Math.min(flat.length, hit.index + m.wrong.length + 18);
+        if (s > 0) diffEl.appendText("…");
+        diffEl.appendText(flat.slice(s, hit.index));
+        diffEl.createSpan({ cls: "is-old", text: m.wrong });
+        diffEl.appendText(" → ");
+        diffEl.createSpan({ cls: "is-new", text: m.right });
+        diffEl.appendText(flat.slice(hit.index + m.wrong.length, e));
+        if (e < flat.length) diffEl.appendText("…");
+      } else {
+        diffEl.setText(flat);
+      }
+    }
+
+    const foot = contentEl.createDiv({ cls: "tos-glossary-foot" });
+    foot.createEl("button", { text: "取消" }).onclick = () => this.close();
+    this.applyBtn = foot.createEl("button", { cls: "mod-cta", text: `套用已勾選 (${this.selected.size} 處)` });
+    this.applyBtn.disabled = this.selected.size === 0;
+    this.applyBtn.onclick = () => this._applySelected();
+  }
+
+  _applySelected() {
+    const picked = this.matches.filter((m) => this.selected.has(m.id));
+    if (!picked.length) return;
+    this.editorView.pushUndo();
+    const touchedRows = new Set();
+    for (const m of picked) {
+      const item = this.editorView.items[m.rowIdx];
+      if (!item) continue;
+      const rx = tosBuildExactRx(m.wrong, true);
+      const next = String(item.text || "").replace(rx, () => m.right);
+      if (next !== item.text) {
+        item.text = next;
+        touchedRows.add(m.rowIdx);
+      }
+    }
+    for (const ri of touchedRows) {
+      const ta = this.editorView.rowEls[ri]?.querySelector("textarea");
+      if (ta) {
+        ta.value = this.editorView.items[ri].text;
+        ta.rows = Math.max(1, ta.value.split("\n").length);
+      }
+    }
+    if (touchedRows.size > 0) {
+      this.editorView.dirty = true;
+      this.editorView._updateSaveBtn();
+      if (this.editorView.activeIdx >= 0) this.editorView._updateOverlayText(this.editorView.activeIdx);
+      new _obsSub.Notice(`🧹 已套用 ${picked.length} 處字庫規則（影響 ${touchedRows.size} 句），請確認後按 Ctrl+S 儲存（可點 ↩ 復原）`);
+    } else {
+      new _obsSub.Notice("內容無變化");
+    }
+    this.close();
+  }
+}
+
 class TosSubtitleEditorView extends _obsSub.ItemView {
   constructor(leaf, plugin) {
     super(leaf);
@@ -13144,6 +13407,9 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
     this.undoStack = [];
     this._searchMatches = [];
     this._searchCursor = -1;
+    this._ignoredLearnPairs = new Set();
+    this._pendingLearn = null;
+    this.learnBarEl = null;
     this.overlayEl = null;
     this.showOverlay = localStorage.getItem("tos_sub_overlay") !== "false";
     this.panelFontSize = Number(localStorage.getItem("tos_sub_panel_fs") || 14);
@@ -13397,11 +13663,13 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
         if (el.dataset.editing !== "1") return;
         el.dataset.editing = "0";
         if (save) {
+          const prevText = item.text;
           this.pushUndo();
           if (inp.value.trim() !== "") item.text = inp.value;
           const ta = this.rowEls[idx]?.querySelector("textarea");
           if (ta) ta.value = item.text;
           await this.saveChanges();
+          if (item.text !== prevText) void this._maybeSuggestLearn(prevText, item.text, idx);
         }
         this._updateOverlayText(idx);
         if (this.videoEl) void this.videoEl.play();
@@ -13450,6 +13718,8 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
     this.undoStack = [];
     this._searchMatches = [];
     this._searchCursor = -1;
+    this._ignoredLearnPairs = new Set();
+    this._pendingLearn = null;
 
     let raw = "";
     if (vaultFile) {
@@ -13558,6 +13828,115 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
     }
   }
 
+  async _openGlossaryModal() {
+    if (!this.items.length) {
+      new _obsSub.Notice("請先偵測並載入影片字幕");
+      return;
+    }
+    const g = await loadSrtGlossary(this.app, true);
+    new SrtGlossaryApplyModal(this.app, this, g).open();
+  }
+
+  async _maybeSuggestLearn(oldTxt, newTxt, rowIdx) {
+    const pair = tosExtractSubDiffPair(oldTxt, newTxt);
+    if (!pair) return;
+    const key = `${pair.wrong}→${pair.right}`;
+    if (this._ignoredLearnPairs?.has(key)) return;
+    const g = await loadSrtGlossary(this.app);
+    const existsInGlossary = [...(g.safe || []), ...(g.context || [])].some(
+      (r) => String(r?.wrong || "") === pair.wrong && String(r?.right || "") === pair.right
+    );
+    if (existsInGlossary) return;
+    const rx = tosBuildExactRx(pair.wrong, false);
+    const otherIdxs = [];
+    for (let i = 0; i < this.items.length; i++) {
+      if (i === rowIdx) continue;
+      if (rx.test(String(this.items[i].text || ""))) otherIdxs.push(i);
+    }
+    this._pendingLearn = { ...pair, key, otherIdxs };
+    this._renderLearnBar();
+  }
+
+  _renderLearnBar() {
+    if (!this.learnBarEl) return;
+    this.learnBarEl.empty();
+    const p = this._pendingLearn;
+    if (!p) {
+      this.learnBarEl.style.display = "none";
+      return;
+    }
+    this.learnBarEl.style.display = "flex";
+    const textEl = this.learnBarEl.createDiv({ cls: "tos-sub-learn-text" });
+    textEl.appendText("💡 偵測修改：");
+    textEl.createSpan({ cls: "tos-sub-diff-old", text: p.wrong });
+    textEl.appendText(" → ");
+    textEl.createSpan({ cls: "tos-sub-diff-new", text: p.right });
+
+    const actions = this.learnBarEl.createDiv({ cls: "tos-sub-learn-actions" });
+    const addSafeBtn = actions.createEl("button", { cls: "tos-sub-learn-btn is-primary", text: "+ 通用字庫" });
+    addSafeBtn.title = "加入 safe 無歧義字庫（寫回 System/srt-glossary.json，快搜同步生效）";
+    addSafeBtn.onclick = async () => {
+      const res = await tosSaveSrtGlossaryEntry(this.app, "safe", { wrong: p.wrong, right: p.right });
+      if (res.ok) {
+        new _obsSub.Notice(`✅ 已${res.action === "updated" ? "更新" : "加入"}通用字庫：「${p.wrong}」→「${p.right}」`);
+        this._pendingLearn = null;
+        this._renderLearnBar();
+      } else {
+        new _obsSub.Notice(`❌ 寫入字庫失敗：${res.err}`);
+      }
+    };
+    const addCtxBtn = actions.createEl("button", { cls: "tos-sub-learn-btn", text: "+ 語境字庫" });
+    addCtxBtn.title = "加入 context 需依語境判斷的字庫（套用預覽時預設不勾選）";
+    addCtxBtn.onclick = async () => {
+      const res = await tosSaveSrtGlossaryEntry(this.app, "context", { wrong: p.wrong, right: p.right });
+      if (res.ok) {
+        new _obsSub.Notice(`✅ 已${res.action === "updated" ? "更新" : "加入"}語境字庫：「${p.wrong}」→「${p.right}」`);
+        this._pendingLearn = null;
+        this._renderLearnBar();
+      } else {
+        new _obsSub.Notice(`❌ 寫入字庫失敗：${res.err}`);
+      }
+    };
+    if (p.otherIdxs.length > 0) {
+      const applyBtn = actions.createEl("button", { cls: "tos-sub-learn-btn", text: `本片套用 (${p.otherIdxs.length})` });
+      applyBtn.title = `將本片其他 ${p.otherIdxs.length} 句的「${p.wrong}」一併改為「${p.right}」（可 ↩ 復原）`;
+      applyBtn.onclick = () => {
+        const rx = tosBuildExactRx(p.wrong, true);
+        let cnt = 0;
+        let pushed = false;
+        for (const i of p.otherIdxs) {
+          const item = this.items[i];
+          if (!item) continue;
+          const next = String(item.text || "").replace(rx, () => p.right);
+          if (next !== item.text) {
+            if (!pushed) { this.pushUndo(); pushed = true; }
+            item.text = next;
+            cnt++;
+            const ta = this.rowEls[i]?.querySelector("textarea");
+            if (ta) {
+              ta.value = item.text;
+              ta.rows = Math.max(1, ta.value.split("\n").length);
+            }
+          }
+        }
+        if (cnt > 0) {
+          this.dirty = true;
+          this._updateSaveBtn();
+          if (this.activeIdx >= 0) this._updateOverlayText(this.activeIdx);
+          new _obsSub.Notice(`✨ 已同步替換本片其他 ${cnt} 句（可點 ↩ 復原，確認後按 Ctrl+S 儲存）`);
+        }
+        p.otherIdxs = [];
+        this._renderLearnBar();
+      };
+    }
+    const ignoreBtn = actions.createEl("button", { cls: "tos-sub-learn-btn", text: "忽略" });
+    ignoreBtn.onclick = () => {
+      this._ignoredLearnPairs.add(p.key);
+      this._pendingLearn = null;
+      this._renderLearnBar();
+    };
+  }
+
   render() {
     const root = this.contentEl;
     root.empty();
@@ -13605,6 +13984,10 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
     this.undoBtnEl = btnGroup.createEl("button", { text: "↩ 復原" });
     this._updateUndoBtn();
     this.undoBtnEl.onclick = () => this.undoLast();
+    const glossBtn = btnGroup.createEl("button", { text: "🧹 套用字庫" });
+    glossBtn.title = "掃描本片命中 System/srt-glossary.json 的錯字，勾選預覽後批次修正";
+    glossBtn.disabled = !this.items.length;
+    glossBtn.onclick = () => void this._openGlossaryModal();
     const ovBtn = btnGroup.createEl("button", { text: this.showOverlay ? "📺 畫面字幕:開" : "📺 畫面字幕:關" });
     ovBtn.onclick = () => {
       this.showOverlay = !this.showOverlay;
@@ -13627,12 +14010,7 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       const replIn = findRow.createEl("input", { type: "text", placeholder: "替換為..." });
       const replBtn = findRow.createEl("button", { text: "全部取代" });
 
-      const buildExactRx = (q, globalFlag = false) => {
-        const esc = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        const lead = /^[A-Za-z0-9_]/.test(q) ? "(?<![A-Za-z0-9_])" : "";
-        const trail = /[A-Za-z0-9_]$/.test(q) ? "(?![A-Za-z0-9_])" : "";
-        return new RegExp(lead + esc + trail, globalFlag ? "g" : "");
-      };
+      const buildExactRx = tosBuildExactRx;
 
       const jumpMatch = (dir) => {
         const q = findIn.value.trim();
@@ -13712,6 +14090,10 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       };
     }
 
+    // 邊改邊學 Diff 提示條（偵測手動改字後動態現身，平時隱藏零干擾）
+    this.learnBarEl = topbar.createDiv({ cls: "tos-sub-learn-bar" });
+    this._renderLearnBar();
+
     if (!this.items.length) {
       const empty = root.createDiv({ cls: "tos-sub-empty" });
       empty.setText("請先打開任一課程影片分頁，再點擊上方「🔄 偵測影片」。");
@@ -13742,11 +14124,27 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       ta.value = it.text;
       ta.rows = Math.max(1, it.text.split("\n").length);
       let focusUndoPushed = false;
-      ta.onfocus = () => { focusUndoPushed = false; };
+      let focusOrigText = it.text;
+      ta.onfocus = () => {
+        focusUndoPushed = false;
+        focusOrigText = it.text;
+      };
+      ta.onblur = () => {
+        if (it.text !== focusOrigText) {
+          const prev = focusOrigText;
+          focusOrigText = it.text;
+          void this._maybeSuggestLearn(prev, it.text, idx);
+        }
+      };
       ta.ondblclick = (ev) => {
         ev.preventDefault();
+        const prev = focusOrigText;
         ta.blur();
         void this.saveChanges();
+        if (it.text !== prev) {
+          focusOrigText = it.text;
+          void this._maybeSuggestLearn(prev, it.text, idx);
+        }
       };
       ta.oninput = () => {
         if (!focusUndoPushed) {
