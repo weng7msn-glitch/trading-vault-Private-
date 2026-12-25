@@ -1,5 +1,5 @@
 {
-  "_說明": "實戰拆解自訂覆寫檔（對應三大策略共五式：rev_new1 / rev_new2 / rev_new3 / sq_main / liq_main，每式四階段：pre 盤前 / in 盤中 / hold 持倉 / post 盤後）。已清理舊版 rev_main 孤兒覆寫；預設文案與圖解直接繼承 System/trading-os-config.json。",
+  "_說明": "實戰拆解自訂覆寫檔（三大策略共五式 × 每式固定 4 步：pre 盤前濾網 / in 本式進場 / hold 持倉管理 / post 離場與紅線）。預設內容即時直讀 trading-os-config.json SSOT。",
   "pbTab::sq_main": {
     "headline": "⚡ 壓縮破位"
   },

@@ -4573,12 +4573,285 @@ function appendVetoText(parent, text) {
   }
   if (last < text.length) parent.appendText(text.slice(last));
 }
+
+function stripRichForStepper(s) {
+  return String(s || "")
+    .replace(/\{(?:red|green|amber|white|cyan|purple):([^}]*)\}/g, "$1")
+    .replace(/\*\*/g, "")
+    .replace(/•\s*→\s*/g, "")
+    .replace(/^看圖：\s*/, "")
+    .trim();
+}
+function splitRichLines(s) {
+  return String(s || "")
+    .split(/\r?\n/)
+    .map((l) => stripRichForStepper(l))
+    .filter(Boolean);
+}
+function getDiagMeta(diagKey) {
+  return (diagKey && STRATEGY_DIAGRAMS[diagKey]) ? STRATEGY_DIAGRAMS[diagKey] : null;
+}
+function buildStageFromItems(id, pill, tfTag, headline, watchArr, actionArr, vetoArr, diagRefs, common = false) {
+  return {
+    id,
+    pill,
+    tfTag,
+    common,
+    headline,
+    summary: headline,
+    watch: watchArr.filter(Boolean),
+    action: actionArr.filter(Boolean),
+    veto: vetoArr.filter(Boolean),
+    diagrams: diagRefs.filter((d) => d && d.id)
+  };
+}
+function buildLiveStepperPlaybooks() {
+  const list = Array.isArray(ACTIVE_STRATEGIES) ? ACTIVE_STRATEGIES : [];
+  const byId = {};
+  for (const s of list) byId[s.id] = s;
+
+  const diagLabel = (dk, fallback) => {
+    const d = getDiagMeta(dk);
+    if (!d) return fallback || dk;
+    return `${d.imgCode || dk} ${String(d.title || "").split("｜")[0].trim()}`;
+  };
+  const collectGuardrails = (keys) => {
+    const out = [];
+    for (const k of keys) {
+      const gr = getDiagMeta(k)?.guardrail;
+      if (gr && !out.includes(gr)) out.push(gr);
+    }
+    return out;
+  };
+  const makeRevPlaybook = (id, tabLabel, badge, subIdx, diagKey) => {
+    const rev = byId.reversion || { checks: [], subSetups: [], timeline: [] };
+    const checks = rev.checks || [];
+    const subs = rev.subSetups || [];
+    const tl = rev.timeline || [];
+    const sub = subs[subIdx] || subs[0] || {};
+    const banSub = subs.find((x) => x.ban) || null;
+    const subLines = splitRichLines(sub.desc);
+    return {
+      id,
+      trackId: "reversion",
+      commonKey: "rev_common",
+      trackLabel: "🌊 軌 A｜動能回流",
+      tabLabel,
+      badge,
+      stages: [
+        buildStageFromItems(
+          "pre", "盤前濾網", "1D → 1H → 4H",
+          "先過左欄必要條件，缺一直接跳過",
+          checks.slice(0, 3).map((c) => `[${c.tag || "檢核"}] ${c.title}`),
+          checks.slice(0, 3).flatMap((c) => splitRichLines(c.txt).slice(0, 1)),
+          collectGuardrails(["rev_d1", "rev_1h", "rev_4h"]),
+          [
+            { id: "rev_tf_4", label: diagLabel("rev_tf_4", "REV-01 四分屏") },
+            { id: "rev_d1", label: diagLabel("rev_d1", "REV-02 1D空間") },
+            { id: "rev_1h", label: diagLabel("rev_1h", "REV-03 1H慢踩") },
+            { id: "rev_4h", label: diagLabel("rev_4h", "REV-04 力竭") }
+          ],
+          true
+        ),
+        buildStageFromItems(
+          "in", "本式進場", "5M BOS / OB",
+          `${sub.name || "動能回流"}｜${stripRichForStepper(subLines[0] || "")}`,
+          subLines.length ? subLines : [String(sub.name || "")],
+          [
+            ...(checks[3] ? splitRichLines(checks[3].txt) : []),
+            ...(tl[0] ? [`【加分】${stripRichForStepper(tl[0].head)}：${splitRichLines(tl[0].desc)[0] || ""}`] : [])
+          ],
+          collectGuardrails([diagKey, "rev_5m", "rev_tl_entry"]),
+          [
+            { id: diagKey, label: diagLabel(diagKey, sub.name) },
+            { id: "rev_5m", label: diagLabel("rev_5m", "REV-05 5M進場") },
+            { id: "rev_tl_entry", label: diagLabel("rev_tl_entry", "REV-10 質量加分") }
+          ],
+          false
+        ),
+        buildStageFromItems(
+          "hold", "持倉管理", "-0.5R → BE → 移損",
+          "啟動後先縮風險，再沿 1H EMA50 讓利潤奔跑",
+          tl.slice(1, 3).map((t) => t.head),
+          tl.slice(1, 3).flatMap((t) => splitRichLines(t.desc)),
+          collectGuardrails(["rev_tl_be", "rev_tl_trail"]),
+          [
+            { id: "rev_tl_be", label: diagLabel("rev_tl_be", "REV-11 砍半-0.5R") },
+            { id: "rev_tl_trail", label: diagLabel("rev_tl_trail", "REV-12 移動止損") }
+          ],
+          true
+        ),
+        buildStageFromItems(
+          "post", "離場與紅線", "8H / 淘汰禁區",
+          "跨時段無動能即主動離場，嚴守淘汰禁區",
+          tl[3] ? [tl[3].head] : ["跨時段無動能離場"],
+          tl[3] ? splitRichLines(tl[3].desc) : [],
+          [
+            ...(banSub ? [`【淘汰】${banSub.name}：${splitRichLines(banSub.desc).join(" ")}`] : []),
+            ...collectGuardrails(["rev_tl_time_exit", "rev_sub_ban"])
+          ],
+          [
+            { id: "rev_tl_time_exit", label: diagLabel("rev_tl_time_exit", "REV-13 時間止損") },
+            { id: "rev_sub_ban", label: diagLabel("rev_sub_ban", "REV-09 淘汰舊三招") }
+          ],
+          true
+        )
+      ]
+    };
+  };
+
+  const sq = byId.squeeze || { checks: [], subSetups: [], timeline: [] };
+  const sqChecks = sq.checks || [];
+  const sqSubs = sq.subSetups || [];
+  const sqTl = sq.timeline || [];
+  const sqBan = sqSubs.find((x) => x.ban) || null;
+  const sqPlaybook = {
+    id: "sq_main",
+    trackId: "squeeze",
+    trackLabel: "⚡ 軌 B｜壓縮破位",
+    tabLabel: "⚡ 壓縮破位",
+    badge: "0721 三路徑",
+    stages: [
+      buildStageFromItems(
+        "pre", "盤前濾網", "昨高低 / 窄箱",
+        "確認合法路徑、15～100 根窄箱與 8/21 EMA 順排",
+        sqChecks.map((c) => `[${c.tag || "檢核"}] ${c.title}`),
+        sqChecks.flatMap((c) => splitRichLines(c.txt).slice(0, 1)),
+        collectGuardrails(["sq_path", "sq_box", "sq_brk", "sq_obs"]),
+        [
+          { id: "sq_tf_5m", label: diagLabel("sq_tf_5m", "BRK-01 5M起步") },
+          { id: "sq_tf_15m", label: diagLabel("sq_tf_15m", "BRK-02 15M起步") },
+          { id: "sq_path", label: diagLabel("sq_path", "BRK-03 合法路徑") },
+          { id: "sq_box", label: diagLabel("sq_box", "BRK-04 窄箱EMA") }
+        ]
+      ),
+      buildStageFromItems(
+        "in", "本式進場", "三大路徑 + 掛單",
+        "只做 0721 三大合法路徑，突破收盤掛 Limit",
+        sqSubs.filter((x) => !x.ban).map((x) => `${x.name}：${splitRichLines(x.desc)[0] || ""}`),
+        sqTl[0] ? splitRichLines(sqTl[0].desc) : [],
+        collectGuardrails(["sq_sub_1", "sq_sub_2", "sq_sub_3", "sq_tl_limit"]),
+        [
+          { id: "sq_sub_1", label: diagLabel("sq_sub_1", "BRK-07 內縮直破") },
+          { id: "sq_sub_2", label: diagLabel("sq_sub_2", "BRK-08 二次壓縮") },
+          { id: "sq_sub_3", label: diagLabel("sq_sub_3", "BRK-09 假破反轉") },
+          { id: "sq_brk", label: diagLabel("sq_brk", "BRK-05 撕裂影線") },
+          { id: "sq_tl_limit", label: diagLabel("sq_tl_limit", "BRK-12 2K撤單") }
+        ]
+      ),
+      buildStageFromItems(
+        "hold", "持倉管理", "+1.2R → 4R 鎖利",
+        "觸 +1.2R 先減險推止損，4R 斐波分段鎖利",
+        sqTl.slice(1, 3).map((t) => t.head),
+        sqTl.slice(1, 3).flatMap((t) => splitRichLines(t.desc)),
+        collectGuardrails(["sq_tl_be", "sq_tl_4r"]),
+        [
+          { id: "sq_tl_be", label: diagLabel("sq_tl_be", "BRK-13 +1.2R") },
+          { id: "sq_tl_4r", label: diagLabel("sq_tl_4r", "BRK-14 4R鎖利") }
+        ]
+      ),
+      buildStageFromItems(
+        "post", "離場與紅線", "不過夜 / 熔斷",
+        "1M/5M 不過夜、連虧熔斷停盤、避內部震盪",
+        sqTl[3] ? [sqTl[3].head] : ["不過夜與停盤紅線"],
+        sqTl[3] ? splitRichLines(sqTl[3].desc) : [],
+        [
+          ...(sqBan ? [`【禁止】${sqBan.name}：${splitRichLines(sqBan.desc).join(" ")}`] : []),
+          ...collectGuardrails(["sq_tl_rule", "sq_sub_ban", "sq_obs"])
+        ],
+        [
+          { id: "sq_tl_rule", label: diagLabel("sq_tl_rule", "BRK-15 停盤紅線") },
+          { id: "sq_sub_ban", label: diagLabel("sq_sub_ban", "BRK-11 內部震盪禁做") },
+          { id: "sq_obs", label: diagLabel("sq_obs", "BRK-06 數據與200SMA") }
+        ]
+      )
+    ]
+  };
+
+  const v7 = byId.v7 || { checks: [], subSetups: [], timeline: [] };
+  const v7Checks = v7.checks || [];
+  const v7Subs = v7.subSetups || [];
+  const v7Tl = v7.timeline || [];
+  const v7Ban = v7Subs.find((x) => x.ban) || null;
+  const liqPlaybook = {
+    id: "liq_main",
+    trackId: "v7",
+    trackLabel: "💧 軌 C｜流動性",
+    tabLabel: "💧 流動性雙向",
+    badge: "純價格行為",
+    stages: [
+      buildStageFromItems(
+        "pre", "盤前濾網", "1D 區間 + 1H 流",
+        "對齊外部區間與單一 Order Flow，只做流動性外側",
+        v7Checks.map((c) => `[${c.tag || "檢核"}] ${c.title}`),
+        v7Checks.flatMap((c) => splitRichLines(c.txt).slice(0, 1)),
+        collectGuardrails(["v7_range", "v7_outer", "v7_pat", "v7_rr"]),
+        [
+          { id: "v7_tf_std", label: diagLabel("v7_tf_std", "LIQ-01 雙時框") },
+          { id: "v7_tf_intra", label: diagLabel("v7_tf_intra", "LIQ-02 日內等價") },
+          { id: "v7_range", label: diagLabel("v7_range", "LIQ-03 外部區間") },
+          { id: "v7_outer", label: diagLabel("v7_outer", "LIQ-04 外側法則") }
+        ]
+      ),
+      buildStageFromItems(
+        "in", "本式進場", "右側確認 ≥ 1:2R",
+        "等掃蕩收回或真破位（六形態 / 大實體 / 1H 經典 K）",
+        v7Subs.filter((x) => !x.ban).slice(0, 3).map((x) => `${x.name}：${splitRichLines(x.desc)[0] || ""}`),
+        v7Tl[0] ? splitRichLines(v7Tl[0].desc) : [],
+        collectGuardrails(["v7_sub_1", "v7_sub_2", "v7_sub_3", "v7_tl_rr"]),
+        [
+          { id: "v7_sub_1", label: diagLabel("v7_sub_1", "LIQ-07 六大形態") },
+          { id: "v7_sub_2", label: diagLabel("v7_sub_2", "LIQ-08 大實體真破") },
+          { id: "v7_sub_3", label: diagLabel("v7_sub_3", "LIQ-09 1H經典K") },
+          { id: "v7_pat", label: diagLabel("v7_pat", "LIQ-05 右側確認") },
+          { id: "v7_rr", label: diagLabel("v7_rr", "LIQ-06 1:2R門檻") }
+        ]
+      ),
+      buildStageFromItems(
+        "hold", "持倉管理", "BE / 分批 / 加倉",
+        "遇阻推 BE 分批落袋；高階 10/20 EMA 加倉僅限個人帳",
+        v7Tl.slice(1, 3).map((t) => t.head),
+        v7Tl.slice(1, 3).flatMap((t) => splitRichLines(t.desc)),
+        collectGuardrails(["v7_tl_be", "v7_sub_4", "v7_tl_add"]),
+        [
+          { id: "v7_tl_be", label: diagLabel("v7_tl_be", "LIQ-13 動態保本") },
+          { id: "v7_sub_4", label: diagLabel("v7_sub_4", "LIQ-10 加倉形態") },
+          { id: "v7_tl_add", label: diagLabel("v7_tl_add", "LIQ-14 加倉風控") }
+        ]
+      ),
+      buildStageFromItems(
+        "post", "離場與紅線", "百筆試煉 / 禁區",
+        "百筆小真倉重塑機率大腦，嚴禁中軸內耗與原地重進",
+        v7Tl[3] ? [v7Tl[3].head] : ["百筆小真倉試煉"],
+        v7Tl[3] ? splitRichLines(v7Tl[3].desc) : [],
+        [
+          ...(v7Ban ? [`【禁止】${v7Ban.name}：${splitRichLines(v7Ban.desc).join(" ")}`] : []),
+          ...collectGuardrails(["v7_tl_100", "v7_sub_ban"])
+        ],
+        [
+          { id: "v7_tl_100", label: diagLabel("v7_tl_100", "LIQ-15 百筆試煉") },
+          { id: "v7_sub_ban", label: diagLabel("v7_sub_ban", "LIQ-11 中軸禁區") }
+        ]
+      )
+    ]
+  };
+
+  return [
+    makeRevPlaybook("rev_new1", "🌊 回流.1｜雙時框共振", "勝率最高", 0, "rev_sub_1"),
+    makeRevPlaybook("rev_new2", "🌊 回流.2｜順勢未碰線", "強勢順跑", 1, "rev_sub_2"),
+    makeRevPlaybook("rev_new3", "🌊 回流.3｜單時框反側", "嚴控空間", 2, "rev_sub_3"),
+    sqPlaybook,
+    liqPlaybook
+  ];
+}
+
 function loadSavedState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const p = JSON.parse(raw);
-      const validPb = STEPPER_PLAYBOOKS.find((x) => x.id === p?.playbookId);
+      const livePbs = buildLiveStepperPlaybooks();
+      const validPb = livePbs.find((x) => x.id === p?.playbookId);
       if (validPb) {
         const activeStage = Number.isFinite(p?.activeStage) ? Math.max(0, Math.min(validPb.stages.length - 1, Math.trunc(p.activeStage))) : 0;
         return { playbookId: validPb.id, activeStage };
@@ -4586,7 +4859,7 @@ function loadSavedState() {
     }
   } catch {
   }
-  return { playbookId: STEPPER_PLAYBOOKS[0].id, activeStage: 0 };
+  return { playbookId: buildLiveStepperPlaybooks()[0].id, activeStage: 0 };
 }
 function saveState(st) {
   try {
@@ -4670,7 +4943,8 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
   }
   // ---------------------------------------------------------------- 資料存取
   getPlaybook() {
-    return STEPPER_PLAYBOOKS.find((p) => p.id === this.state.playbookId) || STEPPER_PLAYBOOKS[0];
+    const livePbs = buildLiveStepperPlaybooks();
+    return livePbs.find((p) => p.id === this.state.playbookId) || livePbs[0];
   }
   getRawStage() {
     const pb = this.getPlaybook();
@@ -4752,6 +5026,10 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
     void this.loadConfigFile().then(() => this.render());
   }
   onClose() {
+    if (this._onDiagMetaUpdated) {
+      window.removeEventListener("tos:diag-meta-updated", this._onDiagMetaUpdated);
+      this._onDiagMetaUpdated = null;
+    }
     if (this.saveTimer !== null) {
       window.clearTimeout(this.saveTimer);
       this.saveTimer = null;
@@ -4760,7 +5038,7 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
     this.contentEl.empty();
   }
   switchPlaybook(id) {
-    const target = STEPPER_PLAYBOOKS.find((p) => p.id === id);
+    const target = buildLiveStepperPlaybooks().find((p) => p.id === id);
     if (!target) return;
     this.state.playbookId = target.id;
     this.state.activeStage = Math.max(0, Math.min(target.stages.length - 1, this.state.activeStage));
@@ -4955,9 +5233,9 @@ ${jumps.map((j) => `\u2022 ${j.courseLabel} ${j.timeLabel}\uFF1A${j.topic}`).joi
           zoomSpec.title,
           zoomSpec,
           resolvedImgSrc,
-          (path) => {
+          (path, hints) => {
             this.close();
-            this.options.onOpenNote?.(path);
+            this.options.onOpenNote?.(path, hints);
           },
           displayCaption,
           series,
@@ -5006,7 +5284,7 @@ ${jumps.map((j) => `\u2022 ${j.courseLabel} ${j.timeLabel}\uFF1A${j.topic}`).joi
     const shell = contentEl.createDiv({ cls: "tos-stepper-shell" });
     const topBar = shell.createDiv({ cls: "tos-stepper-top" });
     const tabs = topBar.createDiv({ cls: "tos-stepper-tabs" });
-    for (const item of STEPPER_PLAYBOOKS) {
+    for (const item of buildLiveStepperPlaybooks()) {
       const btn = tabs.createEl("button", {
         cls: `tos-stepper-tab ${item.id === pb.id ? "is-active" : ""}`,
         text: this.getTabLabel(item)
