@@ -11431,3 +11431,64 @@ body:has(.tos-stepper-modal) .titlebar-button-container.mod-right {
     overflow: visible;
   }
 }
+
+/* ==========================================================================
+ * 實戰拆解 UI 與主板主題完全統一（跟隨 --tos-accent-green / --tos-title-green 變數）
+ * 檢視模式與編輯模式同步套用，未來切換主板色票也會自動連動。
+ * ========================================================================== */
+.modal.tos-stepper-modal {
+  border-color: color-mix(in srgb, var(--tos-accent-green) 24%, var(--background-modifier-border)) !important;
+}
+.modal.tos-stepper-modal .tos-stepper-tab.is-active {
+  background: color-mix(in srgb, var(--tos-accent-green) 14%, transparent);
+  border-color: color-mix(in srgb, var(--tos-accent-green) 48%, transparent);
+  color: var(--tos-title-green);
+}
+body.theme-light .modal.tos-stepper-modal .tos-stepper-tab.is-active {
+  color: var(--tos-title-green-light);
+}
+.modal.tos-stepper-modal .tos-stepper-step.is-active {
+  color: var(--tos-title-green);
+  border-bottom-color: var(--tos-accent-green);
+}
+body.theme-light .modal.tos-stepper-modal .tos-stepper-step.is-active {
+  color: var(--tos-title-green-light);
+}
+.modal.tos-stepper-modal .tos-stepper-step.is-active .tos-stepper-step-num {
+  background: color-mix(in srgb, var(--tos-accent-green) 20%, transparent);
+  color: var(--tos-title-green);
+}
+body.theme-light .modal.tos-stepper-modal .tos-stepper-step.is-active .tos-stepper-step-num {
+  color: var(--tos-title-green-light);
+}
+.modal.tos-stepper-modal .tos-stepper-check-item:hover {
+  border-color: color-mix(in srgb, var(--tos-accent-green) 42%, var(--background-modifier-border));
+}
+.modal.tos-stepper-modal .tos-stepper-check-item.is-active,
+.modal.tos-stepper-modal .tos-stepper-vis-edit-row.is-active {
+  border-left-color: var(--tos-accent-green);
+  border-color: color-mix(in srgb, var(--tos-accent-green) 45%, var(--background-modifier-border));
+  background: color-mix(in srgb, var(--tos-accent-green) 10%, var(--background-secondary));
+}
+.modal.tos-stepper-modal .tos-stepper-check-code {
+  color: var(--tos-title-green);
+}
+body.theme-light .modal.tos-stepper-modal .tos-stepper-check-code {
+  color: var(--tos-title-green-light);
+}
+.modal.tos-stepper-modal .tos-stepper-edit-btn.is-active {
+  background: color-mix(in srgb, var(--tos-accent-green) 14%, transparent);
+  border-color: color-mix(in srgb, var(--tos-accent-green) 44%, transparent);
+  color: var(--tos-title-green);
+}
+body.theme-light .modal.tos-stepper-modal .tos-stepper-edit-btn.is-active {
+  color: var(--tos-title-green-light);
+}
+.modal.tos-stepper-modal .tos-stepper-edit-input:focus,
+.modal.tos-stepper-modal .tos-diag-edit-input:focus {
+  border-color: var(--tos-accent-green);
+}
+.modal.tos-stepper-modal .tos-stepper-tri-bar,
+.modal.tos-stepper-modal .tos-stepper-ssot-edit {
+  border-color: color-mix(in srgb, var(--tos-accent-green) 18%, var(--background-modifier-border));
+}
