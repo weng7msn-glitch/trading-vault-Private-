@@ -11889,3 +11889,105 @@ body.theme-light .tos-smart-pill.is-warn { color: #b45309; }
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   z-index: 5;
 }
+
+/* ==========================================================================
+   極簡終端降噪覆寫層（還原 12/21 Zen Terminal Layer - 僅作用於 classic 模式，單點可逆）
+   ========================================================================== */
+
+/* 1. 卡片與面板：去陰影、去背景漸層、極淡 1px 實線邊框 */
+.tos-wrap:not(.tos-skin-m3) .tos-card,
+.tos-wrap:not(.tos-skin-m3) .tos-panel,
+.tos-wrap:not(.tos-skin-m3) .tos-sticky-bar,
+.tos-wrap:not(.tos-skin-m3) .tos-ed-subcard {
+  box-shadow: none !important;
+  background-image: none !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.tos-wrap:not(.tos-skin-m3) .tos-card:hover {
+  box-shadow: none !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-card,
+body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-panel,
+body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-sticky-bar,
+body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-ed-subcard {
+  border-color: rgba(0, 0, 0, 0.09) !important;
+}
+
+/* 2. 頂部分頁導覽：未選中降淡無框，僅當前分頁留底線指示 */
+.tos-wrap:not(.tos-skin-m3) .tos-tab {
+  opacity: 0.55;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  transition: opacity 0.15s ease;
+}
+
+.tos-wrap:not(.tos-skin-m3) .tos-tab:not(.active):hover {
+  opacity: 0.88;
+  background: transparent !important;
+}
+
+.tos-wrap:not(.tos-skin-m3) .tos-tab.active {
+  opacity: 1;
+  background: transparent !important;
+  border-color: transparent !important;
+  border-bottom: 2px solid var(--tos-accent-green, #089981) !important;
+  color: var(--text-normal) !important;
+}
+
+/* 3. 膠囊與徽章降噪：收斂常態標籤，僅保留低飽和紅／綠雙訊號 */
+.tos-wrap:not(.tos-skin-m3) .tos-pill,
+.tos-wrap:not(.tos-skin-m3) .tos-badge,
+.tos-wrap:not(.tos-skin-m3) .tos-strat-pill {
+  box-shadow: none !important;
+}
+
+.tos-wrap:not(.tos-skin-m3) .tos-pill.standby,
+.tos-wrap:not(.tos-skin-m3) .tos-badge.neutral {
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: var(--text-muted) !important;
+  opacity: 0.78;
+}
+
+body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-pill.standby,
+body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-badge.neutral {
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+.tos-wrap:not(.tos-skin-m3) .tos-pill.ok,
+.tos-wrap:not(.tos-skin-m3) .tos-badge.good {
+  background: rgba(8, 153, 129, 0.12) !important;
+  border-color: rgba(8, 153, 129, 0.28) !important;
+}
+
+.tos-wrap:not(.tos-skin-m3) .tos-pill.warn,
+.tos-wrap:not(.tos-skin-m3) .tos-badge.bad {
+  background: rgba(242, 54, 69, 0.12) !important;
+  border-color: rgba(242, 54, 69, 0.28) !important;
+}
+
+.tos-wrap:not(.tos-skin-m3) .tos-pill.caution,
+.tos-wrap:not(.tos-skin-m3) .tos-pill.kz,
+.tos-wrap:not(.tos-skin-m3) .tos-badge.be,
+.tos-wrap:not(.tos-skin-m3) .tos-badge.open {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-pill.caution,
+body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-pill.kz,
+body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-badge.be,
+body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-badge.open {
+  background: rgba(0, 0, 0, 0.04) !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+/* 4. 強化主次閱讀層次：壓低輔助文字對比 */
+.tos-wrap:not(.tos-skin-m3) .tos-muted {
+  opacity: 0.62;
+}
