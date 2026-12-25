@@ -3097,6 +3097,250 @@ function renderSmartFormatBar(host, getTargetEl, onAfterEdit, opts = {}) {
     }
   };
 }
+
+var MEDIA_SRT_INDEX_CACHE = null;
+async function loadMediaSrtIndex(app) {
+  if (MEDIA_SRT_INDEX_CACHE) return MEDIA_SRT_INDEX_CACHE;
+  const files = app.vault.getFiles ? app.vault.getFiles() : [];
+  const mdFiles = files.filter((f) => f.path.startsWith("System/media-lib/") && f.extension === "md");
+  const srtFiles = files.filter((f) => f.path.startsWith("System/media-lib/") && f.extension === "srt");
+  const srtByBase = new Map(srtFiles.map((f) => [f.name.replace(/\.zh-TW\.srt$|\.srt$/i, ""), f]));
+  const items = [];
+  const usedSrt = new Set();
+  for (const md of mdFiles) {
+    try {
+      const txt = await app.vault.cachedRead(md);
+      const subM = txt.match(/subtitle:\s*"?([^"\r\n]+)"?/i) || txt.match(/([a-f0-9]{16,}\.zh-TW\.srt)/i);
+      const vidM = txt.match(/video:\s*"?([^"\r\n]+)"?/i) || txt.match(/src:\s*"?([^"\r\n]+)"?/i);
+      const title = md.basename;
+      let srtFile = null;
+      if (subM) {
+        const key = subM[1].split("/").pop().replace(/\.zh-TW\.srt$|\.srt$/i, "");
+        srtFile = srtByBase.get(key) || files.find((f) => f.path.endsWith(subM[1].split("/").pop()));
+      }
+      if (srtFile) {
+        usedSrt.add(srtFile.path);
+        items.push({
+          title,
+          notePath: md.path,
+          videoPath: vidM ? vidM[1].trim() : "",
+          srtFile
+        });
+      }
+    } catch {
+    }
+  }
+  for (const sf of srtFiles) {
+    if (!usedSrt.has(sf.path)) {
+      items.push({ title: sf.basename, notePath: "", videoPath: "", srtFile: sf });
+    }
+  }
+  MEDIA_SRT_INDEX_CACHE = items;
+  return items;
+}
+
+function fmtSecClock(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const ss = s % 60;
+  return h > 0
+    ? `${h}:${String(m).padStart(2, "0")}:${String(ss).padStart(2, "0")}`
+    : `${String(m).padStart(2, "0")}:${String(ss).padStart(2, "0")}`;
+}
+
+var MediaLibrarySearchModal = class extends import_obsidian3.Modal {
+  constructor(app, openNoteFn) {
+    super(app);
+    this.openNoteFn = openNoteFn;
+    this.scopeMode = "srt"; // "srt" | "notes"
+    this.searchTimer = null;
+  }
+  onOpen() {
+    const { contentEl } = this;
+    contentEl.empty();
+    contentEl.addClass("tos-media-search-modal");
+    this.modalEl.style.width = "min(860px, 92vw)";
+    this.setTitle("🔍 原課字幕與筆記快搜（支援多詞或 | 分隔）");
+
+    const topBar = contentEl.createDiv({ cls: "tos-ms-topbar" });
+    topBar.style.display = "flex";
+    topBar.style.gap = "8px";
+    topBar.style.marginBottom = "10px";
+    topBar.style.alignItems = "center";
+
+    const tabSrt = topBar.createEl("button", { text: "🎬 原課字幕 (.srt)", cls: "tos-diag-action-btn is-primary" });
+    const tabNotes = topBar.createEl("button", { text: "📄 整理筆記 (.md)", cls: "tos-diag-action-btn" });
+    const inp = topBar.createEl("input", {
+      type: "text",
+      placeholder: "輸入關鍵字（例：1.272、5個點|5 pips、200SMA、亞盤假突破）..."
+    });
+    inp.style.flex = "1";
+    inp.style.padding = "7px 10px";
+    inp.style.borderRadius = "6px";
+
+    const statusEl = contentEl.createDiv({ cls: "tos-muted" });
+    statusEl.style.fontSize = "12px";
+    statusEl.style.marginBottom = "8px";
+    statusEl.textContent = "請輸入至少 2 個字元開始搜尋本機字幕庫 / Allen 整理筆記。";
+
+    const resultsEl = contentEl.createDiv({ cls: "tos-ms-results" });
+    resultsEl.style.maxHeight = "62vh";
+    resultsEl.style.overflowY = "auto";
+    resultsEl.style.display = "flex";
+    resultsEl.style.flexDirection = "column";
+    resultsEl.style.gap = "6px";
+
+    const syncTabs = () => {
+      tabSrt.classList.toggle("is-primary", this.scopeMode === "srt");
+      tabNotes.classList.toggle("is-primary", this.scopeMode === "notes");
+    };
+
+    const runSearch = async () => {
+      const q = inp.value.trim();
+      resultsEl.empty();
+      if (q.length < 2) {
+        statusEl.textContent = "請輸入至少 2 個字元開始搜尋。";
+        return;
+      }
+      const orTerms = q.split("|").map((s) => s.trim().toLowerCase()).filter(Boolean);
+      const matchLine = (txt) => {
+        const low = txt.toLowerCase();
+        return orTerms.some((term) => term.split(/\s+/).filter(Boolean).every((w) => low.includes(w)));
+      };
+
+      statusEl.textContent = "搜尋中...";
+      const hits = [];
+
+      if (this.scopeMode === "srt") {
+        const index = await loadMediaSrtIndex(this.app);
+        for (const item of index) {
+          if (hits.length >= 60) break;
+          const raw = await this.app.vault.cachedRead(item.srtFile);
+          if (!orTerms.some((term) => term.split(/\s+/).filter(Boolean).every((w) => raw.toLowerCase().includes(w)))) {
+            continue;
+          }
+          const blocks = raw.trim().split(/\r?\n\r?\n+/);
+          let lastHitSec = -999;
+          for (let bi = 0; bi < blocks.length; bi++) {
+            const bl = blocks[bi].splitlines ? blocks[bi].splitlines() : blocks[bi].split(/\r?\n/);
+            if (bl.length < 3) continue;
+            const tm = bl[1].match(/(\d{2}):(\d{2}):(\d{2})[,.](\d{3})/);
+            if (!tm) continue;
+            const sec = Number(tm[1]) * 3600 + Number(tm[2]) * 60 + Number(tm[3]);
+            const cueTxt = bl.slice(2).join(" ").trim();
+            if (matchLine(cueTxt) && sec - lastHitSec > 15) {
+              lastHitSec = sec;
+              const prevTxt = bi > 0 ? (blocks[bi - 1].split(/\r?\n/).slice(2).join(" ").trim()) : "";
+              const nextTxt = bi + 1 < blocks.length ? (blocks[bi + 1].split(/\r?\n/).slice(2).join(" ").trim()) : "";
+              hits.push({
+                kind: "srt",
+                title: item.title,
+                sec,
+                timeLabel: fmtSecClock(sec),
+                snippet: [prevTxt, cueTxt, nextTxt].filter(Boolean).join(" / "),
+                item
+              });
+              if (hits.length >= 60) break;
+            }
+          }
+        }
+        statusEl.textContent = `在 ${index.length} 支本機字幕中找到 ${hits.length}${hits.length >= 60 ? "+" : ""} 筆片段（點擊直接播片）`;
+      } else {
+        const mdFiles = (this.app.vault.getFiles ? this.app.vault.getFiles() : []).filter(
+          (f) => f.extension === "md" && (f.path.startsWith("Allen/") || f.path.startsWith("01_"))
+        );
+        for (const mf of mdFiles) {
+          if (hits.length >= 60) break;
+          const raw = await this.app.vault.cachedRead(mf);
+          if (!orTerms.some((term) => term.split(/\s+/).filter(Boolean).every((w) => raw.toLowerCase().includes(w)))) {
+            continue;
+          }
+          const lines = raw.split(/\r?\n/);
+          for (let li = 0; li < lines.length; li++) {
+            if (matchLine(lines[li])) {
+              hits.push({
+                kind: "note",
+                title: mf.basename,
+                path: mf.path,
+                line: li,
+                snippet: lines[li].trim()
+              });
+              if (hits.length >= 60) break;
+            }
+          }
+        }
+        statusEl.textContent = `在整理筆記中找到 ${hits.length}${hits.length >= 60 ? "+" : ""} 筆段落（點擊直接跳轉該行）`;
+      }
+
+      if (hits.length === 0) {
+        resultsEl.createDiv({ cls: "tos-muted", text: "找不到符合的內容，請嘗試換個關鍵字或用 | 分隔同義詞。" });
+        return;
+      }
+
+      for (const h of hits) {
+        const row = resultsEl.createDiv({ cls: "tos-ms-row" });
+        row.style.padding = "8px 10px";
+        row.style.borderRadius = "6px";
+        row.style.border = "1px solid var(--background-modifier-border)";
+        row.style.cursor = "pointer";
+        row.style.background = "var(--background-secondary)";
+
+        const hdr = row.createDiv();
+        hdr.style.display = "flex";
+        hdr.style.justifyContent = "space-between";
+        hdr.style.fontWeight = "600";
+        hdr.style.marginBottom = "4px";
+        hdr.createSpan({ text: h.kind === "srt" ? `🎬 ${h.title}` : `📄 ${h.title} (L${h.line + 1})` });
+        if (h.kind === "srt") {
+          const badge = hdr.createSpan({ text: `▶ ${h.timeLabel}` });
+          badge.style.color = "var(--text-accent)";
+        }
+
+        const sn = row.createDiv();
+        sn.style.fontSize = "12.5px";
+        sn.style.opacity = "0.9";
+        sn.textContent = h.snippet.slice(0, 180);
+
+        row.onclick = async () => {
+          if (h.kind === "srt") {
+            const matchedHint = SEGMENT_NOTE_HINTS.find((nh) => h.title.includes(nh.kw));
+            const jumpObj = {
+              courseLabel: matchedHint ? matchedHint.short : h.title,
+              timeLabel: h.timeLabel,
+              seconds: h.sec,
+              topic: h.snippet.slice(0, 48),
+              notePath: matchedHint ? matchedHint.notePath : h.item.notePath,
+              videoOverride: h.item.videoPath || h.title
+            };
+            new VideoJumpModal(this.app, h.title, [jumpObj], 0, this.openNoteFn).open();
+          } else {
+            this.close();
+            const f = this.app.vault.getAbstractFileByPath(h.path);
+            if (f) {
+              const leaf = this.app.workspace.getLeaf("tab");
+              await leaf.openFile(f, { eState: { line: h.line, focus: true } });
+            }
+          }
+        };
+      }
+    };
+
+    const scheduleSearch = () => {
+      if (this.searchTimer) window.clearTimeout(this.searchTimer);
+      this.searchTimer = window.setTimeout(() => void runSearch(), 180);
+    };
+
+    tabSrt.onclick = () => { this.scopeMode = "srt"; syncTabs(); void runSearch(); };
+    tabNotes.onclick = () => { this.scopeMode = "notes"; syncTabs(); void runSearch(); };
+    inp.oninput = scheduleSearch;
+    inp.onkeydown = (ev) => {
+      if (ev.key === "Enter") { ev.preventDefault(); void runSearch(); }
+    };
+    setTimeout(() => inp.focus(), 50);
+  }
+};
+
 var DiagramZoomModal = class extends import_obsidian3.Modal {
   constructor(app, title, spec, imgSrc = "", openNotePath, displayCaption, series, initialIdx = 0) {
     super(app);
@@ -8831,28 +9075,64 @@ var TradingOSView = class extends import_obsidian8.ItemView {
       new import_obsidian8.Notice(`\u627E\u4E0D\u5230\u6A94\u6848\uFF1A${path}`);
       return;
     }
+    const parseSec = (tm) => {
+      const p = String(tm || "").split(":").map(Number);
+      if (p.length === 2 && !p.some(Number.isNaN)) return p[0] * 60 + p[1];
+      if (p.length === 3 && !p.some(Number.isNaN)) return p[0] * 3600 + p[1] * 60 + p[2];
+      return -1;
+    };
     let targetLine = -1;
+    let targetHeading = "";
     if (jumpHints && (Array.isArray(jumpHints.times) && jumpHints.times.length > 0 || Array.isArray(jumpHints.keywords) && jumpHints.keywords.length > 0)) {
       try {
         const text = await this.app.vault.cachedRead(file);
         const lines = text.split(/\r?\n/);
+        const storyboardStart = lines.findIndex((l) => /^#{1,3}\s.*\u539F\u8A71\u5206\u93E1\u8A73\u89E3/.test(l));
+        const scanStart = storyboardStart >= 0 ? storyboardStart : 0;
+        const tsHeadings = [];
+        for (let i = scanStart; i < lines.length; i++) {
+          const l = lines[i];
+          if (!/^#{1,6}\s/.test(l)) continue;
+          const m = l.match(/\[(\d{1,2}:\d{2}(?::\d{2})?)\]/);
+          if (m) {
+            const s = parseSec(m[1]);
+            if (s >= 0) {
+              const rawH = l.replace(/^#{1,6}\s+/, "").replace(/\[\d{1,2}:\d{2}(?::\d{2})?\]\([^)]*\)/g, "").trim();
+              tsHeadings.push({ line: i, sec: s, rawHeading: l.replace(/^#{1,6}\s+/, "").trim(), cleanHeading: rawH });
+            }
+          }
+        }
         for (const tm of jumpHints.times || []) {
-          const variants = [tm];
-          if (/^0\d:\d{2}$/.test(tm)) variants.push(tm.slice(1));
-          const idx = lines.findIndex((l) => variants.some((v) => l.includes(v)));
-          if (idx >= 0) {
-            targetLine = idx;
-            break;
+          const tSec = parseSec(tm);
+          if (tSec >= 0 && tsHeadings.length > 0) {
+            let best = null;
+            for (const h of tsHeadings) {
+              if (h.sec <= tSec + 10) best = h;
+              else break;
+            }
+            if (!best) best = tsHeadings[0];
+            if (best) {
+              targetLine = best.line;
+              targetHeading = best.rawHeading;
+              break;
+            }
           }
         }
         if (targetLine < 0 && Array.isArray(jumpHints.keywords) && jumpHints.keywords.length > 0) {
-          targetLine = lines.findIndex((l) => /^#{1,6}\s/.test(l) && jumpHints.keywords.some((kw) => l.toLowerCase().includes(kw.toLowerCase())));
-          if (targetLine < 0) {
+          const hIdx = lines.findIndex((l) => /^#{1,6}\s/.test(l) && jumpHints.keywords.some((kw) => l.toLowerCase().includes(kw.toLowerCase())));
+          if (hIdx >= 0) {
+            targetLine = hIdx;
+            targetHeading = lines[hIdx].replace(/^#{1,6}\s+/, "").trim();
+          } else {
             targetLine = lines.findIndex((l) => jumpHints.keywords.some((kw) => l.toLowerCase().includes(kw.toLowerCase())));
           }
         }
       } catch {
       }
+    }
+    if (targetHeading && typeof this.app.workspace?.openLinkText === "function") {
+      await this.app.workspace.openLinkText(`${path}#${targetHeading}`, "", "tab");
+      return;
     }
     const leaf = this.app.workspace.getLeaf("tab");
     if (targetLine >= 0) {
@@ -13015,11 +13295,25 @@ var TradingOSWorkbenchPlugin = class extends import_obsidian9.Plugin {
     }
 
     if (typeof this.addRibbonIcon === "function") {
+      this.addRibbonIcon("search", "🔍 原課字幕與筆記快搜", () => {
+        const leaf = this.app.workspace.getLeavesOfType(VIEW_TYPE_TOS)[0];
+        const view = leaf?.view;
+        new MediaLibrarySearchModal(this.app, (p, hints) => view?.openNotePath?.(p, hints)).open();
+      });
       this.addRibbonIcon("shield", "\u6253\u958B Trading OS \u64CD\u63A7\u5DE5\u4F5C\u53F0", () => {
         this.activateView();
       });
     }
     if (typeof this.addCommand === "function") {
+      this.addCommand({
+        id: "open-media-library-search",
+        name: "🔍 打開原課字幕與筆記快搜視窗",
+        callback: () => {
+          const leaf = this.app.workspace.getLeavesOfType(VIEW_TYPE_TOS)[0];
+          const view = leaf?.view;
+          new MediaLibrarySearchModal(this.app, (p, hints) => view?.openNotePath?.(p, hints)).open();
+        }
+      });
       this.addCommand({
         id: "open-trading-os-workbench",
         name: "\u6253\u958B Trading OS \u64CD\u63A7\u5DE5\u4F5C\u53F0",
