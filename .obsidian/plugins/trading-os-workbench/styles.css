@@ -11342,9 +11342,8 @@ body.theme-light .tos-breaker-confirm-label {
   animation: tos-shake 0.25s ease 2;
 }
 
-/* 圖說放大／全螢幕模式：隱藏右上角 編輯 / 全視窗 / 關閉 三個鈕（點圖切換全螢幕、Esc 或點背景關閉） */
-.modal.tos-diag-zoom-shell .tos-diag-edit-btn,
-.modal.tos-diag-zoom-shell .tos-diag-fs-btn,
-.modal.tos-diag-zoom-shell .modal-close-button {
+/* 圖說放大／全螢幕模式：隱藏 Obsidian 視窗右上角原生控制鈕（最小化 ─ / 最大化 ⧉ / 關閉 ✕），關閉彈窗後自動恢復 */
+body:has(.tos-diag-zoom-backdrop) .titlebar-button-container.mod-right,
+body:has(.tos-diag-zoom-shell) .titlebar-button-container.mod-right {
   display: none !important;
 }
