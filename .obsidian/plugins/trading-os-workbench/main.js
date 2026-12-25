@@ -2993,6 +2993,24 @@ function buildTrackDiagramSeries(activeSpec, fallbackKey = "") {
   });
   return list.length > 0 ? list : [{ diagramKey: fallbackKey, spec: activeSpec }];
 }
+function stripDiagFmt(s) {
+  return String(s || "").replace(/\{(?:red|green|amber|white|cyan|purple):([^}]*)\}/g, "$1").replace(/\*\*/g, "").trim();
+}
+function wrapInputSelection(el, prefix, suffix) {
+  if (!el || typeof el.value !== "string") return false;
+  const start = Number(el.selectionStart ?? el.value.length);
+  const end = Number(el.selectionEnd ?? el.value.length);
+  const sel = el.value.slice(start, end);
+  const inner = sel || "\u6587\u5B57";
+  const next = el.value.slice(0, start) + prefix + inner + suffix + el.value.slice(end);
+  el.value = next;
+  const caretStart = start + prefix.length;
+  const caretEnd = caretStart + inner.length;
+  el.focus();
+  el.setSelectionRange(caretStart, caretEnd);
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  return true;
+}
 function checkFormatIssues(text) {
   const s = String(text || "");
   let depth = 0;
