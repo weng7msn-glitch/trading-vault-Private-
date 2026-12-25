@@ -11991,3 +11991,90 @@ body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-badge.open {
 .tos-wrap:not(.tos-skin-m3) .tos-muted {
   opacity: 0.62;
 }
+
+/* ==========================================================================
+   實戰拆解同步極簡終端降噪層（Zen Terminal Layer - 檢視與編輯雙模式同步）
+   ========================================================================== */
+.modal-container:has(.tos-stepper-modal) .modal-bg {
+  background: rgba(6, 9, 15, 0.76) !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.modal.tos-stepper-modal {
+  background: var(--background-primary) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+body.theme-light .modal.tos-stepper-modal {
+  border-color: rgba(0, 0, 0, 0.09) !important;
+}
+.modal.tos-stepper-modal .tos-stepper-top {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+body.theme-light .modal.tos-stepper-modal .tos-stepper-top {
+  border-bottom-color: rgba(0, 0, 0, 0.09) !important;
+}
+.modal.tos-stepper-modal .tos-stepper-tabs {
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
+}
+body.theme-light .modal.tos-stepper-modal .tos-stepper-tabs {
+  border-color: rgba(0, 0, 0, 0.09) !important;
+}
+/* 5 式分頁與 4 步導覽：同步主板 .tos-tab（未選中降淡無框，僅留底部 2px 指示線） */
+.modal.tos-stepper-modal .tos-stepper-tab,
+.modal.tos-stepper-modal .tos-stepper-step {
+  opacity: 0.55;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  transition: opacity 0.15s ease;
+}
+.modal.tos-stepper-modal .tos-stepper-tab:not(.is-active):hover,
+.modal.tos-stepper-modal .tos-stepper-step:not(.is-active):hover {
+  opacity: 0.88;
+  background: transparent !important;
+}
+.modal.tos-stepper-modal .tos-stepper-tab.is-active,
+.modal.tos-stepper-modal .tos-stepper-step.is-active {
+  opacity: 1;
+  background: transparent !important;
+  border-color: transparent !important;
+  border-bottom: 2px solid var(--tos-accent-green, #089981) !important;
+  color: var(--text-normal) !important;
+  box-shadow: none !important;
+}
+.modal.tos-stepper-modal .tos-stepper-step.is-active .tos-stepper-step-num {
+  box-shadow: none !important;
+}
+/* 大圖框、判/做/禁 與 SSOT 編輯框：去陰影、去漸層、統一極淡 1px 邊框 */
+.modal.tos-stepper-modal .tos-stepper-vis-body,
+.modal.tos-stepper-modal .tos-stepper-tri-bar,
+.modal.tos-stepper-modal .tos-stepper-ssot-edit {
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+body.theme-light .modal.tos-stepper-modal .tos-stepper-vis-body,
+body.theme-light .modal.tos-stepper-modal .tos-stepper-tri-bar,
+body.theme-light .modal.tos-stepper-modal .tos-stepper-ssot-edit {
+  border-color: rgba(0, 0, 0, 0.09) !important;
+}
+.modal.tos-stepper-modal .tos-stepper-nav-actions button,
+.modal.tos-stepper-modal .tos-diag-nav-btn {
+  box-shadow: none !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  background: transparent !important;
+}
+body.theme-light .modal.tos-stepper-modal .tos-stepper-nav-actions button,
+body.theme-light .modal.tos-stepper-modal .tos-diag-nav-btn {
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+.modal.tos-stepper-modal .tos-stepper-edit-input:focus,
+.modal.tos-stepper-modal .tos-diag-edit-input:focus {
+  box-shadow: none !important;
+  border-color: var(--tos-accent-green, #089981) !important;
+}
