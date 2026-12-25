@@ -12102,27 +12102,36 @@ body.theme-light .modal.tos-stepper-modal .tos-stepper-tabs .tos-stepper-tab:nth
   background: rgba(0, 0, 0, 0.16);
 }
 
-/* 回復按鈕正常字級，同時維持極簡終端降噪（透明無底、極淡 1px 實線、無陰影） */
+/* 回復按鈕正常字級，同時深度極簡終端降噪（平時無框透明，Hover 才浮現淡框與亮字） */
 .tos-wrap:not(.tos-skin-m3) .tos-ext-btn,
 .tos-wrap:not(.tos-skin-m3) .tos-card-hdr-btn,
 .tos-wrap:not(.tos-skin-m3) .tos-ghost-btn,
-.tos-wrap:not(.tos-skin-m3) .tos-filter-pill {
+.tos-wrap:not(.tos-skin-m3) .tos-filter-pill:not(.active) {
   font-size: var(--tos-fs-fine) !important;
   line-height: 1.3 !important;
   min-height: 0 !important;
   height: auto !important;
-  padding: 4px 10px !important;
+  padding: 4px 8px !important;
   background: transparent !important;
   box-shadow: none !important;
-  color: var(--text-muted) !important;
+  color: color-mix(in srgb, var(--text-muted) 78%, transparent) !important;
   border-style: solid !important;
   border-width: 1px !important;
+  border-color: transparent !important;
+  transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+.tos-wrap:not(.tos-skin-m3) .tos-ext-btn:hover,
+.tos-wrap:not(.tos-skin-m3) .tos-card-hdr-btn:hover,
+.tos-wrap:not(.tos-skin-m3) .tos-ghost-btn:hover,
+.tos-wrap:not(.tos-skin-m3) .tos-filter-pill:not(.active):hover {
+  color: var(--text-normal) !important;
+  background: color-mix(in srgb, var(--text-normal) 6%, transparent) !important;
   border-color: rgba(255, 255, 255, 0.12) !important;
 }
-body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-ext-btn,
-body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-card-hdr-btn,
-body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-ghost-btn,
-body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-filter-pill {
+body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-ext-btn:hover,
+body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-card-hdr-btn:hover,
+body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-ghost-btn:hover,
+body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-filter-pill:not(.active):hover {
   border-color: rgba(0, 0, 0, 0.12) !important;
 }
 .tos-wrap:not(.tos-skin-m3) button:not(.tos-tab):not(.tos-ext-btn):not(.tos-card-hdr-btn):not(.tos-ghost-btn):not(.tos-filter-pill):not(.tos-icon-btn):not(.tos-top-pos-pill):not(.tos-sizer-action-btn):not(.mod-cta) {
