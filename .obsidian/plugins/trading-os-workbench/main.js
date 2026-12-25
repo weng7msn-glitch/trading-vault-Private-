@@ -3568,6 +3568,35 @@ ${jumps.map((j) => `\u2022 ${j.courseLabel} ${j.timeLabel}\uFF1A${j.topic}`).joi
       new DiagramZoomModal(app, activeSpec.title, activeSpec, resolvedImgSrc, openNotePath, displayCaption, series, initIdx).open();
     };
   }
+  const dk = String(item?.diagramKey || item?.key || "").trim();
+  if (dk) {
+    const onMetaUpdated = (ev) => {
+      if (!drawer.isConnected) {
+        window.removeEventListener("tos:diag-meta-updated", onMetaUpdated);
+        return;
+      }
+      if (ev?.detail?.diagramKey && ev.detail.diagramKey !== dk) return;
+      const latestSpec = resolveDiagramSpec(item);
+      if (!latestSpec) return;
+      const titleSpan = drawer.querySelector(".tos-diag-title");
+      if (titleSpan) titleSpan.textContent = latestSpec.title || "";
+      const capWrap = drawer.querySelector(".tos-diag-caption");
+      if (capWrap) {
+        capWrap.empty();
+        const rawC = resolvedImgSrc ? sanitizeCaptionForCustomImage(latestSpec.caption) : latestSpec.caption;
+        const cLines = String(rawC || "").split(/[；]/).map((s) => s.trim()).filter(Boolean);
+        const grTxt = latestSpec.guardrail ? String(latestSpec.guardrail).replace(/[；]+/g, " \uFF5C ").trim() : "";
+        const tri = (grTxt && !cLines.some((l) => l.startsWith("\u7981\uFF1A")))
+          ? [...cLines.slice(0, 2), `\u7981\uFF1A${grTxt}`]
+          : cLines.slice(0, 3);
+        if (tri.length > 0) {
+          capWrap.style.display = "";
+          renderHighlightedCaption(capWrap, tri.join("；"));
+        }
+      }
+    };
+    window.addEventListener("tos:diag-meta-updated", onMetaUpdated);
+  }
   return drawer;
 }
 
