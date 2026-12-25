@@ -11653,3 +11653,28 @@ body.theme-light .modal.tos-stepper-modal .tos-stepper-nav-actions button:hover 
   background: color-mix(in srgb, var(--text-normal) 16%, transparent);
   border-radius: 999px;
 }
+
+/* 左欄圖號（REV-XX / BRK-XX / LIQ-XX）降噪退居次位，讓標題成為視覺唯一主角（檢視與編輯同步） */
+.modal.tos-stepper-modal .tos-stepper-check-code {
+  font-size: 11px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--text-muted) 76%, transparent) !important;
+  letter-spacing: 0.03em;
+}
+.modal.tos-stepper-modal .tos-stepper-check-item.is-active .tos-stepper-check-code {
+  color: color-mix(in srgb, var(--text-muted) 92%, var(--tos-title-green)) !important;
+}
+.modal.tos-stepper-modal .tos-stepper-check-title {
+  color: color-mix(in srgb, var(--text-normal) 84%, transparent);
+}
+.modal.tos-stepper-modal .tos-stepper-check-item.is-active .tos-stepper-check-title {
+  color: var(--text-normal);
+  font-weight: 700;
+}
+.modal.tos-stepper-modal .tos-stepper-vis-edit-row .tos-diag-code-pill {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--text-muted) 80%, transparent);
+  border-color: color-mix(in srgb, var(--text-normal) 10%, transparent);
+  background: transparent;
+}
