@@ -8394,7 +8394,63 @@ var TradeEditModal = class extends import_obsidian8.Modal {
     let sec2Loaded = false;
     const btns = contentEl.createDiv({ cls: "tos-editor-foot tos-editor-foot-split" });
     const btnsLeft = btns.createDiv({ cls: "tos-row" });
-    const openRawBtn = btnsLeft.createEl("button", { cls: "tos-ext-btn", text: "\u{1F4C4} \u6253\u958B\u539F\u6A94\uFF08\u8CBC\u5716\u7528\uFF09" });
+    const pasteShotBtn = btnsLeft.createEl("button", { cls: "tos-ext-btn", text: "\u{1F4CB} \u8CBC\u4E0A\u622A\u5716" });
+    pasteShotBtn.title = "\u5F9E\u526A\u8CBC\u7C3F\u8CBC\u4E0A\u5716\u7247\u4E26\u81EA\u52D5\u5D4C\u5165\u6B64\u4EA4\u6613\u7B46\u8A18\uFF08\u4E5F\u53EF\u5728\u8996\u7A97\u5167\u76F4\u63A5 Ctrl+V\uFF09";
+    const handleShotBlob = async (blob) => {
+      if (!blob) return false;
+      pasteShotBtn.disabled = true;
+      pasteShotBtn.textContent = "\u23F3 \u5BEB\u5165\u4E2D...";
+      try {
+        const mime = blob.type || "image/png";
+        const ext = mime.includes("jpeg") || mime.includes("jpg") ? "jpg" : mime.includes("webp") ? "webp" : "png";
+        const fname = `${this.trade.name}_shot_${Date.now().toString().slice(-4)}.${ext}`;
+        const buf = await blob.arrayBuffer();
+        const targetPath = this.app.fileManager?.getAvailablePathForAttachment
+          ? await this.app.fileManager.getAvailablePathForAttachment(fname, this.trade.file.path)
+          : fname;
+        await this.app.vault.createBinary(targetPath, buf);
+        const linkName = targetPath.split("/").pop() || fname;
+        await this.app.vault.append(this.trade.file, `\n![[${linkName}]]\n`);
+        pasteShotBtn.textContent = "\u2705 \u5DF2\u8CBC\u5165\u622A\u5716";
+        new import_obsidian8.Notice(`\u{1F4F8} \u5DF2\u5C07\u622A\u5716\u5BEB\u5165\u7B46\u8A18\uFF1A${linkName}`);
+        return true;
+      } catch (e) {
+        pasteShotBtn.textContent = "\u{1F4CB} \u8CBC\u4E0A\u622A\u5716";
+        new import_obsidian8.Notice(`\u274C \u8CBC\u5716\u5931\u6557\uFF1A${e?.message || e}`);
+        return false;
+      } finally {
+        pasteShotBtn.disabled = false;
+      }
+    };
+    pasteShotBtn.onclick = async () => {
+      try {
+        if (!navigator.clipboard?.read) {
+          new import_obsidian8.Notice("\u8ACB\u76F4\u63A5\u5728\u6B64\u8996\u7A97\u6309 Ctrl+V \u8CBC\u4E0A\u526A\u8CBC\u7C3F\u5716\u7247\uFF01");
+          return;
+        }
+        const items = await navigator.clipboard.read();
+        for (const it of items) {
+          const imgType = it.types.find((t) => t.startsWith("image/"));
+          if (imgType) {
+            await handleShotBlob(await it.getType(imgType));
+            return;
+          }
+        }
+        new import_obsidian8.Notice("\u526A\u8CBC\u7C3F\u4E2D\u6C92\u6709\u5716\u7247\uFF0C\u8ACB\u5148\u622A\u5716\u5F8C\u518D\u8CBC\u4E0A");
+      } catch {
+        new import_obsidian8.Notice("\u8ACB\u76F4\u63A5\u5728\u6B64\u8996\u7A97\u6309 Ctrl+V \u8CBC\u4E0A\u526A\u8CBC\u7C3F\u5716\u7247\uFF01");
+      }
+    };
+    contentEl.addEventListener("paste", (ev) => {
+      const files = ev.clipboardData?.files;
+      if (!files || !files.length) return;
+      const imgFile = Array.from(files).find((f) => f.type?.startsWith("image/"));
+      if (imgFile) {
+        ev.preventDefault();
+        void handleShotBlob(imgFile);
+      }
+    });
+    const openRawBtn = btnsLeft.createEl("button", { cls: "tos-ext-btn", text: "\u{1F4C4} \u6253\u958B\u539F\u6A94" });
     openRawBtn.onclick = async () => {
       this.close();
       const leaf = this.app.workspace.getLeaf("tab");
@@ -9578,6 +9634,28 @@ var TradingOSView = class extends import_obsidian8.ItemView {
         slices25.push({ label, ...calcTradeMetrics(chunk) });
       }
     }
+    const postTodos = [];
+    const todayStrKey = todayStr();
+    const todayClosed = tradeDetails.filter((t) => String(t.closeStr || "").startsWith(todayStrKey));
+    const imgExtRe = /\.(png|jpe?g|webp|gif|svg)$/i;
+    for (const t of todayClosed) {
+      const fc = this.app.metadataCache.getFileCache(t.file);
+      const hasShot = (fc?.embeds || []).some((e) => imgExtRe.test(String(e.link || "")));
+      if (!hasShot) {
+        postTodos.push({ kind: "shot", label: "\u7F3A\u622A\u5716", file: t.file, detail: `${t.symbol} \xB7 ${t.name}` });
+      }
+      if (t.grade === "\u672A\u8A55\u7D1A" || !t.compliant && (!t.errTags || t.errTags.length === 0)) {
+        postTodos.push({
+          kind: "grade",
+          label: !t.compliant && (!t.errTags || t.errTags.length === 0) ? "\u672A\u6A19\u932F\u56E0" : "\u672A\u8A55\u7D1A",
+          file: t.file,
+          detail: `${t.symbol} \xB7 ${t.name}`
+        });
+      }
+    }
+    if (todayClosed.length > 0 && !recentDrcs.some((d) => String(d.date || "").startsWith(todayStrKey))) {
+      postTodos.push({ kind: "drc", label: "\u7F3A\u4ECA\u65E5 DRC", detail: todayStrKey });
+    }
     return {
       coursesDone,
       coursesTotal,
@@ -9603,7 +9681,9 @@ var TradingOSView = class extends import_obsidian8.ItemView {
       mistakeCounts,
       breakerLevel,
       breakerText,
-      isBreakerWarn: isDayBreaker || isWeekBreaker
+      isBreakerWarn: isDayBreaker || isWeekBreaker,
+      postTodos,
+      hasTodayClosed: todayClosed.length > 0
     };
   }
   updateClockDom() {
@@ -11517,6 +11597,36 @@ ${block}`;
     const isLossOrBad = (t) => classifyTrade(t) === "loss" || !t.isOpen && !t.compliant;
     const isAPlus = (t) => !t.isOpen && (t.grade === "A+" || t.grade === "A");
     const recentCard = scratch.createDiv({ cls: "tos-card" });
+    const postTodos = Array.isArray(stats?.postTodos) ? stats.postTodos : [];
+    if (postTodos.length > 0) {
+      const todoBar = recentCard.createDiv({ cls: "tos-post-todo-bar" });
+      todoBar.createSpan({ cls: "tos-post-todo-title", text: `\u{1F4CC} \u4ECA\u65E5\u76E4\u5F8C\u5F85\u88DC (${postTodos.length})\uFF1A` });
+      for (const td of postTodos) {
+        const chip = todoBar.createEl("button", {
+          cls: `tos-post-todo-chip is-${td.kind}`,
+          text: `${td.label} \xB7 ${td.detail}`,
+          title: td.kind === "drc" ? "\u9EDE\u64CA\u4E00\u9375\u5EFA\u7ACB\u4ECA\u65E5 DRC" : td.kind === "shot" ? "\u9EDE\u64CA\u958B\u555F\u4EA4\u6613\u7B46\u8A18\u8CBC\u4E0A\u622A\u5716" : "\u9EDE\u64CA\u958B\u555F\u7D50\u7B97\u7DE8\u8F2F\u8996\u7A97\u88DC\u9F4A\u8A55\u7D1A\uFF0F\u932F\u56E0"
+        });
+        chip.onclick = () => {
+          if (td.kind === "drc") {
+            void this.createCard("drc");
+          } else if (td.kind === "shot" && td.file) {
+            void this.openNotePath(td.file.path);
+          } else if (td.file) {
+            const matched = closedScoped.find((x) => x.file.path === td.file.path);
+            if (matched) {
+              new TradeEditModal(this.app, matched, async () => {
+                await this.render(false);
+              }).open();
+            } else {
+              void this.openNotePath(td.file.path);
+            }
+          }
+        };
+      }
+    } else if (stats?.hasTodayClosed) {
+      recentCard.createDiv({ cls: "tos-post-todo-done", text: "\u2728 \u4ECA\u65E5\u76E4\u5F8C\u5168\u9589\u74B0\uFF08\u622A\u5716\u30FB\u8A55\u7D1A\u30FBDRC \u7686\u5DF2\u6B78\u6A94\uFF09" });
+    }
     const rTitle = recentCard.createDiv({ cls: "tos-card-title" });
     rTitle.createSpan({ text: uiTitle("card_ledger_main", "\u{1F4D2} \u4EA4\u6613\u7E3D\u5E33\u672C\uFF08\u9EDE\u64CA\u300C\u270F\uFE0F \u7D50\u7B97/\u7DE8\u8F2F\u300D\u514D\u624B\u6539 YAML\uFF09") });
     const rBtns = rTitle.createDiv({ cls: "tos-row" });
@@ -11969,6 +12079,21 @@ ${block}`;
       track.createDiv({ cls: "tos-bar-fill" }).style.width = `${c.pct}%`;
       box.createDiv({ cls: "tos-kpi-sub", text: c.sub });
     }
+    const microBe = closedScoped.filter((t) => Math.abs(t.rVal) <= 0.15).length;
+    const realNonBe = closedScoped.filter((t) => Math.abs(t.rVal) > 0.15);
+    const realWins = realNonBe.filter((t) => t.rVal > 0.15).length;
+    const realDen = realNonBe.length;
+    const realWr = realDen > 0 ? (realWins / realDen * 100).toFixed(1) : "--";
+    const scaleOk = ns.n > 0 && ns.avgLossR >= -0.5;
+    const smartBar = overviewCard.createDiv({ cls: "tos-stats-smart-bar" });
+    smartBar.createSpan({
+      cls: `tos-smart-pill ${realDen > 0 && Number(realWr) >= 60 ? "is-ok" : "is-dim"}`,
+      text: `\u{1F3AF} \u5254\u9664\u5FAE\u5229 BE(${microBe}\u7B46) \u771F\u5BE6\u52DD\u7387\uFF1A${realWr}% / 60%`
+    });
+    smartBar.createSpan({
+      cls: `tos-smart-pill ${scaleOk ? "is-ok" : ns.n ? "is-danger" : "is-dim"}`,
+      text: scaleOk ? `\u{1F7E2} Our Multiple (${ns.avgLossR.toFixed(2)}R) < 0.5R \xB7 \u53EF\u64F4\u5F35` : ns.n ? `\u{1F534} \u5747\u8667 ${ns.avgLossR.toFixed(2)}R \xB7 \u7981\u52A0\u98A8\u96AA` : "\u{1F6E1}\uFE0F \u5C1A\u7121\u64F4\u5009\u6A23\u672C"
+    });
     const curveCard = this.renderEquityCurve(scratch, closedScoped);
     const donutCard = this.renderDonutChart(scratch, closedScoped, ns.winRate);
     const leftCard = scratch.createDiv({ cls: "tos-card" });
@@ -12107,9 +12232,11 @@ ${block}`;
     }
     let acc = 0;
     const pts = [0];
+    const metaPts = [null];
     for (const t of closedScoped) {
       acc += t.rVal;
       pts.push(acc);
+      metaPts.push(t);
     }
     const minV = Math.min(0, ...pts);
     const maxV = Math.max(0, ...pts);
@@ -12129,19 +12256,45 @@ ${block}`;
       cls: `tos-badge ${lastVal >= 0 ? "good" : "bad"}`,
       text: `\u76EE\u524D ${lastVal >= 0 ? "+" : ""}${lastVal.toFixed(2)}R \uFF5C Peak +${maxV.toFixed(2)}R`
     });
-    const svgBox = curveCard.createDiv({ cls: "tos-svg-chart" });
+    const svgBox = curveCard.createDiv({ cls: "tos-svg-chart tos-curve-wrap" });
+    const dotsSvg = pts.slice(1).map((v, idx) => {
+      const i = idx + 1;
+      const cx = xOf(i).toFixed(1);
+      const cy = yOf(v).toFixed(1);
+      const t = metaPts[i];
+      const dotCol = t && t.rVal >= 0 ? "var(--tos-accent-green)" : "var(--tos-red)";
+      return `<circle class="tos-curve-dot" cx="${cx}" cy="${cy}" r="3.2" fill="${dotCol}"/><circle class="tos-curve-hit" data-idx="${i}" cx="${cx}" cy="${cy}" r="10" fill="transparent"/>`;
+    }).join("");
     svgBox.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
       <defs>
         <linearGradient id="tosCurveGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="${strokeCol}" stop-opacity="0.28"/>
+          <stop offset="0%" stop-color="${strokeCol}" stop-opacity="0.32"/>
           <stop offset="100%" stop-color="${strokeCol}" stop-opacity="0.02"/>
         </linearGradient>
       </defs>
-      <line x1="${padX}" y1="${yZero.toFixed(1)}" x2="${W - padX}" y2="${yZero.toFixed(1)}" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="4 4"/>
+      <line x1="${padX}" y1="${yZero.toFixed(1)}" x2="${W - padX}" y2="${yZero.toFixed(1)}" stroke="currentColor" stroke-opacity="0.24" stroke-dasharray="4 4"/>
       <polygon points="${areaPts}" fill="url(#tosCurveGrad)"/>
       <polyline points="${polyPts}" fill="none" stroke="${strokeCol}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-      <circle cx="${xOf(pts.length - 1).toFixed(1)}" cy="${yOf(lastVal).toFixed(1)}" r="4" fill="${strokeCol}"/>
+      ${dotsSvg}
+      <circle cx="${xOf(pts.length - 1).toFixed(1)}" cy="${yOf(lastVal).toFixed(1)}" r="4.5" fill="${strokeCol}"/>
     </svg>`;
+    const tipEl = svgBox.createDiv({ cls: "tos-curve-tip" });
+    tipEl.style.display = "none";
+    svgBox.querySelectorAll(".tos-curve-hit").forEach((hit) => {
+      hit.addEventListener("mouseenter", () => {
+        const i = Number(hit.getAttribute("data-idx"));
+        const t = metaPts[i];
+        if (!t) return;
+        const rTxt = `${t.rVal >= 0 ? "+" : ""}${t.rVal.toFixed(2)}R`;
+        const cumTxt = `${pts[i] >= 0 ? "+" : ""}${pts[i].toFixed(2)}R`;
+        tipEl.textContent = `#${i} ${t.symbol || ""} \xB7 ${rTxt}\uFF08\u7D2F\u8A08 ${cumTxt}\uFF09`;
+        tipEl.style.left = `${(i / Math.max(1, pts.length - 1) * 100).toFixed(1)}%`;
+        tipEl.style.display = "block";
+      });
+      hit.addEventListener("mouseleave", () => {
+        tipEl.style.display = "none";
+      });
+    });
     return curveCard;
   }
   renderDonutChart(parent, closedScoped, winRate) {
@@ -12317,6 +12470,15 @@ ${block}`;
     const ruleToneCls = cur.id === "squeeze" ? "is-amber" : cur.id === "v7" ? "is-blue" : "is-red";
     const ruleBanner = topCard.createDiv({ cls: `tos-red-rule-banner tos-rule-banner-row ${ruleToneCls}` });
     ruleBanner.createSpan({ text: cur.rule });
+    const mEntries = Object.entries(stats?.mistakeCounts || {}).sort((a, b) => (b[1]?.count || 0) - (a[1]?.count || 0)).slice(0, 2);
+    if (mEntries.length > 0) {
+      const mRow = topCard.createDiv({ cls: "tos-strat-weakness-row" });
+      mRow.createSpan({ cls: "tos-smart-pill is-warn", text: "\u26A0\uFE0F \u9AD8\u983B\u9055\u7D00\u75DB\u9EDE" });
+      for (const [mk, info] of mEntries) {
+        const cnt = typeof info === "object" ? info.count : info;
+        mRow.createSpan({ cls: "tos-smart-pill is-danger", text: `${mk} (${cnt}\u6B21)` });
+      }
+    }
     const leftPanel = scratch.createDiv({ cls: "tos-card tos-panel" });
     leftPanel.createDiv({ cls: "tos-panel-hdr", text: uiTitle("card_strat_left", "\u{1F4FA} \u770B\u76E4\u7D50\u69CB\u3001\u539F\u8AB2\u786C\u6A19\u6E96") });
     const DIAG_ALIAS = {
@@ -12961,6 +13123,13 @@ ${isFull ? "\u5DF2\u901A\u95DC" : gb.need}
       });
       if (this.arrangeMode && this.activeTab === td.id) {
         tbtn.title = "\u518D\u6B21\u9EDE\u64CA\u539F\u5730\u4FEE\u6539\u6B64\u5206\u9801\u540D\u7A31";
+      }
+      if (td.id === "ledger" && Array.isArray(stats?.postTodos) && stats.postTodos.length > 0) {
+        tbtn.createSpan({
+          cls: "tos-tab-badge",
+          text: String(stats.postTodos.length),
+          title: stats.postTodos.map((x) => `${x.label} · ${x.detail}`).join("\n")
+        });
       }
       tbtn.onclick = () => {
         if (this.arrangeMode && this.activeTab === td.id) {
