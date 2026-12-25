@@ -10684,3 +10684,7 @@ body.theme-light .tos-diag-audit-hint {
   color: #b45309;
 }
 
+
+.tos-diag-zoom-media { cursor: zoom-in; }
+.tos-diag-zoom-shell.is-fullscreen .tos-diag-zoom-media { cursor: zoom-out; }
+.tos-diag-zoom-media svg { pointer-events: all; }

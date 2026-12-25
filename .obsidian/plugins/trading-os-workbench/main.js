@@ -2022,8 +2022,9 @@ async function loadGlobalDiagMetaOverrides(app) {
     DIAG_META_LOADED = true;
   }
 }
-async function saveGlobalDiagMetaOverride(app, diagramKey, patch) {
-  if (!diagramKey) return { ok: false, err: "缺少 diagramKey" };
+var DIAG_SAVE_QUEUE = Promise.resolve();
+function saveGlobalDiagMetaOverride(app, diagramKey, patch) {
+  if (!diagramKey) return Promise.resolve({ ok: false, err: "缺少 diagramKey" });
   const base = STRATEGY_DIAGRAMS[diagramKey] || {};
   for (const field of ["title", "caption", "guardrail"]) {
     if (field in patch) {
@@ -2037,49 +2038,53 @@ async function saveGlobalDiagMetaOverride(app, diagramKey, patch) {
     base.source = { ...(base.source || {}), label: patch.sourceLabel.trim() };
   }
   STRATEGY_DIAGRAMS[diagramKey] = base;
-  const cfgPath = typeof CONFIG_PATH === "string" && CONFIG_PATH ? CONFIG_PATH : "System/trading-os-config.json";
   try {
-    const tf = app?.vault?.getAbstractFileByPath?.(cfgPath);
-    const adapter = app?.vault?.adapter;
-    let raw = "";
-    if (tf && typeof app.vault.read === "function") {
-      raw = String(await app.vault.read(tf));
-    } else if (adapter && (await adapter.exists(cfgPath))) {
-      raw = String(await adapter.read(cfgPath));
-    } else {
-      throw new Error(`找不到設定檔 ${cfgPath}`);
-    }
-    const parsed = raw.trim() ? JSON.parse(raw) : {};
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-      throw new Error("trading-os-config.json 格式錯誤，取消寫入");
-    }
-    if (!parsed.diagrams || typeof parsed.diagrams !== "object") parsed.diagrams = {};
-    const prev = parsed.diagrams[diagramKey] || {};
-    parsed.diagrams[diagramKey] = {
-      imgCode: base.imgCode || prev.imgCode || diagramKey,
-      title: base.title || prev.title || "",
-      caption: base.caption || prev.caption || "",
-      guardrail: typeof base.guardrail === "string" ? base.guardrail : (prev.guardrail || ""),
-      source: base.source || prev.source || { label: "", notePath: "" }
-    };
-    const outTxt = JSON.stringify(parsed, null, 2) + "\n";
-    if (tf && typeof app.vault.modify === "function") {
-      await app.vault.modify(tf, outTxt);
-    } else if (adapter) {
-      await adapter.write(cfgPath, outTxt);
-    } else {
-      throw new Error("無法存取 Vault 寫入介面");
-    }
-    try {
-      window.dispatchEvent(new CustomEvent("tos:diag-meta-updated", { detail: { diagramKey } }));
-    } catch {
-    }
-    return { ok: true };
-  } catch (e) {
-    const msg = e?.message || String(e);
-    new import_obsidian3.Notice(`寫入 ${cfgPath} 失敗：${msg}`);
-    return { ok: false, err: msg };
+    window.dispatchEvent(new CustomEvent("tos:diag-meta-updated", { detail: { diagramKey } }));
+  } catch {
   }
+  const task = DIAG_SAVE_QUEUE.then(async () => {
+    const cfgPath = typeof CONFIG_PATH === "string" && CONFIG_PATH ? CONFIG_PATH : "System/trading-os-config.json";
+    try {
+      const tf = app?.vault?.getAbstractFileByPath?.(cfgPath);
+      const adapter = app?.vault?.adapter;
+      let raw = "";
+      if (adapter && (await adapter.exists(cfgPath))) {
+        raw = String(await adapter.read(cfgPath));
+      } else if (tf && typeof app.vault.read === "function") {
+        raw = String(await app.vault.read(tf));
+      } else {
+        throw new Error(`找不到設定檔 ${cfgPath}`);
+      }
+      const parsed = raw.trim() ? JSON.parse(raw) : {};
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        throw new Error("trading-os-config.json 格式錯誤，取消寫入");
+      }
+      if (!parsed.diagrams || typeof parsed.diagrams !== "object") parsed.diagrams = {};
+      const prev = parsed.diagrams[diagramKey] || {};
+      parsed.diagrams[diagramKey] = {
+        imgCode: base.imgCode || prev.imgCode || diagramKey,
+        title: base.title || prev.title || "",
+        caption: base.caption || prev.caption || "",
+        guardrail: typeof base.guardrail === "string" ? base.guardrail : (prev.guardrail || ""),
+        source: base.source || prev.source || { label: "", notePath: "" }
+      };
+      const outTxt = JSON.stringify(parsed, null, 2) + "\n";
+      if (tf && typeof app.vault.modify === "function") {
+        await app.vault.modify(tf, outTxt);
+      } else if (adapter) {
+        await adapter.write(cfgPath, outTxt);
+      } else {
+        throw new Error("無法存取 Vault 寫入介面");
+      }
+      return { ok: true };
+    } catch (e) {
+      const msg = e?.message || String(e);
+      new import_obsidian3.Notice(`寫入 ${cfgPath} 失敗：${msg}`);
+      return { ok: false, err: msg };
+    }
+  });
+  DIAG_SAVE_QUEUE = task.catch(() => {});
+  return task;
 }
 function renderVideoSourceEditor(container, opts) {
   const { getValue, setValue, defaultValue = "", notePath = "", onChange } = opts;
@@ -3660,7 +3665,7 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
     renderCurrent(this.activeIdx);
     mediaBox.onclick = (ev) => {
       const target = ev.target;
-      if (target?.closest("svg, img.tos-diag-zoom-img")) {
+      if (target && (target.closest(".tos-diag-zoom-media, svg, img.tos-diag-zoom-img") || mediaBox.contains(target))) {
         ev.stopPropagation();
         applyFullscreen(!this.isFullscreen);
       }
@@ -3671,7 +3676,7 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
       if (window.getSelection()?.toString()) {
         return;
       }
-      if (target.closest("svg, img.tos-diag-zoom-img") || target.closest("button") || target.closest(".modal-title") || target.closest(".tos-diag-edit-panel, input, textarea")) {
+      if (target.closest(".tos-diag-zoom-media, svg, img.tos-diag-zoom-img") || target.closest("button") || target.closest(".modal-title") || target.closest(".tos-diag-edit-panel, input, textarea")) {
         return;
       }
       this.close();
@@ -3853,8 +3858,6 @@ ${jumps.map((j) => `\u2022 ${j.courseLabel} ${j.timeLabel}\uFF1A${j.topic}`).joi
       if (ev?.detail?.diagramKey && ev.detail.diagramKey !== dk) return;
       const latestSpec = resolveDiagramSpec(item);
       if (!latestSpec) return;
-      const titleSpan = drawer.querySelector(".tos-diag-title");
-      if (titleSpan) titleSpan.textContent = latestSpec.title || "";
       const capWrap = drawer.querySelector(".tos-diag-caption");
       if (capWrap) {
         capWrap.empty();
