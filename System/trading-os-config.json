@@ -933,7 +933,7 @@
     "rev_tf_4": {
       "imgCode": "REV-01",
       "title": "標準四分屏｜1D / 4H / 1H / 5M 與唯一紅 EMA50",
-      "caption": "判：1D/4H/1H/5M 統一紐約時區，僅留唯一紅 EMA50；做：5M 開日週月樞軸線（僅留 P 線，關 S/R）與 Killzones",
+      "caption": "判：1D/4H/1H/5M 統一紐約時區，僅留唯一紅 EMA50；做：5M 開日/週/月樞軸線（僅留 P 線，關 S/R）與 Killzones",
       "guardrail": "嚴禁掛 EMA20 或 200 干擾視覺判斷。",
       "source": {
         "label": "📺 29課 · 01:11",

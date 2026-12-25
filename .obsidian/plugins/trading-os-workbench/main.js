@@ -1438,6 +1438,38 @@ function resolveDiagramVideoJumps(source) {
   }
   return results;
 }
+function renderNotesActionBtn(container, notes, onOpenNote) {
+  if (!onOpenNote || !Array.isArray(notes) || notes.length === 0) return;
+  if (notes.length === 1) {
+    const n = notes[0];
+    const btn = container.createEl("button", {
+      cls: "tos-diag-action-btn",
+      text: "\u{1F4C4} \u7B46\u8A18 \u2197"
+    });
+    btn.title = n.notePath;
+    btn.onclick = (ev) => {
+      ev.stopPropagation();
+      onOpenNote(n.notePath);
+    };
+    return;
+  }
+  const first = notes[0];
+  const btn = container.createEl("button", {
+    cls: "tos-diag-action-btn",
+    text: `\u{1F4C4} ${first.courseLabel} (+${notes.length - 1}) \u2197`
+  });
+  btn.title = "\u958B\u555F\u539F\u8AB2\u7B46\u8A18\uFF1A\n" + notes.map((n) => `\u2022 ${n.courseLabel}\uFF1A${n.notePath}`).join("\n");
+  btn.onclick = (ev) => {
+    ev.stopPropagation();
+    const menu = new import_obsidian3.Menu();
+    for (const n of notes) {
+      menu.addItem((item) => {
+        item.setTitle(`\u{1F4C4} ${n.courseLabel}`).onClick(() => onOpenNote(n.notePath));
+      });
+    }
+    menu.showAtMouseEvent(ev);
+  };
+}
 function resolveDiagramNotes(source) {
   if (!source) return [];
   const rawSegments = (source.label || "").split(/\s+\/\s+/).map((s) => s.trim()).filter(Boolean);
@@ -3372,6 +3404,9 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
     this.modalEl.addEventListener("click", this.outsideClickHandler);
   }
   onClose() {
+    if (this.isEditing && typeof this._commitActiveEdit === "function") {
+      this._commitActiveEdit();
+    }
     if (this.saveTimer !== null) {
       window.clearTimeout(this.saveTimer);
       this.saveTimer = null;
@@ -3506,19 +3541,7 @@ ${jumps.map((j) => `\u2022 ${j.courseLabel} ${j.timeLabel}\uFF1A${j.topic}`).joi
     };
   }
   const notes = resolveDiagramNotes(spec.source);
-  if (openNotePath && notes.length > 0) {
-    notes.forEach((n) => {
-      const noteBtn = headActions.createEl("button", {
-        cls: "tos-diag-action-btn",
-        text: notes.length > 1 ? `\u{1F4C4} ${n.courseLabel} \u2197` : "\u{1F4C4} \u7B46\u8A18 \u2197"
-      });
-      noteBtn.title = n.notePath;
-      noteBtn.onclick = (ev) => {
-        ev.stopPropagation();
-        openNotePath(n.notePath);
-      };
-    });
-  }
+  renderNotesActionBtn(headActions, notes, openNotePath);
   const main = drawer.createDiv({ cls: "tos-diag-main" });
   const media = main.createDiv({ cls: "tos-diag-visual" });
   if (resolvedImgSrc) {
@@ -4502,17 +4525,9 @@ ${jumps.map((j) => `\u2022 ${j.courseLabel} ${j.timeLabel}\uFF1A${j.topic}`).joi
             new VideoJumpModal(this.app, displayTitle, jumps, 0, this.options.onOpenNote).open();
           };
         }
-        notes.forEach((n) => {
-          const noteBtn = row2.createEl("button", {
-            cls: "tos-diag-action-btn",
-            text: notes.length > 1 ? `\u{1F4C4} ${n.courseLabel} \u2197` : "\u{1F4C4} \u7B46\u8A18 \u2197",
-            title: n.notePath
-          });
-          noteBtn.onclick = (ev) => {
-            ev.stopPropagation();
-            this.close();
-            this.options.onOpenNote?.(n.notePath);
-          };
+        renderNotesActionBtn(row2, notes, (p) => {
+          this.close();
+          this.options.onOpenNote?.(p);
         });
       }
     }
