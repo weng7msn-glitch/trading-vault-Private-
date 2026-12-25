@@ -11191,6 +11191,21 @@ body.theme-light .tos-strat-pill.is-liq { color: #6d28d9; }
   font-size: 11px;
   color: #fbbf24;
 }
+.tos-glossary-del-rule {
+  margin-left: auto;
+  font-size: 11px;
+  padding: 1px 7px;
+  height: auto;
+  min-height: 0;
+  border-radius: 5px;
+  cursor: pointer;
+  opacity: 0.72;
+}
+.tos-glossary-del-rule:hover {
+  opacity: 1;
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.5);
+}
 body.theme-light .tos-glossary-kind.is-safe { color: #047857; }
 body.theme-light .tos-glossary-kind.is-context,
 body.theme-light .tos-glossary-hint { color: #b45309; }

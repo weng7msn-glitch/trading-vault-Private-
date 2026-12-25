@@ -13504,6 +13504,26 @@ async function tosSaveSrtGlossaryEntry(app, kind, entry) {
   }
 }
 
+async function tosRemoveSrtGlossaryEntry(app, kind, wrong, right) {
+  const adapter = app?.vault?.adapter;
+  if (!adapter) return { ok: false, err: "無法存取 Vault 檔案系統" };
+  try {
+    if (!(await adapter.exists(SRT_GLOSSARY_PATH))) return { ok: false, err: "找不到字庫檔" };
+    const doc = JSON.parse(String(await adapter.read(SRT_GLOSSARY_PATH)));
+    const bucket = kind === "context" ? doc.context : doc.safe;
+    if (!Array.isArray(bucket)) return { ok: false, err: "字庫格式異常" };
+    const next = bucket.filter((r) => !(String(r?.wrong || "") === wrong && String(r?.right || "") === right));
+    if (next.length === bucket.length) return { ok: false, err: "未找到該規則" };
+    if (kind === "context") doc.context = next;
+    else doc.safe = next;
+    await adapter.write(SRT_GLOSSARY_PATH, JSON.stringify(doc, null, 2));
+    SRT_GLOSSARY_CACHE = { safe: doc.safe || [], context: doc.context || [], synonyms: doc.synonyms || [] };
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, err: String(e?.message || e) };
+  }
+}
+
 class SrtGlossaryApplyModal extends _obsSub.Modal {
   constructor(app, editorView, glossary) {
     super(app);
@@ -13678,6 +13698,21 @@ class SrtGlossaryApplyModal extends _obsSub.Modal {
       });
       if (m.countInRow > 1) meta.createSpan({ text: `本句 ×${m.countInRow}`, cls: "tos-glossary-summary" });
       if (m.kind === "context") meta.createSpan({ text: `⚠ ${m.meta}`, cls: "tos-glossary-hint" });
+      const delRuleBtn = meta.createEl("button", { text: "🗑️ 刪規則", cls: "tos-glossary-del-rule" });
+      delRuleBtn.title = `從 System/srt-glossary.json 永久移除「${m.wrong} → ${m.right}」規則（不影響影片字幕）`;
+      delRuleBtn.onclick = async () => {
+        const res = await tosRemoveSrtGlossaryEntry(this.app, m.kind, m.wrong, m.right);
+        if (res.ok) {
+          this.glossary = await loadSrtGlossary(this.app, true);
+          this.matches = [];
+          this.selected.clear();
+          this._scan();
+          this.renderBody();
+          new _obsSub.Notice(`🗑️ 已從字庫刪除誤入規則：「${m.wrong} → ${m.right}」`);
+        } else {
+          new _obsSub.Notice(`❌ 刪除失敗：${res.err}`);
+        }
+      };
 
       const diffEl = body.createDiv({ cls: "tos-glossary-diff" });
       const flat = m.text.replace(/\r?\n/g, " ");
