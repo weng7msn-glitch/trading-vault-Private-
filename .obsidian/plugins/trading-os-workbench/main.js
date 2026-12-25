@@ -1325,7 +1325,9 @@ var NOTE_VIDEO_MAP = {
   [NOTE_V7_D1]: "G:/\u6211\u7684\u96F2\u7AEF\u786C\u789F/\u4EA4\u6613\u502B_\u8AB2\u7A0B\u5F71\u97F3\u5099\u4EFD/10_v7.0_\u6D41\u52D5\u6027\u7CFB\u7D71/v7.0_day1_\u5167\u90E8 & \u5916\u90E8\u6D41\u52D5\u6027.mp4",
   [NOTE_V7_D2]: "G:/\u6211\u7684\u96F2\u7AEF\u786C\u789F/\u4EA4\u6613\u502B_\u8AB2\u7A0B\u5F71\u97F3\u5099\u4EFD/10_v7.0_\u6D41\u52D5\u6027\u7CFB\u7D71/v7.0_day2_\u4EA4\u6613\u5340\u9593 & \u5224\u65B7\u504F\u5411.mp4",
   [NOTE_V7_D3]: "G:/\u6211\u7684\u96F2\u7AEF\u786C\u789F/\u4EA4\u6613\u502B_\u8AB2\u7A0B\u5F71\u97F3\u5099\u4EFD/10_v7.0_\u6D41\u52D5\u6027\u7CFB\u7D71/v7.0_day3_\u4EA4\u6613\u578B\u614B & \u52A0\u5009\u7CFB\u7D71.mp4",
-  [NOTE_V7_D4]: "G:/\u6211\u7684\u96F2\u7AEF\u786C\u789F/\u4EA4\u6613\u502B_\u8AB2\u7A0B\u5F71\u97F3\u5099\u4EFD/10_v7.0_\u6D41\u52D5\u6027\u7CFB\u7D71/v7.0_day4_\u6982\u7387\u7CFB\u7D71\u6846\u67B6.mp4"
+  [NOTE_V7_D4]: "G:/\u6211\u7684\u96F2\u7AEF\u786C\u789F/\u4EA4\u6613\u502B_\u8AB2\u7A0B\u5F71\u97F3\u5099\u4EFD/10_v7.0_\u6D41\u52D5\u6027\u7CFB\u7D71/v7.0_day4_\u6982\u7387\u7CFB\u7D71\u6846\u67B6.mp4",
+  ["Allen/回放《直播交易》+ 《交易解剖》/2026 第二季度/《交易直播》0504 - 賺了一筆，虧了一筆(整理).md"]: "G:/我的雲端硬碟/交易倫_課程影音備份/11_回放直播交易/03_2026_Q2/《交易直播》0504 - 賺了一筆，虧了一筆.mp4",
+  ["Allen/回放《直播交易》+ 《交易解剖》/2025/《交易直播》1117 - 動能回流 完整流程(整理).md"]: "G:/我的雲端硬碟/交易倫_課程影音備份/11_回放直播交易/01_2025/《交易直播》1117 - 動能回流 完整流程.mp4"
 };
 var SEGMENT_NOTE_HINTS = [
   { kw: "29\u8AB2", notePath: NOTE_29, short: "29\u8AB2" },
@@ -1444,18 +1446,21 @@ function buildNoteJumpHints(courseLabel, jumps, fallbackTitle = "") {
     : [];
   const list = matched.length > 0 ? matched : (Array.isArray(jumps) ? jumps : []);
   const times = list.map((j) => String(j.timeLabel || "").trim()).filter(Boolean);
-  const rawTexts = [
-    ...list.map((j) => String(j.topic || "")),
-    String(fallbackTitle || "")
-  ].join(" ");
+  const rawTexts = list.map((j) => String(j.topic || "")).join(" ") || String(fallbackTitle || "");
   const kwSet = new Set();
-  for (const m of rawTexts.matchAll(/[A-Za-z0-9.]{2,}|[\u4e00-\u9fff]{2,5}/g)) {
+  const cleanText = rawTexts.replace(/[、，。：；（）()【】「」｜|·/]/g, " ");
+  for (const m of cleanText.matchAll(/[+-]?\d+(?:[.:]\d+)+[A-Za-z]?|[A-Za-z0-9]{2,}|[\u4e00-\u9fff]{2,}/g)) {
     const w = m[0];
-    if (!["直播", "解剖", "課程", "重點", "片段", "標準", "規範", "規則"].includes(w)) {
+    if (!["直播", "解剖", "課程", "重點", "片段", "標準", "規範", "規則", "與", "及", "的", "創"].includes(w)) {
       kwSet.add(w);
+      if (/^[\u4e00-\u9fff]{4,}$/.test(w)) {
+        for (let i = 0; i <= w.length - 2; i += 2) {
+          kwSet.add(w.slice(i, i + 2));
+        }
+      }
     }
   }
-  return { times, keywords: Array.from(kwSet).slice(0, 12) };
+  return { times, keywords: Array.from(kwSet).slice(0, 20) };
 }
 function renderNotesActionBtn(container, notes, onOpenNote, jumps = [], fallbackTitle = "") {
   if (!onOpenNote || !Array.isArray(notes) || notes.length === 0) return;
@@ -9112,11 +9117,26 @@ var TradingOSView = class extends import_obsidian8.ItemView {
       if (p.length === 3 && !p.some(Number.isNaN)) return p[0] * 3600 + p[1] * 60 + p[2];
       return -1;
     };
+    const scoreText = (txt, kws) => {
+      if (!txt || !kws.length) return 0;
+      const low = txt.toLowerCase();
+      let score = 0;
+      for (const kw of kws) {
+        const k = String(kw || "").toLowerCase();
+        if (k.length < 2) continue;
+        if (low.includes(k)) {
+          score += /\d[.:/]\d|\d+[rRkK]/.test(k) ? 10 : (/\d/.test(k) ? 6 : Math.min(4, k.length));
+        }
+      }
+      return score;
+    };
     let targetLine = -1;
-    if (jumpHints && (Array.isArray(jumpHints.times) && jumpHints.times.length > 0 || Array.isArray(jumpHints.keywords) && jumpHints.keywords.length > 0)) {
+    let targetHeadingLine = -1;
+    if (jumpHints && ((Array.isArray(jumpHints.times) && jumpHints.times.length > 0) || (Array.isArray(jumpHints.keywords) && jumpHints.keywords.length > 0))) {
       try {
         const text = await this.app.vault.cachedRead(file);
         const lines = text.split(/\r?\n/);
+        const kws = Array.isArray(jumpHints.keywords) ? jumpHints.keywords : [];
         const storyboardStart = lines.findIndex((l) => /^#{1,3}\s.*\u5206\u93E1\u8A73\u89E3/.test(l));
         const scanStart = storyboardStart >= 0 ? storyboardStart : 0;
         const tsHeadings = [];
@@ -9129,41 +9149,91 @@ var TradingOSView = class extends import_obsidian8.ItemView {
             if (s >= 0) tsHeadings.push({ line: i, sec: s });
           }
         }
+        // Step A: Find the exact time-range window [winStart, winEnd) for the requested timestamp
+        let winStart = scanStart;
+        let winEnd = lines.length;
+        let bestSec = -1;
         for (const tm of jumpHints.times || []) {
           const tSec = parseSec(tm);
           if (tSec >= 0 && tsHeadings.length > 0) {
-            let best = null;
             for (const h of tsHeadings) {
-              if (h.sec <= tSec + 10) best = h;
+              if (h.sec <= tSec + 30) bestSec = h.sec;
               else break;
             }
-            if (!best) best = tsHeadings[0];
-            if (best) {
-              targetLine = best.line;
+            if (bestSec < 0) bestSec = tsHeadings[0].sec;
+            const group = tsHeadings.filter((h) => h.sec === bestSec);
+            if (group.length > 0) {
+              winStart = group[0].line;
+              const nextH = tsHeadings.find((h) => h.sec > bestSec);
+              winEnd = nextH ? nextH.line : lines.length;
+              targetHeadingLine = group[0].line;
               break;
             }
           }
         }
-        if (targetLine < 0 && Array.isArray(jumpHints.keywords) && jumpHints.keywords.length > 0) {
-          targetLine = lines.findIndex((l) => /^#{1,6}\s/.test(l) && jumpHints.keywords.some((kw) => l.toLowerCase().includes(kw.toLowerCase())));
-          if (targetLine < 0) {
-            targetLine = lines.findIndex((l) => jumpHints.keywords.some((kw) => l.toLowerCase().includes(kw.toLowerCase())));
+        // Step B: Score every line inside the time window by keywords (prefer exact line hit, e.g., 1.272)
+        if (kws.length > 0) {
+          let bestLineScore = 0;
+          let bestLine = -1;
+          for (let i = winStart; i < winEnd; i++) {
+            const sc = scoreText(lines[i], kws) + (/^#{1,6}\s/.test(lines[i]) ? 1 : 0);
+            if (sc > bestLineScore) {
+              bestLineScore = sc;
+              bestLine = i;
+            }
           }
+          // If no strong hit inside window, search the entire storyboard/note for strong numeric/topic match
+          if (bestLineScore < 4) {
+            for (let i = scanStart; i < lines.length; i++) {
+              const sc = scoreText(lines[i], kws) + (/^#{1,6}\s/.test(lines[i]) ? 1 : 0);
+              if (sc > bestLineScore) {
+                bestLineScore = sc;
+                bestLine = i;
+              }
+            }
+          }
+          if (bestLine >= 0 && bestLineScore > 0) {
+            targetLine = bestLine;
+            if (/^#{1,6}\s/.test(lines[bestLine])) {
+              targetHeadingLine = bestLine;
+            }
+          }
+        }
+        if (targetLine < 0 && targetHeadingLine >= 0) {
+          targetLine = targetHeadingLine;
         }
       } catch {
       }
     }
-    if (targetLine >= 0) {
-      const cache = this.app.metadataCache?.getFileCache?.(file);
-      const cachedH = cache?.headings?.find((h) => h.position?.start?.line === targetLine);
-      if (cachedH?.heading && typeof this.app.workspace?.openLinkText === "function") {
-        await this.app.workspace.openLinkText(`${path}#${cachedH.heading}`, "", "tab");
-        return;
-      }
-    }
     const leaf = this.app.workspace.getLeaf("tab");
     if (targetLine >= 0) {
-      await leaf.openFile(file, { active: true, eState: { line: targetLine, cursor: { from: { line: targetLine, ch: 0 }, to: { line: targetLine, ch: 0 } } } });
+      await leaf.openFile(file, {
+        active: true,
+        eState: {
+          line: targetLine,
+          cursor: { from: { line: targetLine, ch: 0 }, to: { line: targetLine, ch: 0 } }
+        }
+      });
+      // Dual-mode scroll insurance for both Editing and Reading View
+      try {
+        const view = leaf.view;
+        if (view?.editor?.scrollIntoView) {
+          view.editor.setCursor({ line: targetLine, ch: 0 });
+          view.editor.scrollIntoView({ from: { line: targetLine, ch: 0 }, to: { line: targetLine, ch: 0 } }, true);
+        } else if (typeof view?.setEphemeralState === "function") {
+          view.setEphemeralState({ line: targetLine, focus: true });
+        }
+        window.setTimeout(() => {
+          try {
+            if (leaf.view?.editor?.scrollIntoView) {
+              leaf.view.editor.scrollIntoView({ from: { line: targetLine, ch: 0 }, to: { line: targetLine, ch: 0 } }, true);
+            } else if (typeof leaf.view?.setEphemeralState === "function") {
+              leaf.view.setEphemeralState({ line: targetLine });
+            }
+          } catch {}
+        }, 120);
+      } catch {
+      }
     } else {
       await leaf.openFile(file);
     }
