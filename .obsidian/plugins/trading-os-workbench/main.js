@@ -5026,6 +5026,11 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
     void this.loadConfigFile().then(() => this.render());
   }
   onClose() {
+    if (this.editMode && typeof this._commitSsotEdit === "function") {
+      void this._commitSsotEdit();
+      this._commitSsotEdit = null;
+    }
+    if (this.ssotSaveTimer) { window.clearTimeout(this.ssotSaveTimer); this.ssotSaveTimer = null; }
     if (this._onDiagMetaUpdated) {
       window.removeEventListener("tos:diag-meta-updated", this._onDiagMetaUpdated);
       this._onDiagMetaUpdated = null;
@@ -5049,6 +5054,7 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
   switchStage(idx) {
     const pb = this.getPlaybook();
     const clamped = Math.max(0, Math.min(pb.stages.length - 1, idx));
+    if (this.editMode && typeof this._commitSsotEdit === "function") { void this._commitSsotEdit(); this._commitSsotEdit = null; }
     this.state.activeStage = clamped;
     this.activeDiagramIdx = 0;
     saveState(this.state);
@@ -5072,25 +5078,31 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
   }
   renderDiagramEditor(container, stage) {
     const editor = container.createDiv({ cls: "tos-stepper-vis-edit" });
-    editor.createDiv({ cls: "tos-stepper-vis-edit-title", text: "\u{1F5BC}\uFE0F \u5716\u89E3\u5C0D\u61C9\u8207\u9806\u5E8F\u7DE8\u8F2F\uFF08\u6392\u7B2C 1 \u5F35\u70BA\u4E3B\u5716\uFF09" });
+    editor.createDiv({ cls: "tos-stepper-vis-edit-title", text: "\u{1F5BC}\uFE0F \u5716\u89E3\u6E05\u55AE\u8207\u9806\u5E8F\uFF08\u9EDE\u5217\u53EF\u5207\u63DB\u53F3\u6B04\u7DE8\u8F2F\uFF09" });
     const list = editor.createDiv({ cls: "tos-stepper-vis-edit-list" });
     const refs = stage.diagrams.map((d) => ({ ...d }));
+    const safeIdx = Math.max(0, Math.min(refs.length - 1, this.activeDiagramIdx));
     if (refs.length === 0) {
       list.createDiv({ cls: "tos-diag-placeholder", text: "\u5C1A\u672A\u8A2D\u5B9A\u4EFB\u4F55\u5716\u89E3\uFF0C\u8ACB\u5F9E\u4E0B\u65B9\u52A0\u5165" });
     }
     refs.forEach((r, idx) => {
-      const row = list.createDiv({ cls: "tos-stepper-vis-edit-row" });
-      row.createSpan({ cls: "tos-diag-code-pill", text: chipCode(r) });
-      const lblInp = row.createEl("input", { cls: "tos-stepper-edit-input is-compact", type: "text" });
-      lblInp.value = r.label;
-      lblInp.placeholder = "\u6309\u9215\u986F\u793A\u6A19\u7C64";
-      lblInp.oninput = () => {
-        refs[idx].label = lblInp.value;
-        this.updateStageOverride("diagrams", refs);
+      const { spec } = this.resolveRef(r.id);
+      const row = list.createDiv({ cls: `tos-stepper-vis-edit-row ${idx === safeIdx ? "is-active" : ""}` });
+      row.onclick = () => {
+        this.activeDiagramIdx = idx;
+        this.render();
       };
+      row.createSpan({ cls: "tos-diag-code-pill", text: chipCode(r) });
+      row.createSpan({
+        cls: "tos-stepper-check-title",
+        text: String(spec?.title || r.label || r.id).split("\uFF5C")[0].trim(),
+        title: String(spec?.title || r.label || r.id)
+      });
       const upBtn = row.createEl("button", { cls: "tos-stepper-edit-btn", text: "\u2191", title: "\u4E0A\u79FB" });
+      upBtn.type = "button";
       upBtn.disabled = idx === 0;
-      upBtn.onclick = () => {
+      upBtn.onclick = (ev) => {
+        ev.stopPropagation();
         const next = [...refs];
         [next[idx - 1], next[idx]] = [next[idx], next[idx - 1]];
         this.updateStageOverride("diagrams", next);
@@ -5098,8 +5110,10 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
         this.render();
       };
       const dnBtn = row.createEl("button", { cls: "tos-stepper-edit-btn", text: "\u2193", title: "\u4E0B\u79FB" });
+      dnBtn.type = "button";
       dnBtn.disabled = idx === refs.length - 1;
-      dnBtn.onclick = () => {
+      dnBtn.onclick = (ev) => {
+        ev.stopPropagation();
         const next = [...refs];
         [next[idx + 1], next[idx]] = [next[idx], next[idx + 1]];
         this.updateStageOverride("diagrams", next);
@@ -5107,7 +5121,9 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
         this.render();
       };
       const delBtn = row.createEl("button", { cls: "tos-stepper-edit-btn is-danger", text: "\u2715", title: "\u79FB\u9664\u6B64\u5716" });
-      delBtn.onclick = () => {
+      delBtn.type = "button";
+      delBtn.onclick = (ev) => {
+        ev.stopPropagation();
         const next = refs.filter((_, j) => j !== idx);
         this.updateStageOverride("diagrams", next);
         this.activeDiagramIdx = Math.max(0, Math.min(this.activeDiagramIdx, next.length - 1));
@@ -5119,7 +5135,8 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
     for (const opt of getCatalogOptions()) {
       sel.createEl("option", { value: opt.key, text: opt.text });
     }
-    const addBtn = addRow.createEl("button", { cls: "tos-stepper-edit-btn is-active", text: "\uFF0B \u52A0\u5165\u6B64\u5716" });
+    const addBtn = addRow.createEl("button", { cls: "tos-stepper-edit-btn is-active", text: "\uFF0B \u52A0\u5165" });
+    addBtn.type = "button";
     addBtn.onclick = () => {
       const key = sel.value;
       const extra = STEPPER_EXTRA_DIAGRAMS[key];
@@ -5134,9 +5151,7 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
   }
   renderDiagramBox(container, stage) {
     const refs = stage.diagrams;
-    if (this.editMode) {
-      this.renderDiagramEditor(container, stage);
-    }
+
     if (refs.length === 0) {
       const body2 = container.createDiv({ cls: "tos-stepper-vis-body" });
       body2.createDiv({ cls: "tos-diag-placeholder", text: "\u7121\u5716\u89E3\uFF08\u8ACB\u65BC\u4E0A\u65B9\u52A0\u5165\u5716\u89E3\uFF09" });
@@ -5202,12 +5217,101 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
     }
     const rawCapLines = String(displayCaption || "").split(/[；]/).map((s) => s.trim()).filter(Boolean);
     const grTxt = activeSpec.guardrail ? String(activeSpec.guardrail).replace(/[；]+/g, " \uFF5C ").trim() : "";
-    const triLines = (grTxt && !rawCapLines.some((l) => l.startsWith("\u7981\uFF1A")))
-      ? [...rawCapLines.slice(0, 2), `\u7981\uFF1A${grTxt}`]
-      : rawCapLines.slice(0, 3);
-    if (triLines.length > 0) {
-      const triBar = container.createDiv({ cls: "tos-stepper-tri-bar" });
-      renderHighlightedCaption(triBar, triLines.join("；"));
+    if (this.editMode && item?.diagramKey && STRATEGY_DIAGRAMS[item.diagramKey]) {
+      const panel = container.createDiv({ cls: "tos-stepper-ssot-edit tos-diag-edit-panel" });
+      let lastInp = null;
+      const fmtCtrl = renderSmartFormatBar(panel, () => lastInp);
+      let jVal = "";
+      let aVal = "";
+      let bVal = grTxt;
+      const extraSegs = [];
+      for (const seg of rawCapLines) {
+        if (seg.startsWith("判：") || seg.startsWith("判:")) {
+          const v = seg.replace(/^判[:：]\s*/, "").trim();
+          jVal = jVal ? `${jVal}；${v}` : v;
+        } else if (seg.startsWith("做：") || seg.startsWith("做:")) {
+          const v = seg.replace(/^做[:：]\s*/, "").trim();
+          aVal = aVal ? `${aVal}；${v}` : v;
+        } else if (seg.startsWith("禁：") || seg.startsWith("禁:")) {
+          const v = seg.replace(/^禁[:：]\s*/, "").trim();
+          if (!bVal) bVal = v;
+        } else {
+          extraSegs.push(seg);
+        }
+      }
+      if (extraSegs.length > 0 && !jVal) jVal = extraSegs.join("；");
+      const mkRow = (lblCls, lblText, val, ph) => {
+        const r = panel.createDiv({ cls: "tos-diag-edit-row" });
+        r.createSpan({ cls: `tos-diag-edit-lbl ${lblCls}`, text: lblText });
+        const inp = r.createEl("input", { cls: "tos-diag-edit-input", type: "text" });
+        inp.value = val;
+        inp.placeholder = ph;
+        return inp;
+      };
+      const tInp = mkRow("is-title", "標題", activeSpec.title || "", "圖解標題...");
+      const jInp = mkRow("is-judge", "判", jVal, "判斷條件...");
+      const aInp = mkRow("is-act", "做", aVal, "執行動作...");
+      const bInp = mkRow("is-ban", "禁", bVal, "紅線禁令...");
+      const srcRow = panel.createDiv({ cls: "tos-diag-edit-row" });
+      srcRow.createSpan({ cls: "tos-diag-edit-lbl is-src", text: "跳轉" });
+      const srcHost = srcRow.createDiv({ cls: "tos-diag-edit-input" });
+      srcHost.style.padding = "6px 8px";
+      renderVideoSourceEditor(srcHost, {
+        getValue: () => activeSpec.source?.label || "",
+        setValue: (next) => {
+          const nextVal = next || "";
+          if (!activeSpec.source) activeSpec.source = { label: "", notePath: "" };
+          activeSpec.source.label = nextVal;
+          fmtCtrl.setSaveState(true);
+          void saveGlobalDiagMetaOverride(this.app, item.diagramKey, { sourceLabel: nextVal }).then((res) => {
+            fmtCtrl.setSaveState(false, res && !res.ok ? res.err : "");
+          });
+        },
+        defaultValue: "",
+        notePath: activeSpec.source?.notePath || ""
+      });
+      lastInp = jInp;
+      const commitSsot = (immediate = false) => {
+        const capSegs = [];
+        if (jInp.value.trim()) capSegs.push(`判：${jInp.value.trim()}`);
+        if (aInp.value.trim()) capSegs.push(`做：${aInp.value.trim()}`);
+        const patch = {
+          title: tInp.value.trim(),
+          caption: capSegs.join("；"),
+          guardrail: bInp.value.trim()
+        };
+        const fmtIssue = [tInp.value, jInp.value, aInp.value, bInp.value].map(checkFormatIssues).find(Boolean) || "";
+        const auditIssues = auditDiagramConsistency(activeSpec.imgCode, activeSpec.svg, jInp.value, aInp.value, bInp.value, true);
+        fmtCtrl.setWarn(fmtIssue || auditIssues[0] || "");
+        fmtCtrl.setSaveState(true);
+        if (this.ssotSaveTimer) window.clearTimeout(this.ssotSaveTimer);
+        if (immediate) {
+          this.ssotSaveTimer = null;
+          return saveGlobalDiagMetaOverride(this.app, item.diagramKey, patch).then((res) => {
+            fmtCtrl.setSaveState(false, res && !res.ok ? res.err : "");
+          });
+        }
+        this.ssotSaveTimer = window.setTimeout(() => {
+          this.ssotSaveTimer = null;
+          void saveGlobalDiagMetaOverride(this.app, item.diagramKey, patch).then((res) => {
+            fmtCtrl.setSaveState(false, res && !res.ok ? res.err : "");
+          });
+        }, 350);
+      };
+      this._commitSsotEdit = () => commitSsot(true);
+      [tInp, jInp, aInp, bInp].forEach((inp) => {
+        inp.onfocus = () => { lastInp = inp; };
+        inp.oninput = () => commitSsot(false);
+        inp.onblur = () => commitSsot(true);
+      });
+    } else {
+      const triLines = (grTxt && !rawCapLines.some((l) => l.startsWith("\u7981\uFF1A")))
+        ? [...rawCapLines.slice(0, 2), `\u7981\uFF1A${grTxt}`]
+        : rawCapLines.slice(0, 3);
+      if (triLines.length > 0) {
+        const triBar = container.createDiv({ cls: "tos-stepper-tri-bar" });
+        renderHighlightedCaption(triBar, triLines.join("；"));
+      }
     }
   }
   // ---------------------------------------------------------------- 文字清單
@@ -5279,7 +5383,11 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
       text: this.editMode ? "\u2713 \u5B8C\u6210" : "\u270F\uFE0F \u7DE8\u8F2F",
       title: this.editMode ? `\u7D50\u675F\u7DE8\u8F2F\uFF08\u5DF2\u81EA\u52D5\u5B58\u5230 ${STEPPER_CONFIG_PATH}\uFF09` : "\u9032\u5165\u5168\u5B8C\u6574\u7DE8\u8F2F\u6A21\u5F0F\uFF08\u53EF\u4FEE\u6539\u62DB\u5F0F\u540D\u3001\u6B65\u9A5F\u540D\u3001\u6587\u5B57\u8207\u5716\u89E3\u9806\u5E8F\uFF09"
     });
-    editBtn.onclick = () => {
+    editBtn.onclick = async () => {
+      if (this.editMode && typeof this._commitSsotEdit === "function") {
+        await this._commitSsotEdit();
+        this._commitSsotEdit = null;
+      }
       this.editMode = !this.editMode;
       this.render();
     };
@@ -5347,9 +5455,7 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
     const main = shell.createDiv({ cls: "tos-stepper-main" });
     const leftCol = main.createDiv({ cls: "tos-stepper-left" });
     if (this.editMode) {
-      this.renderCheckGroup(leftCol, "is-watch", "\u770B\u5716", "watch", stage.watch);
-      this.renderCheckGroup(leftCol, "is-action", "\u57F7\u884C", "action", stage.action);
-      this.renderCheckGroup(leftCol, "is-veto", "\u5426\u6C7A", "veto", stage.veto);
+      this.renderDiagramEditor(leftCol, stage);
     } else {
       if (stage.headline) {
         const brief = leftCol.createDiv({ cls: "tos-stepper-step-brief", text: stage.headline });
