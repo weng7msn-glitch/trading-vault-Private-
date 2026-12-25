@@ -60,6 +60,12 @@ def main():
             if not str(meta.get("guardrail") or "").strip():
                 errors.append(f"diagrams.{k} ({code}) 缺少「禁」(guardrail) 欄")
 
+            # 2e. Ensure no stale 'D1' wording in diagram metadata (must be '1D')
+            for fld in ("title", "caption", "guardrail"):
+                if re.search(r"\bD1\b", str(meta.get(fld) or "")):
+                    errors.append(f"diagrams.{k} ({code}) {fld} 含舊寫法 D1（應統一為 1D）")
+            if re.search(r"\bD1\b", src_label):
+                errors.append(f"diagrams.{k} ({code}) source.label 含舊寫法 D1（應統一為 1D）")
             # 2d. Each ' / ' segment must contain a valid timestamp (prevent accidental split on 8/21 etc.)
             for seg in [s.strip() for s in src_label.split(" / ") if s.strip()]:
                 if not TS_RE.search(seg):

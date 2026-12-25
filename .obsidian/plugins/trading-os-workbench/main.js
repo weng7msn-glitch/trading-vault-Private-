@@ -1419,7 +1419,7 @@ function resolveDiagramVideoJumps(source) {
       [`${NOTE_0724}#09:46`]: "8 \u5C0F\u6642\uFF088 \u6839 1H\uFF09\u7121\u52D5\u80FD\u96E2\u5834",
       [`${NOTE_V5_D3}#54:36`]: "15M \u5165\u5834\u8207 4 \u5957\u7248\u9762\u5207\u63DB",
       [`${NOTE_V5_D3}#2:05:55`]: "\u9023\u8667 3/5/10 \u505C\u76E4\u8207\u4E0D\u904E\u591C\u7D05\u7DDA",
-      [`${NOTE_V7_D2}#05:42`]: "D1 \u5B9A\u5340\u9593\uFF0B1H Order Flow \u96D9\u6642\u6846",
+      [`${NOTE_V7_D2}#05:42`]: "1D \u5B9A\u5340\u9593\uFF0B1H Order Flow \u96D9\u6642\u6846",
       [`${NOTE_V7_D2}#40:45`]: "4H \u5B9A\u5340\u9593\uFF0B30M Order Flow \u65E5\u5167\u7B49\u50F9",
       [`${NOTE_V7_D2}#26:01`]: "\u9047\u963B\u52D5\u614B\u4FDD\u672C\u8207\u5206\u6279\u9396\u5229",
       [`${NOTE_V7_D4}#00:00`]: "100 \u7B46\u5C0F\u771F\u5009\u8A66\u7149\u8207\u671F\u671B\u503C\u5206\u7D1A"
@@ -1576,15 +1576,15 @@ var STRATEGY_DIAGRAMS = {
   },
   rev_d1: {
     imgCode: "REV-02",
-    title: "D1 \u7D14\u5F37\u52D5\u80FD K \u7DDA\uFF08\u8996\u89BA\u4E09\u5206\u6CD5\uFF09",
+    title: "1D \u7D14\u5F37\u52D5\u80FD K \u7DDA\uFF08\u8996\u89BA\u4E09\u5206\u6CD5\uFF09",
     svg: wrapSvg16x9(
       `<line x1="600" y1="18" x2="600" y2="657" stroke="#ffffff" stroke-width="3" stroke-opacity="0.75"/><line x1="620" y1="365" x2="1180" y2="365" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.5"/><line x1="56" y1="120" x2="548" y2="120" stroke="#f23645" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="8 6"/><path d="M56 572 Q300 548 548 508" fill="none" stroke="#f23645" stroke-width="4"/>` + tvBar(110, 446, 74, true, 428, 540, 36) + tvBar(166, 384, 62, true, 368, 464, 36) + tvBar(222, 232, 152, true, 220, 412, 44) + `<line x1="210" y1="284" x2="360" y2="284" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="6 5"/><line x1="210" y1="348" x2="360" y2="348" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.6" stroke-dasharray="6 5"/><line x1="290" y1="220" x2="290" y2="134" stroke="#089981" stroke-width="2.6" stroke-dasharray="7 5"/><polyline points="278,148 290,134 302,148" fill="none" stroke="#089981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>` + // 右上格：釘型 / 包覆重疊剔除
-      tvBar(695, 224, 32, true, 108, 276, 30) + tvBar(875, 168, 76, false, 148, 268, 28) + tvBar(913, 150, 110, true, 130, 280, 28) + tvBar(951, 174, 72, false, 154, 266, 28) + badgeNo(676, 312, 16) + badgeNo(896, 312, 16) + // 右下格：實畫夾在月樞軸線與 D1 EMA50 之間的尷尬卡位
+      tvBar(695, 224, 32, true, 108, 276, 30) + tvBar(875, 168, 76, false, 148, 268, 28) + tvBar(913, 150, 110, true, 130, 280, 28) + tvBar(951, 174, 72, false, 154, 266, 28) + badgeNo(676, 312, 16) + badgeNo(896, 312, 16) + // 右下格：實畫夾在月樞軸線與 1D EMA50 之間的尷尬卡位
       `<line x1="650" y1="435" x2="1150" y2="435" stroke="#f23645" stroke-width="2.6" stroke-dasharray="8 6"/><path d="M650 608 Q900 594 1150 572" fill="none" stroke="#f23645" stroke-width="4"/>` + tvBar(760, 482, 78, true, 462, 576, 36) + tvBar(818, 474, 72, false, 460, 566, 36) + badgeNo(1035, 512, 24) + // 第一層圖層：純白/綠/紅無陰影黑體文字＋矢量徽章
-      `<text x="275" y="64" fill="#ffffff" font-size="32" font-weight="800" text-anchor="middle">\u5408\u683C D1\uFF08\u524D\u6839\u5DF2\u6536\u76E4\uFF09</text>` + badgeOk(484, 54, 16) + `<text x="546" y="108" fill="#f23645" font-size="18" font-weight="700" text-anchor="end">\u6708\u6A1E\u8EF8\u7DDA\uFF08\u9059\u9060\u7121\u963B\uFF09</text><text x="546" y="556" fill="#f23645" font-size="18" font-weight="700" text-anchor="end">D1 EMA50\uFF08\u9806\u52E2\u5728\u5F8C\u65B9\uFF09</text><text x="308" y="182" fill="#089981" font-size="20" font-weight="800">\u524D\u65B9\u7121\u969C\u7919</text><text x="372" y="274" fill="#089981" font-size="22" font-weight="800">\u6536\u76E4\u843D\u524D 1/3</text><line x1="266" y1="252" x2="364" y2="318" stroke="#ffffff" stroke-width="2.2"/><circle cx="266" cy="252" r="6" fill="#ffffff"/><text x="374" y="325" fill="#ffffff" font-size="20" font-weight="700">\u958B\u6536\u50F9\u5DEE\u660E\u986F\u30FB\u7121\u9577\u9006\u5F71</text><text x="875" y="64" fill="#ffffff" font-size="32" font-weight="800" text-anchor="middle">\u5254\u9664\u5F62\u614B\u30FB\u76F4\u63A5\u89C0\u671B</text>` + badgeNo(1068, 54, 16) + `<text x="702" y="319" fill="#ffffff" font-size="19" font-weight="700">\u91D8\u578B/\u9577\u9006\u5F71</text><text x="922" y="319" fill="#ffffff" font-size="19" font-weight="700">\u5305\u8986/\u9AD8\u91CD\u758A</text><text x="1148" y="422" fill="#f23645" font-size="18" font-weight="700" text-anchor="end">\u6708\u6A1E\u8EF8\u7DDA\uFF08P\uFF09</text><text x="1148" y="612" fill="#f23645" font-size="18" font-weight="700" text-anchor="end">D1 EMA50</text><text x="1035" y="564" fill="#f23645" font-size="20" font-weight="700" text-anchor="middle">\u593E\u5728\u4E2D\u9593\u5361\u4F4D\u30FB\u89C0\u671B</text>`
+      `<text x="275" y="64" fill="#ffffff" font-size="32" font-weight="800" text-anchor="middle">\u5408\u683C 1D\uFF08\u524D\u6839\u5DF2\u6536\u76E4\uFF09</text>` + badgeOk(484, 54, 16) + `<text x="546" y="108" fill="#f23645" font-size="18" font-weight="700" text-anchor="end">\u6708\u6A1E\u8EF8\u7DDA\uFF08\u9059\u9060\u7121\u963B\uFF09</text><text x="546" y="556" fill="#f23645" font-size="18" font-weight="700" text-anchor="end">1D EMA50\uFF08\u9806\u52E2\u5728\u5F8C\u65B9\uFF09</text><text x="308" y="182" fill="#089981" font-size="20" font-weight="800">\u524D\u65B9\u7121\u969C\u7919</text><text x="372" y="274" fill="#089981" font-size="22" font-weight="800">\u6536\u76E4\u843D\u524D 1/3</text><line x1="266" y1="252" x2="364" y2="318" stroke="#ffffff" stroke-width="2.2"/><circle cx="266" cy="252" r="6" fill="#ffffff"/><text x="374" y="325" fill="#ffffff" font-size="20" font-weight="700">\u958B\u6536\u50F9\u5DEE\u660E\u986F\u30FB\u7121\u9577\u9006\u5F71</text><text x="875" y="64" fill="#ffffff" font-size="32" font-weight="800" text-anchor="middle">\u5254\u9664\u5F62\u614B\u30FB\u76F4\u63A5\u89C0\u671B</text>` + badgeNo(1068, 54, 16) + `<text x="702" y="319" fill="#ffffff" font-size="19" font-weight="700">\u91D8\u578B/\u9577\u9006\u5F71</text><text x="922" y="319" fill="#ffffff" font-size="19" font-weight="700">\u5305\u8986/\u9AD8\u91CD\u758A</text><text x="1148" y="422" fill="#f23645" font-size="18" font-weight="700" text-anchor="end">\u6708\u6A1E\u8EF8\u7DDA\uFF08P\uFF09</text><text x="1148" y="612" fill="#f23645" font-size="18" font-weight="700" text-anchor="end">1D EMA50</text><text x="1035" y="564" fill="#f23645" font-size="20" font-weight="700" text-anchor="middle">\u593E\u5728\u4E2D\u9593\u5361\u4F4D\u30FB\u89C0\u671B</text>`
     ),
-    caption: "\u5224\uFF1A\u524D\u6839\u5DF2\u6536\u76E4\u65E5 K \u6536\u6975\u7AEF\u524D 1/3\uFF08\u62FF\u6389\u91D8\u578B\uFF0F\u541E\u566C\uFF0F\u5305\u8986\uFF0F\u6668\u661F\u591C\u661F\uFF0F\u9AD8\u91CD\u758A\uFF09\uFF1B\u505A\uFF1A\u78BA\u8A8D\u524D\u65B9\u7121 D1 EMA50\uFF0F\u6708\u6A1E\u8EF8\u7DDA\u969C\u7919",
-    guardrail: "\u593E\u5728 D1 EMA50 \u8207\u6708\u6A1E\u8EF8\u7DDA\u9593\u5C6C\u5C37\u5C2C\u5361\u4F4D\uFF0C\u76F4\u63A5\u89C0\u671B\u3002",
+    caption: "\u5224\uFF1A\u524D\u6839\u5DF2\u6536\u76E4\u65E5 K \u6536\u6975\u7AEF\u524D 1/3\uFF08\u62FF\u6389\u91D8\u578B\uFF0F\u541E\u566C\uFF0F\u5305\u8986\uFF0F\u6668\u661F\u591C\u661F\uFF0F\u9AD8\u91CD\u758A\uFF09\uFF1B\u505A\uFF1A\u78BA\u8A8D\u524D\u65B9\u7121 1D EMA50\uFF0F\u6708\u6A1E\u8EF8\u7DDA\u969C\u7919",
+    guardrail: "\u593E\u5728 1D EMA50 \u8207\u6708\u6A1E\u8EF8\u7DDA\u9593\u5C6C\u5C37\u5C2C\u5361\u4F4D\uFF0C\u76F4\u63A5\u89C0\u671B\u3002",
     source: { label: "\u{1F4FA} 0721 \u76F4\u64AD\u65B0\u898F \xB7 03:02 \xB7 09:19 / 0918 \u89E3\u5256 \xB7 03:45", notePath: NOTE_0721_RAW }
   },
   rev_1h: {
@@ -1890,13 +1890,13 @@ var STRATEGY_DIAGRAMS = {
   },
   v7_range: {
     imgCode: "LIQ-03",
-    title: "D1 \u5916\u90E8\u5340\u9593 \uFF0B 1H Order Flow",
+    title: "1D \u5916\u90E8\u5340\u9593 \uFF0B 1H Order Flow",
     svg: wrapSvg16x9(
-      // 全寬 15 根真實波段：D1 上下轉折＋PMH/PDH ＋ 內部容錯區塊（Zone 非單線）＋ Plan A/B/C 三警報 ＋ 1H 牛流測距
-      `<defs><linearGradient id="liq01-zone" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#089981" stop-opacity="0.14"/><stop offset="100%" stop-color="#089981" stop-opacity="0.34"/></linearGradient></defs><line x1="68" y1="146" x2="1132" y2="146" stroke="#f23645" stroke-width="2.4" stroke-dasharray="9 6"/><line x1="68" y1="546" x2="1132" y2="546" stroke="#089981" stroke-width="2.4" stroke-dasharray="9 6"/><rect x="110" y="348" width="660" height="58" fill="url(#liq01-zone)"/>` + tvBar(110, 466, 66, true, 452, 542, 22) + tvBar(156, 396, 72, true, 382, 480, 22) + tvBar(202, 404, 38, false, 390, 456, 20) + tvBar(248, 346, 62, true, 332, 420, 22) + tvBar(294, 360, 42, false, 346, 414, 20) + tvBar(340, 294, 68, true, 280, 376, 22) + tvBar(386, 306, 38, false, 292, 358, 20) + tvBar(432, 244, 64, true, 230, 320, 22) + tvBar(478, 256, 38, false, 242, 308, 20) + tvBar(524, 198, 60, true, 184, 270, 22) + tvBar(570, 210, 42, false, 196, 264, 20) + tvBar(616, 158, 56, true, 144, 226, 22) + `<circle cx="212" cy="456" r="5" fill="#ffffff"/><circle cx="396" cy="358" r="5" fill="#ffffff"/><circle cx="580" cy="264" r="5" fill="#ffffff"/><line x1="654" y1="184" x2="800" y2="156" stroke="#089981" stroke-width="3" stroke-dasharray="7 4"/><polyline points="784,151 800,156 788,170" fill="none" stroke="#089981" stroke-width="3"/><text x="600" y="52" fill="#ffffff" font-size="32" font-weight="800" text-anchor="middle">D1 \u5916\u90E8\u5340\u9593 \uFF0B 1H Order Flow\uFF08\u7A7A\u9593\u6E2C\u8DDD\uFF09</text><text x="1128" y="132" fill="#f23645" font-size="19" font-weight="800" text-anchor="end">D1 \u4E0A\u65B9\u8F49\u6298 / PMH / PDH\uFF08\u76EE\u6A19\u71C3\u6599\u6C60\uFF09</text><text x="1128" y="574" fill="#089981" font-size="19" font-weight="800" text-anchor="end">D1 \u4E0B\u65B9\u8F49\u6298 / PML / PDL</text><text x="780" y="382" fill="#089981" font-size="19" font-weight="800">\u5167\u90E8\u5BB9\u932F\u5340\u584A\uFF08\u756B Zone \u975E\u55AE\u7DDA\uFF09</text><text x="808" y="238" fill="#ffffff" font-size="20" font-weight="800">1H \u55AE\u4E00 Order Flow</text>` + badgeOk(1018, 231, 14) + `<text x="808" y="278" fill="#ffffff" font-size="18" font-weight="700">\u5F37\u63A8\u7DE9\u56DE\uFF1D\u725B\u6D41\uFF08Plan A/B/C \u8A2D\u8B66\u5831\uFF09</text><text x="808" y="316" fill="#ffffff" font-size="18" font-weight="700">\u968E\u68AF\u4F4E\u9EDE\u4E0B\u65B9\uFF1D\u6563\u6236\u6B62\u640D\u71C3\u6599\u6C60</text>` + badgeNo(280, 622, 14) + `<text x="304" y="629" fill="#f23645" font-size="19" font-weight="800">1H \u6DF7\u4E82\u6216\u7A4D\u7D2F\u671F\u8DF3\u904E\u30FB\u7981 5M \u96D9\u5237\u30FB\u7981\u55AE\u770B PDH \u6216\u9031\u7DDA\u5B9A\u504F\u5411</text>`
+      // 全寬 15 根真實波段：1D 上下轉折＋PMH/PDH ＋ 內部容錯區塊（Zone 非單線）＋ Plan A/B/C 三警報 ＋ 1H 牛流測距
+      `<defs><linearGradient id="liq01-zone" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#089981" stop-opacity="0.14"/><stop offset="100%" stop-color="#089981" stop-opacity="0.34"/></linearGradient></defs><line x1="68" y1="146" x2="1132" y2="146" stroke="#f23645" stroke-width="2.4" stroke-dasharray="9 6"/><line x1="68" y1="546" x2="1132" y2="546" stroke="#089981" stroke-width="2.4" stroke-dasharray="9 6"/><rect x="110" y="348" width="660" height="58" fill="url(#liq01-zone)"/>` + tvBar(110, 466, 66, true, 452, 542, 22) + tvBar(156, 396, 72, true, 382, 480, 22) + tvBar(202, 404, 38, false, 390, 456, 20) + tvBar(248, 346, 62, true, 332, 420, 22) + tvBar(294, 360, 42, false, 346, 414, 20) + tvBar(340, 294, 68, true, 280, 376, 22) + tvBar(386, 306, 38, false, 292, 358, 20) + tvBar(432, 244, 64, true, 230, 320, 22) + tvBar(478, 256, 38, false, 242, 308, 20) + tvBar(524, 198, 60, true, 184, 270, 22) + tvBar(570, 210, 42, false, 196, 264, 20) + tvBar(616, 158, 56, true, 144, 226, 22) + `<circle cx="212" cy="456" r="5" fill="#ffffff"/><circle cx="396" cy="358" r="5" fill="#ffffff"/><circle cx="580" cy="264" r="5" fill="#ffffff"/><line x1="654" y1="184" x2="800" y2="156" stroke="#089981" stroke-width="3" stroke-dasharray="7 4"/><polyline points="784,151 800,156 788,170" fill="none" stroke="#089981" stroke-width="3"/><text x="600" y="52" fill="#ffffff" font-size="32" font-weight="800" text-anchor="middle">1D \u5916\u90E8\u5340\u9593 \uFF0B 1H Order Flow\uFF08\u7A7A\u9593\u6E2C\u8DDD\uFF09</text><text x="1128" y="132" fill="#f23645" font-size="19" font-weight="800" text-anchor="end">1D \u4E0A\u65B9\u8F49\u6298 / PMH / PDH\uFF08\u76EE\u6A19\u71C3\u6599\u6C60\uFF09</text><text x="1128" y="574" fill="#089981" font-size="19" font-weight="800" text-anchor="end">1D \u4E0B\u65B9\u8F49\u6298 / PML / PDL</text><text x="780" y="382" fill="#089981" font-size="19" font-weight="800">\u5167\u90E8\u5BB9\u932F\u5340\u584A\uFF08\u756B Zone \u975E\u55AE\u7DDA\uFF09</text><text x="808" y="238" fill="#ffffff" font-size="20" font-weight="800">1H \u55AE\u4E00 Order Flow</text>` + badgeOk(1018, 231, 14) + `<text x="808" y="278" fill="#ffffff" font-size="18" font-weight="700">\u5F37\u63A8\u7DE9\u56DE\uFF1D\u725B\u6D41\uFF08Plan A/B/C \u8A2D\u8B66\u5831\uFF09</text><text x="808" y="316" fill="#ffffff" font-size="18" font-weight="700">\u968E\u68AF\u4F4E\u9EDE\u4E0B\u65B9\uFF1D\u6563\u6236\u6B62\u640D\u71C3\u6599\u6C60</text>` + badgeNo(280, 622, 14) + `<text x="304" y="629" fill="#f23645" font-size="19" font-weight="800">1H \u6DF7\u4E82\u6216\u7A4D\u7D2F\u671F\u8DF3\u904E\u30FB\u7981 5M \u96D9\u5237\u30FB\u7981\u55AE\u770B PDH \u6216\u9031\u7DDA\u5B9A\u504F\u5411</text>`
     ),
     caption: "\u5224\uFF1AD1 \u756B\u5B9A\u73FE\u50F9\u4E0A\u4E0B\u5169\u9EDE\u8207 PMH/PDH \u5340\u9593\uFF1B\u505A\uFF1A\u642D\u914D 1H\uFF08\u6216 4H+30M\uFF09\u55AE\u4E00 Order Flow\uFF08\u6DF7\u4E82\u6216\u7A4D\u7D2F\u671F\u8DF3\u904E\uFF09",
-    source: { label: "\u{1F4FA} v7.0_day1 \xB7 23:08 | \u5167\u5916\u90E8\u6D41\u52D5\u6027\u5B9A\u7FA9 / v7.0_day2 \xB7 06:02 | D1 \u5340\u9593 \xB7 10:08 | 1H Order Flow", notePath: NOTE_V7_D1 }
+    source: { label: "\u{1F4FA} v7.0_day1 \xB7 23:08 | \u5167\u5916\u90E8\u6D41\u52D5\u6027\u5B9A\u7FA9 / v7.0_day2 \xB7 06:02 | 1D \u5340\u9593 \xB7 10:08 | 1H Order Flow", notePath: NOTE_V7_D1 }
   },
   v7_outer: {
     imgCode: "LIQ-04",
@@ -1948,7 +1948,7 @@ var STRATEGY_DIAGRAMS = {
     ),
     caption: "\u505A\uFF1AD1 \u5169\u9EDE\u5B9A\u5340\u9593 \u2192 1H \u5B9A\u55AE\u4E00 Order Flow \u2192 15M/5M \u6216 1H \u7D93\u5178 K \u65BC\u5916\u5074\u9032\u5834",
     guardrail: "\u7981\u53EA\u770B PDH/PDL \u6216\u9031\u7DDA\u5B9A\u65E5\u5167\u504F\u5411\uFF1B1H \u6DF7\u4E82\u6216\u7A4D\u7D2F\u671F\u76F4\u63A5\u8DF3\u904E\u3002",
-    source: { label: "\u{1F4FA} v7.0_day2 \xB7 06:02 | D1 \u5167\u5916\u90E8\u4EA4\u6613\u5340\u9593 \xB7 17:01 | 1H Order Flow \u5224\u65B7\u504F\u5411", notePath: NOTE_V7_D2 }
+    source: { label: "\u{1F4FA} v7.0_day2 \xB7 06:02 | 1D \u5167\u5916\u90E8\u4EA4\u6613\u5340\u9593 \xB7 17:01 | 1H Order Flow \u5224\u65B7\u504F\u5411", notePath: NOTE_V7_D2 }
   },
   v7_tf_intra: {
     imgCode: "LIQ-02",
@@ -4410,7 +4410,7 @@ var STEPPER_PLAYBOOKS = [
         pill: "\u6210\u679C",
         tfTag: "\u22651:2R \u9589\u74B0",
         headline: "\u6D41\u52D5\u6027\u6210\u679C\uFF1A\u53EA\u5728\u5916\u5074\u505A\u9AD8\u76C8\u8667\u6BD4\u6383\u8569\uFF0F\u771F\u7834\u4F4D\uFF0C\u91CD\u5851\u6A5F\u7387\u5927\u8166",
-        summary: "\u7D50\u5408 D1 \u5916\u90E8\u5340\u9593\u8207 1H \u8A02\u55AE\u6D41\uFF0C\u5728\u5340\u9593\u5916\u5074\u6355\u6349 PO3/\u96D9\u6383/\u771F\u7834\u4F4D\uFF0C\u4E26\u56B4\u5B88\u6B62\u640D\u7559\u767D\u8207\u52D5\u614B\u4FDD\u672C\u3002",
+        summary: "\u7D50\u5408 1D \u5916\u90E8\u5340\u9593\u8207 1H \u8A02\u55AE\u6D41\uFF0C\u5728\u5340\u9593\u5916\u5074\u6355\u6349 PO3/\u96D9\u6383/\u771F\u7834\u4F4D\uFF0C\u4E26\u56B4\u5B88\u6B62\u640D\u7559\u767D\u8207\u52D5\u614B\u4FDD\u672C\u3002",
         diagrams: [
           { id: "v7_sub_1", label: "LIQ-07 \u516D\u5927\u5FAE\u89C0" },
           { id: "v7_sub_2", label: "LIQ-08 \u771F\u7834\u4F4D" },
@@ -4418,7 +4418,7 @@ var STEPPER_PLAYBOOKS = [
           { id: "v7_sub_4", label: "LIQ-10 EMA\u52A0\u5009" }
         ],
         watch: [
-          "D1 \u5916\u90E8\u9AD8\u4F4E\u5340\u9593\u6E05\u695A\uFF0C\u50F9\u683C\u660E\u78BA\u4F86\u5230\u5340\u9593\u5916\u5074\u6D41\u52D5\u6027\u6C60",
+          "1D \u5916\u90E8\u9AD8\u4F4E\u5340\u9593\u6E05\u695A\uFF0C\u50F9\u683C\u660E\u78BA\u4F86\u5230\u5340\u9593\u5916\u5074\u6D41\u52D5\u6027\u6C60",
           "\u51FA\u73FE\u53F3\u5074\u6383\u8569\u6536\u56DE\uFF08PO3/\u96D9\u6383\uFF09\u6216\u5927\u5BE6\u9AD4\u771F\u7834\u4F4D\u78BA\u8A8D"
         ],
         action: [
@@ -4434,7 +4434,7 @@ var STEPPER_PLAYBOOKS = [
         pill: "\u96D9\u6642\u6846\u7E3D\u89BD",
         tfTag: "\u6A19\u6E96 / \u65E5\u5167",
         headline: "\u7E3D\u89BD\uFF1A\u6A19\u6E96\u96D9\u6642\u6846\uFF08D1+1H\uFF09\u8207\u65E5\u5167\u7B49\u50F9\uFF084H+30M+5M\uFF09",
-        summary: "\u5927\u67B6\u69CB\u770B D1 \u5340\u9593\u914D 1H Order Flow\uFF1B\u65E5\u5167\u9AD8\u983B\u53EF\u7B49\u50F9\u5207\u63DB\u81F3 4H \u5340\u9593\uFF0B30M \u8A02\u55AE\u6D41\uFF0B5M \u89F8\u767C\u3002",
+        summary: "\u5927\u67B6\u69CB\u770B 1D \u5340\u9593\u914D 1H Order Flow\uFF1B\u65E5\u5167\u9AD8\u983B\u53EF\u7B49\u50F9\u5207\u63DB\u81F3 4H \u5340\u9593\uFF0B30M \u8A02\u55AE\u6D41\uFF0B5M \u89F8\u767C\u3002",
         diagrams: [
           { id: "v7_tf_std", label: "LIQ-01 \u6A19\u6E96\u96D9\u6642\u6846" },
           { id: "v7_tf_intra", label: "LIQ-02 \u65E5\u5167\u7B49\u50F9" }
@@ -4446,18 +4446,18 @@ var STEPPER_PLAYBOOKS = [
           "\u6A19\u6E96\u6D41\uFF1AD1 \u5283\u5B9A\u5916\u90E8\u5340\u9593 \u2192 1H \u8FFD\u8E64\u8A02\u55AE\u6D41\u65B9\u5411\u8207\u6D41\u52D5\u6027\u76EE\u6A19"
         ],
         veto: [
-          "\u4EA4\u6613\u4E2D\u9014\u96A8\u610F\u5207\u63DB\u6642\u6846\u6A19\u6E96\uFF08\u4F8B\u5982 5M \u9032\u5834\u537B\u7528 D1 \u625B\u55AE\uFF09"
+          "\u4EA4\u6613\u4E2D\u9014\u96A8\u610F\u5207\u63DB\u6642\u6846\u6A19\u6E96\uFF08\u4F8B\u5982 5M \u9032\u5834\u537B\u7528 1D \u625B\u55AE\uFF09"
         ]
       },
       {
         id: "range",
         pill: "\u5340\u9593\u5B9A\u4F4D",
-        tfTag: "D1 + 1H",
+        tfTag: "1D + 1H",
         headline: "\u5340\u9593\u5B9A\u4F4D\uFF1AD1 \u5916\u90E8\u9AD8\u4F4E\u5340\u9593 \uFF0B 1H Order Flow \u6307\u5411",
         summary: "\u78BA\u5B9A\u5E02\u5834\u6B63\u5728\u7375\u6BBA\u54EA\u4E00\u5074\u7684\u5916\u90E8\u6D41\u52D5\u6027\uFF0C\u4EE5\u53CA 1H \u8A02\u55AE\u6D41\u4E3B\u5C0E\u65B9\u5411\u3002",
         diagrams: [{ id: "v7_range", label: "LIQ-03 \u5340\u9593\u8207\u8A02\u55AE\u6D41" }],
         watch: [
-          "D1 \u660E\u986F\u5916\u90E8\u9AD8\u9EDE\uFF08BSL\uFF09\u8207\u5916\u90E8\u4F4E\u9EDE\uFF08SSL\uFF09\u908A\u754C",
+          "1D \u660E\u986F\u5916\u90E8\u9AD8\u9EDE\uFF08BSL\uFF09\u8207\u5916\u90E8\u4F4E\u9EDE\uFF08SSL\uFF09\u908A\u754C",
           "1H Order Flow \u7D50\u69CB\u5EF6\u7E8C\u6216\u8F49\u6298\u610F\u5716"
         ],
         action: [
@@ -5147,51 +5147,8 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
     const { spec, item, extra, usingFallback } = this.resolveRef(currentRef.id);
     const displayTitle = (usingFallback && spec?.title) ? spec.title : (extra?.title || spec?.title || currentRef.label);
     const displayCaptionRaw = (usingFallback && spec?.caption) ? spec.caption : (extra?.caption || spec?.caption || "");
-    const head = container.createDiv({ cls: "tos-stepper-vis-head" });
-    const row1 = head.createDiv({ cls: "tos-stepper-vis-row1" });
-    row1.createSpan({ cls: "tos-stepper-vis-title", text: displayTitle });
-    const codesGrp = row1.createDiv({ cls: "tos-stepper-vis-codes" });
-    if (refs.length > 1) {
-      refs.forEach((r, i) => {
-        const sw = codesGrp.createEl("button", {
-          cls: `tos-stepper-chip is-code ${i === safeIdx ? "is-active" : ""}`,
-          text: chipCode(r),
-          title: r.label
-        });
-        sw.onclick = () => {
-          this.activeDiagramIdx = i;
-          this.render();
-        };
-      });
-    } else {
-      codesGrp.createSpan({ cls: "tos-diag-code-pill", text: chipCode(currentRef) });
-    }
-    if (spec) {
-      const jumps = resolveDiagramVideoJumps(spec.source);
-      const notes = this.options.onOpenNote ? resolveDiagramNotes(spec.source) : [];
-      if (jumps.length > 0 || notes.length > 0) {
-        const row2 = head.createDiv({ cls: "tos-stepper-vis-row2" });
-        if (jumps.length > 0) {
-          const first = jumps[0];
-          const playBtn = row2.createEl("button", {
-            cls: "tos-diag-action-btn is-primary",
-            text: jumps.length > 1 ? `\u25B6 ${first.timeLabel} (+${jumps.length - 1})` : `\u25B6 ${first.timeLabel}`,
-            title: `\u76F4\u8DF3\u539F\u8AB2\u5F71\u7247\u5B9A\u4F4D\uFF1A
-${jumps.map((j) => `\u2022 ${j.courseLabel} ${j.timeLabel}\uFF1A${j.topic}`).join("\n")}`
-          });
-          playBtn.onclick = (ev) => {
-            ev.stopPropagation();
-            new VideoJumpModal(this.app, displayTitle, jumps, 0, this.options.onOpenNote).open();
-          };
-        }
-        renderNotesActionBtn(row2, notes, (p, hints) => {
-          this.close();
-          this.options.onOpenNote?.(p, hints);
-        }, jumps, displayTitle);
-      }
-    }
     if (extra && usingFallback && spec) {
-      head.createDiv({
+      container.createDiv({
         cls: "tos-stepper-vis-hint",
         text: `\u23F3 \u66AB\u4EE5 ${spec.imgCode} \u793A\u610F\uFF1B\u653E\u5165 ${currentRef.id}.svg \u6216 .png \u5230\u300C\u7B56\u7565\u5716\u89E3\u300D\u8CC7\u6599\u593E\u5373\u81EA\u52D5\u63DB\u4E0A`
       });
@@ -5337,6 +5294,35 @@ ${jumps.map((j) => `\u2022 ${j.courseLabel} ${j.timeLabel}\uFF1A${j.topic}`).joi
       stepBtn.createSpan({ text: eff.pill });
       stepBtn.onclick = () => this.switchStage(idx);
     });
+    if (stage.diagrams && stage.diagrams.length > 0) {
+      const navSafeIdx = Math.max(0, Math.min(stage.diagrams.length - 1, this.activeDiagramIdx));
+      const navRef = stage.diagrams[navSafeIdx];
+      const { spec: navSpec, extra: navExtra, usingFallback: navFb } = this.resolveRef(navRef.id);
+      if (navSpec) {
+        const navTitle = (navFb && navSpec.title) ? navSpec.title : (navExtra?.title || navSpec.title || navRef.label);
+        const navJumps = resolveDiagramVideoJumps(navSpec.source);
+        const navNotes = this.options.onOpenNote ? resolveDiagramNotes(navSpec.source) : [];
+        if (navJumps.length > 0 || navNotes.length > 0) {
+          const navActions = navBar.createDiv({ cls: "tos-stepper-nav-actions" });
+          if (navJumps.length > 0) {
+            const first = navJumps[0];
+            const playBtn = navActions.createEl("button", {
+              cls: "tos-diag-action-btn is-primary",
+              text: navJumps.length > 1 ? `\u25B6 ${first.timeLabel} (+${navJumps.length - 1})` : `\u25B6 ${first.timeLabel}`,
+              title: `\u76F4\u8DF3\u539F\u8AB2\u5F71\u7247\u5B9A\u4F4D\uFF1A\n${navJumps.map((j) => `\u2022 ${j.courseLabel} ${j.timeLabel}\uFF1A${j.topic}`).join("\n")}`
+            });
+            playBtn.onclick = (ev) => {
+              ev.stopPropagation();
+              new VideoJumpModal(this.app, navTitle, navJumps, 0, this.options.onOpenNote).open();
+            };
+          }
+          renderNotesActionBtn(navActions, navNotes, (p, hints) => {
+            this.close();
+            this.options.onOpenNote?.(p, hints);
+          }, navJumps, navTitle);
+        }
+      }
+    }
     if (this.editMode) {
       const metaEdit = shell.createDiv({ cls: "tos-stepper-edit-meta" });
       const pbInp = metaEdit.createEl("input", { cls: "tos-stepper-edit-input", type: "text" });
@@ -5378,7 +5364,7 @@ ${jumps.map((j) => `\u2022 ${j.courseLabel} ${j.timeLabel}\uFF1A${j.topic}`).joi
         });
         btn.type = "button";
         btn.createSpan({ cls: "tos-stepper-check-code", text: chipCode(ref) });
-        const shortTitle = String(spec?.title || ref.label || ref.id).split("｜")[0].trim();
+        const shortTitle = String(spec?.title || ref.label || ref.id).trim();
         btn.createSpan({ cls: "tos-stepper-check-title", text: shortTitle });
         btn.onclick = () => {
           this.activeDiagramIdx = idx;
