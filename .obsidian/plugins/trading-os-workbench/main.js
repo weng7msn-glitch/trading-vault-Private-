@@ -1933,6 +1933,22 @@ var STRATEGY_DIAGRAMS = {
     source: { label: "\u{1F4FA} v7.0_day4 \xB7 05:22 | \u767E\u7B46\u4EA4\u6613\u5BE6\u8B49 \xB7 27:33 | 100 \u7B46\u6A5F\u7387\u5927\u8166\u6311\u6230\u958B\u59CB", notePath: NOTE_V7_D4 }
   }
 };
+function applyDiagramsMap(diagramsObj) {
+  if (!diagramsObj || typeof diagramsObj !== "object") return;
+  for (const [k, v] of Object.entries(diagramsObj)) {
+    if (!v || typeof v !== "object" || !STRATEGY_DIAGRAMS[k]) continue;
+    if (typeof v.title === "string" && v.title.trim()) STRATEGY_DIAGRAMS[k].title = v.title.trim();
+    if (typeof v.caption === "string" && v.caption.trim()) STRATEGY_DIAGRAMS[k].caption = v.caption.trim();
+    if (typeof v.guardrail === "string") STRATEGY_DIAGRAMS[k].guardrail = v.guardrail.trim();
+    if (v.source && typeof v.source === "object") {
+      STRATEGY_DIAGRAMS[k].source = {
+        ...(STRATEGY_DIAGRAMS[k].source || {}),
+        ...(typeof v.source.label === "string" ? { label: v.source.label } : {}),
+        ...(typeof v.source.notePath === "string" ? { notePath: v.source.notePath } : {})
+      };
+    }
+  }
+}
 var DIAG_META_OVERRIDES = {};
 var DIAG_META_LOADED = false;
 async function loadGlobalDiagMetaOverrides(app) {
@@ -1945,19 +1961,7 @@ async function loadGlobalDiagMetaOverrides(app) {
     const raw = String(await adapter.read(CONFIG_PATH));
     const parsed = raw.trim() ? JSON.parse(raw) : {};
     if (parsed && typeof parsed === "object" && parsed.diagrams && typeof parsed.diagrams === "object") {
-      for (const [k, v] of Object.entries(parsed.diagrams)) {
-        if (!v || typeof v !== "object" || !STRATEGY_DIAGRAMS[k]) continue;
-        if (typeof v.title === "string" && v.title.trim()) STRATEGY_DIAGRAMS[k].title = v.title.trim();
-        if (typeof v.caption === "string" && v.caption.trim()) STRATEGY_DIAGRAMS[k].caption = v.caption.trim();
-        if (typeof v.guardrail === "string") STRATEGY_DIAGRAMS[k].guardrail = v.guardrail.trim();
-        if (v.source && typeof v.source === "object") {
-          STRATEGY_DIAGRAMS[k].source = {
-            ...(STRATEGY_DIAGRAMS[k].source || {}),
-            ...(typeof v.source.label === "string" ? { label: v.source.label } : {}),
-            ...(typeof v.source.notePath === "string" ? { notePath: v.source.notePath } : {})
-          };
-        }
-      }
+      applyDiagramsMap(parsed.diagrams);
     }
     DIAG_META_OVERRIDES = {};
   } catch {
@@ -7178,6 +7182,7 @@ function applyConfig(cfg) {
   if (Array.isArray(c.series) && c.series.length) ACTIVE_SERIES = c.series;
   if (Array.isArray(c.links) && c.links.length) ACTIVE_LINKS = c.links;
   if (Array.isArray(c.strategies) && c.strategies.length) ACTIVE_STRATEGIES = c.strategies;
+  if (c.diagrams && typeof c.diagrams === "object") applyDiagramsMap(c.diagrams);
   if (Array.isArray(c.symbols) && c.symbols.length) ACTIVE_SIZER_SYMBOLS = c.symbols;
   if (Array.isArray(c.ledgerSymbols)) {
     ACTIVE_LEDGER_SYMBOLS = c.ledgerSymbols.map((x) => String(x || "").trim().toUpperCase()).filter(Boolean);
