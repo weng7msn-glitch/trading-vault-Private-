@@ -166,6 +166,21 @@
       "wrong": "丁型",
       "right": "釘形",
       "note": "快修邊改邊學"
+    },
+    {
+      "wrong": "輸走",
+      "right": "樞軸",
+      "note": "快修邊改邊學"
+    },
+    {
+      "wrong": "直送鏈",
+      "right": "止損點",
+      "note": "快修邊改邊學"
+    },
+    {
+      "wrong": "直送電",
+      "right": "止損點",
+      "note": "快修邊改邊學"
     }
   ],
   "context": [
@@ -190,19 +205,9 @@
       "hint": "K 線形態 Pin Bar 語境"
     },
     {
-      "wrong": "V型鏈",
-      "right": "V 型轉",
-      "hint": "Order Flow 轉向語境"
-    },
-    {
       "wrong": "實況",
       "right": "時框",
       "hint": "多時框分析語境"
-    },
-    {
-      "wrong": "歐元",
-      "right": "EURUSD",
-      "hint": "依圖表標的判斷"
     },
     {
       "wrong": "家園",

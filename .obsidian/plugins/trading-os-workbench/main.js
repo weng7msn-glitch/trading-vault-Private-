@@ -13432,6 +13432,7 @@ function tosClassifySubLearnPair(wrong, right) {
   const w = String(wrong || "").trim();
   const r = String(right || "").trim();
   if (!w || !r) return "ignore";
+  if (/^\d+$/.test(w)) return "ignore";
   if (TOS_FORMAL_TERMS_PROTECT.has(w) || TOS_FORMAL_TERMS_PROTECT.has(w.toUpperCase())) return "ignore";
   if (w.length <= 1) return "context";
   // 若 wrong 是某個正式術語的子字串且長度 <= 2，謹慎建議走 context
@@ -13645,7 +13646,7 @@ class SrtGlossaryApplyModal extends _obsSub.Modal {
     const updateApplyBtn = () => {
       if (this.applyBtn) {
         const n = this.selected.size;
-        this.applyBtn.textContent = `套用已勾選 (${n} 處)`;
+        this.applyBtn.textContent = `套用並儲存 (${n} 處)`;
         this.applyBtn.disabled = n === 0;
       }
     };
@@ -13735,12 +13736,12 @@ class SrtGlossaryApplyModal extends _obsSub.Modal {
 
     const foot = contentEl.createDiv({ cls: "tos-glossary-foot" });
     foot.createEl("button", { text: "取消" }).onclick = () => this.close();
-    this.applyBtn = foot.createEl("button", { cls: "mod-cta", text: `套用已勾選 (${this.selected.size} 處)` });
+    this.applyBtn = foot.createEl("button", { cls: "mod-cta", text: `套用並儲存 (${this.selected.size} 處)` });
     this.applyBtn.disabled = this.selected.size === 0;
-    this.applyBtn.onclick = () => this._applySelected();
+    this.applyBtn.onclick = () => { void this._applySelected(); };
   }
 
-  _applySelected() {
+  async _applySelected() {
     const picked = this.matches.filter((m) => this.selected.has(m.id));
     if (!picked.length) return;
     this.editorView.pushUndo();
@@ -13760,7 +13761,8 @@ class SrtGlossaryApplyModal extends _obsSub.Modal {
       this.editorView._updateSaveBtn();
       this.editorView.refreshVisibleRows?.();
       if (this.editorView.activeIdx >= 0) this.editorView._updateOverlayText(this.editorView.activeIdx);
-      new _obsSub.Notice(`🧹 已套用 ${picked.length} 處字庫規則（影響 ${touchedRows.size} 句），請確認後按 Ctrl+S 儲存（可點 ↩ 復原）`);
+      await this.editorView.saveChanges();
+      new _obsSub.Notice(`🧹 已套用並儲存 ${picked.length} 處字庫規則（影響 ${touchedRows.size} 句，可點 ↩ 復原）`);
     } else {
       new _obsSub.Notice("內容無變化");
     }
