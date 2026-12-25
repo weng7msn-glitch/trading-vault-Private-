@@ -146,9 +146,7 @@ body.theme-light {
   z-index: 30;
   margin: 0 -20px;
   padding: 4px 20px;
-  background: color-mix(in srgb, var(--background-primary) 92%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: var(--background-primary);
   border-bottom: 1px solid var(--background-modifier-border);
   display: flex;
   flex-direction: column;
@@ -10928,8 +10926,7 @@ body.theme-light .tos-diag-audit-hint {
   position: sticky;
   top: 0;
   z-index: 2;
-  backdrop-filter: blur(6px);
-  background: color-mix(in srgb, var(--background-secondary) 90%, transparent);
+  background: var(--background-secondary);
 }
 
 .tos-table-wide tbody tr:nth-child(even) {
@@ -10964,11 +10961,11 @@ body.theme-light .modal.tos-stepper-modal .tos-stepper-edit-btn.is-active {
 /* ==========================================================================
  * 視覺精修（第二類 3 項：彈窗毛玻璃、低飽和三軌色標膠囊、Sticky 手數試算）
  * ========================================================================== */
-/* 1. 彈窗毛玻璃背板與立體層次（涵蓋檢視與編輯模式；保留圖說燈箱既有 14px 毛玻璃） */
-.modal-container:has(.tos-trade-modal) .modal-bg,
-.modal-container:has(.tos-stepper-modal) .modal-bg {
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+/* 1. 彈窗背板與立體層次（移除高耗能 backdrop-filter / :has，改用輕量純色半透明） */
+.modal-container.tos-diag-zoom-backdrop .modal-bg {
+  background-color: rgba(16, 18, 26, 0.72) !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
 }
 
 .modal:has(.tos-trade-modal),
@@ -11083,10 +11080,6 @@ body.theme-light .tos-strat-pill.is-liq { color: #6d28d9; }
   font-weight: 700;
 }
 
-.modal-container:has(.tos-glossary-modal) .modal-bg {
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-}
 .modal.tos-glossary-modal {
   width: min(780px, 94vw);
   max-width: 94vw;
@@ -11342,10 +11335,8 @@ body.theme-light .tos-breaker-confirm-label {
   animation: tos-shake 0.25s ease 2;
 }
 
-/* 圖說放大／全螢幕與實戰拆解模式：隱藏 Obsidian 視窗右上角原生控制鈕（最小化 ─ / 最大化 ⧉ / 關閉 ✕），關閉彈窗後自動恢復 */
-body:has(.tos-diag-zoom-backdrop) .titlebar-button-container.mod-right,
-body:has(.tos-diag-zoom-shell) .titlebar-button-container.mod-right,
-body:has(.tos-stepper-modal) .titlebar-button-container.mod-right {
+/* 圖說放大／全螢幕與實戰拆解模式：改用零效能開銷的 body class 隱藏視窗右上角原生控制鈕（取代極慢的 body:has()） */
+body.tos-hide-win-btns .titlebar-button-container.mod-right {
   display: none !important;
 }
 
@@ -11566,10 +11557,9 @@ body.theme-light .modal.tos-stepper-modal .tos-stepper-vis-body {
 /* ==========================================================================
  * 實戰拆解再升級｜精品級細節（環境微光、實心步驟球、膠囊跳轉、Focus 光圈、雙模式同步）
  * ========================================================================== */
-.modal-container:has(.tos-stepper-modal) .modal-bg {
-  background: radial-gradient(circle at 50% 35%, rgba(16, 185, 129, 0.08), rgba(6, 9, 15, 0.78) 65%) !important;
-  backdrop-filter: blur(8px) saturate(110%);
-  -webkit-backdrop-filter: blur(8px) saturate(110%);
+/* 移除 :has + blur 背景重算，改用純半透明暗角 */
+.tos-diag-zoom-backdrop .modal-bg {
+  background: rgba(6, 9, 15, 0.78) !important;
 }
 .modal.tos-stepper-modal {
   background:
@@ -11771,11 +11761,9 @@ body.theme-light .modal.tos-stepper-modal .tos-stepper-ssot-edit {
 }
 .tos-diag-nav-btn {
   opacity: 0.88 !important;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
   color: var(--text-normal) !important;
   border-color: color-mix(in srgb, var(--text-normal) 14%, transparent) !important;
-  background: color-mix(in srgb, var(--background-primary) 76%, transparent) !important;
+  background: color-mix(in srgb, var(--background-primary) 88%, transparent) !important;
   transition: opacity 140ms ease, border-color 140ms ease, background-color 140ms ease, color 140ms ease;
 }
 .tos-diag-nav-btn:hover {
@@ -11995,11 +11983,7 @@ body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-badge.open {
 /* ==========================================================================
    實戰拆解同步極簡終端降噪層（Zen Terminal Layer - 檢視與編輯雙模式同步）
    ========================================================================== */
-.modal-container:has(.tos-stepper-modal) .modal-bg {
-  background: rgba(6, 9, 15, 0.76) !important;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
+/* 實戰拆解同步極簡終端降噪層（無 blur、無 :has） */
 .modal.tos-stepper-modal {
   background: var(--background-primary) !important;
   background-image: none !important;

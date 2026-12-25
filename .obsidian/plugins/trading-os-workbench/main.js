@@ -3467,6 +3467,7 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
     contentEl.addClass("tos-diag-zoom-modal");
     this.modalEl.addClass("tos-diag-zoom-shell");
     this.containerEl?.addClass("tos-diag-zoom-backdrop");
+    document.body.classList.add("tos-hide-win-btns");
     const stage = contentEl.createDiv({ cls: "tos-diag-zoom-stage" });
     const mediaBox = stage.createDiv({ cls: "tos-diag-zoom-media" });
     const body = contentEl.createDiv({ cls: "tos-diag-body" });
@@ -3766,6 +3767,7 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
     this.modalEl.addEventListener("click", this.outsideClickHandler);
   }
   onClose() {
+    document.body.classList.remove("tos-hide-win-btns");
     if (this.isEditing && typeof this._commitActiveEdit === "function") {
       this._commitActiveEdit();
     }
@@ -5021,6 +5023,7 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
   // ---------------------------------------------------------------- 生命週期
   onOpen() {
     this.modalEl.addClass("tos-replay-modal", "tos-stepper-modal");
+    document.body.classList.add("tos-hide-win-btns");
     this.scope.register([], "ArrowLeft", () => {
       if (this.editMode) return true;
       this.switchStage(this.state.activeStage - 1);
@@ -5034,6 +5037,7 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
     void this.loadConfigFile().then(() => this.render());
   }
   onClose() {
+    document.body.classList.remove("tos-hide-win-btns");
     if (this.editMode && typeof this._commitSsotEdit === "function") {
       void this._commitSsotEdit();
       this._commitSsotEdit = null;
