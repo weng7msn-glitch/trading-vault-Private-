@@ -11341,3 +11341,10 @@ body.theme-light .tos-breaker-confirm-label {
 .tos-breaker-confirm.is-shake {
   animation: tos-shake 0.25s ease 2;
 }
+
+/* 圖說放大／全螢幕模式：隱藏右上角 編輯 / 全視窗 / 關閉 三個鈕（點圖切換全螢幕、Esc 或點背景關閉） */
+.modal.tos-diag-zoom-shell .tos-diag-edit-btn,
+.modal.tos-diag-zoom-shell .tos-diag-fs-btn,
+.modal.tos-diag-zoom-shell .modal-close-button {
+  display: none !important;
+}
