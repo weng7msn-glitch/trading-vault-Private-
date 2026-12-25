@@ -11360,6 +11360,9 @@ body.tos-hide-win-btns .titlebar-button-container.mod-right {
 }
 
 /* 長影片字幕快修面板虛擬捲動＋點選展開編輯樣式 */
+.tos-sub-root .tos-sub-list {
+  overflow-anchor: none;
+}
 .tos-sub-root .tos-sub-spacer {
   flex: 0 0 auto;
   pointer-events: none;

@@ -14558,9 +14558,11 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
     this.bottomSpacerEl = listEl.createDiv({ cls: "tos-sub-spacer" });
 
     listEl.addEventListener("scroll", () => {
+      if (this._ignoreScrollUntil && performance.now() < this._ignoreScrollUntil) return;
       if (this._scrollRaf) return;
       this._scrollRaf = requestAnimationFrame(() => {
         this._scrollRaf = 0;
+        if (this._ignoreScrollUntil && performance.now() < this._ignoreScrollUntil) return;
         this._renderVisibleRows(false);
       });
     }, { passive: true });
@@ -14569,30 +14571,40 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
   }
 
   _estRowHeight() {
-    return Math.max(36, Math.round(this.panelFontSize * 2.45));
+    return Math.max(46, Math.round(this.panelFontSize * 3.1));
   }
 
   scrollToRow(idx, autoEdit = false) {
     if (!this.listEl || idx < 0 || idx >= this.items.length) return;
     const rowH = this._estRowHeight();
     const viewH = this.listEl.clientHeight || 480;
-    const targetTop = Math.max(0, idx * rowH - Math.floor(viewH * 0.42));
-    if (Math.abs(this.listEl.scrollTop - targetTop) > rowH * 1.5) {
-      this.listEl.scrollTop = targetTop;
+    const centerOff = Math.floor(viewH * 0.42);
+    this._ignoreScrollUntil = performance.now() + 100;
+
+    if (!this.renderedRowMap.has(idx)) {
+      this.listEl.scrollTop = Math.max(0, idx * rowH - centerOff);
+      this._renderVisibleRows(true, idx);
     }
     if (autoEdit) {
       this.editingIdx = idx;
-      this._renderVisibleRows(true);
-      const ta = this.renderedRowMap.get(idx)?.querySelector("textarea");
-      if (ta) ta.focus();
-      return;
-    }
-    // 播放跟隨切句時，若該句已在可視緩衝區內，絕不強制重建 DOM（零重繪）
-    if (!this.renderedRowMap.has(idx)) {
-      this._renderVisibleRows(false);
+      this._renderVisibleRows(true, idx);
     }
     const curEl = this.renderedRowMap.get(idx);
-    if (curEl) curEl.classList.add("is-active");
+    if (curEl) {
+      curEl.classList.add("is-active");
+      const lr = this.listEl.getBoundingClientRect();
+      const cr = curEl.getBoundingClientRect();
+      const relTop = cr.top - lr.top;
+      // 僅當該句超出可視區或離中央過遠時才平滑修正，避免每一句都觸發 spacer 重算而亂跳
+      if (relTop < 28 || relTop > viewH - 56 || Math.abs(relTop - centerOff) > viewH * 0.28) {
+        this._ignoreScrollUntil = performance.now() + 100;
+        this.listEl.scrollTop = Math.max(0, this.listEl.scrollTop + (relTop - centerOff));
+      }
+      if (autoEdit) {
+        const ta = curEl.querySelector("textarea");
+        if (ta) ta.focus();
+      }
+    }
   }
 
   refreshVisibleRows() {
@@ -14760,15 +14772,19 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
     return row;
   }
 
-  _renderVisibleRows(force = false) {
+  _renderVisibleRows(force = false, anchorIdx = -1) {
     if (!this.listEl || !this.rowsHostEl || !this.items.length) return;
     const total = this.items.length;
     const rowH = this._estRowHeight();
     const scrollTop = this.listEl.scrollTop || 0;
     const viewH = this.listEl.clientHeight || 520;
-    const overscan = 12;
-    const start = Math.max(0, Math.floor(scrollTop / rowH) - overscan);
-    const end = Math.min(total - 1, Math.ceil((scrollTop + viewH) / rowH) + overscan);
+    const overscan = 16;
+    let start = Math.max(0, Math.floor(scrollTop / rowH) - overscan);
+    let end = Math.min(total - 1, Math.ceil((scrollTop + viewH) / rowH) + overscan);
+    if (anchorIdx >= 0 && anchorIdx < total) {
+      start = Math.max(0, Math.min(start, anchorIdx - overscan));
+      end = Math.min(total - 1, Math.max(end, anchorIdx + overscan));
+    }
 
     // 非強制更新時，只要可視核心還在既有緩衝區內（留 4 列餘裕）就完全不動 DOM
     if (!force && this._visRange.start >= 0 && start >= this._visRange.start - 4 && end <= this._visRange.end + 4) {
