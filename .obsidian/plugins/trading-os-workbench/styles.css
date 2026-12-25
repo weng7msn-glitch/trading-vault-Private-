@@ -11340,10 +11340,29 @@ body.tos-hide-win-btns .titlebar-button-container.mod-right {
   display: none !important;
 }
 
-/* 長影片字幕快修面板虛擬化渲染：跳過螢幕外數千句的 Layout 與 Paint */
-.tos-sub-root .tos-sub-row {
-  content-visibility: auto;
-  contain-intrinsic-size: 46px;
+/* 長影片字幕快修面板虛擬捲動＋點選展開編輯樣式 */
+.tos-sub-root .tos-sub-spacer {
+  flex: 0 0 auto;
+  pointer-events: none;
+}
+.tos-sub-root .tos-sub-rows-host {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tos-sub-root .tos-sub-text {
+  flex: 1 1 auto;
+  color: var(--text-normal);
+  font-size: var(--tos-sub-fs, 14px);
+  line-height: 1.45;
+  padding: 2px 4px;
+  border-radius: 4px;
+  cursor: text;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.tos-sub-root .tos-sub-row-tools.is-visible {
+  display: flex !important;
 }
 
 /* 實戰拆解單屏無滑動版面：大圖自動依剩餘高度等比縮放，判/做/禁固定於底部完整顯示 */
