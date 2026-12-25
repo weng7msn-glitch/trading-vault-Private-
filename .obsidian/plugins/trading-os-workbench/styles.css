@@ -10952,3 +10952,67 @@ body.theme-light .tos-diag-audit-hint {
 body.theme-light .modal.tos-stepper-modal .tos-stepper-edit-btn.is-active {
   color: #0369a1;
 }
+
+/* ==========================================================================
+ * 視覺精修（第二類 3 項：彈窗毛玻璃、低飽和三軌色標膠囊、Sticky 手數試算）
+ * ========================================================================== */
+/* 1. 彈窗毛玻璃背板與立體層次（涵蓋檢視與編輯模式；保留圖說燈箱既有 14px 毛玻璃） */
+.modal-container:has(.tos-trade-modal) .modal-bg,
+.modal-container:has(.tos-stepper-modal) .modal-bg {
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.modal:has(.tos-trade-modal),
+.modal:has(.tos-stepper-modal) {
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+}
+
+/* 2. 低飽和三軌策略色標膠囊（保留完整文字，僅作掃讀輔助） */
+.tos-strat-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tos-strat-pill.is-rev {
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.tos-strat-pill.is-brk {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.tos-strat-pill.is-liq {
+  background: rgba(167, 139, 250, 0.14);
+  color: #c4b5fd;
+  border: 1px solid rgba(167, 139, 250, 0.35);
+}
+
+.tos-strat-pill.is-other {
+  background: color-mix(in srgb, var(--text-normal) 8%, transparent);
+  color: var(--text-muted);
+  border: 1px solid var(--background-modifier-border);
+}
+
+body.theme-light .tos-strat-pill.is-rev { color: #0284c7; }
+body.theme-light .tos-strat-pill.is-brk { color: #b45309; }
+body.theme-light .tos-strat-pill.is-liq { color: #6d28d9; }
+
+/* 3. Ops 寬螢幕右欄 Sticky 手數試算跟隨 */
+@media (min-width: 1080px) {
+  .tos-ops-sizer {
+    position: sticky;
+    top: 86px;
+    align-self: start;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  }
+}
