@@ -14028,7 +14028,7 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       this.videoEl.addEventListener("seeked", this._onTimeUpdate);
       this._syncTimer = window.setInterval(() => {
         if (this.videoEl && !this.videoEl.paused) this._handleTimeUpdate();
-      }, 50);
+      }, 200);
     }
     this.render();
     this.leaf?.updateHeader?.();
@@ -14039,11 +14039,26 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
   _handleTimeUpdate() {
     if (!this.videoEl || !this.items.length) return;
     const t = this.videoEl.currentTime;
+    // 二分搜尋 O(log N)，對 4,000+ 句長影片也只需約 12 次比較
+    let lo = 0;
+    let hi = this.items.length - 1;
+    let cand = -1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (this.items[mid].startSec <= t) {
+        cand = mid;
+        lo = mid + 1;
+      } else {
+        hi = mid - 1;
+      }
+    }
     let found = -1;
-    for (let i = 0; i < this.items.length; i++) {
-      if (t >= this.items[i].startSec && t <= this.items[i].endSec + 0.3) {
-        found = i;
-        break;
+    if (cand !== -1) {
+      for (let i = cand; i >= 0 && i >= cand - 3; i--) {
+        if (t >= this.items[i].startSec && t <= this.items[i].endSec + 0.3) {
+          found = i;
+          break;
+        }
       }
     }
     if (found !== this.activeIdx) {

@@ -11340,6 +11340,12 @@ body.tos-hide-win-btns .titlebar-button-container.mod-right {
   display: none !important;
 }
 
+/* 長影片字幕快修面板虛擬化渲染：跳過螢幕外數千句的 Layout 與 Paint */
+.tos-sub-root .tos-sub-row {
+  content-visibility: auto;
+  contain-intrinsic-size: 46px;
+}
+
 /* 實戰拆解單屏無滑動版面：大圖自動依剩餘高度等比縮放，判/做/禁固定於底部完整顯示 */
 .modal.tos-stepper-modal {
   height: 94vh;
