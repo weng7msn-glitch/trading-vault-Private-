@@ -12078,3 +12078,26 @@ body.theme-light .modal.tos-stepper-modal .tos-diag-nav-btn {
   box-shadow: none !important;
   border-color: var(--tos-accent-green, #089981) !important;
 }
+
+/* 三大策略分界：在 回流.3 | ⚡壓縮破位 | 💧流動性 之間加入極細垂直分隔線 */
+.modal.tos-stepper-modal .tos-stepper-tabs .tos-stepper-tab:nth-child(4),
+.modal.tos-stepper-modal .tos-stepper-tabs .tos-stepper-tab:nth-child(5) {
+  position: relative;
+  margin-left: 10px;
+  padding-left: 16px;
+}
+.modal.tos-stepper-modal .tos-stepper-tabs .tos-stepper-tab:nth-child(4)::before,
+.modal.tos-stepper-modal .tos-stepper-tabs .tos-stepper-tab:nth-child(5)::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 22%;
+  bottom: 22%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+body.theme-light .modal.tos-stepper-modal .tos-stepper-tabs .tos-stepper-tab:nth-child(4)::before,
+body.theme-light .modal.tos-stepper-modal .tos-stepper-tabs .tos-stepper-tab:nth-child(5)::before {
+  background: rgba(0, 0, 0, 0.16);
+}
