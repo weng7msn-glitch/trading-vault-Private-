@@ -11678,3 +11678,28 @@ body.theme-light .modal.tos-stepper-modal .tos-stepper-nav-actions button:hover 
   border-color: color-mix(in srgb, var(--text-normal) 10%, transparent);
   background: transparent;
 }
+
+/* 左欄清單項目之間加入極細淡分隔線（檢視與編輯模式同步） */
+.modal.tos-stepper-modal .tos-stepper-checklist,
+.modal.tos-stepper-modal .tos-stepper-vis-edit-list {
+  gap: 0;
+}
+.modal.tos-stepper-modal .tos-stepper-check-item:not(:last-child),
+.modal.tos-stepper-modal .tos-stepper-vis-edit-row:not(:last-child) {
+  position: relative;
+}
+.modal.tos-stepper-modal .tos-stepper-check-item:not(:last-child)::after,
+.modal.tos-stepper-modal .tos-stepper-vis-edit-row:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 1px;
+  background: color-mix(in srgb, var(--text-normal) 8%, transparent);
+  pointer-events: none;
+}
+.modal.tos-stepper-modal .tos-stepper-check-item.is-active::after,
+.modal.tos-stepper-modal .tos-stepper-vis-edit-row.is-active::after {
+  opacity: 0;
+}
