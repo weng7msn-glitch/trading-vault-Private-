@@ -2712,6 +2712,8 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
 
     const cleanupModalCap = () => {
       if (modalCapTimer) { clearInterval(modalCapTimer); modalCapTimer = null; }
+      video.removeEventListener("timeupdate", tickModalCap);
+      video.removeEventListener("seeked", tickModalCap);
       if (modalCapEl) { modalCapEl.remove(); modalCapEl = null; }
       modalCapItems = [];
       modalCapActiveIdx = -1;
@@ -2747,13 +2749,26 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
     };
 
     const tickModalCap = () => {
-      if (!modalCapItems.length) return;
+      const n = modalCapItems.length;
+      if (!n) return;
       const t = video.currentTime;
       let found = -1;
-      for (let i = 0; i < modalCapItems.length; i++) {
-        if (t >= modalCapItems[i].startSec && t <= modalCapItems[i].endSec + 0.3) {
-          found = i;
-          break;
+      // O(1) 鄰近快速路徑
+      if (modalCapActiveIdx >= 0 && modalCapActiveIdx < n) {
+        const s0 = Math.max(0, modalCapActiveIdx - 2);
+        const e0 = Math.min(n - 1, modalCapActiveIdx + 6);
+        for (let i = s0; i <= e0; i++) {
+          if (t >= modalCapItems[i].startSec && t <= modalCapItems[i].endSec + 0.3) { found = i; break; }
+        }
+      }
+      if (found === -1) {
+        let lo = 0, hi = n - 1, cand = 0;
+        while (lo <= hi) {
+          const mid = (lo + hi) >> 1;
+          if (modalCapItems[mid].startSec <= t) { cand = mid; lo = mid + 1; } else { hi = mid - 1; }
+        }
+        for (let i = Math.max(0, cand - 4); i <= Math.min(n - 1, cand + 4); i++) {
+          if (t >= modalCapItems[i].startSec && t <= modalCapItems[i].endSec + 0.3) { found = i; break; }
         }
       }
       if (found !== modalCapActiveIdx) {
@@ -2902,7 +2917,9 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
       };
       stage.appendChild(el);
       modalCapEl = el;
-      modalCapTimer = window.setInterval(tickModalCap, 50);
+      // 改用原生 timeupdate / seeked 事件，徹底拔除 50ms 輪詢定時器
+      video.addEventListener("timeupdate", tickModalCap);
+      video.addEventListener("seeked", tickModalCap);
       tickModalCap();
     };
 
@@ -14054,12 +14071,7 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
     }
     this.items = raw ? tosParseSrt(raw) : [];
     if (this._syncTimer) { clearInterval(this._syncTimer); this._syncTimer = null; }
-    if (this.items.length) {
-      this._syncTimer = window.setInterval(() => {
-        if (!this._rebindVideoIfNeeded()) return;
-        if (this.videoEl && !this.videoEl.paused) this._handleTimeUpdate();
-      }, 120);
-    }
+    // 不再開高頻 setInterval 輪詢；播放同步全由原生 video timeupdate / seeked 事件驅動，CPU 趨近 0%
     this.render();
     this.leaf?.updateHeader?.();
     this._ensureOverlay();
@@ -14492,15 +14504,22 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
     const rowH = this._estRowHeight();
     const viewH = this.listEl.clientHeight || 480;
     const targetTop = Math.max(0, idx * rowH - Math.floor(viewH * 0.42));
-    if (Math.abs(this.listEl.scrollTop - targetTop) > rowH * 0.8) {
+    if (Math.abs(this.listEl.scrollTop - targetTop) > rowH * 1.5) {
       this.listEl.scrollTop = targetTop;
     }
-    if (autoEdit) this.editingIdx = idx;
-    this._renderVisibleRows(true);
     if (autoEdit) {
+      this.editingIdx = idx;
+      this._renderVisibleRows(true);
       const ta = this.renderedRowMap.get(idx)?.querySelector("textarea");
       if (ta) ta.focus();
+      return;
     }
+    // 播放跟隨切句時，若該句已在可視緩衝區內，絕不強制重建 DOM（零重繪）
+    if (!this.renderedRowMap.has(idx)) {
+      this._renderVisibleRows(false);
+    }
+    const curEl = this.renderedRowMap.get(idx);
+    if (curEl) curEl.classList.add("is-active");
   }
 
   refreshVisibleRows() {
@@ -14674,11 +14693,16 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
     const rowH = this._estRowHeight();
     const scrollTop = this.listEl.scrollTop || 0;
     const viewH = this.listEl.clientHeight || 520;
-    const overscan = 24;
+    const overscan = 12;
     const start = Math.max(0, Math.floor(scrollTop / rowH) - overscan);
     const end = Math.min(total - 1, Math.ceil((scrollTop + viewH) / rowH) + overscan);
 
-    if (!force && start === this._visRange.start && end === this._visRange.end) return;
+    // 非強制更新時，只要可視核心還在既有緩衝區內（留 4 列餘裕）就完全不動 DOM
+    if (!force && this._visRange.start >= 0 && start >= this._visRange.start - 4 && end <= this._visRange.end + 4) {
+      const coreStart = Math.max(0, Math.floor(scrollTop / rowH));
+      const coreEnd = Math.min(total - 1, Math.ceil((scrollTop + viewH) / rowH));
+      if (coreStart >= this._visRange.start && coreEnd <= this._visRange.end) return;
+    }
     this._visRange = { start, end };
 
     this.topSpacerEl.style.height = `${start * rowH}px`;
