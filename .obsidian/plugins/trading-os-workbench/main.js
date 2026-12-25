@@ -1438,7 +1438,26 @@ function resolveDiagramVideoJumps(source) {
   }
   return results;
 }
-function renderNotesActionBtn(container, notes, onOpenNote) {
+function buildNoteJumpHints(courseLabel, jumps, fallbackTitle = "") {
+  const matched = Array.isArray(jumps)
+    ? jumps.filter((j) => !courseLabel || j.courseLabel === courseLabel)
+    : [];
+  const list = matched.length > 0 ? matched : (Array.isArray(jumps) ? jumps : []);
+  const times = list.map((j) => String(j.timeLabel || "").trim()).filter(Boolean);
+  const rawTexts = [
+    ...list.map((j) => String(j.topic || "")),
+    String(fallbackTitle || "")
+  ].join(" ");
+  const kwSet = new Set();
+  for (const m of rawTexts.matchAll(/[A-Za-z0-9.]{2,}|[\u4e00-\u9fff]{2,5}/g)) {
+    const w = m[0];
+    if (!["直播", "解剖", "課程", "重點", "片段", "標準", "規範", "規則"].includes(w)) {
+      kwSet.add(w);
+    }
+  }
+  return { times, keywords: Array.from(kwSet).slice(0, 12) };
+}
+function renderNotesActionBtn(container, notes, onOpenNote, jumps = [], fallbackTitle = "") {
   if (!onOpenNote || !Array.isArray(notes) || notes.length === 0) return;
   if (notes.length === 1) {
     const n = notes[0];
@@ -1449,7 +1468,7 @@ function renderNotesActionBtn(container, notes, onOpenNote) {
     btn.title = n.notePath;
     btn.onclick = (ev) => {
       ev.stopPropagation();
-      onOpenNote(n.notePath);
+      onOpenNote(n.notePath, buildNoteJumpHints("", jumps, fallbackTitle));
     };
     return;
   }
@@ -1464,7 +1483,9 @@ function renderNotesActionBtn(container, notes, onOpenNote) {
     const menu = new import_obsidian3.Menu();
     for (const n of notes) {
       menu.addItem((item) => {
-        item.setTitle(`\u{1F4C4} ${n.courseLabel}`).onClick(() => onOpenNote(n.notePath));
+        item.setTitle(`\u{1F4C4} ${n.courseLabel}`).onClick(() =>
+          onOpenNote(n.notePath, buildNoteJumpHints(n.courseLabel, jumps, fallbackTitle))
+        );
       });
     }
     menu.showAtMouseEvent(ev);
@@ -3541,7 +3562,7 @@ ${jumps.map((j) => `\u2022 ${j.courseLabel} ${j.timeLabel}\uFF1A${j.topic}`).joi
     };
   }
   const notes = resolveDiagramNotes(spec.source);
-  renderNotesActionBtn(headActions, notes, openNotePath);
+  renderNotesActionBtn(headActions, notes, openNotePath, jumps, activeSpec.title);
   const main = drawer.createDiv({ cls: "tos-diag-main" });
   const media = main.createDiv({ cls: "tos-diag-visual" });
   if (resolvedImgSrc) {
@@ -4554,10 +4575,10 @@ ${jumps.map((j) => `\u2022 ${j.courseLabel} ${j.timeLabel}\uFF1A${j.topic}`).joi
             new VideoJumpModal(this.app, displayTitle, jumps, 0, this.options.onOpenNote).open();
           };
         }
-        renderNotesActionBtn(row2, notes, (p) => {
+        renderNotesActionBtn(row2, notes, (p, hints) => {
           this.close();
-          this.options.onOpenNote?.(p);
-        });
+          this.options.onOpenNote?.(p, hints);
+        }, jumps, displayTitle);
       }
     }
     if (extra && usingFallback && spec) {
@@ -8349,7 +8370,7 @@ var TradingOSView = class extends import_obsidian8.ItemView {
             app: this.app,
             stats: this.cachedStats,
             todayKey: todayStr(),
-            openNotePath: (p) => this.openNotePath(p),
+            openNotePath: (p, hints) => this.openNotePath(p, hints),
             createPbCard: () => this.createCard("pb")
           });
           host.mountCard(mod.id, cardEl);
@@ -8804,14 +8825,41 @@ var TradingOSView = class extends import_obsidian8.ItemView {
     this.kzEl.textContent = kz;
     this.kzEl.className = `tos-pill ${ok ? "kz" : ""}`;
   }
-  async openNotePath(path) {
+  async openNotePath(path, jumpHints = null) {
     const file = this.app.vault.getAbstractFileByPath(path);
     if (!(file instanceof import_obsidian8.TFile)) {
       new import_obsidian8.Notice(`\u627E\u4E0D\u5230\u6A94\u6848\uFF1A${path}`);
       return;
     }
+    let targetLine = -1;
+    if (jumpHints && (Array.isArray(jumpHints.times) && jumpHints.times.length > 0 || Array.isArray(jumpHints.keywords) && jumpHints.keywords.length > 0)) {
+      try {
+        const text = await this.app.vault.cachedRead(file);
+        const lines = text.split(/\r?\n/);
+        for (const tm of jumpHints.times || []) {
+          const variants = [tm];
+          if (/^0\d:\d{2}$/.test(tm)) variants.push(tm.slice(1));
+          const idx = lines.findIndex((l) => variants.some((v) => l.includes(v)));
+          if (idx >= 0) {
+            targetLine = idx;
+            break;
+          }
+        }
+        if (targetLine < 0 && Array.isArray(jumpHints.keywords) && jumpHints.keywords.length > 0) {
+          targetLine = lines.findIndex((l) => /^#{1,6}\s/.test(l) && jumpHints.keywords.some((kw) => l.toLowerCase().includes(kw.toLowerCase())));
+          if (targetLine < 0) {
+            targetLine = lines.findIndex((l) => jumpHints.keywords.some((kw) => l.toLowerCase().includes(kw.toLowerCase())));
+          }
+        }
+      } catch {
+      }
+    }
     const leaf = this.app.workspace.getLeaf("tab");
-    await leaf.openFile(file);
+    if (targetLine >= 0) {
+      await leaf.openFile(file, { eState: { line: targetLine, focus: true } });
+    } else {
+      await leaf.openFile(file);
+    }
   }
   async markLessonWatched(file) {
     await this.app.fileManager.processFrontMatter(file, (fm) => {
@@ -10392,7 +10440,7 @@ ${block}`;
         pbList: stats.pbList || [],
         todayKey: today,
         titleText: uiTitle("card_ops_playbook", "\u{1F5BC}\uFE0F A+ Playbook \u6BCF\u65E5\u8996\u89BA\u9328\u5B9A"),
-        openNotePath: (p) => this.openNotePath(p),
+        openNotePath: (p, hints) => this.openNotePath(p, hints),
         createPbCard: () => this.createCard("pb")
       });
       board.mountCard("ops_playbook", pbCard);
@@ -11398,7 +11446,7 @@ ${block}`;
         holder,
         this.app,
         item,
-        (p) => this.openNotePath(p),
+        (p, hints) => this.openNotePath(p, hints),
         () => toggleLeftDiag(holder, caretEl, item)
       );
     };
@@ -11547,7 +11595,7 @@ ${block}`;
           activeRightCaret = subCaret;
           card.classList.add("is-diag-open");
           if (subCaret) subCaret.textContent = "\u25BE";
-          activeRightDrawer = renderDiagramDrawer(card, this.app, sub, (p) => this.openNotePath(p), closeRightDiag);
+          activeRightDrawer = renderDiagramDrawer(card, this.app, sub, (p, hints) => this.openNotePath(p, hints), closeRightDiag);
         };
       }
     }
@@ -11575,7 +11623,7 @@ ${block}`;
           activeRightCaret = tlCaret;
           item.classList.add("is-diag-open");
           if (tlCaret) tlCaret.textContent = "\u25BE";
-          activeRightDrawer = renderDiagramDrawer(item, this.app, t, (p) => this.openNotePath(p), closeRightDiag);
+          activeRightDrawer = renderDiagramDrawer(item, this.app, t, (p, hints) => this.openNotePath(p, hints), closeRightDiag);
         };
       }
     });
@@ -12111,7 +12159,7 @@ ${isFull ? "\u5DF2\u901A\u95DC" : gb.need}
       renderCommandBar(wrap, {
         app: this.app,
         getActions: () => this.getCommandActions(),
-        openNotePath: (p) => this.openNotePath(p)
+        openNotePath: (p, hints) => this.openNotePath(p, hints)
       });
     }
     if (this.activeTab === "ops") await this.renderOpsTab(wrap, stats);
