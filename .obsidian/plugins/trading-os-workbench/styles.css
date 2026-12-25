@@ -11253,3 +11253,91 @@ body.theme-light .tos-glossary-diff .is-new { color: #047857; }
 .tos-stepper-tri-bar .tos-diag-cap-pair {
   color: var(--text-normal);
 }
+
+/* ==========================================================================
+ * 維度一｜實戰防呆與閉環 UI（軟熔斷警鎖、開單核心禁區、8H 時間止損膠囊）
+ * ========================================================================== */
+.tos-smart-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  color: var(--tos-text-dim);
+}
+.tos-smart-pill.is-dim {
+  opacity: 0.85;
+}
+.tos-smart-pill.is-danger {
+  border-color: rgba(242, 54, 69, 0.5);
+  background: rgba(242, 54, 69, 0.14);
+  color: #f87171;
+}
+body.theme-light .tos-smart-pill.is-danger {
+  color: #dc2626;
+}
+
+.tos-pretrade-guard {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(242, 54, 69, 0.35);
+  background: color-mix(in srgb, #f23645 6%, var(--background-secondary));
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.tos-pretrade-guard-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #f87171;
+}
+body.theme-light .tos-pretrade-guard-title {
+  color: #dc2626;
+}
+.tos-pretrade-guard-hl {
+  font-size: 12.5px;
+  color: var(--text-normal);
+  line-height: 1.45;
+}
+.tos-pretrade-guard-veto {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-normal);
+}
+
+.tos-breaker-confirm {
+  margin: 6px 0 4px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(242, 54, 69, 0.5);
+  background: rgba(242, 54, 69, 0.1);
+}
+.tos-breaker-confirm-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fca5a5;
+  cursor: pointer;
+}
+body.theme-light .tos-breaker-confirm-label {
+  color: #b91c1c;
+}
+@keyframes tos-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+.tos-breaker-confirm.is-shake {
+  animation: tos-shake 0.25s ease 2;
+}

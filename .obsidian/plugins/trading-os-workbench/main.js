@@ -8498,6 +8498,35 @@ var TradeEditModal = class extends import_obsidian8.Modal {
     };
   }
 };
+function getPlaybookGuardInfo(stratId) {
+  const pbMap = { reversion: "rev_new1", squeeze: "sq_main", v7: "liq_main" };
+  const pbId = pbMap[stratId];
+  if (!pbId) return null;
+  const pb = buildLiveStepperPlaybooks().find((p) => p.id === pbId);
+  if (!pb) return null;
+  const st0 = pb.stages?.[0];
+  const st1 = pb.stages?.[1];
+  const vetoes = [];
+  for (const st of [st0, st1]) {
+    if (!st) continue;
+    for (const d of (st.diagrams || [])) {
+      const spec = resolveDiagramSpec({ diagramKey: d.id });
+      const cap = String(spec?.caption || "");
+      const m = cap.match(/禁\s*[:：]\s*([^\n|]+)/);
+      if (m && m[1] && !vetoes.includes(m[1].trim())) {
+        vetoes.push(m[1].trim());
+        if (vetoes.length >= 2) break;
+      }
+    }
+    if (vetoes.length >= 2) break;
+  }
+  return {
+    title: pb.tabLabel || stratId,
+    headline: st1?.headline || st0?.headline || "",
+    vetoes
+  };
+}
+
 var PreTradeCreateModal = class extends import_obsidian8.Modal {
   constructor(app, preset, onConfirm) {
     super(app);
@@ -8521,8 +8550,29 @@ var PreTradeCreateModal = class extends import_obsidian8.Modal {
     };
     const autoSec = scrollBody.createDiv({ cls: "tos-ed-group" });
     autoSec.createDiv({ cls: "tos-ed-group-title", text: "\u26A1 \u7CFB\u7D71\u81EA\u52D5\u5E36\u5165\uFF08\u4F86\u81EA\u9598\u9580\u8207\u624B\u6578\u8A66\u7B97\uFF09" });
-    const autoInfo = autoSec.createDiv({ cls: "tos-alert-box ok" });
-    autoInfo.textContent = `\u5546\u54C1\uFF1A${this.preset.symbol} \uFF5C \u7B56\u7565\uFF1A${this.preset.setup} \uFF5C \u624B\u6578\uFF1A${this.preset.lots} \u624B\uFF08\u98A8\u96AA ${this.preset.riskPct}% / \u9918\u984D $${this.preset.balance} / \u6B62\u640D\u8DDD\u96E2 ${this.preset.slPips} \u9EDE\uFF09`;
+    const autoInfo = autoSec.createDiv({ cls: `tos-alert-box ${this.preset.isBreakerWarn ? "warn" : "ok"}` });
+    const riskTxt = this.preset.isBreakerWarn && Number(this.preset.riskPct) > 0.5 ? `風險 ${this.preset.riskPct}%（建議減半 ≤0.5%）` : `風險 ${this.preset.riskPct}%`;
+    autoInfo.textContent = `\u5546\u54C1\uFF1A${this.preset.symbol} \uFF5C \u7B56\u7565\uFF1A${this.preset.setup} \uFF5C \u624B\u6578\uFF1A${this.preset.lots} \u624B\uFF08${riskTxt} / \u9918\u984D $${this.preset.balance} / \u6B62\u640D\u8DDD\u96E2 ${this.preset.slPips} \u9EDE\uFF09`;
+    if (this.preset.isBreakerWarn) {
+      hdr.createSpan({ cls: "tos-badge bad", text: "🚨 熔斷警戒中" });
+    }
+    if (this.preset.guardInfo && (this.preset.guardInfo.headline || this.preset.guardInfo.vetoes?.length)) {
+      const guardCard = scrollBody.createDiv({ cls: "tos-pretrade-guard" });
+      guardCard.createDiv({
+        cls: "tos-pretrade-guard-title",
+        text: `🛡️ ${this.preset.guardInfo.title}｜開單前核心禁區（同步自實戰拆解 SSOT）`
+      });
+      if (this.preset.guardInfo.headline) {
+        const hl = guardCard.createDiv({ cls: "tos-pretrade-guard-hl" });
+        appendVetoText(hl, this.preset.guardInfo.headline);
+      }
+      for (const v of this.preset.guardInfo.vetoes || []) {
+        const vRow = guardCard.createDiv({ cls: "tos-pretrade-guard-veto" });
+        vRow.createSpan({ cls: "tos-pretrade-guard-dot", text: "⛔ " });
+        const vSpan = vRow.createSpan();
+        appendVetoText(vSpan, v);
+      }
+    }
     const sec1 = scrollBody.createDiv({ cls: "tos-ed-group" });
     sec1.createDiv({ cls: "tos-ed-group-title", text: "\u{1F9ED} \u65B9\u5411\u8207\u50F9\u4F4D\u8ECC\u8DE1\uFF08\u5FC5\u586B\uFF09" });
     const g1 = sec1.createDiv({ cls: "tos-trade-grid-2" });
@@ -8622,11 +8672,27 @@ var PreTradeCreateModal = class extends import_obsidian8.Modal {
     const defenseInp = addField(mtfGrid, "\u9632\u79A6\u5C0D\u7B56\uFF08\u9078\u586B\uFF09", document.createElement("input"));
     defenseInp.type = "text";
     defenseInp.placeholder = "\u4F8B\uFF1A\u56B4\u5B88 2K \u64A4\u55AE\u30010.9R \u780D\u534A\u3001Pivot \u63A8 BE";
+    let breakerConfirmChk = null;
+    let breakerConfirmBox = null;
+    if (this.preset.isBreakerWarn) {
+      breakerConfirmBox = contentEl.createDiv({ cls: "tos-breaker-confirm" });
+      const lbl = breakerConfirmBox.createEl("label", { cls: "tos-breaker-confirm-label" });
+      breakerConfirmChk = lbl.createEl("input", { type: "checkbox" });
+      lbl.createSpan({ text: "我已知悉目前觸發熔斷警戒，仍堅持執行本筆進場並嚴守半倉風控" });
+    }
     const btns = contentEl.createDiv({ cls: "tos-editor-foot" });
     const cancelBtn = btns.createEl("button", { text: "\u53D6\u6D88\uFF08\u4E0D\u5EFA\u5361\uFF09" });
     cancelBtn.onclick = () => this.close();
     const confirmBtn = btns.createEl("button", { cls: "tos-btn-lesson", text: "\u2705 \u78BA\u8A8D\u4E26\u5EFA\u7ACB\u4EA4\u6613\u5361" });
     confirmBtn.onclick = async () => {
+      if (breakerConfirmChk && !breakerConfirmChk.checked) {
+        breakerConfirmBox?.classList.remove("is-shake");
+        void breakerConfirmBox?.offsetWidth;
+        breakerConfirmBox?.classList.add("is-shake");
+        breakerConfirmChk.focus();
+        new import_obsidian8.Notice("🚨 目前處於熔斷警戒，請先勾選二次確認後再建卡！");
+        return;
+      }
       const en = Number(entryInp.value) || 0;
       const sl = Number(slInp.value) || 0;
       const tp = Number(tpInp.value) || 0;
@@ -11103,7 +11169,10 @@ ${block}`;
           livePrice: mkt?.price ? Number(mkt.price) : 0,
           pipStep: pipStepMap[sym] ?? 0.1,
           dec: mkt?.dec ?? decMap[sym] ?? 2,
-          gateLabel: `${passed}/${totalGate}`
+          gateLabel: `${passed}/${totalGate}`,
+          isBreakerWarn: Boolean(stats.isBreakerWarn),
+          breakerText: stats.breakerText || "",
+          guardInfo: getPlaybookGuardInfo(curStrat.id)
         },
         async (payload) => {
           const gateLines = [
@@ -11650,6 +11719,16 @@ ${block}`;
         const resLeft = resRow.createDiv({ cls: "tos-kanban-r-left" });
         if (t.isOpen) {
           resLeft.createSpan({ cls: "tos-badge open", text: "OPEN" });
+          const openMs = t.openStr ? Date.parse(String(t.openStr).replace(" ", "T")) : NaN;
+          if (Number.isFinite(openMs)) {
+            const hrs = Math.max(0, (Date.now() - openMs) / 36e5);
+            const is8hWarn = hrs >= 7.5 && !String(t.setup || "").includes("\u58D3\u7E2E");
+            resLeft.createSpan({
+              cls: `tos-smart-pill ${is8hWarn ? "is-danger" : "is-dim"}`,
+              text: is8hWarn ? `\u23F3 \u5DF2\u6301 ${hrs.toFixed(1)}h (8H\u6B62\u640D)` : `\u23F1\uFE0F ${hrs.toFixed(1)}h`,
+              title: is8hWarn ? "\u52D5\u80FD\u56DE\u6D41\u6301\u5009\u5DF2\u8FD1/\u6EFF 8 \u5C0F\u6642\uFF0C\u8ACB\u6AA2\u67E5\u662F\u5426\u7121\u52D5\u80FD\u4E3B\u52D5\u5E73\u5009" : "\u76EE\u524D\u5DF2\u6301\u5009\u6642\u6578"
+            });
+          }
         } else {
           const rCls = t.rVal > 0 ? "tos-txt-win" : t.rVal < 0 ? "tos-txt-loss" : "";
           resLeft.createSpan({ cls: rCls, text: `${t.rVal >= 0 ? "+" : ""}${t.rVal.toFixed(1)}R` });
