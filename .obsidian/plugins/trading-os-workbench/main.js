@@ -13557,11 +13557,49 @@ class SrtGlossaryApplyModal extends _obsSub.Modal {
 
   onOpen() {
     this.modalEl.addClass("tos-glossary-modal");
-    this.titleEl.setText("🧹 套用字庫預覽");
+    this.titleEl.setText("🧹 套用字庫預覽（可拖曳標題列）");
+    this._setupModalDrag();
     this.renderBody();
   }
 
+  _setupModalDrag() {
+    const header = this.modalEl?.querySelector(".modal-header") || this.titleEl?.parentElement;
+    if (!header || !this.modalEl) return;
+    header.classList.add("tos-drag-handle");
+    this._onDragMouseDown = (ev) => {
+      if (ev.button !== 0 || ev.target?.closest?.(".modal-close-button, button, input")) return;
+      ev.preventDefault();
+      const rect = this.modalEl.getBoundingClientRect();
+      this.modalEl.style.position = "fixed";
+      this.modalEl.style.margin = "0";
+      this.modalEl.style.transform = "none";
+      this.modalEl.style.left = `${rect.left}px`;
+      this.modalEl.style.top = `${rect.top}px`;
+      const startX = ev.clientX;
+      const startY = ev.clientY;
+      const origLeft = rect.left;
+      const origTop = rect.top;
+      const onMove = (mv) => {
+        const nextLeft = Math.max(8, Math.min(window.innerWidth - rect.width - 8, origLeft + (mv.clientX - startX)));
+        const nextTop = Math.max(8, Math.min(window.innerHeight - 60, origTop + (mv.clientY - startY)));
+        this.modalEl.style.left = `${nextLeft}px`;
+        this.modalEl.style.top = `${nextTop}px`;
+      };
+      const onUp = () => {
+        window.removeEventListener("mousemove", onMove);
+        window.removeEventListener("mouseup", onUp);
+      };
+      window.addEventListener("mousemove", onMove);
+      window.addEventListener("mouseup", onUp);
+    };
+    header.addEventListener("mousedown", this._onDragMouseDown);
+  }
+
   onClose() {
+    const header = this.modalEl?.querySelector(".modal-header") || this.titleEl?.parentElement;
+    if (header && this._onDragMouseDown) {
+      header.removeEventListener("mousedown", this._onDragMouseDown);
+    }
     this.contentEl.empty();
   }
 

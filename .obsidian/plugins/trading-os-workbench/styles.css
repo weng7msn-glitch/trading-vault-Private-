@@ -11088,6 +11088,10 @@ body.theme-light .tos-strat-pill.is-liq { color: #6d28d9; }
   flex-direction: column;
   box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
 }
+.modal.tos-glossary-modal .tos-drag-handle {
+  cursor: move;
+  user-select: none;
+}
 .tos-glossary-modal .modal-content {
   display: flex;
   flex-direction: column;
