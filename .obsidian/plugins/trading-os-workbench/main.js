@@ -3136,6 +3136,54 @@ function renderSmartFormatBar(host, getTargetEl, onAfterEdit, opts = {}) {
   };
 }
 
+var SRT_GLOSSARY_PATH = "System/srt-glossary.json";
+var SRT_GLOSSARY_CACHE = null;
+async function loadSrtGlossary(app, forceReload = false) {
+  if (SRT_GLOSSARY_CACHE && !forceReload) return SRT_GLOSSARY_CACHE;
+  try {
+    const adapter = app?.vault?.adapter;
+    if (adapter && (await adapter.exists(SRT_GLOSSARY_PATH))) {
+      const raw = String(await adapter.read(SRT_GLOSSARY_PATH));
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        SRT_GLOSSARY_CACHE = {
+          safe: Array.isArray(parsed.safe) ? parsed.safe : [],
+          context: Array.isArray(parsed.context) ? parsed.context : [],
+          synonyms: Array.isArray(parsed.synonyms) ? parsed.synonyms : []
+        };
+        return SRT_GLOSSARY_CACHE;
+      }
+    }
+  } catch {
+  }
+  SRT_GLOSSARY_CACHE = { safe: [], context: [], synonyms: [] };
+  return SRT_GLOSSARY_CACHE;
+}
+function expandQueryWithGlossary(query, glossary) {
+  const baseTerms = String(query || "").split("|").map((s) => s.trim()).filter(Boolean);
+  if (!glossary || !Array.isArray(glossary.synonyms) || baseTerms.length === 0) {
+    return { terms: baseTerms, expanded: [] };
+  }
+  const termSet = new Set(baseTerms.map((t) => t.toLowerCase()));
+  const added = [];
+  for (const t of baseTerms) {
+    const tl = t.toLowerCase();
+    for (const grp of glossary.synonyms) {
+      if (!Array.isArray(grp)) continue;
+      const hit = grp.some((w) => String(w || "").toLowerCase() === tl);
+      if (hit) {
+        for (const w of grp) {
+          const wl = String(w || "").trim().toLowerCase();
+          if (wl && !termSet.has(wl)) {
+            termSet.add(wl);
+            added.push(String(w).trim());
+          }
+        }
+      }
+    }
+  }
+  return { terms: Array.from(termSet), expanded: added };
+}
 var MEDIA_SRT_INDEX_CACHE = null;
 async function loadMediaSrtIndex(app) {
   if (MEDIA_SRT_INDEX_CACHE) return MEDIA_SRT_INDEX_CACHE;
@@ -3241,7 +3289,8 @@ var MediaLibrarySearchModal = class extends import_obsidian3.Modal {
         statusEl.textContent = "請輸入至少 2 個字元開始搜尋。";
         return;
       }
-      const orTerms = q.split("|").map((s) => s.trim().toLowerCase()).filter(Boolean);
+      const glossary = await loadSrtGlossary(this.app);
+      const { terms: orTerms, expanded: expandedWords } = expandQueryWithGlossary(q, glossary);
       const matchLine = (txt) => {
         const low = txt.toLowerCase();
         return orTerms.some((term) => term.split(/\s+/).filter(Boolean).every((w) => low.includes(w)));
@@ -3283,7 +3332,8 @@ var MediaLibrarySearchModal = class extends import_obsidian3.Modal {
             }
           }
         }
-        statusEl.textContent = `在 ${index.length} 支本機字幕中找到 ${hits.length}${hits.length >= 60 ? "+" : ""} 筆片段（點擊直接播片）`;
+        const expHint = expandedWords.length > 0 ? ` ｜ 🧠 已連動字庫擴展：${expandedWords.slice(0, 6).join(" / ")}${expandedWords.length > 6 ? "…" : ""}` : "";
+        statusEl.textContent = `在 ${index.length} 支本機字幕中找到 ${hits.length}${hits.length >= 60 ? "+" : ""} 筆片段（點擊直接播片）${expHint}`;
       } else {
         const mdFiles = (this.app.vault.getFiles ? this.app.vault.getFiles() : []).filter(
           (f) => f.extension === "md" && (f.path.startsWith("Allen/") || f.path.startsWith("01_"))
@@ -3308,7 +3358,8 @@ var MediaLibrarySearchModal = class extends import_obsidian3.Modal {
             }
           }
         }
-        statusEl.textContent = `在整理筆記中找到 ${hits.length}${hits.length >= 60 ? "+" : ""} 筆段落（點擊直接跳轉該行）`;
+        const expHintN = expandedWords.length > 0 ? ` ｜ 🧠 已連動字庫擴展：${expandedWords.slice(0, 6).join(" / ")}${expandedWords.length > 6 ? "…" : ""}` : "";
+        statusEl.textContent = `在整理筆記中找到 ${hits.length}${hits.length >= 60 ? "+" : ""} 筆段落（點擊直接跳轉該行）${expHintN}`;
       }
 
       if (hits.length === 0) {
@@ -4816,8 +4867,8 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
     const safeIdx = Math.max(0, Math.min(refs.length - 1, this.activeDiagramIdx));
     const currentRef = refs[safeIdx];
     const { spec, item, extra, usingFallback } = this.resolveRef(currentRef.id);
-    const displayTitle = extra?.title || spec?.title || currentRef.label;
-    const displayCaptionRaw = extra?.caption || spec?.caption || "";
+    const displayTitle = (usingFallback && spec?.title) ? spec.title : (extra?.title || spec?.title || currentRef.label);
+    const displayCaptionRaw = (usingFallback && spec?.caption) ? spec.caption : (extra?.caption || spec?.caption || "");
     const head = container.createDiv({ cls: "tos-stepper-vis-head" });
     const row1 = head.createDiv({ cls: "tos-stepper-vis-row1" });
     row1.createSpan({ cls: "tos-stepper-vis-title", text: displayTitle });
@@ -9149,45 +9200,48 @@ var TradingOSView = class extends import_obsidian8.ItemView {
             if (s >= 0) tsHeadings.push({ line: i, sec: s });
           }
         }
-        // Step A: Find the exact time-range window [winStart, winEnd) for the requested timestamp
-        let winStart = scanStart;
-        let winEnd = lines.length;
-        let bestSec = -1;
-        for (const tm of jumpHints.times || []) {
-          const tSec = parseSec(tm);
-          if (tSec >= 0 && tsHeadings.length > 0) {
-            for (const h of tsHeadings) {
-              if (h.sec <= tSec + 30) bestSec = h.sec;
-              else break;
-            }
-            if (bestSec < 0) bestSec = tsHeadings[0].sec;
-            const group = tsHeadings.filter((h) => h.sec === bestSec);
-            if (group.length > 0) {
-              winStart = group[0].line;
-              const nextH = tsHeadings.find((h) => h.sec > bestSec);
-              winEnd = nextH ? nextH.line : lines.length;
-              targetHeadingLine = group[0].line;
-              break;
-            }
+        // Step A: Build soft timestamp proximity range (no longer hard-locking out shifted note headings)
+        let winStart = -1;
+        let winEnd = -1;
+        const reqSecs = (jumpHints.times || []).map(parseSec).filter((x) => x >= 0);
+        if (reqSecs.length > 0 && tsHeadings.length > 0) {
+          const tSec = reqSecs[0];
+          let bestSec = -1;
+          for (const h of tsHeadings) {
+            if (h.sec <= tSec + 30) bestSec = h.sec;
+            else break;
+          }
+          if (bestSec < 0) bestSec = tsHeadings[0].sec;
+          const group = tsHeadings.filter((h) => h.sec === bestSec);
+          if (group.length > 0) {
+            winStart = group[0].line;
+            const nextH = tsHeadings.find((h) => h.sec > bestSec);
+            winEnd = nextH ? nextH.line : lines.length;
+            targetHeadingLine = group[0].line;
           }
         }
-        // Step B: Score every line inside the time window by keywords (prefer exact line hit, e.g., 1.272)
+        // Step B: Keyword-first scoring across the ENTIRE storyboard (falls back to full note if storyboard has 0 hits)
+        // Timestamp proximity gives only a soft +2 bonus so stale note [MM:SS] never blocks a true keyword hit!
         if (kws.length > 0) {
           let bestLineScore = 0;
           let bestLine = -1;
-          for (let i = winStart; i < winEnd; i++) {
-            const sc = scoreText(lines[i], kws) + (/^#{1,6}\s/.test(lines[i]) ? 1 : 0);
+          for (let i = scanStart; i < lines.length; i++) {
+            const kwScore = scoreText(lines[i], kws);
+            if (kwScore <= 0) continue;
+            const inWindowBonus = (winStart >= 0 && i >= winStart && i < winEnd) ? 2 : 0;
+            const headingBonus = /^#{1,6}\s/.test(lines[i]) ? 1 : 0;
+            const sc = kwScore + inWindowBonus + headingBonus;
             if (sc > bestLineScore) {
               bestLineScore = sc;
               bestLine = i;
             }
           }
-          // If no strong hit inside window, search the entire storyboard/note for strong numeric/topic match
-          if (bestLineScore < 4) {
-            for (let i = scanStart; i < lines.length; i++) {
-              const sc = scoreText(lines[i], kws) + (/^#{1,6}\s/.test(lines[i]) ? 1 : 0);
-              if (sc > bestLineScore) {
-                bestLineScore = sc;
+          // Fallback: if storyboard had no keyword hit at all, check summary section above storyboard
+          if (bestLine < 0 && scanStart > 0) {
+            for (let i = 0; i < scanStart; i++) {
+              const kwScore = scoreText(lines[i], kws);
+              if (kwScore > bestLineScore) {
+                bestLineScore = kwScore;
                 bestLine = i;
               }
             }
@@ -11692,7 +11746,7 @@ ${block}`;
     replayBtn.onclick = (ev) => {
       ev.stopPropagation();
       new StrategyReplayModal(this.app, {
-        onOpenNote: (p) => this.openNote(p)
+        onOpenNote: (p, hints) => this.openNotePath(p, hints)
       }).open();
     };
     const cov = countCoveredDiagrams(this.app);

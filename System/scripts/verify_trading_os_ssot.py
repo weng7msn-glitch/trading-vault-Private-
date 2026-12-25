@@ -83,6 +83,20 @@ def main():
         residual = [k for k in stp.keys() if k.startswith("diagMeta::")]
         if residual:
             errors.append(f"stepper-config.json 仍有未遷移的 diagMeta 覆寫: {residual}")
+        stale_stepper = [k for k in stp.keys() if k == "pbTab::rev_main" or k.startswith("rev_main::")]
+        if stale_stepper:
+            errors.append(f"stepper-config.json 仍有舊版孤兒覆寫: {stale_stepper}")
+
+    # 3b. Ensure System/srt-glossary.json is valid
+    glossary_path = os.path.join(VAULT, "System", "srt-glossary.json")
+    if os.path.exists(glossary_path):
+        with open(glossary_path, "r", encoding="utf-8") as gf:
+            gl = json.load(gf)
+        for sec in ("safe", "context", "synonyms"):
+            if not isinstance(gl.get(sec), list):
+                errors.append(f"srt-glossary.json 缺少或格式錯誤: {sec}")
+    else:
+        errors.append("缺少 System/srt-glossary.json 自進化字幕字庫")
 
     # 4. Syntax check main.js
     res = subprocess.run(["node", "--check", MAIN_JS_PATH], check=False, capture_output=True, text=True)

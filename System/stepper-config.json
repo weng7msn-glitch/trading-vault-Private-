@@ -1,43 +1,9 @@
 {
-  "_說明": "實戰拆解自訂覆寫檔（對應三大策略 rev_main / sq_main / liq_main，每策略四階段：pre 盤前 / in 盤中 / hold 持倉 / post 盤後）。",
-  "pbTab::rev_main": {
-    "headline": "🌊 動能回流"
-  },
+  "_說明": "實戰拆解自訂覆寫檔（對應三大策略共五式：rev_new1 / rev_new2 / rev_new3 / sq_main / liq_main，每式四階段：pre 盤前 / in 盤中 / hold 持倉 / post 盤後）。已清理舊版 rev_main 孤兒覆寫；預設文案與圖解直接繼承 System/trading-os-config.json。",
   "pbTab::sq_main": {
     "headline": "⚡ 壓縮破位"
   },
   "pbTab::liq_main": {
     "headline": "💧 流動性"
-  },
-  "rev_main::pre": {
-    "summary": "標準四分屏（紐約時區 OANDA 源）只留唯一紅 {red:EMA50}；1D 確認強動能與淨空間後，於 1H EMA50 掛警報。",
-    "headline": "1D 定向 & 空間檢查 → 1H 慢踩紅 {red:EMA50} 掛警報離席",
-    "diagrams": [
-      {
-        "id": "rev_tf_4",
-        "label": "REV-01 四分屏"
-      },
-      {
-        "id": "rev_d1",
-        "label": "REV-02 1D空間"
-      },
-      {
-        "id": "rev_1h",
-        "label": "REV-03 1H慢踩",
-        "title": "{green:0721 新規｜1H 回調不碰昨日高低位}"
-      }
-    ]
-  },
-  "rev_main::in::rev_v1": {
-    "headline": "新第一招：1H＋4H 同步回踩唯一紅 {red:EMA50}（雙時框共振， {green:TP ≥ 1:3R}"
-  },
-  "rev_main::hold": {
-    "headline": " {green:+0.8~1.0R} 砍半至  {green:-0.5R} → 觸 Pivot 推  {amber:BE} → 1H  {red:EMA50} 移損（8H 時間止損）"
-  },
-  "rev_main::post": {
-    "headline": "1016 連虧熔斷、 {red:EMA50} 獨立分帳 & 早晚雙截圖覆盤"
-  },
-  "rev_main::in::rev_v3": {
-    "headline": "新第三招：1H 踩紅 {red:EMA50}、4H 在反側（偏逆勢，{amber:保守止盈看} 4H {red:EMA50}）"
   }
 }
