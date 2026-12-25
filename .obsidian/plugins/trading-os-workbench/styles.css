@@ -12101,3 +12101,30 @@ body.theme-light .modal.tos-stepper-modal .tos-stepper-tabs .tos-stepper-tab:nth
 body.theme-light .modal.tos-stepper-modal .tos-stepper-tabs .tos-stepper-tab:nth-child(5)::before {
   background: rgba(0, 0, 0, 0.16);
 }
+
+/* 還原 12/21 按鈕字級與高度最小化（修正 Obsidian 原生 min-height 撐大，虛線改極淡 1px 實線） */
+.tos-wrap:not(.tos-skin-m3) .tos-ext-btn,
+.tos-wrap:not(.tos-skin-m3) .tos-card-hdr-btn,
+.tos-wrap:not(.tos-skin-m3) .tos-ghost-btn,
+.tos-wrap:not(.tos-skin-m3) .tos-filter-pill {
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 2px 7px !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-ext-btn,
+body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-card-hdr-btn,
+body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-ghost-btn,
+body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-filter-pill {
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+.tos-wrap:not(.tos-skin-m3) button:not(.tos-tab):not(.tos-ext-btn):not(.tos-card-hdr-btn):not(.tos-ghost-btn):not(.tos-filter-pill):not(.tos-icon-btn):not(.tos-top-pos-pill) {
+  font-size: 12px !important;
+  line-height: 1.25 !important;
+  min-height: 0 !important;
+  padding: 3px 9px !important;
+}
