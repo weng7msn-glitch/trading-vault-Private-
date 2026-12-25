@@ -11562,3 +11562,94 @@ body.theme-light .modal.tos-stepper-modal .tos-stepper-vis-body {
 .modal.tos-stepper-modal .tos-stepper-tri-bar .tos-diag-cap-pair:not(:first-child) {
   border-left: 1px solid color-mix(in srgb, var(--text-normal) 9%, transparent);
 }
+
+/* ==========================================================================
+ * 實戰拆解再升級｜精品級細節（環境微光、實心步驟球、膠囊跳轉、Focus 光圈、雙模式同步）
+ * ========================================================================== */
+.modal-container:has(.tos-stepper-modal) .modal-bg {
+  background: radial-gradient(circle at 50% 35%, rgba(16, 185, 129, 0.08), rgba(6, 9, 15, 0.78) 65%) !important;
+  backdrop-filter: blur(8px) saturate(110%);
+  -webkit-backdrop-filter: blur(8px) saturate(110%);
+}
+.modal.tos-stepper-modal {
+  background:
+    radial-gradient(ellipse 65% 28% at 50% 0%, color-mix(in srgb, var(--tos-accent-green) 7%, transparent), transparent 72%),
+    var(--background-primary) !important;
+}
+/* 4 步導覽：無框清爽＋選中實心序號球＋底部微光線 */
+.modal.tos-stepper-modal .tos-stepper-step {
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  border-radius: 8px !important;
+  padding: 5px 10px !important;
+  font-size: 13.5px !important;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+.modal.tos-stepper-modal .tos-stepper-step:hover {
+  background: color-mix(in srgb, var(--text-normal) 5%, transparent) !important;
+}
+.modal.tos-stepper-modal .tos-stepper-step.is-active {
+  background: color-mix(in srgb, var(--tos-accent-green) 10%, transparent) !important;
+  box-shadow: inset 0 -2px 0 var(--tos-accent-green) !important;
+}
+.modal.tos-stepper-modal .tos-stepper-step-num {
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.modal.tos-stepper-modal .tos-stepper-step.is-active .tos-stepper-step-num {
+  background: var(--tos-accent-green) !important;
+  color: #062119 !important;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--tos-accent-green) 45%, transparent);
+}
+/* 跳轉按鈕：統一精品微膠囊 */
+.modal.tos-stepper-modal .tos-stepper-nav-actions button {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid color-mix(in srgb, var(--text-normal) 12%, transparent);
+  background: color-mix(in srgb, var(--text-normal) 4%, transparent);
+  color: color-mix(in srgb, var(--text-normal) 86%, transparent);
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease, transform 120ms ease;
+}
+.modal.tos-stepper-modal .tos-stepper-nav-actions button:hover {
+  border-color: color-mix(in srgb, var(--tos-accent-green) 50%, transparent);
+  background: color-mix(in srgb, var(--tos-accent-green) 12%, transparent);
+  color: var(--tos-title-green);
+  transform: translateY(-0.5px);
+}
+body.theme-light .modal.tos-stepper-modal .tos-stepper-nav-actions button:hover {
+  color: var(--tos-title-green-light);
+}
+/* 大圖區微光邊緣與編輯模式 Focus 光圈 */
+.modal.tos-stepper-modal .tos-stepper-vis-body {
+  border-color: color-mix(in srgb, var(--tos-accent-green) 12%, color-mix(in srgb, var(--text-normal) 9%, transparent));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+.modal.tos-stepper-modal .tos-stepper-tri-bar {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--tos-accent-green) 4%, transparent), transparent 40%),
+    color-mix(in srgb, var(--background-secondary) 86%, transparent);
+}
+.modal.tos-stepper-modal .tos-stepper-edit-input,
+.modal.tos-stepper-modal .tos-diag-edit-input {
+  border-radius: 8px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+.modal.tos-stepper-modal .tos-stepper-edit-input:focus,
+.modal.tos-stepper-modal .tos-diag-edit-input:focus {
+  border-color: var(--tos-accent-green);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--tos-accent-green) 24%, transparent);
+}
+.modal.tos-stepper-modal .tos-stepper-checklist::-webkit-scrollbar,
+.modal.tos-stepper-modal .tos-stepper-ssot-edit::-webkit-scrollbar {
+  width: 5px;
+}
+.modal.tos-stepper-modal .tos-stepper-checklist::-webkit-scrollbar-thumb,
+.modal.tos-stepper-modal .tos-stepper-ssot-edit::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-normal) 16%, transparent);
+  border-radius: 999px;
+}
