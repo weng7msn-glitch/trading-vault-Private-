@@ -5243,6 +5243,15 @@ ${jumps.map((j) => `\u2022 ${j.courseLabel} ${j.timeLabel}\uFF1A${j.topic}`).joi
         ).open();
       };
     }
+    const rawCapLines = String(displayCaption || "").split(/[；]/).map((s) => s.trim()).filter(Boolean);
+    const grTxt = activeSpec.guardrail ? String(activeSpec.guardrail).replace(/[；]+/g, " \uFF5C ").trim() : "";
+    const triLines = (grTxt && !rawCapLines.some((l) => l.startsWith("\u7981\uFF1A")))
+      ? [...rawCapLines.slice(0, 2), `\u7981\uFF1A${grTxt}`]
+      : rawCapLines.slice(0, 3);
+    if (triLines.length > 0) {
+      const triBar = container.createDiv({ cls: "tos-stepper-tri-bar" });
+      renderHighlightedCaption(triBar, triLines.join("；"));
+    }
   }
   // ---------------------------------------------------------------- 文字清單
   renderCheckGroup(parent, cls, tag, field, items) {
@@ -5348,17 +5357,35 @@ ${jumps.map((j) => `\u2022 ${j.courseLabel} ${j.timeLabel}\uFF1A${j.topic}`).joi
           text: `\u2139\uFE0F \u6B64\u6B65\u9A5F\u70BA\u5171\u7528\u6B65\u9A5F\uFF08${pb.commonKey}::${rawStage.id}\uFF09\uFF0C\u4FEE\u6539\u6703\u540C\u6B65\u5F71\u97FF\u540C\u8ECC\u6240\u6709\u62DB\u5F0F`
         });
       }
-    } else {
-      const headline = shell.createDiv({ cls: "tos-stepper-headline" });
-      headline.appendText(stage.headline);
-      highlightPlainTextNodes(headline);
-      headline.title = stage.summary;
     }
     const main = shell.createDiv({ cls: "tos-stepper-main" });
     const leftCol = main.createDiv({ cls: "tos-stepper-left" });
-    this.renderCheckGroup(leftCol, "is-watch", "\u770B\u5716", "watch", stage.watch);
-    this.renderCheckGroup(leftCol, "is-action", "\u57F7\u884C", "action", stage.action);
-    this.renderCheckGroup(leftCol, "is-veto", "\u5426\u6C7A", "veto", stage.veto);
+    if (this.editMode) {
+      this.renderCheckGroup(leftCol, "is-watch", "\u770B\u5716", "watch", stage.watch);
+      this.renderCheckGroup(leftCol, "is-action", "\u57F7\u884C", "action", stage.action);
+      this.renderCheckGroup(leftCol, "is-veto", "\u5426\u6C7A", "veto", stage.veto);
+    } else {
+      if (stage.headline) {
+        const brief = leftCol.createDiv({ cls: "tos-stepper-step-brief", text: stage.headline });
+        highlightPlainTextNodes(brief);
+      }
+      const list = leftCol.createDiv({ cls: "tos-stepper-checklist" });
+      const safeIdx = Math.max(0, Math.min(stage.diagrams.length - 1, this.activeDiagramIdx));
+      stage.diagrams.forEach((ref, idx) => {
+        const { spec } = this.resolveRef(ref.id);
+        const btn = list.createEl("button", {
+          cls: `tos-stepper-check-item ${idx === safeIdx ? "is-active" : ""}`
+        });
+        btn.type = "button";
+        btn.createSpan({ cls: "tos-stepper-check-code", text: chipCode(ref) });
+        const shortTitle = String(spec?.title || ref.label || ref.id).split("｜")[0].trim();
+        btn.createSpan({ cls: "tos-stepper-check-title", text: shortTitle });
+        btn.onclick = () => {
+          this.activeDiagramIdx = idx;
+          this.render();
+        };
+      });
+    }
     const rightCol = main.createDiv({ cls: "tos-stepper-right" });
     this.renderDiagramBox(rightCol, stage);
   }
