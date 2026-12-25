@@ -9082,12 +9082,11 @@ var TradingOSView = class extends import_obsidian8.ItemView {
       return -1;
     };
     let targetLine = -1;
-    let targetHeading = "";
     if (jumpHints && (Array.isArray(jumpHints.times) && jumpHints.times.length > 0 || Array.isArray(jumpHints.keywords) && jumpHints.keywords.length > 0)) {
       try {
         const text = await this.app.vault.cachedRead(file);
         const lines = text.split(/\r?\n/);
-        const storyboardStart = lines.findIndex((l) => /^#{1,3}\s.*\u539F\u8A71\u5206\u93E1\u8A73\u89E3/.test(l));
+        const storyboardStart = lines.findIndex((l) => /^#{1,3}\s.*\u5206\u93E1\u8A73\u89E3/.test(l));
         const scanStart = storyboardStart >= 0 ? storyboardStart : 0;
         const tsHeadings = [];
         for (let i = scanStart; i < lines.length; i++) {
@@ -9096,10 +9095,7 @@ var TradingOSView = class extends import_obsidian8.ItemView {
           const m = l.match(/\[(\d{1,2}:\d{2}(?::\d{2})?)\]/);
           if (m) {
             const s = parseSec(m[1]);
-            if (s >= 0) {
-              const rawH = l.replace(/^#{1,6}\s+/, "").replace(/\[\d{1,2}:\d{2}(?::\d{2})?\]\([^)]*\)/g, "").trim();
-              tsHeadings.push({ line: i, sec: s, rawHeading: l.replace(/^#{1,6}\s+/, "").trim(), cleanHeading: rawH });
-            }
+            if (s >= 0) tsHeadings.push({ line: i, sec: s });
           }
         }
         for (const tm of jumpHints.times || []) {
@@ -9113,30 +9109,30 @@ var TradingOSView = class extends import_obsidian8.ItemView {
             if (!best) best = tsHeadings[0];
             if (best) {
               targetLine = best.line;
-              targetHeading = best.rawHeading;
               break;
             }
           }
         }
         if (targetLine < 0 && Array.isArray(jumpHints.keywords) && jumpHints.keywords.length > 0) {
-          const hIdx = lines.findIndex((l) => /^#{1,6}\s/.test(l) && jumpHints.keywords.some((kw) => l.toLowerCase().includes(kw.toLowerCase())));
-          if (hIdx >= 0) {
-            targetLine = hIdx;
-            targetHeading = lines[hIdx].replace(/^#{1,6}\s+/, "").trim();
-          } else {
+          targetLine = lines.findIndex((l) => /^#{1,6}\s/.test(l) && jumpHints.keywords.some((kw) => l.toLowerCase().includes(kw.toLowerCase())));
+          if (targetLine < 0) {
             targetLine = lines.findIndex((l) => jumpHints.keywords.some((kw) => l.toLowerCase().includes(kw.toLowerCase())));
           }
         }
       } catch {
       }
     }
-    if (targetHeading && typeof this.app.workspace?.openLinkText === "function") {
-      await this.app.workspace.openLinkText(`${path}#${targetHeading}`, "", "tab");
-      return;
+    if (targetLine >= 0) {
+      const cache = this.app.metadataCache?.getFileCache?.(file);
+      const cachedH = cache?.headings?.find((h) => h.position?.start?.line === targetLine);
+      if (cachedH?.heading && typeof this.app.workspace?.openLinkText === "function") {
+        await this.app.workspace.openLinkText(`${path}#${cachedH.heading}`, "", "tab");
+        return;
+      }
     }
     const leaf = this.app.workspace.getLeaf("tab");
     if (targetLine >= 0) {
-      await leaf.openFile(file, { eState: { line: targetLine, focus: true } });
+      await leaf.openFile(file, { active: true, eState: { line: targetLine, cursor: { from: { line: targetLine, ch: 0 }, to: { line: targetLine, ch: 0 } } } });
     } else {
       await leaf.openFile(file);
     }
