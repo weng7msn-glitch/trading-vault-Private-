@@ -12122,9 +12122,63 @@ body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-ghost-btn,
 body.theme-light .tos-wrap:not(.tos-skin-m3) .tos-filter-pill {
   border-color: rgba(0, 0, 0, 0.12) !important;
 }
-.tos-wrap:not(.tos-skin-m3) button:not(.tos-tab):not(.tos-ext-btn):not(.tos-card-hdr-btn):not(.tos-ghost-btn):not(.tos-filter-pill):not(.tos-icon-btn):not(.tos-top-pos-pill) {
+.tos-wrap:not(.tos-skin-m3) button:not(.tos-tab):not(.tos-ext-btn):not(.tos-card-hdr-btn):not(.tos-ghost-btn):not(.tos-filter-pill):not(.tos-icon-btn):not(.tos-top-pos-pill):not(.tos-sizer-action-btn):not(.mod-cta) {
   font-size: 12px !important;
   line-height: 1.25 !important;
   min-height: 0 !important;
   padding: 3px 9px !important;
+}
+
+/* 手數試算輸出區降噪：單欄不亂折行、去多餘色框、還原主按鈕高度 */
+.tos-wrap .tos-sizer-rstrip-2 {
+  grid-template-columns: 1fr !important;
+  gap: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+  overflow: hidden;
+  background: transparent;
+}
+body.theme-light .tos-wrap .tos-sizer-rstrip-2 {
+  border-color: rgba(0, 0, 0, 0.09);
+}
+.tos-wrap .tos-sizer-rstrip-2 .tos-rstrip-item {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 8px 12px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tos-wrap .tos-sizer-rstrip-2 .tos-rstrip-item:not(:last-child) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+body.theme-light .tos-wrap .tos-sizer-rstrip-2 .tos-rstrip-item:not(:last-child) {
+  border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+}
+.tos-wrap .tos-sizer-rstrip-2 .tos-rstrip-k {
+  font-size: 12px !important;
+  color: var(--tos-text-dim) !important;
+  font-weight: 600 !important;
+}
+.tos-wrap .tos-sizer-rstrip-2 .tos-rstrip-v {
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
+  font-weight: 700 !important;
+}
+.tos-wrap .tos-sizer-rule-note {
+  border: none !important;
+  border-left: 2px solid #f23645 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 4px 10px !important;
+  font-weight: 400 !important;
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
+}
+.tos-wrap .tos-sizer-actions button {
+  padding: 8px 14px !important;
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+  min-height: 36px !important;
 }
