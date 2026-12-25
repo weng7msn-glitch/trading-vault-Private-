@@ -55,7 +55,8 @@ var DEFAULT_THEME = {
   density: "comfortable",
   radius: 12,
   showCommandBar: true,
-  showPlaybookWidget: false
+  showPlaybookWidget: false,
+  showArrangeTool: false
 };
 var DEFAULT_PLUGIN_SETTINGS = {
   symbol: "XAUUSD",
@@ -193,7 +194,8 @@ function normalizeTheme(theme) {
     density: theme?.density === "compact" || theme?.density === "spacious" ? theme.density : DEFAULT_THEME.density,
     radius: Number.isFinite(Number(theme?.radius)) ? Math.max(4, Math.min(22, Number(theme?.radius))) : DEFAULT_THEME.radius,
     showCommandBar: theme?.showCommandBar !== void 0 ? Boolean(theme.showCommandBar) : DEFAULT_THEME.showCommandBar,
-    showPlaybookWidget: theme?.showPlaybookWidget !== void 0 ? Boolean(theme.showPlaybookWidget) : DEFAULT_THEME.showPlaybookWidget
+    showPlaybookWidget: theme?.showPlaybookWidget !== void 0 ? Boolean(theme.showPlaybookWidget) : DEFAULT_THEME.showPlaybookWidget,
+    showArrangeTool: theme?.showArrangeTool !== void 0 ? Boolean(theme.showArrangeTool) : DEFAULT_THEME.showArrangeTool
   };
 }
 function applyThemeToContainer(wrap, rawTheme) {
@@ -329,6 +331,12 @@ var TradingOSSettingTab = class extends BaseSettingTab {
     new SettingCtor(containerEl).setName("\u26A1 \u986F\u793A\u9802\u90E8\u5168\u57DF\u5FEB\u641C\u8207 `>` \u6307\u4EE4\u5217").setDesc("\u652F\u63F4\u6A21\u7CCA\u641C\u7B46\u8A18\u3001#\u932F_ \u9055\u7D00\u6A19\u7C64\u3001symbol:XAUUSD \u8207 > \u5FEB\u901F\u57F7\u884C\u5DE5\u4F5C\u53F0\u52D5\u4F5C\u3002").addToggle(
       (t) => t.setValue(s.theme.showCommandBar !== false).onChange(async (v) => {
         s.theme.showCommandBar = v;
+        await saveAndRefresh();
+      })
+    );
+    new SettingCtor(containerEl).setName("\u{1F39B}\uFE0F \u986F\u793A\u9802\u90E8\u300C\u7DE8\u6392\u5DE5\u4F5C\u5BA4\u300D\u6309\u9215").setDesc("\u5E73\u6642\u96B1\u85CF\u4EE5\u4FDD\u6301\u9802\u90E8\u7C21\u6F54\uFF1B\u9700\u8981\u62D6\u66F3\u5361\u7247\u3001\u65B0\u589E\u81EA\u8A02\u6A21\u7D44\u6216\u63DB\u8272\u7968\u6642\u518D\u958B\u555F\u3002").addToggle(
+      (t) => t.setValue(Boolean(s.theme.showArrangeTool)).onChange(async (v) => {
+        s.theme.showArrangeTool = v;
         await saveAndRefresh();
       })
     );
@@ -11111,8 +11119,8 @@ ${block}`;
     };
     syncSymHighlight();
     updatePermit();
-    const violCard = scratch.createDiv({ cls: "tos-card" });
     const hasViolations = stats.recentMistakes.length > 0;
+    const violCard = scratch.createDiv({ cls: `tos-card${hasViolations ? "" : " tos-card-muted"}` });
     violCard.createDiv({
       cls: `tos-card-title${hasViolations ? " is-danger" : ""}`,
       text: uiTitle("card_ops_viol", "\u{1F6A8} \u8FD1\u671F\u9055\u7D00\u3001\u72AF\u932F\u6B21\u6578")
@@ -11160,12 +11168,13 @@ ${block}`;
     } else {
       violCard.createDiv({ cls: "tos-vac-zero", text: "\u8FD1 7 \u65E5\u6C92\u6709\u9055\u7D00\uFF0C\u6B21\u6578\u5168\u70BA 0\u3002" });
     }
-    const rxCard = scratch.createDiv({ cls: "tos-card tos-rx-card" });
+    const isRxCollapsed = !hasViolations && countedVaccines.length === 0 && !this.showAllVaccines;
+    const rxCard = scratch.createDiv({ cls: `tos-card tos-rx-card${isRxCollapsed ? " is-collapsed tos-card-muted" : ""}` });
     const rxHead = rxCard.createDiv({ cls: "tos-card-hdr" });
     rxHead.createDiv({ cls: "tos-card-title", text: uiTitle("card_ops_rx", "\u{1F489} \u75AB\u82D7\u8655\u65B9\uFF08\u884C\u70BA\u5B9A\u7FA9 \xD7 \u8655\u65B9\uFF09") });
     rxCard.title = "\u9EDE\u5361\u7247\u53EF\u6536\u8D77\uFF0F\u5C55\u958B\u8655\u65B9";
     const rxRows = this.showAllVaccines ? ACTIVE_VACCINES : countedVaccines;
-    if (rxRows.length) {
+    if (!isRxCollapsed && rxRows.length) {
       const rWrap = rxCard.createDiv({ cls: "tos-table-wrap" });
       const rtbl = rWrap.createEl("table", { cls: "tos-table" });
       const rhr = rtbl.createEl("tr");
@@ -11176,12 +11185,12 @@ ${block}`;
         tr.createEl("td", { text: v.def });
         tr.createEl("td", { text: v.rx });
       }
-    } else {
+    } else if (!isRxCollapsed) {
       rxCard.createDiv({ cls: "tos-vac-zero", text: "\u76EE\u524D\u96F6\u9055\u7D00\uFF0C\u6C92\u6709\u9700\u8981\u63A5\u7A2E\u7684\u8655\u65B9\u3002" });
     }
-    const vacToggle = rxCard.createEl("button", {
+    const vacToggle = (isRxCollapsed ? rxHead : rxCard).createEl("button", {
       cls: "tos-ext-btn",
-      text: this.showAllVaccines ? "\u6536\u8D77\u96F6\u9055\u7D00\u8655\u65B9" : `\u986F\u793A\u5168\u90E8 ${ACTIVE_VACCINES.length} \u9805\u8655\u65B9`
+      text: this.showAllVaccines ? "\u6536\u8D77\u96F6\u9055\u7D00\u8655\u65B9" : isRxCollapsed ? `\u96F6\u9055\u7D00\u30FB\u5C55\u958B ${ACTIVE_VACCINES.length} \u9805\u8655\u65B9` : `\u986F\u793A\u5168\u90E8 ${ACTIVE_VACCINES.length} \u9805\u8655\u65B9`
     });
     vacToggle.onclick = (ev) => {
       ev.stopPropagation();
@@ -11919,13 +11928,18 @@ ${block}`;
       session: uiTitle("card_stats_session", "\u{1F552} \u4EA4\u6613\u6642\u6BB5\u8868\u73FE\uFF08\u4E9E\uFF0F\u502B\uFF0F\u7F8E\uFF09"),
       slice: uiTitle("card_stats_slice", "\u{1F9EA} \u6BCF 25 \u7B46\u5916\u79D1\u5207\u7247\u9AD4\u6AA2")
     };
+    const hasSlice = stats.tradeCount >= 25;
+    if (this.statsRightTab === "slice" && !hasSlice) {
+      this.statsRightTab = "grade";
+    }
     rightHead.createSpan({ text: rightTitleMap[this.statsRightTab] || rightTitleMap.grade });
     const rightTabs = rightHead.createDiv({ cls: "tos-row" });
-    for (const tb of [
+    const rightTabDefs = [
       { id: "grade", label: "\u{1F3AF} \u8A55\u7D1A" },
-      { id: "session", label: "\u{1F552} \u6642\u6BB5" },
-      { id: "slice", label: "\u{1F9EA} \u5207\u7247" }
-    ]) {
+      { id: "session", label: "\u{1F552} \u6642\u6BB5" }
+    ];
+    if (hasSlice) rightTabDefs.push({ id: "slice", label: "\u{1F9EA} \u5207\u7247" });
+    for (const tb of rightTabDefs) {
       const b = rightTabs.createEl("button", {
         cls: `tos-filter-pill ${this.statsRightTab === tb.id ? "active" : ""}`,
         text: tb.label
@@ -12901,15 +12915,17 @@ ${isFull ? "\u5DF2\u901A\u95DC" : gb.need}
         }
       };
     }
-    const arrangeBtn = tabsRight.createEl("button", {
-      cls: `tos-ext-btn${this.arrangeMode ? " is-active-tool" : ""}`,
-      text: this.arrangeMode ? "\u2705 \u5B8C\u6210\u7DE8\u6392" : "\u{1F39B}\uFE0F \u7DE8\u6392",
-      title: "\u9032\u5165\u6240\u898B\u5373\u6240\u5F97\u7DE8\u8F2F\u5DE5\u4F5C\u5BA4\uFF08\u65B0\u589E\u6A21\u7D44\u3001\u63DB\u76AE\u819A\u8272\u7968\u3001\u539F\u5730\u6539\u540D\u3001\u55AE\u5361\u6539\u5167\u5BB9\u3001\u62D6\u66F3\u6392\u5E8F\uFF09"
-    });
-    arrangeBtn.onclick = () => {
-      this.arrangeMode = !this.arrangeMode;
-      this.render(false);
-    };
+    if (activeTheme.showArrangeTool || this.arrangeMode) {
+      const arrangeBtn = tabsRight.createEl("button", {
+        cls: `tos-ext-btn${this.arrangeMode ? " is-active-tool" : ""}`,
+        text: this.arrangeMode ? "\u2705 \u5B8C\u6210\u7DE8\u6392" : "\u{1F39B}\uFE0F \u7DE8\u6392",
+        title: "\u9032\u5165\u6240\u898B\u5373\u6240\u5F97\u7DE8\u8F2F\u5DE5\u4F5C\u5BA4\uFF08\u65B0\u589E\u6A21\u7D44\u3001\u63DB\u76AE\u819A\u8272\u7968\u3001\u539F\u5730\u6539\u540D\u3001\u55AE\u5361\u6539\u5167\u5BB9\u3001\u62D6\u66F3\u6392\u5E8F\uFF09"
+      });
+      arrangeBtn.onclick = () => {
+        this.arrangeMode = !this.arrangeMode;
+        this.render(false);
+      };
+    }
     const btnRefresh = tabsRight.createEl("button", { cls: "tos-ext-btn tos-refresh-btn", text: "\u{1F504} \u5237\u65B0" });
     btnRefresh.onclick = async () => {
       if (this.activeTab === "intel") {
