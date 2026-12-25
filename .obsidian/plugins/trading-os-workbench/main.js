@@ -13399,6 +13399,29 @@ function tosBuildExactRx(q, globalFlag = false) {
   return new RegExp(lead + esc + trail, globalFlag ? "g" : "");
 }
 
+var TOS_FORMAL_TERMS_PROTECT = new Set([
+  "動能釋放", "動能回流", "壓縮破位", "壓縮突破", "假突破", "流動性",
+  "回調", "突破", "止損", "止盈", "止損點", "止盈點", "保本", "平價保護",
+  "支撐", "壓力", "多頭", "空頭", "牛市", "熊市", "趨勢", "均線", "影線",
+  "結構", "訂單塊", "訂單流", "開倉", "平倉", "持倉", "進場", "離場", "點差",
+  "EMA50", "EMA20", "EMA21", "200SMA", "OB", "OTE", "BOS", "BE", "SL", "TP"
+]);
+
+function tosClassifySubLearnPair(wrong, right) {
+  const w = String(wrong || "").trim();
+  const r = String(right || "").trim();
+  if (!w || !r) return "ignore";
+  if (TOS_FORMAL_TERMS_PROTECT.has(w) || TOS_FORMAL_TERMS_PROTECT.has(w.toUpperCase())) return "ignore";
+  if (w.length <= 1) return "context";
+  // 若 wrong 是某個正式術語的子字串且長度 <= 2，謹慎建議走 context
+  if (w.length === 2) {
+    for (const ft of TOS_FORMAL_TERMS_PROTECT) {
+      if (/^[\u4e00-\u9fff]+$/.test(w) && ft.includes(w)) return "context";
+    }
+  }
+  return "safe";
+}
+
 function tosExtractSubDiffPair(oldTxt, newTxt) {
   const a = String(oldTxt || "").replace(/\r?\n/g, " ");
   const b = String(newTxt || "").replace(/\r?\n/g, " ");
@@ -14132,27 +14155,37 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       this.learnBarEl.style.display = "none";
       return;
     }
+    const rec = tosClassifySubLearnPair(p.wrong, p.right);
     this.learnBarEl.style.display = "flex";
     const textEl = this.learnBarEl.createDiv({ cls: "tos-sub-learn-text" });
-    textEl.appendText("💡 偵測修改：");
+    textEl.appendText(rec === "ignore" ? "\u26A0\uFE0F 疑為正式術語：" : "\u{1F4A1} 偵測修改：");
     textEl.createSpan({ cls: "tos-sub-diff-old", text: p.wrong });
-    textEl.appendText(" → ");
+    textEl.appendText(" \u2192 ");
     textEl.createSpan({ cls: "tos-sub-diff-new", text: p.right });
+    if (rec === "ignore") {
+      textEl.createSpan({ cls: "tos-sub-learn-warn", text: "（建議忽略，勿入庫）" });
+    }
 
     const actions = this.learnBarEl.createDiv({ cls: "tos-sub-learn-actions" });
-    const addSafeBtn = actions.createEl("button", { cls: "tos-sub-learn-btn is-primary", text: "+ 通用字庫" });
-    addSafeBtn.title = "加入 safe 無歧義字庫（寫回 System/srt-glossary.json，快搜同步生效）";
+    const addSafeBtn = actions.createEl("button", {
+      cls: `tos-sub-learn-btn${rec === "safe" ? " is-primary" : ""}`,
+      text: rec === "safe" ? "+ 通用字庫 · 推薦" : "+ 通用字庫"
+    });
+    addSafeBtn.title = "\u52A0\u5165 safe \u7121\u6B67\u7FA9\u5B57\u5EAB\uFF08\u5BEB\u56DE System/srt-glossary.json\uFF0C\u5FEB\u641C\u540C\u6B65\u751F\u6548\uFF09";
     addSafeBtn.onclick = async () => {
       const res = await tosSaveSrtGlossaryEntry(this.app, "safe", { wrong: p.wrong, right: p.right });
       if (res.ok) {
-        new _obsSub.Notice(`✅ 已${res.action === "updated" ? "更新" : "加入"}通用字庫：「${p.wrong}」→「${p.right}」`);
+        new _obsSub.Notice(`\u2705 \u5DF2${res.action === "updated" ? "\u66F4\u65B0" : "\u52A0\u5165"}\u901A\u7528\u5B57\u5EAB\uFF1A\u300C${p.wrong}\u300D\u2192\u300C${p.right}\u300D`);
         this._pendingLearn = null;
         this._renderLearnBar();
       } else {
-        new _obsSub.Notice(`❌ 寫入字庫失敗：${res.err}`);
+        new _obsSub.Notice(`\u274C \u5BEB\u5165\u5B57\u5EAB\u5931\u6557\uFF1A${res.err}`);
       }
     };
-    const addCtxBtn = actions.createEl("button", { cls: "tos-sub-learn-btn", text: "+ 語境字庫" });
+    const addCtxBtn = actions.createEl("button", {
+      cls: `tos-sub-learn-btn${rec === "context" ? " is-primary" : ""}`,
+      text: rec === "context" ? "+ 語境字庫 · 推薦" : "+ 語境字庫"
+    });
     addCtxBtn.title = "加入 context 需依語境判斷的字庫（套用預覽時預設不勾選）";
     addCtxBtn.onclick = async () => {
       const res = await tosSaveSrtGlossaryEntry(this.app, "context", { wrong: p.wrong, right: p.right });
@@ -14196,7 +14229,10 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
         this._renderLearnBar();
       };
     }
-    const ignoreBtn = actions.createEl("button", { cls: "tos-sub-learn-btn", text: "忽略" });
+    const ignoreBtn = actions.createEl("button", {
+      cls: `tos-sub-learn-btn${rec === "ignore" ? " is-primary" : ""}`,
+      text: rec === "ignore" ? "忽略 · 推薦" : "忽略"
+    });
     ignoreBtn.onclick = () => {
       this._ignoredLearnPairs.add(p.key);
       this._pendingLearn = null;
