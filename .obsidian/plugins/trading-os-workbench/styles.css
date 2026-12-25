@@ -11756,3 +11756,34 @@ body.theme-light .modal.tos-stepper-modal .tos-stepper-nav-actions button:hover 
   left: 10px;
   right: 10px;
 }
+
+/* 大圖框與底部 判/做/禁 / SSOT 編輯框底色完全同步 ＋ 放大/拆解左右選鈕精緻化 */
+.modal.tos-stepper-modal .tos-stepper-vis-body,
+.modal.tos-stepper-modal .tos-stepper-tri-bar,
+.modal.tos-stepper-modal .tos-stepper-ssot-edit {
+  background: color-mix(in srgb, #000000 18%, var(--background-primary)) !important;
+  border-color: color-mix(in srgb, var(--text-normal) 9%, transparent) !important;
+}
+body.theme-light .modal.tos-stepper-modal .tos-stepper-vis-body,
+body.theme-light .modal.tos-stepper-modal .tos-stepper-tri-bar,
+body.theme-light .modal.tos-stepper-modal .tos-stepper-ssot-edit {
+  background: var(--background-secondary) !important;
+}
+.tos-diag-nav-btn {
+  opacity: 0.88 !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--text-normal) !important;
+  border-color: color-mix(in srgb, var(--text-normal) 14%, transparent) !important;
+  background: color-mix(in srgb, var(--background-primary) 76%, transparent) !important;
+  transition: opacity 140ms ease, border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+.tos-diag-nav-btn:hover {
+  opacity: 1 !important;
+  border-color: var(--tos-accent-green) !important;
+  color: var(--tos-title-green) !important;
+  background: color-mix(in srgb, var(--tos-accent-green) 14%, var(--background-primary)) !important;
+}
+body.theme-light .tos-diag-nav-btn:hover {
+  color: var(--tos-title-green-light) !important;
+}

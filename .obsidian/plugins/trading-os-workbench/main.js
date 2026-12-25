@@ -5200,6 +5200,25 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
         text: `\u5C1A\u7121\u5716\u6A94\uFF1A\u8ACB\u653E\u5165 ${currentRef.id}.svg / .png \u5230\u300C\u7B56\u7565\u5716\u89E3\u300D\u8CC7\u6599\u593E`
       });
     }
+    if (refs.length > 1) {
+      body.style.position = "relative";
+      const prevBtn = body.createEl("button", { cls: "tos-diag-nav-btn is-prev", text: "\u2039" });
+      prevBtn.type = "button";
+      prevBtn.title = "\u4E0A\u4E00\u5F35\u5716\u89E3";
+      prevBtn.onclick = (ev) => {
+        ev.stopPropagation();
+        this.activeDiagramIdx = (safeIdx - 1 + refs.length) % refs.length;
+        this.render();
+      };
+      const nextBtn = body.createEl("button", { cls: "tos-diag-nav-btn is-next", text: "\u203A" });
+      nextBtn.type = "button";
+      nextBtn.title = "\u4E0B\u4E00\u5F35\u5716\u89E3";
+      nextBtn.onclick = (ev) => {
+        ev.stopPropagation();
+        this.activeDiagramIdx = (safeIdx + 1) % refs.length;
+        this.render();
+      };
+    }
     if (resolvedImgSrc || activeSpec.svg) {
       body.onclick = (ev) => {
         ev.stopPropagation();
