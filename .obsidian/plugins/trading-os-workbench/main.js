@@ -1984,10 +1984,17 @@ async function saveGlobalDiagMetaOverride(app, diagramKey, patch) {
     base.source = { ...(base.source || {}), label: patch.sourceLabel.trim() };
   }
   STRATEGY_DIAGRAMS[diagramKey] = base;
+  const cfgPath = typeof CONFIG_PATH === "string" && CONFIG_PATH ? CONFIG_PATH : "System/trading-os-config.json";
   try {
+    const tf = app?.vault?.getAbstractFileByPath?.(cfgPath);
     const adapter = app?.vault?.adapter;
-    if (adapter && (await adapter.exists(CONFIG_PATH))) {
-      const raw = String(await adapter.read(CONFIG_PATH));
+    let raw = "";
+    if (tf && typeof app.vault.read === "function") {
+      raw = String(await app.vault.read(tf));
+    } else if (adapter && (await adapter.exists(cfgPath))) {
+      raw = String(await adapter.read(cfgPath));
+    }
+    if (raw) {
       const parsed = raw.trim() ? JSON.parse(raw) : {};
       if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
         throw new Error("trading-os-config.json 格式錯誤，取消寫入");
@@ -2001,10 +2008,15 @@ async function saveGlobalDiagMetaOverride(app, diagramKey, patch) {
         guardrail: typeof base.guardrail === "string" ? base.guardrail : (prev.guardrail || ""),
         source: base.source || prev.source || { label: "", notePath: "" }
       };
-      await adapter.write(CONFIG_PATH, JSON.stringify(parsed, null, 2) + "\n");
+      const outTxt = JSON.stringify(parsed, null, 2) + "\n";
+      if (tf && typeof app.vault.modify === "function") {
+        await app.vault.modify(tf, outTxt);
+      } else if (adapter) {
+        await adapter.write(cfgPath, outTxt);
+      }
     }
   } catch (e) {
-    new import_obsidian3.Notice(`寫入 ${CONFIG_PATH} 失敗：${e?.message || e}`);
+    new import_obsidian3.Notice(`寫入 ${cfgPath} 失敗：${e?.message || e}`);
   }
   try {
     window.dispatchEvent(new CustomEvent("tos:diag-meta-updated", { detail: { diagramKey } }));
@@ -3237,6 +3249,7 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
             }, 350);
           }
         };
+        this._commitActiveEdit = () => commitEdit(true);
         [titleInp, jInp, aInp, bInp].forEach((inp) => {
           inp.onfocus = () => {
             lastInp = inp;
@@ -3281,6 +3294,9 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
     };
     editBtn.onclick = (ev) => {
       ev.stopPropagation();
+      if (this.isEditing && typeof this._commitActiveEdit === "function") {
+        this._commitActiveEdit();
+      }
       this.isEditing = !this.isEditing;
       if (this.isEditing && this.isFullscreen) {
         applyFullscreen(false, false);
