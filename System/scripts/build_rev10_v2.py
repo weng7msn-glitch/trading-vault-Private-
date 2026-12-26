@@ -165,7 +165,7 @@ def build_rev10() -> str:
   <!-- 琥珀金未測 OB（寬敞高度 >= 42px，右緣收齊進場棒 0 壓線） -->
   <rect x="{cx5 - 10:.1f}" y="{y_ob_top:.1f}" width="{cx11 + 10 - (cx5 - 10):.1f}" height="{y_ob_bot - y_ob_top:.1f}"
         fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1.2" stroke-opacity="0.72"/>
-  <text x="{(cx5 + cx11)/2 - 8:.1f}" y="{y_ob_bot - 8:.1f}" fill="#FBBF24" font-size="12.5" font-weight="800" text-anchor="middle">未測 OB (可切 3M)</text>
+  <text x="{(cx7 + cx11)/2 + 4:.1f}" y="{y_ob_bot - 8:.1f}" fill="#FBBF24" font-size="12.5" font-weight="800" text-anchor="middle">未測 OB (可切 3M)</text>
 
   <!-- BOS 水平虛線 ＋ Limit 進場線 ＋ 外側 SL 紅線 -->
   <line x1="{b.bx(2):.1f}" y1="{y_ah:.1f}" x2="{cx6 + 34:.1f}" y2="{y_ah:.1f}" stroke="#E2E8F0" stroke-width="1.8" stroke-dasharray="6,4" stroke-opacity="0.85"/>

@@ -56,7 +56,7 @@
   <!-- 琥珀金未測 OB（寬敞高度 >= 42px，右緣收齊進場棒 0 壓線） -->
   <rect x="276.7" y="442.0" width="294.4" height="46.2"
         fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1.2" stroke-opacity="0.72"/>
-  <text x="415.9" y="480.2" fill="#FBBF24" font-size="12.5" font-weight="800" text-anchor="middle">未測 OB (可切 3M)</text>
+  <text x="473.6" y="480.2" fill="#FBBF24" font-size="12.5" font-weight="800" text-anchor="middle">未測 OB (可切 3M)</text>
 
   <!-- BOS 水平虛線 ＋ Limit 進場線 ＋ 外側 SL 紅線 -->
   <line x1="149.5" y1="375.1" x2="366.4" y2="375.1" stroke="#E2E8F0" stroke-width="1.8" stroke-dasharray="6,4" stroke-opacity="0.85"/>
