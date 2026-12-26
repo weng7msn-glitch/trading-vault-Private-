@@ -11359,31 +11359,40 @@ body.tos-hide-win-btns .titlebar-button-container.mod-right {
   display: none !important;
 }
 
-/* v2 純圖表上下架構：上 100% 全寬純淨大圖 ↔ 下側動態 SSOT 1/2/3 橫排三欄步驟球卡片（零文字重複、100% 同步 config） */
+/* v2 滿版 16:9 雙欄架構：底部完全清空最大化；左 64% 滿高大主圖 ↔ 右 36%（上：無框動態 SSOT 1/2/3 ＋ 下：視覺禁區） */
 .tos-diag-zoom-stage.is-v2-split {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: minmax(0, 64%) minmax(310px, 36%);
+  gap: 12px;
   align-items: stretch;
-  padding: 4px 10px 6px;
+  padding: 6px 10px;
 }
 .tos-diag-zoom-stage.is-v2-split .tos-diag-zoom-media {
-  flex: 1 1 0%;
   min-width: 0;
   min-height: 0;
   padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tos-diag-zoom-stage.is-v2-split .tos-diag-zoom-media svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
 }
 .tos-diag-zoom-stage.is-v2-split .tos-diag-nav-btn.is-next {
-  right: 12px;
+  right: calc(36% + 14px);
 }
 .tos-diag-v2-side {
-  flex: 0 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  justify-content: space-between;
+  gap: 10px;
   min-width: 0;
-  border-top: 1px solid rgba(148, 163, 184, 0.14);
-  padding: 6px 2px 0;
+  min-height: 0;
+  overflow-y: auto;
+  border-left: 1px solid rgba(148, 163, 184, 0.14);
+  padding: 4px 2px 4px 14px;
   user-select: text;
   cursor: default;
 }
@@ -11391,29 +11400,19 @@ body.tos-hide-win-btns .titlebar-button-container.mod-right {
   display: none;
 }
 .tos-v2-steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 4px;
 }
 .tos-v2-step-card {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 6px 16px 4px;
+  padding: 0;
   border-radius: 0;
   background: transparent;
   border: none;
-}
-.tos-v2-step-card:first-child {
-  padding-left: 6px;
-}
-.tos-v2-step-card:not(:first-child) {
-  border-left: 1px solid rgba(148, 163, 184, 0.14);
-}
-.tos-v2-step-card.is-ban {
-  background: transparent;
-  border-color: rgba(242, 54, 69, 0.28);
 }
 .tos-v2-step-num {
   flex: 0 0 26px;
@@ -11436,20 +11435,19 @@ body.tos-hide-win-btns .titlebar-button-container.mod-right {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 .tos-v2-step-lbl {
   font-size: 15px;
   font-weight: 800;
   line-height: 1.3;
-  letter-spacing: 0.01em;
 }
 .tos-v2-step-lbl.is-judge { color: #38bdf8; }
 .tos-v2-step-lbl.is-act { color: #34d399; }
 .tos-v2-step-lbl.is-ban { color: #fb7185; }
 .tos-v2-step-val {
-  font-size: 14.5px;
-  line-height: 1.55;
+  font-size: 14px;
+  line-height: 1.5;
   color: #e2e8f0;
   word-break: break-word;
 }
@@ -11460,36 +11458,21 @@ body.tos-hide-win-btns .titlebar-button-container.mod-right {
   padding: 0;
   border: none !important;
 }
-.tos-v2-source-row {
-  display: flex;
-  justify-content: flex-end;
-  padding-top: 2px;
+.tos-v2-ban-host {
+  flex: 0 0 auto;
+  width: 100%;
+  margin-top: auto;
 }
-.tos-v2-source-btn {
-  width: auto;
-  max-width: 100%;
-  text-align: left;
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  background: rgba(30, 36, 50, 0.55);
-  color: #94a3b8;
-  font-size: 11.5px;
-  font-weight: 600;
-  line-height: 1.35;
-  cursor: pointer;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.tos-v2-ban-svg {
+  width: 100%;
   height: auto;
-  transition: border-color 120ms ease, color 120ms ease;
+  display: block;
 }
-.tos-v2-source-btn:hover:not(:disabled) {
-  border-color: #38bdf8;
-  color: #e2e8f0;
+.tos-diag-zoom-shell.is-fullscreen .tos-diag-zoom-stage.is-v2-split {
+  grid-template-columns: minmax(0, 68%) minmax(320px, 32%);
 }
-.tos-diag-zoom-shell.is-fullscreen .tos-diag-zoom-stage.is-v2-split .tos-diag-v2-side {
-  display: none !important;
+.tos-diag-zoom-shell.is-fullscreen .tos-diag-zoom-stage.is-v2-split .tos-diag-nav-btn.is-next {
+  right: calc(32% + 14px);
 }
 
 /* 長影片字幕快修面板虛擬捲動＋點選展開編輯樣式 */
