@@ -1,0 +1,702 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   class="tos-diag-svg"
+   viewBox="0 0 1200 675"
+   font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
+   version="1.1"
+   id="svg31"
+   sodipodi:docname="REV-03_rev_1h.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs31" />
+  <sodipodi:namedview
+     id="namedview31"
+     pagecolor="#1a1c26"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#1a1c26"
+     inkscape:zoom="1.226956"
+     inkscape:cx="568.88754"
+     inkscape:cy="322.34244"
+     inkscape:window-width="1920"
+     inkscape:window-height="1046"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg31" />
+  <!-- 降噪分隔線 -->
+  <line
+     x1="600"
+     y1="84"
+     x2="600"
+     y2="651"
+     stroke="#333333"
+     stroke-width="3"
+     stroke-opacity="0.65"
+     id="line1" />
+  <!-- ==================== 左欄：1H 留昨日高低位內 ✅ ==================== -->
+  <text
+     x="600"
+     y="54"
+     fill="#ffffff"
+     font-size="32px"
+     font-weight="800"
+     text-anchor="middle"
+     id="title-main"
+     style="fill:#4d4d4d"><tspan
+   style="fill:#333333"
+   id="tspan4">REV-03｜</tspan>／ <tspan
+   style="fill:#00ffff"
+   id="tspan6">1H</tspan> <tspan
+   id="ttl-REV-03-2"
+   style="fill:#808080">在昨日高低位內</tspan> <tspan
+   style="fill:#333333"
+   id="tspan5">／</tspan> ／<tspan
+   id="ttl-REV-03-3"
+   style="fill:#808080">先碰昨日高低位</tspan></text>
+  <g
+     id="g3"
+     transform="translate(-594.89323,-3.265625)">
+    <circle
+       cx="970.79999"
+       cy="46"
+       r="16"
+       fill="#4caf50"
+       id="circle1" />
+    <polyline
+       points="963.44,46.37 969.33,51.3 977.79,41"
+       fill="none"
+       stroke="#ffffff"
+       stroke-width="3.84"
+       stroke-linecap="round"
+       stroke-linejoin="round"
+       id="polyline1" />
+  </g>
+  <!-- PDH / PDL 警戒邊界虛線 -->
+  <line
+     x1="48"
+     y1="138"
+     x2="554"
+     y2="138"
+     stroke="#f23645"
+     stroke-width="2.4"
+     stroke-dasharray="8 6"
+     id="line2"
+     style="fill:none;stroke:#cccccc;stroke-opacity:1" />
+  <text
+     x="550"
+     y="122"
+     fill="#f23645"
+     font-size="18"
+     font-weight="700"
+     text-anchor="end"
+     id="text2"
+     style="fill:#cccccc">昨日高點（PDH）</text>
+  <line
+     x1="48"
+     y1="596"
+     x2="554"
+     y2="596"
+     stroke="#f23645"
+     stroke-width="2.4"
+     stroke-dasharray="8 6"
+     id="line3"
+     style="stroke:#808080;stroke-opacity:1;stroke-dasharray:7.20000029,4.80000019;stroke-dashoffset:0" />
+  <text
+     x="550"
+     y="624"
+     fill="#f23645"
+     font-size="18"
+     font-weight="700"
+     text-anchor="end"
+     id="text3"
+     style="fill:#808080">昨日低點（PDL）</text>
+  <!-- 1H EMA50 紅線（略下調以留出空間避免引線交叉） -->
+  <path
+     d="M48 536 Q300 506 554 438"
+     fill="none"
+     stroke="#f23645"
+     stroke-width="4"
+     id="path3" />
+  <text
+     x="550"
+     y="486"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text4"><tspan
+   fill="#00ffff"
+   id="tspan3">1H</tspan> EMA50</text>
+  <!-- 左欄 K 線波段：強動能釋放 → 低動能回調至 EMA50 止穩 -->
+  <line
+     x1="122"
+     y1="368.84744"
+     x2="122"
+     y2="537.15253"
+     stroke="#089981"
+     stroke-width="3.41349"
+     stroke-linecap="round"
+     id="line4" />
+  <rect
+     x="108"
+     y="384.3833"
+     width="28"
+     height="134.64409"
+     fill="#089981"
+     id="rect4"
+     style="stroke-width:1.13783" />
+  <g
+     id="g5"
+     transform="matrix(1,0,0,1.146697,5.046982,-34.987245)">
+    <line
+       x1="193"
+       y1="240"
+       x2="193"
+       y2="292"
+       stroke="#f23645"
+       stroke-width="3"
+       stroke-linecap="round"
+       id="line6" />
+    <rect
+       x="181"
+       y="247.33333"
+       width="24"
+       height="37.333332"
+       fill="#f23645"
+       id="rect6"
+       style="stroke-width:1.33333" />
+  </g>
+  <g
+     id="g6"
+     transform="matrix(1,0,0,1.2344311,13.093964,-62.007029)">
+    <line
+       x1="221"
+       y1="266"
+       x2="221"
+       y2="322"
+       stroke="#f23645"
+       stroke-width="3"
+       stroke-linecap="round"
+       id="line7" />
+    <rect
+       x="209"
+       y="272.66666"
+       width="24"
+       height="42.666668"
+       fill="#f23645"
+       id="rect7"
+       style="stroke-width:1.33333" />
+  </g>
+  <g
+     id="g8"
+     transform="matrix(1,0,0,1.1595935,29.187928,-47.523289)">
+    <line
+       x1="277"
+       y1="322"
+       x2="277"
+       y2="384"
+       stroke="#f23645"
+       stroke-width="3"
+       stroke-linecap="round"
+       id="line9" />
+    <rect
+       x="265"
+       y="329"
+       width="24"
+       height="48"
+       fill="#f23645"
+       id="rect9"
+       style="stroke-width:1.33333" />
+  </g>
+  <line
+     x1="342.23492"
+     y1="377.64267"
+     x2="342.23492"
+     y2="432.4917"
+     stroke="#f23645"
+     stroke-width="2.61842"
+     stroke-linecap="round"
+     id="line10" />
+  <rect
+     x="330.23492"
+     y="386.18823"
+     width="24"
+     height="37.757965"
+     fill="#f23645"
+     id="rect10"
+     style="fill:#f23645;stroke-width:1.39486" />
+  <line
+     x1="270.14096"
+     y1="302.8627"
+     x2="270.14096"
+     y2="357.71173"
+     stroke="#f23645"
+     stroke-width="2.61842"
+     stroke-linecap="round"
+     id="line10-4" />
+  <rect
+     x="258.14096"
+     y="310.5932"
+     width="24"
+     height="39.388012"
+     fill="#f23645"
+     id="rect10-8"
+     style="fill:#f23645;stroke-width:1.42465" />
+  <!-- 步驟標記與引線（皆避開 K 線與紅均線） -->
+  <text
+     x="300.93164"
+     y="182"
+     fill="#089981"
+     font-size="20px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text13">③ 全程未碰 PDH / PDL</text>
+  <line
+     x1="160"
+     y1="238"
+     x2="160"
+     y2="412"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line5" />
+  <rect
+     x="146"
+     y="250"
+     width="28"
+     height="150"
+     fill="#089981"
+     id="rect5" />
+  <g
+     id="g16">
+    <circle
+       cx="146"
+       cy="308"
+       r="6"
+       fill="#ffffff"
+       id="circle13" />
+    <g
+       id="g15">
+      <line
+         x1="146"
+         y1="308"
+         x2="108"
+         y2="238"
+         stroke="#ffffff"
+         stroke-width="2"
+         id="line14" />
+    </g>
+  </g>
+  <text
+     x="48"
+     y="224"
+     fill="#e6e6e6"
+     font-size="20"
+     font-weight="700"
+     id="text14">① 強動能釋放</text>
+  <line
+     x1="378.28189"
+     y1="395.0672"
+     x2="378.28189"
+     y2="477.0672"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line11" />
+  <rect
+     x="366.28189"
+     y="407.0672"
+     width="24"
+     height="66.666664"
+     fill="#f23645"
+     id="rect11"
+     style="stroke-width:1.33333" />
+  <text
+     x="432.65933"
+     y="549.50385"
+     fill="#e6e6e6"
+     font-size="20px"
+     font-weight="700"
+     id="text15">② 低動能回調</text>
+  <!-- ==================== 右欄：先碰昨日高低位 ❌ ==================== -->
+  <g
+     id="g2"
+     transform="translate(-271.84845,-3.265625)">
+    <circle
+       cx="1010.8"
+       cy="46"
+       r="16"
+       fill="#f23645"
+       id="circle16" />
+    <line
+       x1="1004.08"
+       y1="39.279999"
+       x2="1017.52"
+       y2="52.720001"
+       stroke="#ffffff"
+       stroke-width="3.84"
+       stroke-linecap="round"
+       id="line16" />
+    <line
+       x1="1017.52"
+       y1="39.279999"
+       x2="1004.08"
+       y2="52.720001"
+       stroke="#ffffff"
+       stroke-width="3.84"
+       stroke-linecap="round"
+       id="line17" />
+  </g>
+  <line
+     x1="646"
+     y1="138"
+     x2="1152"
+     y2="138"
+     stroke="#f23645"
+     stroke-width="2.4"
+     stroke-dasharray="8 6"
+     id="line18"
+     style="fill:none;stroke:#cccccc;stroke-opacity:1" />
+  <text
+     x="1148"
+     y="122"
+     fill="#f23645"
+     font-size="18"
+     font-weight="700"
+     text-anchor="end"
+     id="text18"
+     style="fill:#cccccc;fill-opacity:1">昨日高點（PDH）</text>
+  <line
+     x1="646"
+     y1="596"
+     x2="1152"
+     y2="596"
+     stroke="#f23645"
+     stroke-width="2.4"
+     stroke-dasharray="8 6"
+     id="line19"
+     style="fill:none;stroke:#808080;stroke-opacity:0.96078432;fill-opacity:1" />
+  <text
+     x="1148"
+     y="624"
+     fill="#f23645"
+     font-size="18"
+     font-weight="700"
+     text-anchor="end"
+     id="text19"
+     style="fill:#808080;fill-opacity:1">昨日低點（PDL）</text>
+  <path
+     d="M646 536 Q900 506 1152 438"
+     fill="none"
+     stroke="#f23645"
+     stroke-width="4"
+     id="path19" />
+  <text
+     x="1148"
+     y="486"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text20"><tspan
+   fill="#00ffff"
+   id="tspan19">1H</tspan> EMA50</text>
+  <!-- 右欄 K 線波段：先刺穿 PDH 後反轉暴跌 -->
+  <line
+     x1="711"
+     y1="303.25391"
+     x2="711"
+     y2="484.74609"
+     stroke="#089981"
+     stroke-width="3.41575"
+     stroke-linecap="round"
+     id="line20" />
+  <rect
+     x="698"
+     y="323.99588"
+     width="26"
+     height="142.60101"
+     fill="#089981"
+     id="rect20"
+     style="stroke-width:1.13858" />
+  <line
+     x1="669.74261"
+     y1="432.70703"
+     x2="669.74261"
+     y2="584.36865"
+     stroke="#089981"
+     stroke-width="3.12245"
+     stroke-linecap="round"
+     id="line20-9" />
+  <rect
+     x="656.74261"
+     y="450.03979"
+     width="26"
+     height="119.16273"
+     fill="#089981"
+     id="rect20-4"
+     style="stroke-width:1.04081" />
+  <line
+     x1="749"
+     y1="210"
+     x2="749"
+     y2="354"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line21" />
+  <rect
+     x="736"
+     y="224"
+     width="26"
+     height="116"
+     fill="#089981"
+     id="rect21" />
+  <line
+     x1="787"
+     y1="98"
+     x2="787"
+     y2="240"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line22" />
+  <rect
+     x="774"
+     y="118"
+     width="26"
+     height="106"
+     fill="#089981"
+     id="rect22" />
+  <line
+     x1="825"
+     y1="116"
+     x2="825"
+     y2="248"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line23" />
+  <rect
+     x="812"
+     y="134"
+     width="26"
+     height="96"
+     fill="#f23645"
+     id="rect23" />
+  <line
+     x1="863"
+     y1="214"
+     x2="863"
+     y2="342"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line24" />
+  <rect
+     x="850"
+     y="230"
+     width="26"
+     height="96"
+     fill="#f23645"
+     id="rect24" />
+  <line
+     x1="901"
+     y1="310"
+     x2="901"
+     y2="442"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line25" />
+  <rect
+     x="888"
+     y="326"
+     width="26"
+     height="98"
+     fill="#f23645"
+     id="rect25" />
+  <line
+     x1="939"
+     y1="390"
+     x2="939"
+     y2="498"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line26" />
+  <rect
+     x="926"
+     y="406"
+     width="26"
+     height="76"
+     fill="#f23645"
+     id="rect26" />
+  <line
+     x1="977"
+     y1="454"
+     x2="977"
+     y2="556"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line27" />
+  <rect
+     x="964"
+     y="468"
+     width="26"
+     height="72"
+     fill="#f23645"
+     id="rect27" />
+  <line
+     x1="1015"
+     y1="506"
+     x2="1015"
+     y2="598"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line28" />
+  <rect
+     x="1002"
+     y="520"
+     width="26"
+     height="62"
+     fill="#f23645"
+     id="rect28" />
+  <!-- 右欄白圓點＋引線（從 773,106 向右上方空白拉出，完全避開第 4 根紅 K） -->
+  <text
+     x="874"
+     y="103"
+     fill="#f23645"
+     font-size="20px"
+     font-weight="700"
+     id="text28">破 PDH</text>
+  <!-- 右欄大紅叉結論 -->
+  <g
+     id="g31"
+     transform="matrix(0.96153846,0,0,0.96153846,41.498875,5.6923191)">
+    <circle
+       cx="1076"
+       cy="278"
+       r="26"
+       fill="#f23645"
+       id="circle29" />
+    <line
+       x1="1065.08"
+       y1="267.07999"
+       x2="1086.92"
+       y2="288.92001"
+       stroke="#ffffff"
+       stroke-width="6.24"
+       stroke-linecap="round"
+       id="line29" />
+    <line
+       x1="1086.92"
+       y1="267.07999"
+       x2="1065.08"
+       y2="288.92001"
+       stroke="#ffffff"
+       stroke-width="6.24"
+       stroke-linecap="round"
+       id="line30" />
+  </g>
+  <text
+     x="1076.002"
+     y="334"
+     fill="#f23645"
+     font-size="20px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text30">假突破風險</text>
+  <text
+     x="1076"
+     y="364"
+     fill="#e6e6e6"
+     font-size="18"
+     font-weight="700"
+     text-anchor="middle"
+     id="text31">一票否決・跳過</text>
+  <g
+     id="g16-3"
+     transform="rotate(171.33153,255.64757,403.67878)">
+    <circle
+       cx="146"
+       cy="308"
+       r="6"
+       fill="#ffffff"
+       id="circle13-2" />
+    <g
+       id="g15-2">
+      <line
+         x1="146"
+         y1="308"
+         x2="108"
+         y2="238"
+         stroke="#ffffff"
+         stroke-width="2"
+         id="line14-1" />
+    </g>
+  </g>
+  <g
+     id="g16-3-8"
+     transform="rotate(108.97999,538.37589,437.24296)">
+    <circle
+       cx="146"
+       cy="308"
+       r="6"
+       fill="#ffffff"
+       id="circle13-2-5" />
+    <g
+       id="g15-2-7">
+      <line
+         x1="146"
+         y1="308"
+         x2="108"
+         y2="238"
+         stroke="#ffffff"
+         stroke-width="2"
+         id="line14-1-6" />
+    </g>
+  </g>
+  <path
+     style="fill:#f23645;fill-opacity:1;stroke:#089981;stroke-width:2.44508;stroke-linecap:round;stroke-dasharray:4.89015, 4.89015;paint-order:fill markers stroke"
+     d=""
+     id="path5" />
+  <path
+     style="fill:#f23645;fill-opacity:1;stroke:#089981;stroke-width:2.44508;stroke-linecap:round;stroke-dasharray:4.89015, 4.89015;paint-order:fill markers stroke"
+     d=""
+     id="path9" />
+  <path
+     style="fill:#f23645;fill-opacity:1;stroke:#089981;stroke-width:2.44508;stroke-linecap:round;stroke-dasharray:4.89015, 4.89015;paint-order:fill markers stroke"
+     d=""
+     id="path10" />
+  <path
+     style="fill:#f23645;fill-opacity:1;stroke:#089981;stroke-width:2.44508;stroke-linecap:round;stroke-dasharray:4.89015, 4.89015;paint-order:fill markers stroke"
+     d=""
+     id="path11" />
+  <path
+     style="fill:#f23645;fill-opacity:1;stroke:#089981;stroke-width:2.44508;stroke-linecap:round;stroke-dasharray:4.89015, 4.89015;paint-order:fill markers stroke"
+     d=""
+     id="path12" />
+  <path
+     style="fill:#f23645;fill-opacity:1;stroke:#089981;stroke-width:2.44508;stroke-linecap:round;stroke-dasharray:4.89015, 4.89015;paint-order:fill markers stroke"
+     d=""
+     id="path13" />
+  <path
+     style="fill:#f23645;fill-opacity:1;stroke:#089981;stroke-width:2.44508;stroke-linecap:round;stroke-dasharray:4.89015, 4.89015;paint-order:fill markers stroke"
+     d=""
+     id="path14" />
+  <path
+     style="fill:#f23645;fill-opacity:1;stroke:#089981;stroke-width:2.44508;stroke-linecap:round;stroke-dasharray:4.89015, 4.89015;paint-order:fill markers stroke"
+     d=""
+     id="path15" />
+</svg>

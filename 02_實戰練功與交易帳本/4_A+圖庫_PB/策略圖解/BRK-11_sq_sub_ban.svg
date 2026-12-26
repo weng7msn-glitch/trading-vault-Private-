@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg
+<svg data-tos-v2="1" data-v2-titles='{"judge": "判｜全程卡昨高低內震盪", "act": "做｜直接關圖切換其他商品", "ban": "禁｜否決紅線"}'
    class="tos-diag-svg"
    viewBox="0 0 1200 675"
    font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
@@ -34,60 +34,45 @@
     </marker>
   </defs>
   <sodipodi:namedview
-     pagecolor="#1a1c26"
-     bordercolor="#333333"
-     borderopacity="0.65"
+     id="namedview_std"
+     pagecolor="#262626"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
      inkscape:pageopacity="0.0"
      inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#1a1c26"
-     id="namedview1"
-     inkscape:showpageshadow="2"
-     inkscape:zoom="1.2014815"
-     inkscape:cx="600.09248"
-     inkscape:cy="337.5"
-     inkscape:window-width="1920"
-     inkscape:window-height="1046"
-     inkscape:window-x="-11"
-     inkscape:window-y="-11"
-     inkscape:window-maximized="1"
-     inkscape:current-layer="svg26" />
+     inkscape:deskcolor="#262626"
+     showguides="true" />
+  <text id="guard-id" x="34" y="38" fill="#333333" font-size="15" font-weight="700" font-family="ui-monospace,monospace">BRK-11</text>
   <line
      x1="600"
-     y1="24"
+     y1="84"
      x2="600"
      y2="651"
      stroke="#333333"
-     stroke-width="3"
-     stroke-opacity="0.65"
+     stroke-width="1.8"
+     stroke-opacity="1"
      id="line1" />
   <!-- 左欄：純內部震盪未破出 ❌ -->
-  <text
-     x="275"
-     y="56"
-     fill="#ffffff"
-     font-size="30"
-     font-weight="800"
-     text-anchor="middle"
-     id="text1">純內部震盪未破出</text>
   <circle
-     cx="454"
+     cx="1022.2"
      cy="46"
      r="16"
      fill="#f23645"
      id="circle1" />
   <line
-     x1="447.28"
+     x1="1015.48"
      y1="39.28"
-     x2="460.72"
+     x2="1028.92"
      y2="52.72"
      stroke="#ffffff"
      stroke-width="3.84"
      stroke-linecap="round"
      id="line2" />
   <line
-     x1="460.72"
+     x1="1028.92"
      y1="39.28"
-     x2="447.28"
+     x2="1015.48"
      y2="52.72"
      stroke="#ffffff"
      stroke-width="3.84"
@@ -132,7 +117,7 @@
      y1="314"
      x2="107.0"
      y2="424"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line6" />
@@ -141,14 +126,14 @@
      y="330"
      width="22"
      height="82"
-     fill="#089981"
-     id="rect6" />
+     fill="#8B9BB4"
+     id="rect6" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="159.0"
      y1="236"
      x2="159.0"
      y2="344"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line7" />
@@ -157,14 +142,14 @@
      y="250"
      width="22"
      height="80"
-     fill="#089981"
-     id="rect7" />
+     fill="#8B9BB4"
+     id="rect7" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="211.0"
      y1="246"
      x2="211.0"
      y2="382"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3"
      stroke-linecap="round"
      id="line8" />
@@ -173,14 +158,14 @@
      y="260"
      width="22"
      height="108"
-     fill="#f23645"
-     id="rect8" />
+     fill="#161A23"
+     id="rect8" stroke="#64748B" stroke-width="1.3" />
   <line
      x1="263.0"
      y1="354"
      x2="263.0"
      y2="466"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3"
      stroke-linecap="round"
      id="line9" />
@@ -189,14 +174,14 @@
      y="368"
      width="22"
      height="86"
-     fill="#f23645"
-     id="rect9" />
+     fill="#161A23"
+     id="rect9" stroke="#64748B" stroke-width="1.3" />
   <line
      x1="315.0"
      y1="298"
      x2="315.0"
      y2="412"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line10" />
@@ -205,14 +190,14 @@
      y="312"
      width="22"
      height="86"
-     fill="#089981"
-     id="rect10" />
+     fill="#8B9BB4"
+     id="rect10" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="367.0"
      y1="250"
      x2="367.0"
      y2="332"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line11" />
@@ -221,14 +206,14 @@
      y="264"
      width="22"
      height="54"
-     fill="#089981"
-     id="rect11" />
+     fill="#8B9BB4"
+     id="rect11" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="419.0"
      y1="276"
      x2="419.0"
      y2="400"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3"
      stroke-linecap="round"
      id="line12" />
@@ -237,14 +222,14 @@
      y="290"
      width="22"
      height="96"
-     fill="#f23645"
-     id="rect12" />
+     fill="#161A23"
+     id="rect12" stroke="#64748B" stroke-width="1.3" />
   <line
      x1="471.0"
      y1="342"
      x2="471.0"
      y2="438"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3"
      stroke-linecap="round"
      id="line13" />
@@ -253,8 +238,8 @@
      y="356"
      width="22"
      height="68"
-     fill="#f23645"
-     id="rect13" />
+     fill="#161A23"
+     id="rect13" stroke="#64748B" stroke-width="1.3" />
   <circle
      cx="295.00616"
      cy="212.17262"
@@ -289,35 +274,26 @@
      text-anchor="middle"
      id="text15">未破出邊界只會震盪・100% 跳過</text>
   <!-- 右欄：遠離 8EMA 貼 200SMA ❌ -->
-  <text
-     x="875"
-     y="56"
-     fill="#ffffff"
-     font-size="30px"
-     font-weight="800"
-     text-anchor="middle"
-     id="text16">遠離 8EMA 貼 <tspan
-   style="fill:#00ffff"
-   id="tspan26">200SMA</tspan></text>
+  
   <circle
-     cx="1090"
+     cx="1062.2"
      cy="46"
      r="16"
      fill="#f23645"
      id="circle16" />
   <line
-     x1="1083.28"
+     x1="1055.48"
      y1="39.28"
-     x2="1096.72"
+     x2="1068.92"
      y2="52.72"
      stroke="#ffffff"
      stroke-width="3.84"
      stroke-linecap="round"
      id="line16" />
   <line
-     x1="1096.72"
+     x1="1068.92"
      y1="39.28"
-     x2="1083.28"
+     x2="1055.48"
      y2="52.72"
      stroke="#ffffff"
      stroke-width="3.84"
@@ -350,7 +326,7 @@
      y1="398"
      x2="721"
      y2="478"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line19" />
@@ -359,14 +335,14 @@
      y="412"
      width="22"
      height="52"
-     fill="#089981"
-     id="rect19" />
+     fill="#8B9BB4"
+     id="rect19" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="778"
      y1="328"
      x2="778"
      y2="428"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line20" />
@@ -375,14 +351,14 @@
      y="342"
      width="24"
      height="72"
-     fill="#089981"
-     id="rect20" />
+     fill="#8B9BB4"
+     id="rect20" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="834"
      y1="258"
      x2="834"
      y2="358"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line21" />
@@ -391,14 +367,14 @@
      y="272"
      width="24"
      height="72"
-     fill="#089981"
-     id="rect21" />
+     fill="#8B9BB4"
+     id="rect21" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="890"
      y1="214"
      x2="890"
      y2="294"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line22" />
@@ -407,14 +383,14 @@
      y="224"
      width="24"
      height="56"
-     fill="#089981"
-     id="rect22" />
+     fill="#8B9BB4"
+     id="rect22" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="946"
      y1="218"
      x2="946"
      y2="292"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3"
      stroke-linecap="round"
      id="line23" />
@@ -423,8 +399,8 @@
      y="232"
      width="24"
      height="48"
-     fill="#f23645"
-     id="rect23" />
+     fill="#161A23"
+     id="rect23" stroke="#64748B" stroke-width="1.3" />
   <circle
      cx="890"
      cy="210"

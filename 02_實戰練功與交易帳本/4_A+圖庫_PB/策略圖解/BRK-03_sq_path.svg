@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg
+<svg data-tos-v2="1" data-v2-titles='{"judge": "判｜0721 三大合法路徑", "act": "做｜進場前必對齊三路徑之一", "ban": "禁｜否決紅線"}'
    class="tos-diag-svg"
    viewBox="0 0 1200 675"
    font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
@@ -12,24 +12,16 @@
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg">
   <sodipodi:namedview
-     pagecolor="#1a1c26"
-     bordercolor="#333333"
-     borderopacity="0.65"
+     id="namedview_std"
+     pagecolor="#262626"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
      inkscape:pageopacity="0.0"
      inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#1a1c26"
-     id="namedview1"
-     inkscape:showpageshadow="2"
-     showguides="true"
-     inkscape:zoom="1.2014815"
-     inkscape:cx="600.09248"
-     inkscape:cy="337.5"
-     inkscape:window-width="1920"
-     inkscape:window-height="1046"
-     inkscape:window-x="-11"
-     inkscape:window-y="-11"
-     inkscape:window-maximized="1"
-     inkscape:current-layer="svg34" />
+     inkscape:deskcolor="#262626"
+     showguides="true" />
+  <text id="guard-id" x="34" y="38" fill="#333333" font-size="15" font-weight="700" font-family="ui-monospace,monospace">BRK-03</text>
   <defs
      id="defs5">
     <marker
@@ -89,32 +81,24 @@
        y2="0%">
       <stop
          offset="0%"
-         stop-color="#089981"
+         stop-color="#F59E0B"
          stop-opacity="0.16"
          id="stop4" />
       <stop
          offset="100%"
-         stop-color="#089981"
+         stop-color="#F59E0B"
          stop-opacity="0.42"
          id="stop5" />
     </linearGradient>
   </defs>
-  <text
-     x="600"
-     y="54"
-     fill="#ffffff"
-     font-size="32"
-     font-weight="800"
-     text-anchor="middle"
-     id="text5">0721 動能壓縮破位三大合法路徑</text>
   <line
      x1="28"
      y1="84"
      x2="1172"
      y2="84"
      stroke="#333333"
-     stroke-width="2"
-     stroke-opacity="0.65"
+     stroke-width="1.8"
+     stroke-opacity="1"
      id="line5" />
   <line
      x1="400"
@@ -122,8 +106,8 @@
      x2="400"
      y2="574"
      stroke="#333333"
-     stroke-width="3"
-     stroke-opacity="0.65"
+     stroke-width="1.8"
+     stroke-opacity="1"
      id="line6" />
   <line
      x1="800"
@@ -131,8 +115,8 @@
      x2="800"
      y2="574"
      stroke="#333333"
-     stroke-width="3"
-     stroke-opacity="0.65"
+     stroke-width="1.8"
+     stroke-opacity="1"
      id="line7" />
   <!-- ① 昨高低內縮直破 -->
   <text
@@ -189,7 +173,7 @@
      y1="340"
      x2="97"
      y2="402"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line9" />
@@ -198,14 +182,14 @@
      y="350"
      width="18"
      height="42"
-     fill="#089981"
-     id="rect9" />
+     fill="#8B9BB4"
+     id="rect9" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="131"
      y1="346"
      x2="131"
      y2="402"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3"
      stroke-linecap="round"
      id="line10" />
@@ -214,14 +198,14 @@
      y="358"
      width="18"
      height="36"
-     fill="#f23645"
-     id="rect10" />
+     fill="#161A23"
+     id="rect10" stroke="#64748B" stroke-width="1.3" />
   <line
      x1="165"
      y1="340"
      x2="165"
      y2="400"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line11" />
@@ -230,14 +214,14 @@
      y="348"
      width="18"
      height="42"
-     fill="#089981"
-     id="rect11" />
+     fill="#8B9BB4"
+     id="rect11" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="199"
      y1="344"
      x2="199"
      y2="400"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3"
      stroke-linecap="round"
      id="line12" />
@@ -246,14 +230,14 @@
      y="356"
      width="18"
      height="36"
-     fill="#f23645"
-     id="rect12" />
+     fill="#161A23"
+     id="rect12" stroke="#64748B" stroke-width="1.3" />
   <line
      x1="251"
      y1="198"
      x2="251"
      y2="356"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line13" />
@@ -262,8 +246,8 @@
      y="212"
      width="22"
      height="134"
-     fill="#089981"
-     id="rect13" />
+     fill="#8B9BB4"
+     id="rect13" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="252"
      y1="208"
@@ -353,7 +337,7 @@
      y1="354"
      x2="464"
      y2="470"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line17" />
@@ -362,14 +346,14 @@
      y="368"
      width="20"
      height="90"
-     fill="#089981"
-     id="rect18" />
+     fill="#8B9BB4"
+     id="rect18" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="543"
      y1="300"
      x2="543"
      y2="356"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3"
      stroke-linecap="round"
      id="line18" />
@@ -378,14 +362,14 @@
      y="310"
      width="18"
      height="36"
-     fill="#f23645"
-     id="rect19" />
+     fill="#161A23"
+     id="rect19" stroke="#64748B" stroke-width="1.3" />
   <line
      x1="577"
      y1="300"
      x2="577"
      y2="354"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line19" />
@@ -394,14 +378,14 @@
      y="308"
      width="18"
      height="36"
-     fill="#089981"
-     id="rect20" />
+     fill="#8B9BB4"
+     id="rect20" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="611"
      y1="302"
      x2="611"
      y2="356"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3"
      stroke-linecap="round"
      id="line20" />
@@ -410,14 +394,14 @@
      y="312"
      width="18"
      height="34"
-     fill="#f23645"
-     id="rect21" />
+     fill="#161A23"
+     id="rect21" stroke="#64748B" stroke-width="1.3" />
   <line
      x1="679"
      y1="178"
      x2="679"
      y2="318"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line21" />
@@ -426,8 +410,8 @@
      y="192"
      width="22"
      height="114"
-     fill="#089981"
-     id="rect22" />
+     fill="#8B9BB4"
+     id="rect22" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="680"
      y1="190"
@@ -517,7 +501,7 @@
      y1="202"
      x2="860"
      y2="310"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line25" />
@@ -526,14 +510,14 @@
      y="216"
      width="20"
      height="82"
-     fill="#089981"
-     id="rect26" />
+     fill="#8B9BB4"
+     id="rect26" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="896"
      y1="210"
      x2="896"
      y2="336"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3"
      stroke-linecap="round"
      id="line26" />
@@ -542,14 +526,14 @@
      y="226"
      width="20"
      height="96"
-     fill="#f23645"
-     id="rect27" />
+     fill="#161A23"
+     id="rect27" stroke="#64748B" stroke-width="1.3" />
   <line
      x1="957"
      y1="294"
      x2="957"
      y2="346"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3"
      stroke-linecap="round"
      id="line27" />
@@ -558,14 +542,14 @@
      y="304"
      width="18"
      height="34"
-     fill="#f23645"
-     id="rect28" />
+     fill="#161A23"
+     id="rect28" stroke="#64748B" stroke-width="1.3" />
   <line
      x1="991"
      y1="296"
      x2="991"
      y2="346"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line28" />
@@ -574,14 +558,14 @@
      y="306"
      width="18"
      height="32"
-     fill="#089981"
-     id="rect29" />
+     fill="#8B9BB4"
+     id="rect29" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="1025"
      y1="294"
      x2="1025"
      y2="344"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3"
      stroke-linecap="round"
      id="line29" />
@@ -590,14 +574,14 @@
      y="302"
      width="18"
      height="34"
-     fill="#f23645"
-     id="rect30" />
+     fill="#161A23"
+     id="rect30" stroke="#64748B" stroke-width="1.3" />
   <line
      x1="1081"
      y1="324"
      x2="1081"
      y2="484"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3"
      stroke-linecap="round"
      id="line30" />
@@ -606,8 +590,8 @@
      y="338"
      width="22"
      height="134"
-     fill="#f23645"
-     id="rect31" />
+     fill="#161A23"
+     id="rect31" stroke="#64748B" stroke-width="1.3" />
   <path
      d="m 932,276 q 103,20 204,60"
      fill="none"
@@ -651,35 +635,4 @@
      id="text33"
      style="-inkscape-font-specification:'Microsoft JhengHei, PingFang TC, Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif, Ultra-Bold';font-family:'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;font-weight:800;font-style:normal;font-stretch:normal;font-variant:normal;font-size:18px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">第 1 框 8/21＋第 2 框 8EMA</text>
   <!-- 底部紅禁令 -->
-  <circle
-     cx="68"
-     cy="626"
-     r="15"
-     fill="#f23645"
-     id="circle33" />
-  <line
-     x1="61.700012"
-     y1="619.70001"
-     x2="74.299988"
-     y2="632.29999"
-     stroke="#ffffff"
-     stroke-width="3.6"
-     stroke-linecap="round"
-     id="line33" />
-  <line
-     x1="74.299988"
-     y1="619.70001"
-     x2="61.700012"
-     y2="632.29999"
-     stroke="#ffffff"
-     stroke-width="3.6"
-     stroke-linecap="round"
-     id="line34" />
-  <text
-     x="94"
-     y="633"
-     fill="#f23645"
-     font-size="20px"
-     font-weight="800"
-     id="text34">純在昨日高低內壓縮未突破者，只會震盪一律跳過</text>
 </svg>

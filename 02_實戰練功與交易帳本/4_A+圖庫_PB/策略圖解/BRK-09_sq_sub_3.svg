@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg
+<svg data-tos-v2="1" data-v2-titles='{"judge": "判｜假破回內壓縮 ＋ 貼 8EMA", "act": "做｜碰 8/21 EMA 順排抓 1:4 反轉", "ban": "禁｜否決紅線"}'
    class="tos-diag-svg"
    viewBox="0 0 1200 675"
    font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
@@ -12,24 +12,16 @@
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg">
   <sodipodi:namedview
-     pagecolor="#1a1c26"
-     bordercolor="#333333"
-     borderopacity="0.65"
+     id="namedview_std"
+     pagecolor="#262626"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
      inkscape:pageopacity="0.0"
      inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#1a1c26"
-     id="namedview1"
-     inkscape:showpageshadow="2"
-     showguides="true"
-     inkscape:current-layer="svg26">
-    <sodipodi:guide
-       position="-62.422935,50"
-       orientation="0,1"
-       id="guide26"
-       inkscape:locked="false"
-       inkscape:label=""
-       inkscape:color="rgb(0,134,229)" />
-  </sodipodi:namedview>
+     inkscape:deskcolor="#262626"
+     showguides="true" />
+  <text id="guard-id" x="34" y="38" fill="#333333" font-size="15" font-weight="700" font-family="ui-monospace,monospace">BRK-09</text>
   <defs
      id="defs5">
     <marker
@@ -99,14 +91,6 @@
          id="stop5" />
     </linearGradient>
   </defs>
-  <text
-     x="600"
-     y="54"
-     fill="#ffffff"
-     font-size="32"
-     font-weight="800"
-     text-anchor="middle"
-     id="text5">③ 假破回內壓縮反轉（可抓 1:4）</text>
   <line
      x1="68"
      y1="232"
@@ -199,7 +183,7 @@
      y1="290"
      x2="121"
      y2="386"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line10" />
@@ -208,14 +192,14 @@
      y="304"
      width="22"
      height="68"
-     fill="#089981"
-     id="rect10" />
+     fill="#8B9BB4"
+     id="rect10" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="175"
      y1="224"
      x2="175"
      y2="318"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line11" />
@@ -224,14 +208,14 @@
      y="238"
      width="22"
      height="68"
-     fill="#089981"
-     id="rect11" />
+     fill="#8B9BB4"
+     id="rect11" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="229"
      y1="146"
      x2="229"
      y2="254"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line12" />
@@ -240,14 +224,14 @@
      y="160"
      width="22"
      height="80"
-     fill="#089981"
-     id="rect12" />
+     fill="#8B9BB4"
+     id="rect12" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="283"
      y1="152"
      x2="283"
      y2="278"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3"
      stroke-linecap="round"
      id="line13" />
@@ -256,14 +240,14 @@
      y="168"
      width="22"
      height="96"
-     fill="#f23645"
-     id="rect13" />
+     fill="#161A23"
+     id="rect13" stroke="#64748B" stroke-width="1.3" />
   <line
      x1="337"
      y1="252"
      x2="337"
      y2="354"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3"
      stroke-linecap="round"
      id="line14" />
@@ -272,14 +256,14 @@
      y="266"
      width="22"
      height="74"
-     fill="#f23645"
-     id="rect14" />
+     fill="#161A23"
+     id="rect14" stroke="#64748B" stroke-width="1.3" />
   <line
      x1="465"
      y1="338"
      x2="465"
      y2="410"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3"
      stroke-linecap="round"
      id="line15" />
@@ -288,14 +272,14 @@
      y="352"
      width="22"
      height="46"
-     fill="#f23645"
-     id="rect15" />
+     fill="#161A23"
+     id="rect15" stroke="#64748B" stroke-width="1.3" />
   <line
      x1="513"
      y1="344"
      x2="513"
      y2="410"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line16" />
@@ -304,14 +288,14 @@
      y="360"
      width="22"
      height="42"
-     fill="#089981"
-     id="rect16" />
+     fill="#8B9BB4"
+     id="rect16" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="561"
      y1="338"
      x2="561"
      y2="410"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3"
      stroke-linecap="round"
      id="line17" />
@@ -320,14 +304,14 @@
      y="350"
      width="22"
      height="48"
-     fill="#f23645"
-     id="rect17" />
+     fill="#161A23"
+     id="rect17" stroke="#64748B" stroke-width="1.3" />
   <line
      x1="609"
      y1="342"
      x2="609"
      y2="410"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line18" />
@@ -336,14 +320,14 @@
      y="358"
      width="22"
      height="44"
-     fill="#089981"
-     id="rect18" />
+     fill="#8B9BB4"
+     id="rect18" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="657"
      y1="338"
      x2="657"
      y2="408"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3"
      stroke-linecap="round"
      id="line19" />
@@ -352,14 +336,14 @@
      y="352"
      width="22"
      height="46"
-     fill="#f23645"
-     id="rect19" />
+     fill="#161A23"
+     id="rect19" stroke="#64748B" stroke-width="1.3" />
   <line
      x1="705"
      y1="342"
      x2="705"
      y2="408"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line20" />
@@ -368,14 +352,14 @@
      y="358"
      width="22"
      height="42"
-     fill="#089981"
-     id="rect20" />
+     fill="#8B9BB4"
+     id="rect20" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="800"
      y1="370"
      x2="800"
      y2="530"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3"
      stroke-linecap="round"
      id="line21" />
@@ -384,14 +368,14 @@
      y="384"
      width="24"
      height="134"
-     fill="#f23645"
-     id="rect21" />
+     fill="#161A23"
+     id="rect21" stroke="#64748B" stroke-width="1.3" />
   <line
      x1="853"
      y1="474"
      x2="853"
      y2="572"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3"
      stroke-linecap="round"
      id="line22" />
@@ -400,8 +384,8 @@
      y="488"
      width="22"
      height="70"
-     fill="#f23645"
-     id="rect22" />
+     fill="#161A23"
+     id="rect22" stroke="#64748B" stroke-width="1.3" />
   <circle
      cx="284"
      cy="232"

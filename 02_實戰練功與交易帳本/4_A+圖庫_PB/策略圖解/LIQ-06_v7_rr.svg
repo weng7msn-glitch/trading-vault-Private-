@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg
+<svg data-tos-v2="1" data-v2-titles='{"judge": "判｜外側安全損反推至對側空間", "act": "做｜空間 ≥ 1:2R（安全損 ≥ 1:1.3R）才進", "ban": "禁｜否決紅線"}'
    class="tos-diag-svg"
    viewBox="0 0 1200 675"
    font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
@@ -12,15 +12,16 @@
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg">
   <sodipodi:namedview
-     pagecolor="#1a1c26"
-     bordercolor="#333333"
-     borderopacity="0.65"
+     id="namedview_std"
+     pagecolor="#262626"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
      inkscape:pageopacity="0.0"
      inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#1a1c26"
-     id="namedview1"
-     inkscape:showpageshadow="2"
-     inkscape:current-layer="svg30" />
+     inkscape:deskcolor="#262626"
+     showguides="true" />
+  <text id="guard-id" x="34" y="38" fill="#333333" font-size="15" font-weight="700" font-family="ui-monospace,monospace">LIQ-06</text>
   <defs
      id="defs5">
     <marker
@@ -92,12 +93,12 @@
   </defs>
   <line
      x1="600"
-     y1="24"
+     y1="84"
      x2="600"
      y2="651"
      stroke="#333333"
-     stroke-width="3"
-     stroke-opacity="0.65"
+     stroke-width="1.8"
+     stroke-opacity="1"
      id="line5" />
   <line
      x1="70"
@@ -131,7 +132,7 @@
      y1="182"
      x2="121"
      y2="278"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line9" />
@@ -140,14 +141,14 @@
      y="210"
      width="22"
      height="56"
-     fill="#089981"
-     id="rect9" />
+     fill="#8B9BB4"
+     id="rect9" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="165"
      y1="220"
      x2="165"
      y2="344"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3"
      stroke-linecap="round"
      id="line10" />
@@ -156,14 +157,14 @@
      y="246"
      width="22"
      height="84"
-     fill="#f23645"
-     id="rect10" />
+     fill="#161A23"
+     id="rect10" stroke="#64748B" stroke-width="1.3" />
   <line
      x1="208"
      y1="242"
      x2="208"
      y2="306"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line11" />
@@ -172,14 +173,14 @@
      y="256"
      width="20"
      height="36"
-     fill="#089981"
-     id="rect11" />
+     fill="#8B9BB4"
+     id="rect11" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="253"
      y1="264"
      x2="253"
      y2="404"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3"
      stroke-linecap="round"
      id="line12" />
@@ -188,8 +189,8 @@
      y="276"
      width="22"
      height="114"
-     fill="#f23645"
-     id="rect12" />
+     fill="#161A23"
+     id="rect12" stroke="#64748B" stroke-width="1.3" />
   <circle
      cx="209"
      cy="256"
@@ -201,7 +202,7 @@
      y1="152"
      x2="360"
      y2="250"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3.2"
      id="line13" />
   <line
@@ -245,7 +246,7 @@
      y1="182"
      x2="721"
      y2="278"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3"
      stroke-linecap="round"
      id="line18" />
@@ -254,14 +255,14 @@
      y="210"
      width="22"
      height="56"
-     fill="#089981"
-     id="rect18" />
+     fill="#8B9BB4"
+     id="rect18" stroke="#CBD5E1" stroke-width="1.3" />
   <line
      x1="765"
      y1="242"
      x2="765"
      y2="422"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3"
      stroke-linecap="round"
      id="line19" />
@@ -270,8 +271,8 @@
      y="256"
      width="22"
      height="152"
-     fill="#f23645"
-     id="rect19" />
+     fill="#161A23"
+     id="rect19" stroke="#64748B" stroke-width="1.3" />
   <circle
      cx="765"
      cy="412"
@@ -283,7 +284,7 @@
      y1="152"
      x2="910"
      y2="404"
-     stroke="#f23645"
+     stroke="#64748B"
      stroke-width="3.2"
      id="line20" />
   <line
@@ -291,7 +292,7 @@
      y1="420"
      x2="910"
      y2="528"
-     stroke="#089981"
+     stroke="#CBD5E1"
      stroke-width="3.2"
      id="line21" />
   <circle
@@ -318,22 +319,14 @@
      stroke-width="6.24"
      stroke-linecap="round"
      id="line23" />
-  <text
-     x="275"
-     y="64"
-     fill="#ffffff"
-     font-size="30"
-     font-weight="800"
-     text-anchor="middle"
-     id="text23">先定損反推 ≥ 1:2R</text>
   <circle
-     cx="454"
+     cx="986.5"
      cy="54"
      r="16"
      fill="#4caf50"
      id="circle23" />
   <polyline
-     points="446.64,54.36 452.53,59.30 461.00,49.00"
+     points="979.14,54.36 985.03,59.3 993.5,49"
      fill="none"
      stroke="#ffffff"
      stroke-width="3.84"
@@ -371,33 +364,26 @@
      font-weight="800"
      text-anchor="end"
      id="text27">② 對側流動性目標</text>
-  <text
-     x="875"
-     y="64"
-     fill="#ffffff"
-     font-size="30"
-     font-weight="800"
-     text-anchor="middle"
-     id="text28">空間不足 &lt; 1:1.3R</text>
+  
   <circle
-     cx="1062"
+     cx="1026.5"
      cy="54"
      r="16"
      fill="#f23645"
      id="circle28" />
   <line
-     x1="1055.28"
+     x1="1019.78"
      y1="47.28"
-     x2="1068.72"
+     x2="1033.22"
      y2="60.72"
      stroke="#ffffff"
      stroke-width="3.84"
      stroke-linecap="round"
      id="line28" />
   <line
-     x1="1068.72"
+     x1="1033.22"
      y1="47.28"
-     x2="1055.28"
+     x2="1019.78"
      y2="60.72"
      stroke="#ffffff"
      stroke-width="3.84"
