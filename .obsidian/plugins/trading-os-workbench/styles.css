@@ -11502,8 +11502,8 @@ body.tos-hide-win-btns .titlebar-button-container.mod-right {
 .tos-v2-step-card {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 2px 16px;
+  gap: 9px;
+  padding: 2px 12px;
   border-radius: 0;
   background: transparent;
   border: none;
@@ -11515,17 +11515,17 @@ body.tos-hide-win-btns .titlebar-button-container.mod-right {
   border-left: 1px solid rgba(148, 163, 184, 0.14);
 }
 .tos-v2-step-num {
-  flex: 0 0 26px;
-  width: 26px;
-  height: 26px;
+  flex: 0 0 21px;
+  width: 21px;
+  height: 21px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 900;
   color: #ffffff;
-  margin-top: 2px;
+  margin-top: 1px;
 }
 .tos-v2-step-num.is-judge { background: #0284c7; }
 .tos-v2-step-num.is-act { background: #059669; }
@@ -11535,10 +11535,10 @@ body.tos-hide-win-btns .titlebar-button-container.mod-right {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 .tos-v2-step-lbl {
-  font-size: 15px;
+  font-size: 13.5px;
   font-weight: 800;
   line-height: 1.3;
 }
@@ -11546,8 +11546,8 @@ body.tos-hide-win-btns .titlebar-button-container.mod-right {
 .tos-v2-step-lbl.is-act { color: #34d399; }
 .tos-v2-step-lbl.is-ban { color: #fb7185; }
 .tos-v2-step-val {
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 12.5px;
+  line-height: 1.45;
   color: #e2e8f0;
   word-break: break-word;
 }
