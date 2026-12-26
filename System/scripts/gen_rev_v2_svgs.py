@@ -90,13 +90,8 @@ def veto_divider() -> str:
 
 
 def bottom_veto_strip(text: str) -> str:
-    return (
-        '  <line x1="32" y1="590" x2="1168" y2="590" stroke="#F23645" stroke-width="1" stroke-opacity="0.28"/>\n'
-        '  <circle cx="48" cy="613" r="9" fill="#DC2626"/>\n'
-        '  <line x1="44" y1="609" x2="52" y2="617" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>\n'
-        '  <line x1="52" y1="609" x2="44" y2="617" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>\n'
-        f'  <text x="66" y="618" fill="#FDA4AF" font-size="14" font-weight="700">{text}</text>'
-    )
+    # 紅線文字統一由主板與下區 SSOT（按 C 展開）承載，SVG 內絕不重複繪製底部文字條
+    return ""
 
 
 def draw_candles(b: ChartBounds, candles, width=19.0, hl=None) -> str:
@@ -150,36 +145,36 @@ def gen_rev_01() -> str:
         return "\n".join(parts)
 
     p1 = pane(
-        32, 48, 556, 252, "1D 日線｜大局空間", "上月高低 ＋ 紅 1D EMA50",
-        "58,256 170,242 290,224 415,200 548,176",
-        [(98,208,36,1),(156,184,38,1),(214,158,40,1),(272,146,24,0),(330,126,38,1),(392,106,36,1),(456,92,28,1)],
-        '  <line x1="44" y1="98" x2="574" y2="98" stroke="#C084FC" stroke-width="1.4" stroke-dasharray="6,4" stroke-opacity="0.7"/>\n'
-        '  <text x="568" y="92" fill="#C084FC" font-size="11.5" font-weight="700" text-anchor="end">上月高 / 月 Pivot</text>'
+        28, 46, 560, 276, "1D 日線｜大局空間", "上月高低 ＋ 紅 1D EMA50",
+        "58,274 170,258 290,238 415,212 548,186",
+        [(98,220,40,1),(156,194,42,1),(214,166,44,1),(272,154,26,0),(330,132,42,1),(392,110,40,1),(456,94,30,1)],
+        '  <line x1="40" y1="96" x2="576" y2="96" stroke="#C084FC" stroke-width="1.4" stroke-dasharray="6,4" stroke-opacity="0.7"/>\n'
+        '  <text x="570" y="90" fill="#C084FC" font-size="11.5" font-weight="700" text-anchor="end">上月高 / 月 Pivot</text>'
     )
     p2 = pane(
-        612, 48, 556, 252, "4H 四小時｜秒定新三招", "上週高低 ＋ 紅 4H EMA50",
-        "638,254 750,242 870,228 995,212 1128,196",
-        [(682,208,30,1),(742,180,36,1),(802,158,32,1),(862,172,26,0),(922,190,26,0),(986,178,34,1),(1050,152,36,1)],
-        '  <line x1="624" y1="104" x2="1154" y2="104" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="6,4" stroke-opacity="0.65"/>\n'
-        '  <text x="1148" y="98" fill="#38BDF8" font-size="11.5" font-weight="700" text-anchor="end">上週高</text>'
+        612, 46, 560, 276, "4H 四小時｜秒定新三招", "上週高低 ＋ 紅 4H EMA50",
+        "638,272 750,258 870,242 995,224 1128,206",
+        [(682,220,34,1),(742,190,40,1),(802,166,36,1),(862,182,28,0),(922,202,28,0),(986,188,38,1),(1050,158,40,1)],
+        '  <line x1="624" y1="106" x2="1158" y2="106" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="6,4" stroke-opacity="0.65"/>\n'
+        '  <text x="1152" y="100" fill="#38BDF8" font-size="11.5" font-weight="700" text-anchor="end">上週高</text>'
     )
     p3 = pane(
-        32, 318, 556, 256, "1H 一小時｜慢回調不碰昨高低", "昨日高低 ＋ 紅 1H EMA50",
-        "58,530 170,518 290,500 415,484 548,470",
-        [(98,480,36,1),(156,438,44,1),(214,414,34,1),(272,428,26,0),(330,450,28,0),(390,466,22,0),(452,456,28,1)],
-        '  <line x1="44" y1="376" x2="574" y2="376" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="6,4" stroke-opacity="0.75"/>\n'
-        '  <text x="568" y="370" fill="#FBBF24" font-size="11.5" font-weight="700" text-anchor="end">PDH 昨日高（回調前禁碰）</text>'
+        28, 340, 560, 278, "1H 一小時｜慢回調不碰昨高低", "昨日高低 ＋ 紅 1H EMA50",
+        "58,568 170,554 290,534 415,516 548,500",
+        [(98,512,40,1),(156,466,48,1),(214,440,38,1),(272,456,28,0),(330,480,30,0),(390,498,24,0),(452,486,32,1)],
+        '  <line x1="40" y1="400" x2="576" y2="400" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="6,4" stroke-opacity="0.75"/>\n'
+        '  <text x="570" y="394" fill="#FBBF24" font-size="11.5" font-weight="700" text-anchor="end">PDH 昨日高（回調前禁碰）</text>'
     )
     p4 = pane(
-        612, 318, 556, 256, "5M 執行圖｜純 P 軸 ＋ Killzones", "日週月純 P 線（關 S/R）＋ 紅 5M EMA50",
-        "638,534 750,524 870,508 995,492 1128,478",
-        [(678,488,26,1),(732,464,30,1),(786,436,36,1),(840,450,24,0),(894,468,26,0),(948,480,22,0),(1006,458,32,1)],
-        '  <rect x="652" y="356" width="136" height="206" fill="#38BDF8" fill-opacity="0.06"/>\n'
-        '  <text x="720" y="372" fill="#38BDF8" font-size="11" font-weight="700" text-anchor="middle" opacity="0.85">亞盤 KZ 19-23</text>\n'
-        '  <rect x="854" y="356" width="166" height="206" fill="#10B981" fill-opacity="0.06"/>\n'
-        '  <text x="937" y="372" fill="#34D399" font-size="11" font-weight="700" text-anchor="middle" opacity="0.85">倫敦 KZ 01-05</text>\n'
-        '  <line x1="624" y1="406" x2="1154" y2="406" stroke="#10B981" stroke-width="1.3" stroke-dasharray="5,4" stroke-opacity="0.65"/>\n'
-        '  <text x="1148" y="400" fill="#34D399" font-size="11.5" font-weight="700" text-anchor="end">Pivot 純 P 軸（S/R 全關）</text>'
+        612, 340, 560, 278, "5M 執行圖｜純 P 軸 ＋ Killzones", "日週月純 P 線（關 S/R）＋ 紅 5M EMA50",
+        "638,572 750,560 870,542 995,524 1128,508",
+        [(678,522,30,1),(732,494,34,1),(786,462,40,1),(840,478,26,0),(894,498,28,0),(948,512,24,0),(1006,488,36,1)],
+        '  <rect x="652" y="380" width="136" height="224" fill="#38BDF8" fill-opacity="0.06"/>\n'
+        '  <text x="720" y="396" fill="#38BDF8" font-size="11" font-weight="700" text-anchor="middle" opacity="0.85">亞盤 KZ 19-23</text>\n'
+        '  <rect x="854" y="380" width="166" height="224" fill="#10B981" fill-opacity="0.06"/>\n'
+        '  <text x="937" y="396" fill="#34D399" font-size="11" font-weight="700" text-anchor="middle" opacity="0.85">倫敦 KZ 01-05</text>\n'
+        '  <line x1="624" y1="432" x2="1158" y2="432" stroke="#10B981" stroke-width="1.3" stroke-dasharray="5,4" stroke-opacity="0.65"/>\n'
+        '  <text x="1152" y="426" fill="#34D399" font-size="11.5" font-weight="700" text-anchor="end">Pivot 純 P 軸（S/R 全關）</text>'
     )
     body = f'''{p1}
 {p2}
@@ -194,7 +189,7 @@ def gen_rev_01() -> str:
 
 def gen_rev_04() -> str:
     # 100% 全寬雙時框：左 4H 力竭煞車 ＋ 右 1H 同步確認（疊加 OB 更佳）
-    b4 = ChartBounds(56, 566, 86, 540, 90, 114, 7, pad_x=34)
+    b4 = ChartBounds(52, 568, 92, 592, 91, 112, 7, pad_x=34)
     c4 = [
         (109.5, 110.4, 106.0, 106.6),
         (106.6, 107.4, 102.6, 103.2),
@@ -205,7 +200,7 @@ def gen_rev_04() -> str:
     ]
     e4 = [95.0, 95.2, 95.4, 95.6, 96.0, 96.7]
 
-    b1 = ChartBounds(634, 1144, 86, 540, 90, 114, 8, pad_x=32)
+    b1 = ChartBounds(632, 1148, 92, 592, 91, 112, 8, pad_x=32)
     c1 = [
         (108.5, 109.2, 105.6, 106.0),
         (106.0, 106.6, 102.8, 103.4),
@@ -217,7 +212,7 @@ def gen_rev_04() -> str:
     ]
     e1 = [95.0, 95.1, 95.3, 95.4, 95.6, 95.9, 96.5]
 
-    body = f'''  <rect x="32" y="48" width="556" height="524" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
+    body = f'''  <rect x="32" y="48" width="556" height="568" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
   <text x="52" y="78" fill="#E2E8F0" font-size="17" font-weight="800">4H 煞車力竭（1～2 根長影線／釘形／吞噬）</text>
   <rect x="172" y="{b4.py(97.2):.1f}" width="394" height="{b4.py(93.6) - b4.py(97.2):.1f}" fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1.2" stroke-opacity="0.72"/>
   <text x="556" y="{b4.py(94.4):.1f}" fill="#FBBF24" font-size="12.5" font-weight="800" text-anchor="end">4H OB 結構位</text>
@@ -225,7 +220,7 @@ def gen_rev_04() -> str:
 {draw_ema(b4, e4, label="4H EMA50")}
 {badge(b4.bx(4), b4.py(100.4) - 24, "1", "judge")}
 
-  <rect x="612" y="48" width="556" height="524" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
+  <rect x="612" y="48" width="556" height="568" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
   <text x="632" y="78" fill="#E2E8F0" font-size="17" font-weight="800">1H 同步見煞車 → 切 5M 等強動能 BOS</text>
   <rect x="752" y="{b1.py(97.2):.1f}" width="392" height="{b1.py(93.6) - b1.py(97.2):.1f}" fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1.2" stroke-opacity="0.72"/>
   <text x="1134" y="{b1.py(94.4):.1f}" fill="#FBBF24" font-size="12.5" font-weight="800" text-anchor="end">1H OB 共振位</text>
@@ -264,7 +259,7 @@ def gen_rev_08() -> str:
     ]
     e1 = [94.8, 95.4, 96.4, 97.4, 98.2, 98.8, 99.3]
 
-    body = f'''  <rect x="32" y="48" width="556" height="524" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
+    body = f'''  <rect x="32" y="48" width="556" height="568" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
   <text x="52" y="78" fill="#E2E8F0" font-size="17" font-weight="800">4H 仍在 EMA50 反側（偏逆勢・上方即阻力）</text>
   <rect x="340" y="{b4.py(107.8):.1f}" width="226" height="{b4.py(100.6) - b4.py(107.8):.1f}" fill="url(#tpGrad)" stroke="#10B981" stroke-width="1" stroke-opacity="0.32"/>
   <text x="556" y="{b4.py(107.8) + 22:.1f}" fill="#FBBF24" font-size="13.5" font-weight="800" text-anchor="end">▲ 保守止盈天花板：4H EMA50</text>
@@ -272,7 +267,7 @@ def gen_rev_08() -> str:
 {draw_ema(b4, e4, label="4H EMA50（強阻）")}
 {badge(b4.bx(5), b4.py(101.4) - 24, "1", "judge")}
 
-  <rect x="612" y="48" width="556" height="524" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
+  <rect x="612" y="48" width="556" height="568" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
   <text x="632" y="78" fill="#E2E8F0" font-size="17" font-weight="800">1H 慢回調 EMA50 → 僅做到 4H EMA50 止盈</text>
   <path d="M {b1.bx(6) + 22:.1f},{b1.py(101.6):.1f} L {b1.bx(6) + 88:.1f},{b1.py(107.8):.1f}" fill="none" stroke="#34D399" stroke-width="2.0" stroke-dasharray="6,5" marker-end="url(#arrG)"/>
 {draw_candles(b1, c1, width=24.0, hl={6: GREEN_TXT})}
@@ -306,13 +301,13 @@ def gen_rev_09() -> str:
     ]
     e1 = [101.6, 101.3, 100.8, 100.0, 99.1]
 
-    body = f'''  <rect x="32" y="48" width="556" height="524" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
+    body = f'''  <rect x="32" y="48" width="556" height="568" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
   <text x="52" y="78" fill="#E2E8F0" font-size="17" font-weight="800">4H 看似碰觸 EMA50（誘多視覺陷阱）</text>
 {draw_candles(b4, c4, width=28.0, hl={4: CYAN_BOS})}
 {draw_ema(b4, e4, label="4H EMA50")}
 {badge(b4.bx(4), b4.py(102.4) - 24, "1", "judge")}
 
-  <rect x="612" y="48" width="556" height="524" fill="#23161D" fill-opacity="0.45" stroke="#F23645" stroke-width="1.1" stroke-opacity="0.45"/>
+  <rect x="612" y="48" width="556" height="568" fill="#23161D" fill-opacity="0.45" stroke="#F23645" stroke-width="1.1" stroke-opacity="0.45"/>
   <text x="632" y="78" fill="#FDA4AF" font-size="17" font-weight="800">1H 實體已跌破 EMA50 → 永久淘汰（勝率僅 38%）</text>
   <rect x="{b1.bx(3) - 34:.1f}" y="{b1.py(100.0):.1f}" width="260" height="{b1.py(90.5) - b1.py(100.0):.1f}" fill="#F23645" fill-opacity="0.14" stroke="#F23645" stroke-width="1.2" stroke-dasharray="5,4"/>
   <text x="{b1.bx(3) + 96:.1f}" y="{b1.py(91.2):.1f}" fill="#FB7185" font-size="14" font-weight="800" text-anchor="middle">10 筆虧 6.5 筆・無條件棄單</text>
@@ -326,8 +321,8 @@ def gen_rev_09() -> str:
 
 
 def gen_rev_11() -> str:
-    # 100% 全寬：風險砍半至 -0.5R（倉位不變・只拉近止損）
-    b = ChartBounds(56, 1144, 72, 554, 90, 114, 11, pad_x=42)
+    # 100% 全寬滿版：風險砍半至 -0.5R（拉緊縱向區間 90.5~108.5，消除上方大片空白）
+    b = ChartBounds(52, 1148, 66, 598, 90.5, 108.5, 11, pad_x=40)
     candles = [
         (98.0, 99.0, 96.4, 98.5),   # idx 0: 進場點 98.0
         (98.5, 102.0, 98.0, 101.6),
@@ -370,8 +365,8 @@ def gen_rev_11() -> str:
 
 
 def gen_rev_12() -> str:
-    # 100% 全寬：平價保護（BE）與 1H EMA50 三階移動止損
-    b = ChartBounds(56, 1144, 72, 554, 90, 128, 13, pad_x=36)
+    # 100% 全寬滿版：平價保護（BE）與 1H EMA50 三階移動止損
+    b = ChartBounds(52, 1148, 64, 602, 92, 126, 13, pad_x=34)
     candles = [
         (96.0, 97.2, 94.8, 96.8),
         (96.8, 100.8, 96.4, 100.2),
@@ -408,8 +403,8 @@ def gen_rev_12() -> str:
 
 
 def gen_rev_13() -> str:
-    # 100% 全寬：8 小時時間止損
-    b = ChartBounds(56, 1144, 76, 550, 92, 110, 12, pad_x=36)
+    # 100% 全寬滿版：8 小時時間止損
+    b = ChartBounds(52, 1148, 72, 596, 94.5, 104.5, 12, pad_x=34)
     candles = [
         (96.0, 97.6, 95.2, 97.2),
         (97.2, 100.4, 96.8, 99.8),  # idx 1: 進場點
@@ -609,7 +604,7 @@ def gen_rev_07() -> str:
 
 def gen_rev_10() -> str:
     # 精雕重鑄 REV-10（完全對齊 REV-05 寬敞舒展比例與 0 壓字標準！焦點：亞盤區間 Sweep 核彈加分 → 5M BOS → 回踩 OB/OTE/EMA50 掛 Limit）
-    b = ChartBounds(36, 766, 62, 562, 88, 128, 17, pad_x=22)
+    b = ChartBounds(36, 766, 54, 592, 90.5, 121.0, 17, pad_x=22)
     candles = [
         (100.8, 102.0, 99.6, 100.0),   # 0: 亞盤震盪
         (100.0, 101.6, 99.2, 101.2),   # 1: 亞盤震盪

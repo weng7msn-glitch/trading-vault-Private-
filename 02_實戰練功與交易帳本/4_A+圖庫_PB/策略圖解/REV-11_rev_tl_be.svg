@@ -27,45 +27,41 @@
   </defs>
   <text x="20" y="28" fill="#64748B" font-size="12.5" font-weight="700" font-family="ui-monospace,monospace" opacity="0.72">REV-11</text>
   <text x="1176" y="28" fill="#64748B" font-size="12.5" font-weight="600" text-anchor="end">在途風控：倉位不變・只移止損</text>
-  <line x1="56" y1="272.8" x2="1144" y2="272.8" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="6,4"/>
-  <text x="1140" y="264.8" fill="#38BDF8" font-size="13.5" font-weight="800" text-anchor="end">浮盈達 0.8~1.0R ／ 連三次受阻 ／ 通道套通道</text>
+  <line x1="56" y1="199.0" x2="1144" y2="199.0" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="1140" y="191.0" fill="#38BDF8" font-size="13.5" font-weight="800" text-anchor="end">浮盈達 0.8~1.0R ／ 連三次受阻 ／ 通道套通道</text>
 
-  <line x1="56" y1="393.3" x2="1144" y2="393.3" stroke="#34D399" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <text x="1140" y="385.3" fill="#34D399" font-size="13.5" font-weight="800" text-anchor="end">進場價 0R（倉位 100% 不變，不出半倉）</text>
+  <line x1="56" y1="376.3" x2="1144" y2="376.3" stroke="#34D399" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="1140" y="368.3" fill="#34D399" font-size="13.5" font-weight="800" text-anchor="end">進場價 0R（倉位 100% 不變，不出半倉）</text>
 
-  <rect x="56" y="393.3" width="544.0" height="120.5" fill="url(#slGrad)" stroke="#F23645" stroke-width="1" stroke-opacity="0.34"/>
-  <line x1="56" y1="513.8" x2="720.0" y2="513.8" stroke="#F23645" stroke-width="1.6" stroke-dasharray="5,4" stroke-opacity="0.6"/>
-  <text x="70" y="503.8" fill="#FB7185" font-size="13.5" font-weight="800">初始止損 -1.0R</text>
+  <rect x="56" y="376.3" width="544.0" height="177.3" fill="url(#slGrad)" stroke="#F23645" stroke-width="1" stroke-opacity="0.34"/>
+  <line x1="56" y1="553.7" x2="720.0" y2="553.7" stroke="#F23645" stroke-width="1.6" stroke-dasharray="5,4" stroke-opacity="0.6"/>
+  <text x="70" y="543.7" fill="#FB7185" font-size="13.5" font-weight="800">初始止損 -1.0R</text>
 
-  <rect x="600.0" y="393.3" width="544.0" height="60.2" fill="#F59E0B" fill-opacity="0.16" stroke="#F59E0B" stroke-width="1.2" stroke-opacity="0.72"/>
-  <line x1="600.0" y1="453.6" x2="1144" y2="453.6" stroke="#FBBF24" stroke-width="2.2"/>
-  <text x="1140" y="475.6" fill="#FBBF24" font-size="15.5" font-weight="800" text-anchor="end">拉近止損砍半至 -0.5R（風險減半・利潤完整保留）</text>
+  <rect x="600.0" y="376.3" width="544.0" height="88.7" fill="#F59E0B" fill-opacity="0.16" stroke="#F59E0B" stroke-width="1.2" stroke-opacity="0.72"/>
+  <line x1="600.0" y1="465.0" x2="1144" y2="465.0" stroke="#FBBF24" stroke-width="2.2"/>
+  <text x="1140" y="487.0" fill="#FBBF24" font-size="15.5" font-weight="800" text-anchor="end">拉近止損砍半至 -0.5R（風險減半・利潤完整保留）</text>
 
-  <path d="M 654.0,507.8 L 654.0,463.6" fill="none" stroke="#FBBF24" stroke-width="2.6" marker-end="url(#arrA)"/>
-  <text x="670.0" y="488.7" fill="#FBBF24" font-size="13.5" font-weight="800">上移止損 50%</text>
+  <path d="M 654.0,547.7 L 654.0,475.0" fill="none" stroke="#FBBF24" stroke-width="2.6" marker-end="url(#arrA)"/>
+  <text x="670.0" y="514.3" fill="#FBBF24" font-size="13.5" font-weight="800">上移止損 50%</text>
 
-  <rect x="375.2" y="224.6" width="248.8" height="84.4" fill="#38BDF8" fill-opacity="0.08" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <rect x="372.8" y="128.1" width="251.2" height="124.1" fill="#38BDF8" fill-opacity="0.08" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="5,4"/>
 
-  <line x1="98.0" y1="373.2" x2="98.0" y2="425.5" stroke="#CBD5E1" stroke-width="2.0"/>
-  <rect x="85.0" y="383.3" width="26.0" height="10.0" fill="#8B9BB4" stroke="#34D399" stroke-width="2.2"/>
-  <line x1="198.4" y1="313.0" x2="198.4" y2="393.3" stroke="#CBD5E1" stroke-width="2.0"/>
-  <rect x="185.4" y="321.0" width="26.0" height="62.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
-  <line x1="298.8" y1="256.8" x2="298.8" y2="329.1" stroke="#CBD5E1" stroke-width="2.0"/>
-  <rect x="285.8" y="268.8" width="26.0" height="52.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
-  <line x1="399.2" y1="236.7" x2="399.2" y2="292.9" stroke="#64748B" stroke-width="2.0"/>
-  <rect x="386.2" y="268.8" width="26.0" height="12.1" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="499.6" y1="238.7" x2="499.6" y2="296.9" stroke="#64748B" stroke-width="2.0"/>
-  <rect x="486.6" y="280.9" width="26.0" height="4.0" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="600.0" y1="240.7" x2="600.0" y2="301.0" stroke="#64748B" stroke-width="2.0"/>
-  <rect x="587.0" y="284.9" width="26.0" height="4.0" fill="#161A23" stroke="#F59E0B" stroke-width="2.2"/>
-  <circle cx="499.6" cy="200.6" r="13.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
-  <text x="499.6" y="205.6" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">1</text>
-  <circle cx="768.0" cy="427.6" r="13.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
-  <text x="768.0" y="432.6" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">2</text>
-  <line x1="32" y1="590" x2="1168" y2="590" stroke="#F23645" stroke-width="1" stroke-opacity="0.28"/>
-  <circle cx="48" cy="613" r="9" fill="#DC2626"/>
-  <line x1="44" y1="609" x2="52" y2="617" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-  <line x1="52" y1="609" x2="44" y2="617" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-  <text x="66" y="618" fill="#FDA4AF" font-size="14" font-weight="700">禁區紅線：動能回流嚴禁過早部分平倉（出半倉會嚴重稀釋大 R 倍數），更嚴禁逆向拉遠止損。</text>
+  <line x1="92.0" y1="346.8" x2="92.0" y2="423.6" stroke="#CBD5E1" stroke-width="2.0"/>
+  <rect x="79.0" y="361.6" width="26.0" height="14.8" fill="#8B9BB4" stroke="#34D399" stroke-width="2.2"/>
+  <line x1="193.6" y1="258.1" x2="193.6" y2="376.3" stroke="#CBD5E1" stroke-width="2.0"/>
+  <rect x="180.6" y="269.9" width="26.0" height="91.6" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="295.2" y1="175.4" x2="295.2" y2="281.8" stroke="#CBD5E1" stroke-width="2.0"/>
+  <rect x="282.2" y="193.1" width="26.0" height="76.8" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="396.8" y1="145.8" x2="396.8" y2="228.6" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="383.8" y="193.1" width="26.0" height="17.7" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="498.4" y1="148.8" x2="498.4" y2="234.5" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="485.4" y="210.8" width="26.0" height="5.9" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="600.0" y1="151.7" x2="600.0" y2="240.4" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="587.0" y="216.7" width="26.0" height="5.9" fill="#161A23" stroke="#F59E0B" stroke-width="2.2"/>
+  <circle cx="498.4" cy="104.1" r="13.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
+  <text x="498.4" y="109.1" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">1</text>
+  <circle cx="768.0" cy="439.0" r="13.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
+  <text x="768.0" y="444.0" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">2</text>
+
 
 </svg>

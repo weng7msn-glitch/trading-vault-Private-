@@ -27,7 +27,7 @@
   </defs>
   <text x="20" y="28" fill="#64748B" font-size="12.5" font-weight="700" font-family="ui-monospace,monospace" opacity="0.72">REV-09</text>
   <text x="1176" y="28" fill="#64748B" font-size="12.5" font-weight="600" text-anchor="end">歷史回測淘汰：勝率僅 38%</text>
-  <rect x="32" y="48" width="556" height="524" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
+  <rect x="32" y="48" width="556" height="568" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
   <text x="52" y="78" fill="#E2E8F0" font-size="17" font-weight="800">4H 看似碰觸 EMA50（誘多視覺陷阱）</text>
   <line x1="94.0" y1="157.5" x2="94.0" y2="234.0" stroke="#64748B" stroke-width="2.0"/>
   <rect x="80.0" y="174.9" width="28.0" height="48.7" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
@@ -44,7 +44,7 @@
   <circle cx="441.2" cy="265.7" r="13.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
   <text x="441.2" y="270.7" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">1</text>
 
-  <rect x="612" y="48" width="556" height="524" fill="#23161D" fill-opacity="0.45" stroke="#F23645" stroke-width="1.1" stroke-opacity="0.45"/>
+  <rect x="612" y="48" width="556" height="568" fill="#23161D" fill-opacity="0.45" stroke="#F23645" stroke-width="1.1" stroke-opacity="0.45"/>
   <text x="632" y="78" fill="#FDA4AF" font-size="17" font-weight="800">1H 實體已跌破 EMA50 → 永久淘汰（勝率僅 38%）</text>
   <rect x="898.4" y="331.4" width="260" height="165.2" fill="#F23645" fill-opacity="0.14" stroke="#F23645" stroke-width="1.2" stroke-dasharray="5,4"/>
   <text x="1028.4" y="484.4" fill="#FB7185" font-size="14" font-weight="800" text-anchor="middle">10 筆虧 6.5 筆・無條件棄單</text>
@@ -63,10 +63,6 @@
   <circle cx="932.4" cy="279.6" r="13.5" fill="#DC2626" stroke="#FFE4E6" stroke-width="1.6"/>
   <text x="932.4" y="284.6" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">✕</text>
 
-  <line x1="32" y1="590" x2="1168" y2="590" stroke="#F23645" stroke-width="1" stroke-opacity="0.28"/>
-  <circle cx="48" cy="613" r="9" fill="#DC2626"/>
-  <line x1="44" y1="609" x2="52" y2="617" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-  <line x1="52" y1="609" x2="44" y2="617" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-  <text x="66" y="618" fill="#FDA4AF" font-size="14" font-weight="700">禁區紅線：見 1H 實體跌破 EMA50 即代表動能已失守，無條件永久淘汰原第三招，嚴禁誤當便宜買點。</text>
+
 
 </svg>

@@ -27,45 +27,41 @@
   </defs>
   <text x="20" y="28" fill="#64748B" font-size="12.5" font-weight="700" font-family="ui-monospace,monospace" opacity="0.72">REV-13</text>
   <text x="1176" y="28" fill="#64748B" font-size="12.5" font-weight="600" text-anchor="end">時間風控：1H 時框 8 根上限</text>
-  <rect x="254.7" y="281.4" width="690.5" height="110.6" fill="#F59E0B" fill-opacity="0.12" stroke="#F59E0B" stroke-width="1.4" stroke-dasharray="6,4"/>
-  <text x="600.0" y="267.4" fill="#FBBF24" font-size="16" font-weight="800" text-anchor="middle">連續 8 根 1H 橫盤無動能（OB 屢觸無法衝出）</text>
+  <rect x="250.9" y="192.5" width="698.2" height="220.1" fill="#F59E0B" fill-opacity="0.12" stroke="#F59E0B" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="600.0" y="178.5" fill="#FBBF24" font-size="16" font-weight="800" text-anchor="middle">連續 8 根 1H 橫盤無動能（OB 屢觸無法衝出）</text>
 
-  <line x1="56" y1="344.6" x2="1144" y2="344.6" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4,3" stroke-opacity="0.6"/>
-  <text x="1140" y="334.6" fill="#94A3B8" font-size="13" font-weight="700" text-anchor="end">保本平倉線</text>
+  <line x1="56" y1="318.3" x2="1144" y2="318.3" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4,3" stroke-opacity="0.6"/>
+  <text x="1140" y="308.3" fill="#94A3B8" font-size="13" font-weight="700" text-anchor="end">保本平倉線</text>
 
-  <path d="M 951.3,349.9 L 1071.3,349.9" fill="none" stroke="#34D399" stroke-width="2.4" marker-end="url(#arrG)"/>
-  <text x="1011.3" y="373.9" fill="#34D399" font-size="14.5" font-weight="800" text-anchor="middle">立即主動平倉保本</text>
+  <path d="M 955.1,328.8 L 1075.1,328.8" fill="none" stroke="#34D399" stroke-width="2.4" marker-end="url(#arrG)"/>
+  <text x="1015.1" y="352.8" fill="#34D399" font-size="14.5" font-weight="800" text-anchor="middle">立即主動平倉保本</text>
 
-  <text x="276.7" y="414.0" fill="#94A3B8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">1H</text><text x="369.1" y="414.0" fill="#94A3B8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">2H</text><text x="461.5" y="414.0" fill="#94A3B8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">3H</text><text x="553.8" y="414.0" fill="#94A3B8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">4H</text><text x="646.2" y="414.0" fill="#94A3B8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">5H</text><text x="738.5" y="414.0" fill="#94A3B8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">6H</text><text x="830.9" y="414.0" fill="#94A3B8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">7H</text><text x="923.3" y="414.0" fill="#94A3B8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">8H</text>
+  <text x="272.9" y="434.6" fill="#94A3B8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">1H</text><text x="366.4" y="434.6" fill="#94A3B8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">2H</text><text x="459.8" y="434.6" fill="#94A3B8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">3H</text><text x="553.3" y="434.6" fill="#94A3B8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">4H</text><text x="646.7" y="434.6" fill="#94A3B8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">5H</text><text x="740.2" y="434.6" fill="#94A3B8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">6H</text><text x="833.6" y="434.6" fill="#94A3B8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">7H</text><text x="927.1" y="434.6" fill="#94A3B8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">8H</text>
 
-  <line x1="92.0" y1="402.5" x2="92.0" y2="465.7" stroke="#CBD5E1" stroke-width="2.0"/>
-  <rect x="79.5" y="413.1" width="25.0" height="31.6" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
-  <line x1="184.4" y1="328.8" x2="184.4" y2="423.6" stroke="#CBD5E1" stroke-width="2.0"/>
-  <rect x="171.9" y="344.6" width="25.0" height="68.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
-  <line x1="276.7" y1="307.7" x2="276.7" y2="365.7" stroke="#CBD5E1" stroke-width="2.0"/>
-  <rect x="264.2" y="328.8" width="25.0" height="15.8" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
-  <line x1="369.1" y1="302.5" x2="369.1" y2="360.4" stroke="#64748B" stroke-width="2.0"/>
-  <rect x="356.6" y="328.8" width="25.0" height="21.1" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="461.5" y1="313.0" x2="461.5" y2="370.9" stroke="#CBD5E1" stroke-width="2.0"/>
-  <rect x="449.0" y="334.1" width="25.0" height="15.8" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
-  <line x1="553.8" y1="305.1" x2="553.8" y2="363.0" stroke="#64748B" stroke-width="2.0"/>
-  <rect x="541.3" y="334.1" width="25.0" height="18.4" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="646.2" y1="315.6" x2="646.2" y2="368.3" stroke="#CBD5E1" stroke-width="2.0"/>
-  <rect x="633.7" y="336.7" width="25.0" height="15.8" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
-  <line x1="738.5" y1="307.7" x2="738.5" y2="365.7" stroke="#64748B" stroke-width="2.0"/>
-  <rect x="726.0" y="336.7" width="25.0" height="18.4" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="830.9" y1="318.3" x2="830.9" y2="370.9" stroke="#CBD5E1" stroke-width="2.0"/>
-  <rect x="818.4" y="342.0" width="25.0" height="13.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
-  <line x1="923.3" y1="313.0" x2="923.3" y2="368.3" stroke="#64748B" stroke-width="2.0"/>
-  <rect x="910.8" y="342.0" width="25.0" height="7.9" fill="#161A23" stroke="#34D399" stroke-width="2.2"/>
-  <circle cx="600.0" cy="235.4" r="13.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
-  <text x="600.0" y="240.4" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">1</text>
-  <circle cx="1011.3" cy="321.9" r="13.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
-  <text x="1011.3" y="326.9" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">2</text>
-  <line x1="32" y1="590" x2="1168" y2="590" stroke="#F23645" stroke-width="1" stroke-opacity="0.28"/>
-  <circle cx="48" cy="613" r="9" fill="#DC2626"/>
-  <line x1="44" y1="609" x2="52" y2="617" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-  <line x1="52" y1="609" x2="44" y2="617" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-  <text x="66" y="618" fill="#FDA4AF" font-size="14" font-weight="700">禁區紅線：久盤先掃損再飛的機率遠高於離場後直飛，達 8H 切勿減半幻想硬扛，果斷抽身保本。</text>
+  <line x1="86.0" y1="433.6" x2="86.0" y2="559.3" stroke="#CBD5E1" stroke-width="2.0"/>
+  <rect x="73.5" y="454.5" width="25.0" height="62.9" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="179.5" y1="286.8" x2="179.5" y2="475.5" stroke="#CBD5E1" stroke-width="2.0"/>
+  <rect x="167.0" y="318.3" width="25.0" height="136.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="272.9" y1="244.9" x2="272.9" y2="360.2" stroke="#CBD5E1" stroke-width="2.0"/>
+  <rect x="260.4" y="286.8" width="25.0" height="31.4" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="366.4" y1="234.4" x2="366.4" y2="349.7" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="353.9" y="286.8" width="25.0" height="41.9" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="459.8" y1="255.4" x2="459.8" y2="370.7" stroke="#CBD5E1" stroke-width="2.0"/>
+  <rect x="447.3" y="297.3" width="25.0" height="31.4" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="553.3" y1="239.7" x2="553.3" y2="355.0" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="540.8" y="297.3" width="25.0" height="36.7" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="646.7" y1="260.6" x2="646.7" y2="365.4" stroke="#CBD5E1" stroke-width="2.0"/>
+  <rect x="634.2" y="302.6" width="25.0" height="31.4" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="740.2" y1="244.9" x2="740.2" y2="360.2" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="727.7" y="302.6" width="25.0" height="36.7" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="833.6" y1="265.9" x2="833.6" y2="370.7" stroke="#CBD5E1" stroke-width="2.0"/>
+  <rect x="821.1" y="313.0" width="25.0" height="26.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="927.1" y1="255.4" x2="927.1" y2="365.4" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="914.6" y="313.0" width="25.0" height="15.7" fill="#161A23" stroke="#34D399" stroke-width="2.2"/>
+  <circle cx="600.0" cy="146.5" r="13.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
+  <text x="600.0" y="151.5" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">1</text>
+  <circle cx="1015.1" cy="300.8" r="13.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
+  <text x="1015.1" y="305.8" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">2</text>
+
 
 </svg>

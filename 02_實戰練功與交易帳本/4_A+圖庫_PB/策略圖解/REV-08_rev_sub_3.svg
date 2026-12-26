@@ -27,7 +27,7 @@
   </defs>
   <text x="20" y="28" fill="#64748B" font-size="12.5" font-weight="700" font-family="ui-monospace,monospace" opacity="0.72">REV-08</text>
   <text x="1176" y="28" fill="#64748B" font-size="12.5" font-weight="600" text-anchor="end">唯一均線：紅 4H / 1H EMA50</text>
-  <rect x="32" y="48" width="556" height="524" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
+  <rect x="32" y="48" width="556" height="568" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
   <text x="52" y="78" fill="#E2E8F0" font-size="17" font-weight="800">4H 仍在 EMA50 反側（偏逆勢・上方即阻力）</text>
   <rect x="340" y="195.8" width="226" height="125.2" fill="url(#tpGrad)" stroke="#10B981" stroke-width="1" stroke-opacity="0.32"/>
   <text x="556" y="217.8" fill="#FBBF24" font-size="13.5" font-weight="800" text-anchor="end">▲ 保守止盈天花板：4H EMA50</text>
@@ -48,7 +48,7 @@
   <circle cx="458.3" cy="283.0" r="13.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
   <text x="458.3" y="288.0" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">1</text>
 
-  <rect x="612" y="48" width="556" height="524" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
+  <rect x="612" y="48" width="556" height="568" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
   <text x="632" y="78" fill="#E2E8F0" font-size="17" font-weight="800">1H 慢回調 EMA50 → 僅做到 4H EMA50 止盈</text>
   <path d="M 1071.7,303.6 L 1137.7,195.8" fill="none" stroke="#34D399" stroke-width="2.0" stroke-dasharray="6,5" marker-end="url(#arrG)"/>
   <line x1="664.0" y1="418.3" x2="664.0" y2="470.5" stroke="#CBD5E1" stroke-width="2.0"/>
@@ -70,10 +70,6 @@
   <circle cx="1049.7" cy="269.1" r="13.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
   <text x="1049.7" y="274.1" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">2</text>
 
-  <line x1="32" y1="590" x2="1168" y2="590" stroke="#F23645" stroke-width="1" stroke-opacity="0.28"/>
-  <circle cx="48" cy="613" r="9" fill="#DC2626"/>
-  <line x1="44" y1="609" x2="52" y2="617" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-  <line x1="52" y1="609" x2="44" y2="617" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-  <text x="66" y="618" fill="#FDA4AF" font-size="14" font-weight="700">禁區紅線：屬偏逆勢反抽結構，嚴禁貪戀無限格局或無視 4H EMA50 / 1D 強阻力硬扛遭反殺。</text>
+
 
 </svg>
