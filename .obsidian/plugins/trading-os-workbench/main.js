@@ -3818,10 +3818,20 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
           const hdr = v2Side.createDiv({ cls: "tos-v2-side-hdr" });
           hdr.createSpan({ cls: "tos-v2-side-title", text: "\u5716\u4E0A 1 / 2 / 3 \u57F7\u884C\u6AA2\u6838\uFF08SSOT \u5373\u6642\u540C\u6B65\uFF09" });
           const stepsBox = v2Side.createDiv({ cls: "tos-v2-steps" });
+          const pickHeading = (fallback, rawText) => {
+            const s = String(rawText || "").trim();
+            const mBr = s.match(/^【([^】]{2,14})】\s*(.*)$/);
+            if (mBr) return { title: mBr[1], body: mBr[2] || s };
+            return { title: fallback, body: s };
+          };
+          const customTitles = activeSpec.v2Titles || {};
+          const jInfo = pickHeading(customTitles.judge || "\u5224\uFF5C\u7D50\u69CB\u8207\u7A7A\u9593", jSeg);
+          const aInfo = pickHeading(customTitles.act || "\u505A\uFF5C\u5171\u632F\u8207\u57F7\u884C", aSeg);
+          const bInfo = pickHeading(customTitles.ban || "\u7981\uFF5C\u5426\u6C7A\u7D05\u7DDA", bSeg);
           const rows = [
-            { num: "1", cls: "is-judge", label: "\u5224\uFF5C\u5224\u65B7\u689D\u4EF6", text: jSeg },
-            { num: "2", cls: "is-act", label: "\u505A\uFF5C\u57F7\u884C\u52D5\u4F5C", text: aSeg },
-            { num: "3", cls: "is-ban", label: "\u7981\uFF5C\u5426\u6C7A\u7D05\u7DDA", text: bSeg }
+            { num: "1", cls: "is-judge", label: jInfo.title, text: jInfo.body },
+            { num: "2", cls: "is-act", label: aInfo.title, text: aInfo.body },
+            { num: "3", cls: "is-ban", label: bInfo.title, text: bInfo.body }
           ].filter((r) => r.text);
           for (const r of rows) {
             const card = stepsBox.createDiv({ cls: `tos-v2-step-card ${r.cls}` });
