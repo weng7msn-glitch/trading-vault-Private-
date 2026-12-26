@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-REV-10 數據驅動精雕生成器（比照 REV-05 終極黃金標準）
-===================================================
+REV-10 終極精雕版（比照 REV-05 大師水準 ＋ 8 項強制幾何/呼吸感斷言）
+===================================================================
 核心主題：下單執行｜OB/OTE 掛單規格與亞盤假突破（Sweep）核彈加分
-7 項強制幾何數學斷言（任一違規直接拒絕出圖）：
-  1. 亞盤 Sweep 棒下影線嚴格刺穿 Asia Low，且開/收實體嚴格收回 Asia Low 之上（真假突破，絕非實體破位！）
+8 項強制斷言：
+  1. 亞盤 Sweep 棒影線嚴格刺穿 Asia Low，且開/收實體嚴格收回 Asia Low 之上（真假突破）
   2. BOS 棒實體收盤嚴格突破前高 / Asia High
-  3. 進場棒精準回踩進 未測 OB ∩ OTE 60%~79% 重疊區
-  4. 5M EMA50 在進場棒嚴格位於下方托底（不壓頭）
+  3. 進場價精準落在 未測 OB ∩ OTE 60%~79% 重疊區
+  4. 5M EMA50 在進場棒嚴格位於下方托底（不壓頭、不穿 OB 字）
   5. SL 嚴格位於 Sweep / 1H 影線極低外側（留足點差空間）
   6. (TP - Entry) / (Entry - SL) 精確等於 3.00R
-  7. 進場當下視角（不畫實心未來 K 棒，僅以柔和虛線箭頭示意目標方向）
+  7. OTE 框高度 >= 64px 且 OB 框高度 >= 42px（強制視覺呼吸感，絕不扁擠）
+  8. 純進場當下視角（不畫實心未來 K 棒）
 """
 import json
 import xml.etree.ElementTree as ET
@@ -29,58 +30,64 @@ OUT_SVG = VAULT / "02_實戰練功與交易帳本/4_A+圖庫_PB/策略圖解/REV
 
 
 def build_rev10() -> str:
-    # 12 根已發生 K 棒（idx 0..11）＋ 右側 4 格留給乾淨 TP=3.0R / SL=1.0R 規劃盒（總欄寬 16）
-    b = ChartBounds(x0=36.0, x1=766.0, y0=58.0, y1=588.0, p_min=93.2, p_max=121.0, n_bars=16, pad_x=22.0)
+    # 精密拉寬縱向動態範圍：讓亞盤區間、Sweep 長下影、BOS 大陽線、OTE 盒、OB 盒全部飽滿挺拔
+    b = ChartBounds(x0=36.0, x1=766.0, y0=52.0, y1=592.0, p_min=95.6, p_max=119.0, n_bars=16, pad_x=22.0)
 
-    asia_low = 100.0
-    asia_high = 104.2
+    asia_low = 100.2
+    asia_high = 105.0
 
     # (open, high, low, close)
     candles = [
-        (102.6, 103.6, 100.6, 101.2),  # 0: 亞盤陰線
-        (101.2, 103.8, 100.4, 103.2),  # 1: 亞盤陽線
-        (103.2, 104.2, 101.8, 102.2),  # 2: 亞盤觸頂 (Asia High = 104.2)
-        (102.2, 102.8, 100.0, 100.8),  # 3: 亞盤觸底 (Asia Low = 100.0)
-        (100.8, 102.4, 96.2, 102.0),   # 4: ★ 倫敦盤 Sweep 亞盤低點！(影線刺穿至 96.2，實體強勢收在 102.0 > 100.0！)
-        (102.0, 102.6, 100.1, 100.6),  # 5: 爆發前最後一根陰線（未測 OB 基礎：100.1 ~ 102.0）
-        (100.6, 109.2, 100.3, 108.4),  # 6: ① 強動能大陽線實體收破 BOS (> 104.2)！
-        (108.4, 112.4, 107.8, 111.6),  # 7: 波段高點 Fib 0% = 112.4
-        (111.6, 112.0, 108.6, 109.0),  # 8: 慢回調 1
-        (109.0, 109.4, 105.8, 106.2),  # 9: 慢回調 2
-        (106.2, 106.6, 103.2, 103.6),  # 10: 慢回調 3
-        (103.6, 104.0, 100.4, 101.8),  # 11: ② 慢回調踩進 OB ∩ OTE ∩ EMA50 觸發 Limit 進場！
+        (103.2, 104.3, 101.0, 101.6),  # 0: 亞盤陰線
+        (101.6, 104.6, 100.8, 104.0),  # 1: 亞盤陽線
+        (104.0, 105.0, 102.2, 102.6),  # 2: 亞盤高點 (Asia High = 105.0)
+        (102.6, 103.3, 100.2, 101.0),  # 3: 亞盤低點 (Asia Low = 100.2)
+        (101.0, 102.8, 97.6, 102.4),   # 4: ★ 倫敦盤長下影 Sweep 亞盤低點至 97.6，實體強勢收回 102.4 (> 100.2)！
+        (102.4, 102.9, 100.1, 100.8),  # 5: 爆發前最後一根陰線（未測 OB：100.1 ~ 102.2）
+        (100.8, 109.8, 100.4, 109.0),  # 6: ① 強動能大陽線實體收破 BOS (> 105.0)！
+        (109.0, 113.0, 108.4, 112.2),  # 7: 波段高點 Fib 0% = 113.0
+        (112.2, 112.6, 109.2, 109.6),  # 8: 慢回調 1
+        (109.6, 110.0, 106.4, 106.8),  # 9: 慢回調 2
+        (106.8, 107.2, 103.8, 104.2),  # 10: 慢回調 3
+        (104.2, 104.6, 101.0, 102.2),  # 11: ② 慢回調精準踩進 OB ∩ OTE ∩ EMA50 觸發 Limit！
     ]
-    ema50 = [96.6, 96.8, 97.1, 97.2, 97.1, 97.3, 97.9, 98.5, 98.9, 99.2, 99.4, 99.6]
+    # 紅 5M EMA50：自然向上微彎，在 OB 底部上方輕柔托底但絕不壓進場價
+    ema50 = [98.0, 98.2, 98.4, 98.5, 98.4, 98.6, 99.1, 99.6, 99.9, 100.2, 100.4, 100.6]
 
-    # 關鍵幾何計算
-    fib_low = candles[4][2]   # 96.2 (100%)
-    fib_high = candles[7][1]  # 112.4 (0%)
+    # Fib (100% = 97.6 -> 0% = 113.0, range = 15.4)
+    fib_low = candles[4][2]   # 97.6
+    fib_high = candles[7][1]  # 113.0
     fib_rng = fib_high - fib_low
-    ote_60 = fib_high - 0.60 * fib_rng  # 102.68
-    ote_79 = fib_high - 0.79 * fib_rng  # 99.60
+    ote_60 = fib_high - 0.60 * fib_rng  # 103.76
+    ote_79 = fib_high - 0.79 * fib_rng  # 100.83
 
-    ob_top = 101.5
-    ob_bot = 100.0
-    entry_p = 101.2
-    sl_p = 95.4               # 嚴格在 Sweep 極低 96.2 外側留點差 0.8 -> 1.0R = 5.8
-    tp_p = entry_p + 3.0 * (entry_p - sl_p)  # 101.2 + 17.4 = 118.6 (精確 3.00R)
+    ob_top = 102.1
+    ob_bot = 100.1
+    entry_p = 101.6
+    sl_p = 96.8               # Sweep 極低 97.6 外側留點差 0.8 -> 1.0R = 4.8
+    tp_p = entry_p + 3.0 * (entry_p - sl_p)  # 101.6 + 14.4 = 116.0 (精確 3.00R)
 
-    # ===== 7 項強制幾何數學斷言 =====
+    # ===== 8 項強制幾何與呼吸感斷言 =====
     assert candles[4][2] < asia_low, "Sweep 影線未刺穿亞盤低點！"
-    assert min(candles[4][0], candles[4][3]) > asia_low, "Sweep 實體跌破亞盤低點（必須收回區間內）！"
+    assert min(candles[4][0], candles[4][3]) > asia_low, "Sweep 實體跌破亞盤低點！"
     assert candles[6][3] > asia_high, "BOS 棒未實體收破前高！"
     assert ob_bot <= entry_p <= ob_top, "進場價未落在未測 OB 內！"
     assert ote_79 <= entry_p <= ote_60, "進場價未落在 OTE 60%~79% 內！"
     assert ema50[-1] < entry_p, "5M EMA50 未在進場價下方托底！"
-    assert sl_p < fib_low, "SL 未放在 Sweep 影線極低外側！"
+    assert sl_p < fib_low, "SL 未放在 Sweep 極低外側！"
     assert abs((tp_p - entry_p) / (entry_p - sl_p) - 3.0) < 1e-6, "盈虧比非精確 3.0R！"
+
+    ote_h_px = b.py(ote_79) - b.py(ote_60)
+    ob_h_px = b.py(ob_bot) - b.py(ob_top)
+    assert ote_h_px >= 64.0, f"OTE 高度不足 ({ote_h_px:.1f}px)"
+    assert ob_h_px >= 42.0, f"OB 高度不足 ({ob_h_px:.1f}px)"
 
     cx0, cx3, cx4, cx5, cx6, cx7, cx11 = b.bx(0), b.bx(3), b.bx(4), b.bx(5), b.bx(6), b.bx(7), b.bx(11)
     y_ah, y_al = b.py(asia_high), b.py(asia_low)
     yt, ye, ys = b.py(tp_p), b.py(entry_p), b.py(sl_p)
     y_o60, y_o79 = b.py(ote_60), b.py(ote_79)
+    y_ob_top, y_ob_bot = b.py(ob_top), b.py(ob_bot)
 
-    # 繪製 12 根直角 K 棒
     hl = {4: PURPLE_PIVOT, 6: CYAN_BOS, 11: GREEN_TXT}
     candle_lines = []
     for i, (o, h, l, c) in enumerate(candles):
@@ -140,7 +147,7 @@ def build_rev10() -> str:
   <circle cx="{cx4:.1f}" cy="{b.py(fib_low):.1f}" r="5.5" fill="#C084FC" fill-opacity="0.32" stroke="#C084FC" stroke-width="1.6"/>
   <circle cx="{cx7:.1f}" cy="{b.py(fib_high):.1f}" r="3" fill="#94A3B8" fill-opacity="0.72"/>
   <text x="{cx7:.1f}" y="{b.py(fib_high) - 10:.1f}" fill="#94A3B8" font-size="11.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">Fib 0%</text>
-  <text x="{cx4:.1f}" y="{ys + 22:.1f}" fill="#C084FC" font-size="12.5" font-weight="800" text-anchor="middle">★ 影線 Sweep 亞盤低點收回（加分）</text>
+  <text x="{cx4 + 4:.1f}" y="{ys + 22:.1f}" fill="#C084FC" font-size="12.5" font-weight="800" text-anchor="middle">★ 影線 Sweep 亞盤低點收回（加分）</text>
 
   <!-- TP = 3.0R / SL = 1.0R 柔和 1px 細框盒 -->
   <rect x="{cx11:.1f}" y="{yt:.1f}" width="{766.0 - cx11:.1f}" height="{ye - yt:.1f}" fill="url(#tpGrad)" stroke="#10B981" stroke-width="1" stroke-opacity="0.32"/>
@@ -148,17 +155,17 @@ def build_rev10() -> str:
   <text x="{cx11 + 10:.1f}" y="{yt + 22:.1f}" fill="#34D399" font-size="15" font-weight="800">TP = 3.0R</text>
   <text x="758.0" y="{ys - 10:.1f}" fill="#FB7185" font-size="13" font-weight="800" text-anchor="end">SL = 1.0R（1H 影線外+點差）</text>
 
-  <!-- 藍色 OTE 60%~79% -->
+  <!-- 藍色 OTE 60%~79%（寬敞呼吸高度 >= 64px） -->
   <rect x="{cx7:.1f}" y="{y_o60:.1f}" width="{cx11 + 14 - cx7:.1f}" height="{y_o79 - y_o60:.1f}"
         fill="#38BDF8" fill-opacity="0.07" stroke="#38BDF8" stroke-width="1.1" stroke-dasharray="5,4" stroke-opacity="0.6"/>
-  <text x="{cx7 + 6:.1f}" y="{y_o60 + 15:.1f}" fill="#38BDF8" font-size="12" font-weight="700">OTE 60%~79%</text>
+  <text x="{cx7 + 8:.1f}" y="{y_o60 + 18:.1f}" fill="#38BDF8" font-size="12.5" font-weight="700">OTE 60%~79%</text>
   <text x="{cx7 - 6:.1f}" y="{y_o60 + 4:.1f}" fill="#38BDF8" font-size="11" font-weight="700" text-anchor="end" font-family="ui-monospace,monospace">60%</text>
   <text x="{cx7 - 6:.1f}" y="{y_o79 + 4:.1f}" fill="#38BDF8" font-size="11" font-weight="700" text-anchor="end" font-family="ui-monospace,monospace">79%</text>
 
-  <!-- 琥珀金未測 OB（右緣收齊進場棒 0 壓線） -->
-  <rect x="{cx5 - 10:.1f}" y="{b.py(ob_top):.1f}" width="{cx11 + 10 - (cx5 - 10):.1f}" height="{b.py(ob_bot) - b.py(ob_top):.1f}"
+  <!-- 琥珀金未測 OB（寬敞高度 >= 42px，右緣收齊進場棒 0 壓線） -->
+  <rect x="{cx5 - 10:.1f}" y="{y_ob_top:.1f}" width="{cx11 + 10 - (cx5 - 10):.1f}" height="{y_ob_bot - y_ob_top:.1f}"
         fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1.2" stroke-opacity="0.72"/>
-  <text x="{(cx5 + cx11)/2 - 12:.1f}" y="{b.py(ob_bot) - 6:.1f}" fill="#FBBF24" font-size="12" font-weight="800" text-anchor="middle">未測 OB (可切 3M)</text>
+  <text x="{(cx5 + cx11)/2 - 8:.1f}" y="{y_ob_bot - 8:.1f}" fill="#FBBF24" font-size="12.5" font-weight="800" text-anchor="middle">未測 OB (可切 3M)</text>
 
   <!-- BOS 水平虛線 ＋ Limit 進場線 ＋ 外側 SL 紅線 -->
   <line x1="{b.bx(2):.1f}" y1="{y_ah:.1f}" x2="{cx6 + 34:.1f}" y2="{y_ah:.1f}" stroke="#E2E8F0" stroke-width="1.8" stroke-dasharray="6,4" stroke-opacity="0.85"/>
@@ -173,7 +180,7 @@ def build_rev10() -> str:
   <!-- 12 根直角 K 棒 -->
 {chr(10).join(candle_lines)}
 
-  <!-- 紅 5M EMA50 托底 -->
+  <!-- 紅 5M EMA50 托底（收在 OB 底部下方，0 穿字） -->
   <polyline points="{ema_pts}" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="36.0" y="{b.py(ema50[0]) + 18:.1f}" fill="#F23645" font-size="13" font-weight="800">5M EMA50</text>
 
@@ -228,4 +235,4 @@ def build_rev10() -> str:
 if __name__ == "__main__":
     svg_txt = build_rev10()
     OUT_SVG.write_text(svg_txt, encoding="utf-8")
-    print(f"[PASS 7/7 assertions] Built {OUT_SVG.name} ({len(svg_txt)} B)")
+    print(f"[PASS 8/8 assertions] Built {OUT_SVG.name} ({len(svg_txt)} B)")
