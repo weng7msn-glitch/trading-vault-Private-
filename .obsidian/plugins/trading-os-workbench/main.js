@@ -3834,7 +3834,7 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
           const rows = [
             { num: "1", cls: "is-judge", label: jInfo.title, text: jInfo.body },
             { num: "2", cls: "is-act", label: aInfo.title, text: aInfo.body },
-            { num: "3", cls: "is-ban", label: bInfo.title, text: bInfo.body }
+            { num: "\u2715", cls: "is-ban", label: bInfo.title, text: bInfo.body }
           ].filter((r) => r.text);
           for (const r of rows) {
             const card = stepsBox.createDiv({ cls: `tos-v2-step-card ${r.cls}` });
@@ -3844,20 +3844,6 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
             txtWrap.createDiv({ cls: `tos-v2-step-lbl ${r.cls}`, text: r.label });
             const valEl = txtWrap.createDiv({ cls: "tos-v2-step-val" });
             renderHighlightedCaption(valEl, r.text);
-          }
-          if (activeSpec.source?.label) {
-            const srcRow = v2Side.createDiv({ cls: "tos-v2-source-row" });
-            const srcBtn = srcRow.createEl("button", { cls: "tos-v2-source-btn", text: activeSpec.source.label });
-            srcBtn.type = "button";
-            if (activeSpec.source.notePath && typeof this.openNotePath === "function") {
-              srcBtn.title = "\u9EDE\u64CA\u958B\u555F\u539F\u8AB2\u7B46\u8A18";
-              srcBtn.onclick = (ev) => {
-                ev.stopPropagation();
-                void this.openNotePath(activeSpec.source.notePath);
-              };
-            } else {
-              srcBtn.disabled = true;
-            }
           }
           if (hintMsg) {
             const hint = v2Side.createDiv({ cls: "tos-diag-audit-hint" });

@@ -25,6 +25,8 @@ EMA50_RED = "#F23645"
 CYAN_BOS = "#38BDF8"
 GREEN_OB = "#10B981"
 GREEN_TXT = "#34D399"
+AMBER_OB = "#F59E0B"
+AMBER_TXT = "#FBBF24"
 RED_TXT = "#FB7185"
 PURPLE_PIVOT = "#C084FC"
 
@@ -129,8 +131,8 @@ class SvgChartBuilder:
      xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="obGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.24"/>
-      <stop offset="100%" stop-color="#10B981" stop-opacity="0.07"/>
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.08"/>
     </linearGradient>
     <linearGradient id="tpGrad" x1="0%" y1="100%" x2="0%" y2="0%">
       <stop offset="0%" stop-color="#10B981" stop-opacity="0.05"/>
