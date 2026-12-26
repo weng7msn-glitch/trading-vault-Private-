@@ -89,8 +89,6 @@ class SvgChartBuilder:
         self.add(f'''
   <rect x="{x0:.1f}" y="{yt:.1f}" width="{x1 - x0:.1f}" height="{ye - yt:.1f}" fill="url(#tpGrad)" stroke="{GREEN_OB}" stroke-width="1" stroke-opacity="0.32"/>
   <rect x="{x0:.1f}" y="{ye:.1f}" width="{x1 - x0:.1f}" height="{ys - ye:.1f}" fill="url(#slGrad)" stroke="{EMA50_RED}" stroke-width="1" stroke-opacity="0.38"/>
-  <line x1="{x1 + 2:.1f}" y1="{yt:.1f}" x2="{x1 + 2:.1f}" y2="{ye:.1f}" stroke="{GREEN_OB}" stroke-width="2.4"/>
-  <line x1="{x1 + 2:.1f}" y1="{ye:.1f}" x2="{x1 + 2:.1f}" y2="{ys:.1f}" stroke="{EMA50_RED}" stroke-width="2.4"/>
   <text x="{x0 + 10:.1f}" y="{yt + 22:.1f}" fill="{GREEN_TXT}" font-size="15" font-weight="800" text-anchor="start">{tp_label}</text>
   <text x="{x1 - 8:.1f}" y="{ys - 10:.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="800" text-anchor="end">{sl_label}</text>''')
 

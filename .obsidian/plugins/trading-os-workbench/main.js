@@ -3663,7 +3663,7 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
       this.spec = activeSpec;
       this.title = activeSpec.title;
       const codePrefix = activeSpec.imgCode ? `${activeSpec.imgCode}\uFF5C` : "";
-      const posSuffix = len > 1 ? ` (${this.activeIdx + 1}/${len})` : "";
+      const posSuffix = "";
       this.setTitle(`${codePrefix}${activeSpec.title}${posSuffix}`);
       updateHeaderBtns(entry);
       mediaBox.empty();
