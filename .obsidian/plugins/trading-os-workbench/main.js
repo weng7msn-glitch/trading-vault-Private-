@@ -1306,6 +1306,7 @@ function badgeNo(cx, cy, r = 16) {
   return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#f23645"/><line x1="${cx - s}" y1="${cy - s}" x2="${cx + s}" y2="${cy + s}" stroke="#ffffff" stroke-width="${Math.max(2.8, r * 0.24)}" stroke-linecap="round"/><line x1="${cx + s}" y1="${cy - s}" x2="${cx - s}" y2="${cy + s}" stroke="#ffffff" stroke-width="${Math.max(2.8, r * 0.24)}" stroke-linecap="round"/>`;
 }
 var NOTE_29 = "Allen/\u4EA4\u6613\u502B_\u4EA4\u6613\u6E05\u55AE/29_\u52D5\u80FD\u56DE\u6D41_\u6700\u65B0\u66F4\u65B0\uFF08\u6574\u7406\uFF09.md";
+var NOTE_V5_D1 = "Allen/Allen_正課/v5.0/v5.0_day1_交易想法萌芽_&_圖表設置（整理）.md";
 var NOTE_V5_D2 = "Allen/Allen_\u6B63\u8AB2/v5.0/v5.0_day2_\u52D5\u80FD\u56DE\u6D41\uFF08\u5B8C\u6574\u7248\uFF09\uFF08\u6574\u7406\uFF09.md";
 var NOTE_V5_D3 = "Allen/Allen_\u6B63\u8AB2/v5.0/v5.0_day3_\u52D5\u80FD\u58D3\u7E2E\u7834\u4F4D\uFF08\u6574\u7406\uFF09.md";
 var NOTE_V5_D4 = "Allen/Allen_正課/v5.0/v5.0_day4_賺大錢的最大秘密_R倍數（R-Multiple）（整理）.md";
@@ -1318,9 +1319,11 @@ var NOTE_V7_D1 = "Allen/Allen_\u6B63\u8AB2/v7.0/v7.0_day1_\u5167\u90E8 & \u5916\
 var NOTE_V7_D2 = "Allen/Allen_\u6B63\u8AB2/v7.0/v7.0_day2_\u4EA4\u6613\u5340\u9593 & \u5224\u65B7\u504F\u5411\uFF08\u6574\u7406\uFF09.md";
 var NOTE_V7_D3 = "Allen/Allen_\u6B63\u8AB2/v7.0/v7.0_day3_\u4EA4\u6613\u578B\u614B & \u52A0\u5009\u7CFB\u7D71\uFF08\u6574\u7406\uFF09.md";
 var NOTE_V7_D4 = "Allen/Allen_\u6B63\u8AB2/v7.0/v7.0_day4_\u6982\u7387\u7CFB\u7D71\u6846\u67B6\uFF08\u6574\u7406\uFF09.md";
+var NOTE_V7_D5 = "Allen/Allen_正課/v7.0/v7.0_day5_流動性簡化（整理）.md";
 var NOTE_1030_Q4 = "Allen/\u56DE\u653E\u300A\u76F4\u64AD\u4EA4\u6613\u300B+ \u300A\u4EA4\u6613\u89E3\u5256\u300B/2026 \u7B2C\u56DB\u5B63\u5EA6/\u300A\u4EA4\u6613\u89E3\u5256\u300B1030 - \u5927\u5BB6\u90FD\u6709\u5404\u81EA\u7684\u89C0\u9EDE(\u6574\u7406).md";
 var NOTE_VIDEO_MAP = {
   [NOTE_29]: "G:/\u6211\u7684\u96F2\u7AEF\u786C\u789F/\u4EA4\u6613\u502B_\u8AB2\u7A0B\u5F71\u97F3\u5099\u4EFD/03_Allen_\u4EA4\u6613\u6E05\u55AE/139_\u52D5\u80FD\u56DE\u6D41_\u6700\u65B0\u66F4\u65B0.mp4",
+  [NOTE_V5_D1]: "G:/我的雲端硬碟/交易倫_課程影音備份/08_v5.0_動能回流/第一天- 交易想法萌芽 & 圖表設置.mp4",
   [NOTE_V5_D2]: "G:/\u6211\u7684\u96F2\u7AEF\u786C\u789F/\u4EA4\u6613\u502B_\u8AB2\u7A0B\u5F71\u97F3\u5099\u4EFD/08_v5.0_\u52D5\u80FD\u56DE\u6D41/\u7B2C\u4E8C\u5929 - \u52D5\u80FD\u56DE\u6D41 \uFF08\u5B8C\u6574\u7248\uFF09.mp4",
   [NOTE_V5_D4]: "G:/我的雲端硬碟/交易倫_課程影音備份/08_v5.0_動能回流/第四天 - 賺大錢的最大秘密 - R倍數 （R- Multiple）.mp4",
   [NOTE_V5_D3]: "G:/\u6211\u7684\u96F2\u7AEF\u786C\u789F/\u4EA4\u6613\u502B_\u8AB2\u7A0B\u5F71\u97F3\u5099\u4EFD/08_v5.0_\u52D5\u80FD\u56DE\u6D41/\u7B2C\u4E09\u5929 - \u52D5\u80FD\u58D3\u7E2E\u7834\u4F4D.mp4",
@@ -1334,11 +1337,13 @@ var NOTE_VIDEO_MAP = {
   [NOTE_V7_D2]: "G:/\u6211\u7684\u96F2\u7AEF\u786C\u789F/\u4EA4\u6613\u502B_\u8AB2\u7A0B\u5F71\u97F3\u5099\u4EFD/10_v7.0_\u6D41\u52D5\u6027\u7CFB\u7D71/v7.0_day2_\u4EA4\u6613\u5340\u9593 & \u5224\u65B7\u504F\u5411.mp4",
   [NOTE_V7_D3]: "G:/\u6211\u7684\u96F2\u7AEF\u786C\u789F/\u4EA4\u6613\u502B_\u8AB2\u7A0B\u5F71\u97F3\u5099\u4EFD/10_v7.0_\u6D41\u52D5\u6027\u7CFB\u7D71/v7.0_day3_\u4EA4\u6613\u578B\u614B & \u52A0\u5009\u7CFB\u7D71.mp4",
   [NOTE_V7_D4]: "G:/\u6211\u7684\u96F2\u7AEF\u786C\u789F/\u4EA4\u6613\u502B_\u8AB2\u7A0B\u5F71\u97F3\u5099\u4EFD/10_v7.0_\u6D41\u52D5\u6027\u7CFB\u7D71/v7.0_day4_\u6982\u7387\u7CFB\u7D71\u6846\u67B6.mp4",
+  [NOTE_V7_D5]: "G:/我的雲端硬碟/交易倫_課程影音備份/10_v7.0_流動性系統/v7.0_day5_流動性簡化.mp4",
   ["Allen/回放《直播交易》+ 《交易解剖》/2026 第二季度/《交易直播》0504 - 賺了一筆，虧了一筆(整理).md"]: "G:/我的雲端硬碟/交易倫_課程影音備份/11_回放直播交易/03_2026_Q2/《交易直播》0504 - 賺了一筆，虧了一筆.mp4",
   ["Allen/回放《直播交易》+ 《交易解剖》/2025/《交易直播》1117 - 動能回流 完整流程(整理).md"]: "G:/我的雲端硬碟/交易倫_課程影音備份/11_回放直播交易/01_2025/《交易直播》1117 - 動能回流 完整流程.mp4"
 };
 var SEGMENT_NOTE_HINTS = [
   { kw: "29\u8AB2", notePath: NOTE_29, short: "29\u8AB2" },
+  { kw: "v5_day1", notePath: NOTE_V5_D1, short: "v5_day1" },
   { kw: "v5_day2", notePath: NOTE_V5_D2, short: "v5_day2" },
   { kw: "v5_day3", notePath: NOTE_V5_D3, short: "v5_day3" },
   { kw: "v5_day4", notePath: NOTE_V5_D4, short: "v5.0 Day4" },
@@ -1352,7 +1357,8 @@ var SEGMENT_NOTE_HINTS = [
   { kw: "v7.0_day3", notePath: NOTE_V7_D3, short: "v7.0_day3" },
   { kw: "0504", notePath: "Allen/回放《直播交易》+ 《交易解剖》/2026 第二季度/《交易直播》0504 - 賺了一筆，虧了一筆(整理).md", short: "0504 直播" },
   { kw: "1117", notePath: "Allen/回放《直播交易》+ 《交易解剖》/2025/《交易直播》1117 - 動能回流 完整流程(整理).md", short: "1117 直播" },
-  { kw: "v7.0_day4", notePath: NOTE_V7_D4, short: "v7.0_day4" }
+  { kw: "v7.0_day4", notePath: NOTE_V7_D4, short: "v7.0_day4" },
+  { kw: "v7.0_day5", notePath: NOTE_V7_D5, short: "v7.0_day5" }
 ];
 function parseTimestampToSeconds(ts) {
   const parts = ts.trim().split(":").map((n) => Number(n));
@@ -1365,7 +1371,7 @@ function resolveDiagramVideoJumps(source) {
   if (!source || !source.label) return [];
   const rawSegments = source.label.split(/\s+\/\s+/).map((s) => s.trim()).filter(Boolean);
   const results = [];
-  const tsRegex = /\b(\d{1,2}:\d{2}(?::\d{2})?)(?:\|([^·/]+))?/g;
+  const tsRegex = /\b(\d{1,2}:\d{2}(?::\d{2})?)(?:\s*\|\s*([^·/]+))?/g;
   for (const seg of rawSegments) {
     const cleanSeg = seg.replace(/^📺\s*/, "").trim();
     const matchedHint = SEGMENT_NOTE_HINTS.find((h) => cleanSeg.includes(h.kw));
@@ -1504,6 +1510,27 @@ function renderNotesActionBtn(container, notes, onOpenNote, jumps = [], fallback
     menu.showAtMouseEvent(ev);
   };
 }
+
+function renderInlineSourceJumps(container, source, title, app, openNotePath) {
+  if (!source) return;
+  const jumps = resolveDiagramVideoJumps(source);
+  const notes = resolveDiagramNotes(source);
+  if (jumps.length === 0 && notes.length === 0) return;
+  const row = container.createDiv({ cls: "tos-inline-jumps" });
+  if (jumps.length > 0) {
+    const first = jumps[0];
+    const playBtn = row.createEl("button", {
+      cls: "tos-diag-action-btn is-inline-jump",
+      text: jumps.length > 1 ? `▶ ${first.timeLabel} (+${jumps.length - 1})` : `▶ ${first.timeLabel}`
+    });
+    playBtn.title = "直跳原課影片定位：\n" + jumps.map((j) => `• ${j.courseLabel} ${j.timeLabel}：${j.topic}`).join("\n");
+    playBtn.onclick = (ev) => {
+      ev.stopPropagation();
+      new VideoJumpModal(app, title || "原課出處", jumps, 0, openNotePath).open();
+    };
+  }
+  renderNotesActionBtn(row, notes, openNotePath, jumps, title || "原課出處");
+}
 function resolveDiagramNotes(source) {
   if (!source) return [];
   const rawSegments = (source.label || "").split(/\s+\/\s+/).map((s) => s.trim()).filter(Boolean);
@@ -1538,7 +1565,7 @@ var STRATEGY_DIAGRAMS = {
     ),
     caption: "\u5224\uFF1A1D/4H/1H/5M \u7D71\u4E00\u7D10\u7D04\u6642\u5340\uFF0C\u50C5\u7559\u552F\u4E00\u7D05 EMA50\uFF1B\u505A\uFF1A5M \u958B\u65E5\u9031\u6708\u6A1E\u8EF8\u7DDA\uFF08\u50C5\u7559 P \u7DDA\uFF0C\u95DC S/R\uFF09\u8207 Killzones",
     guardrail: "\u56B4\u7981\u639B EMA20 \u6216 200 \u5E72\u64FE\u8996\u89BA\u5224\u65B7\u3002",
-    source: { label: "\u{1F4FA} 29\u8AB2 \xB7 01:11", notePath: NOTE_29 }
+    source: { label: "\u{1F4FA} 29\u8AB2 \u00B7 01:11 | \u7CBE\u7C21\u56DB\u5206\u5C4F\u4ECB\u9762", notePath: NOTE_29 }
   },
   rev_sub_1: {
     imgCode: "REV-06",
@@ -1548,7 +1575,7 @@ var STRATEGY_DIAGRAMS = {
       `<path d="M646 532 Q900 492 1152 416" fill="none" stroke="#f23645" stroke-width="4.5"/><line x1="754" y1="230" x2="1146" y2="230" stroke="#ffffff" stroke-width="2" stroke-dasharray="8 6"/>` + tvBar(686, 362, 108, true, 348, 488, 26) + tvBar(726, 230, 132, true, 214, 376, 26) + tvBar(768, 232, 34, false, 220, 280, 18) + tvBar(796, 266, 36, false, 254, 316, 18) + tvBar(824, 302, 38, false, 290, 354, 18) + tvBar(852, 340, 40, false, 326, 394, 18) + tvBar(880, 380, 44, false, 366, 438, 18) + tvBar(908, 424, 46, false, 410, 488, 18) + `<line x1="917" y1="448" x2="1055" y2="144" stroke="#089981" stroke-width="2.6" stroke-dasharray="8 6"/><polyline points="1038,156 1055,144 1060,164" fill="none" stroke="#089981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="275" y="64" fill="#ffffff" font-size="32" font-weight="800" text-anchor="middle">4H \u540C\u6B65\u56DE\u8ABF EMA50</text>` + badgeOk(464, 54, 16) + `<text x="550" y="466" fill="#f23645" font-size="20" font-weight="700" text-anchor="end">4H EMA50</text><line x1="294" y1="484" x2="366" y2="554" stroke="#ffffff" stroke-width="2.2"/><circle cx="294" cy="484" r="6" fill="#ffffff"/><text x="374" y="562" fill="#ffffff" font-size="20" font-weight="700">\u56DE\u8ABF</text><text x="875" y="64" fill="#ffffff" font-size="32" font-weight="800" text-anchor="middle">1H \u540C\u6B65\u56DE\u8ABF EMA50</text>` + badgeOk(1064, 54, 16) + `<text x="1146" y="216" fill="#ffffff" font-size="20" font-weight="700" text-anchor="end">\u7B49 5M BOS \u78BA\u8A8D\u9032\u5834</text><text x="1148" y="466" fill="#f23645" font-size="20" font-weight="700" text-anchor="end">1H EMA50</text><line x1="917" y1="478" x2="962" y2="554" stroke="#ffffff" stroke-width="2.2"/><circle cx="917" cy="478" r="6" fill="#ffffff"/><text x="970" y="562" fill="#ffffff" font-size="20" font-weight="700">\u56DE\u8ABF</text>`
     ),
     caption: "\u5224\uFF1A1H \u56DE\u8ABF EMA50 \u4E14 4H \u540C\u6642\u56DE\u8ABF EMA50\uFF1B\u505A\uFF1A\u7B49 5M \u7834\u7D50\u69CB\uFF08BOS\uFF09\u78BA\u8A8D\u5F8C\u9032\u5834",
-    source: { label: "\u{1F4FA} 29\u8AB2\u30FB\u52D5\u80FD\u56DE\u6D41\u6700\u65B0\u66F4\u65B0 \xB7 02:47", notePath: NOTE_29 }
+    source: { label: "\u{1F4FA} 29\u8AB2 \u00B7 02:47 | \u65B0\u4E09\u5927\u62DB\u6539\u52D5\u7E3D\u89BD", notePath: NOTE_29 }
   },
   rev_sub_2: {
     imgCode: "REV-07",
@@ -1558,7 +1585,7 @@ var STRATEGY_DIAGRAMS = {
       `<path d="M646 532 Q900 492 1152 416" fill="none" stroke="#f23645" stroke-width="4.5"/>` + tvBar(686, 362, 108, true, 348, 488, 26) + tvBar(726, 230, 132, true, 214, 376, 26) + tvBar(768, 232, 34, false, 220, 280, 18) + tvBar(796, 266, 36, false, 254, 316, 18) + tvBar(824, 302, 38, false, 290, 354, 18) + tvBar(852, 340, 40, false, 326, 394, 18) + tvBar(880, 380, 44, false, 366, 438, 18) + tvBar(908, 424, 46, false, 410, 488, 18) + `<line x1="917" y1="448" x2="1055" y2="144" stroke="#089981" stroke-width="2.6" stroke-dasharray="8 6"/><polyline points="1038,156 1055,144 1060,164" fill="none" stroke="#089981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="275" y="64" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">4H \u7DAD\u6301 EMA50 \u9806\u52E2\u5074</text>` + badgeOk(482, 54, 16) + `<text x="550" y="524" fill="#f23645" font-size="20" font-weight="700" text-anchor="end">4H EMA50</text><line x1="256" y1="312" x2="296" y2="394" stroke="#ffffff" stroke-width="2.2"/><circle cx="256" cy="312" r="6" fill="#ffffff"/><text x="304" y="402" fill="#ffffff" font-size="20" font-weight="700">\uFF08\u7BC0\u594F\u653E\u6162\uFF09</text><text x="875" y="64" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">1H \u56DE\u8ABF EMA50 \u63A5\u529B</text>` + badgeOk(1062, 54, 16) + `<text x="1148" y="466" fill="#f23645" font-size="20" font-weight="700" text-anchor="end">1H EMA50</text><text x="1065" y="130" fill="#089981" font-size="20" font-weight="800" text-anchor="middle">\u9806\u65E5\u7DDA\u5EF6\u4F38\u5927\u7A7A\u9593</text><line x1="917" y1="478" x2="962" y2="554" stroke="#ffffff" stroke-width="2.2"/><circle cx="917" cy="478" r="6" fill="#ffffff"/><text x="970" y="562" fill="#ffffff" font-size="20" font-weight="700">\u56DE\u8ABF</text>`
     ),
     caption: "\u5224\uFF1A4H \u7DAD\u6301\u5728 EMA50 \u9806\u52E2\u5074\uFF08\u50C5\u7BC0\u594F\u653E\u6162\uFF09\uFF0C1H \u56DE\u8ABF EMA50\uFF1B\u505A\uFF1A\u9806\u65E5\u7DDA\u8DA8\u52E2\u5EF6\u4F38\u76EE\u6A19",
-    source: { label: "\u{1F4FA} 29\u8AB2\u30FB\u52D5\u80FD\u56DE\u6D41\u6700\u65B0\u66F4\u65B0 \xB7 02:47 / v5_day2 \xB7 29:21", notePath: NOTE_V5_D2 }
+    source: { label: "\u{1F4FA} 29\u8AB2 \u00B7 02:47 | \u65B0\u4E09\u5927\u62DB\u6539\u52D5 / v5_day2 \u00B7 29:21 | \u9806\u8DA8\u52E2 4H \u672A\u78B0\u7DDA\u63A8\u9032", notePath: NOTE_V5_D2 }
   },
   rev_sub_3: {
     imgCode: "REV-08",
@@ -1568,7 +1595,7 @@ var STRATEGY_DIAGRAMS = {
     ),
     caption: "\u5224\uFF1A1H \u56DE\u8ABF EMA50 \u4F46 4H \u4ECD\u5728 EMA50 \u53CD\u5074\uFF08\u504F\u9006\u52E2\uFF09\uFF1B\u505A\uFF1A\u4FDD\u5B88\u6B62\u76C8\u8A2D\u65BC 4H EMA50 \u6216\u65E5\u7DDA\u7D50\u69CB",
     guardrail: "\u504F\u9006\u52E2\u7D50\u69CB\uFF0C\u62B5 4H EMA50 \u6216\u65E5\u7DDA\u7D50\u69CB\u5B9C\u4FDD\u5B88\u6B62\u76C8\u3002",
-    source: { label: "\u{1F4FA} 29\u8AB2\u30FB\u52D5\u80FD\u56DE\u6D41\u6700\u65B0\u66F4\u65B0 \xB7 02:47 / v5_day2 \xB7 45:03", notePath: NOTE_V5_D2 }
+    source: { label: "\u{1F4FA} 29\u8AB2 \u00B7 02:47 | \u65B0\u4E09\u5927\u62DB\u6539\u52D5 / v5_day2 \u00B7 45:03 | \u539F\u7B2C\u56DB\u62DB\u905E\u88DC\u70BA\u65B0\u7B2C\u4E09\u62DB", notePath: NOTE_V5_D2 }
   },
   rev_sub_ban: {
     imgCode: "REV-09",
@@ -1580,7 +1607,7 @@ var STRATEGY_DIAGRAMS = {
     ),
     caption: "\u5224\uFF1A4H \u96D6\u78B0 EMA50 \u4F46 1H \u5BE6\u9AD4\u5DF2\u8DCC\u7834 EMA50\uFF08\u52DD\u7387\u7D04 38%\uFF0C10 \u7B46\u8667 6.5 \u7B46\uFF09",
     guardrail: "\u898B 1H \u5BE6\u9AD4\u8DCC\u7834 EMA50\uFF0C\u7121\u689D\u4EF6\u8DF3\u904E\u3002",
-    source: { label: "\u{1F4FA} 29\u8AB2\u30FB\u52D5\u80FD\u56DE\u6D41\u6700\u65B0\u66F4\u65B0 \xB7 02:47", notePath: NOTE_29 }
+    source: { label: "\u{1F4FA} 29\u8AB2 \u00B7 02:47 | \u6DD8\u6C70\u52DD\u7387 38% \u820A\u7B2C\u4E09\u62DB", notePath: NOTE_29 }
   },
   rev_d1: {
     imgCode: "REV-02",
@@ -1593,7 +1620,7 @@ var STRATEGY_DIAGRAMS = {
     ),
     caption: "\u5224\uFF1A\u524D\u6839\u5DF2\u6536\u76E4\u65E5 K \u6536\u6975\u7AEF\u524D 1/3\uFF08\u62FF\u6389\u91D8\u578B\uFF0F\u541E\u566C\uFF0F\u5305\u8986\uFF0F\u6668\u661F\u591C\u661F\uFF0F\u9AD8\u91CD\u758A\uFF09\uFF1B\u505A\uFF1A\u78BA\u8A8D\u524D\u65B9\u7121 1D EMA50\uFF0F\u6708\u6A1E\u8EF8\u7DDA\u969C\u7919",
     guardrail: "\u593E\u5728 1D EMA50 \u8207\u6708\u6A1E\u8EF8\u7DDA\u9593\u5C6C\u5C37\u5C2C\u5361\u4F4D\uFF0C\u76F4\u63A5\u89C0\u671B\u3002",
-    source: { label: "\u{1F4FA} 0721 \u76F4\u64AD\u65B0\u898F \xB7 03:02 \xB7 09:19 / 0918 \u89E3\u5256 \xB7 03:45", notePath: NOTE_0721_RAW }
+    source: { label: "\u{1F4FA} 0721 \u76F4\u64AD\u65B0\u898F \u00B7 03:02 | \u53EA\u505A\u7D14\u5F37\u52D5\u80FD K \u00B7 09:19 | \u6536\u76E4\u6975\u7AEF\u524D 1/3 / 0918 \u89E3\u5256 \u00B7 03:45 | \u907F\u958B\u5747\u7DDA\u8207 Pivot \u5361\u4F4D", notePath: NOTE_0721_RAW }
   },
   rev_1h: {
     imgCode: "REV-03",
@@ -1608,7 +1635,7 @@ var STRATEGY_DIAGRAMS = {
     ),
     caption: "\u5224\uFF1A1H \u5F37\u52D5\u80FD\u91CB\u653E\u5F8C\u4F4E\u52D5\u80FD\u56DE\u8ABF EMA50\uFF0C\u5168\u7A0B\u7559\u5728\u6628\u65E5\u9AD8\u4F4E\u4F4D\uFF08PDH/PDL\uFF09\u5167",
     guardrail: "\u56DE\u8ABF\u524D\u5148\u78B0\u5230\u6216\u7A81\u7834\u6628\u65E5\u9AD8\u4F4E\u4F4D\uFF0C\u76F4\u63A5\u8DF3\u904E\u3002",
-    source: { label: "\u{1F4FA} 0721 \u76F4\u64AD\u65B0\u898F \xB7 04:59", notePath: NOTE_0721_RAW }
+    source: { label: "\u{1F4FA} 0721 \u76F4\u64AD\u65B0\u898F \u00B7 04:59 | 1H \u6162\u56DE\u8ABF EMA50 \u4E14\u7981\u78B0\u6628\u65E5\u9AD8\u4F4E", notePath: NOTE_0721_RAW }
   },
   rev_4h: {
     imgCode: "REV-04",
@@ -1619,7 +1646,7 @@ var STRATEGY_DIAGRAMS = {
       `<text x="300" y="64" fill="#ffffff" font-size="34" font-weight="800" text-anchor="middle">4H \u529B\u7AED\u8868\u614B\uFF081\uFF5E2 \u6839\uFF09</text><text x="546" y="472" fill="#f23645" font-size="20" font-weight="700" text-anchor="end">4H EMA50</text><line x1="247" y1="530" x2="365" y2="572" stroke="#ffffff" stroke-width="2.5"/><circle cx="247" cy="530" r="6" fill="#ffffff"/><text x="374" y="579" fill="#ffffff" font-size="21" font-weight="700">1\uFF5E2 \u6839\u9577\u5F71\u7DDA</text>` + badgeOk(554, 572, 15) + `<line x1="289" y1="322" x2="372" y2="270" stroke="#ffffff" stroke-width="2.5"/><circle cx="289" cy="322" r="6" fill="#ffffff"/><text x="380" y="277" fill="#ffffff" font-size="21" font-weight="700">\u5F37\u541E\u566C\u78BA\u8A8D</text>` + badgeOk(516, 270, 15) + `<text x="900" y="64" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">1H EMA50\uFF08\u758A\u52A0 OB \u8CEA\u91CF\u66F4\u9AD8\uFF09</text><text x="1146" y="446" fill="#f23645" font-size="20" font-weight="700" text-anchor="end">1H EMA50</text><text x="1126" y="396" fill="#ffffff" font-size="20" font-weight="700" text-anchor="end">\u672A\u6E2C OB\uFF08\u52A0\u5206\uFF09</text><line x1="982" y1="435" x2="1032" y2="518" stroke="#ffffff" stroke-width="2.5"/><circle cx="982" cy="435" r="6" fill="#ffffff"/><text x="1040" y="525" fill="#ffffff" font-size="21" font-weight="700">\u9AD8\u8CEA\u91CF\u53CD\u8F49\u9EDE</text>` + badgeOk(1172, 518, 15) + badgeNo(738, 609, 15) + `<text x="765" y="616" fill="#f23645" font-size="21" font-weight="700">\u672A\u898B\u715E\u8ECA\u529B\u7AED\u524D\uFF0C\u4E0D\u76F2\u76EE\u9032\u5834</text>`
     ),
     caption: "判：1H 回調 EMA50 時，4H（1～2 根）與 1H 見長影線／釘形／吞噬即屬高勝率（在 1H OB / 4H 結構位反轉質量更高）；禁：未見煞車力竭前不盲目進場",
-    source: { label: "\u{1F4FA} 29\u8AB2 \xB7 06:57", notePath: NOTE_29 }
+    source: { label: "\u{1F4FA} 29\u8AB2 \u00B7 06:57 | 4H/1H \u715E\u8ECA\u529B\u7AED\u8207\u7D50\u69CB\u5F62\u614B\u5171\u8B58", notePath: NOTE_29 }
   },
   rev_5m: {
     imgCode: "REV-05",
@@ -1629,9 +1656,9 @@ var STRATEGY_DIAGRAMS = {
       `<line x1="860" y1="438" x2="1140" y2="438" stroke="#f23645" stroke-width="2.5" stroke-dasharray="7 5"/>` + tvBar(880, 505, 58, false, 492, 580, 18) + tvBar(914, 462, 66, true, 446, 540, 18) + `<line x1="860" y1="582" x2="1010" y2="582" stroke="#f23645" stroke-width="2.2"/>` + badgeNo(1072, 512, 30) + // 第一層圖層：FluxCharts 極簡白/綠/紅三色文字＋矢量徽章
       `<text x="415" y="62" fill="#ffffff" font-size="34" font-weight="800" text-anchor="middle">5M \u7834\u7D50\u69CB\uFF08BOS\uFF09\u56DE\u8ABF OB / OTE</text><text x="776" y="106" fill="#089981" font-size="20" font-weight="700" text-anchor="end">\u76EE\u6A19 TP \u2265 1:3R</text><text x="776" y="248" fill="#ffffff" font-size="20" font-weight="700" text-anchor="end">5M BOS \u7834\u7D50\u69CB</text><text x="762" y="416" fill="#ffffff" font-size="19" font-weight="700" text-anchor="end">OB\uFF08\u53EF\u5207 3M\uFF09/ OTE 61.8%~79%</text><line x1="521" y1="432" x2="606" y2="486" stroke="#ffffff" stroke-width="2.5"/><circle cx="521" cy="432" r="6.5" fill="#ffffff"/><text x="614" y="493" fill="#ffffff" font-size="21" font-weight="700">\u639B Limit \u9032\u5834</text>` + badgeOk(772, 486, 15) + `<text x="762" y="606" fill="#f23645" font-size="20" font-weight="700" text-anchor="end">\u5916\u5074 SL\uFF08\u56B4\u7981\u7E2E\u7A84\u6E4A\u6578\uFF09</text>` + badgeNo(914, 56, 17) + `<text x="944" y="64" fill="#f23645" font-size="30" font-weight="800">\u4E00\u7968\u5426\u6C7A</text><text x="1008" y="328" fill="#ffffff" font-size="20" font-weight="700" text-anchor="middle">\u4E0D\u56DE\u8ABF\u8D77\u98DB\u30FB\u4E0D\u8FFD\u9AD8</text><text x="1090" y="424" fill="#f23645" font-size="18" font-weight="700" text-anchor="end">\u969C\u7919 &lt; 1:1.2R</text><text x="1008" y="632" fill="#ffffff" font-size="20" font-weight="700" text-anchor="middle">\u7A7A\u9593\u4E0D\u8DB3 / \u7981\u7E2E\u640D\u6E4A\u6578</text>`
     ),
-    caption: "\u5224\uFF1A5M \u5F37\u52D5\u80FD BOS \u4E14\u524D\u65B9\u7A7A\u9593 \u2265 1:3R\uFF1B\u505A\uFF1A\u56DE\u8ABF\u672A\u6E2C OB\uFF08\u53EF\u5207 3M\uFF09\u6216 OTE 61.8%\uFF5E79% \u639B\u9650\u50F9",
+    caption: "\u5224\uFF1A5M \u5F37\u52D5\u80FD BOS \u4E14\u524D\u65B9\u7A7A\u9593 \u2265 1:3R\uFF1B\u505A\uFF1A\u6162\u56DE\u8ABF\u9032\u672A\u6E2C OB\uFF08\u53EF\u5207 3M\uFF09\uFF0FOTE 60%\uFF5E79%\uFF0F5M EMA50 \u639B\u9650\u50F9",
     guardrail: "\u4E0D\u56DE\u8ABF\u76F4\u63A5\u8D77\u98DB\u4E0D\u8FFD\u9AD8\uFF1B\u524D\u65B9\u969C\u7919\u62C9\u4E0D\u51FA 1:1~1.2R \u6216\u9760\u7E2E\u7A84\u6B62\u640D\u6E4A\u6578\u4E00\u5F8B\u8DF3\u904E\u3002",
-    source: { label: "\u{1F4FA} 29\u8AB2 \xB7 09:30 / v5_day2 \xB7 16:36", notePath: NOTE_29 }
+    source: { label: "\u{1F4FA} 29\u8AB2 \u00B7 11:50 | 5M BOS \u6162\u56DE\u8ABF OB/OTE \u00B7 09:30 | \u56DE\u8ABF\u7D50\u69CB\u5B9A\u4F4D / v5_day2 \u00B7 15:40 | M5 \u627E\u5716\u5F62\u627E\u5171\u8B58 \u00B7 16:36 | 1:3 \u76C8\u8667\u6BD4\u5E95\u7DDA", notePath: NOTE_29 }
   },
   rev_tl_entry: {
     imgCode: "REV-10",
@@ -1639,9 +1666,9 @@ var STRATEGY_DIAGRAMS = {
     svg: wrapSvg16x9(
       `<defs><linearGradient id="rev07-ob1-grad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#089981" stop-opacity="0.16"/><stop offset="30%" stop-color="#089981" stop-opacity="0.44"/><stop offset="100%" stop-color="#089981" stop-opacity="0.44"/></linearGradient><linearGradient id="rev07-ob2-grad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#089981" stop-opacity="0.16"/><stop offset="30%" stop-color="#089981" stop-opacity="0.44"/><stop offset="100%" stop-color="#089981" stop-opacity="0.44"/></linearGradient></defs><line x1="600" y1="18" x2="600" y2="657" stroke="#ffffff" stroke-width="3" stroke-opacity="0.75"/><line x1="76" y1="252" x2="560" y2="252" stroke="#ffffff" stroke-width="2" stroke-dasharray="8 6"/><rect x="148" y="376" width="390" height="106" fill="url(#rev07-ob1-grad)"/>` + tvBar(88, 316, 66, false, 302, 396, 22) + tvBar(124, 388, 36, false, 372, 514, 22) + tvBar(160, 344, 88, true, 330, 444, 24) + tvBar(198, 266, 78, true, 252, 356, 24) + tvBar(236, 188, 78, true, 172, 278, 24) + tvBar(274, 218, 54, false, 204, 286, 22) + tvBar(310, 272, 60, false, 258, 348, 22) + tvBar(346, 332, 66, false, 318, 416, 22) + `<line x1="357" y1="406" x2="450" y2="170" stroke="#089981" stroke-width="2.6" stroke-dasharray="8 6"/><polyline points="434,182 450,170 455,190" fill="none" stroke="#089981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="646" y1="472" x2="1156" y2="472" stroke="#f23645" stroke-width="2.4" stroke-dasharray="9 6"/><line x1="744" y1="242" x2="1156" y2="242" stroke="#ffffff" stroke-width="2" stroke-dasharray="8 6"/><rect x="760" y="356" width="380" height="96" fill="url(#rev07-ob2-grad)"/>` + tvBar(678, 384, 58, false, 370, 456, 22) + tvBar(714, 418, 38, false, 404, 548, 22) + tvBar(750, 344, 96, true, 330, 452, 24) + tvBar(788, 256, 88, true, 242, 356, 24) + tvBar(826, 178, 78, true, 162, 268, 24) + tvBar(864, 210, 54, false, 196, 278, 22) + tvBar(900, 266, 60, false, 252, 342, 22) + tvBar(936, 326, 58, false, 312, 402, 22) + `<line x1="947" y1="392" x2="1044" y2="160" stroke="#089981" stroke-width="2.6" stroke-dasharray="8 6"/><polyline points="1028,172 1044,160 1049,180" fill="none" stroke="#089981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="275" y="64" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">\u5E38\u898F\u9032\u5834\uFF08\u7121\u5047\u7A81\u7834\u4ECD\u505A\uFF09</text>` + badgeOk(486, 54, 16) + `<line x1="135" y1="504" x2="178" y2="592" stroke="#ffffff" stroke-width="2.2"/><circle cx="135" cy="504" r="6" fill="#ffffff"/><text x="186" y="599" fill="#ffffff" font-size="19" font-weight="700">\u2460 4H/1H \u529B\u7AED\u5F71\u7DDA\u6216\u541E\u566C</text><text x="558" y="238" fill="#ffffff" font-size="19" font-weight="700" text-anchor="end">\u2461 5M BOS \u7834\u7D50\u69CB</text><text x="546" y="362" fill="#ffffff" font-size="18" font-weight="700" text-anchor="end">\u672A\u6E2C OB\uFF08\u53EF\u5207 3M\uFF09/ OTE</text><line x1="357" y1="406" x2="386" y2="532" stroke="#ffffff" stroke-width="2.2"/><circle cx="357" cy="406" r="6" fill="#ffffff"/><text x="394" y="539" fill="#ffffff" font-size="19" font-weight="700">\u2462 \u56DE\u8ABF\u639B\u9650\u50F9</text><text x="875" y="64" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">\u4E9E\u76E4\u5047\u7A81\u7834\uFF08\u9AD8\u52DD\u7387\u52A0\u5206\uFF09</text>` + badgeOk(1086, 54, 16) + `<text x="1154" y="228" fill="#ffffff" font-size="19" font-weight="700" text-anchor="end">\u2461 5M BOS \u7834\u7D50\u69CB</text><text x="1146" y="342" fill="#ffffff" font-size="18" font-weight="700" text-anchor="end">\u672A\u6E2C OB\uFF08\u53EF\u5207 3M\uFF09/ OTE</text><text x="1154" y="502" fill="#f23645" font-size="19" font-weight="700" text-anchor="end">\u4E9E\u76E4\u4F4E\u9EDE\uFF08\u6216\u9AD8\u9EDE\uFF09</text><line x1="725" y1="540" x2="770" y2="594" stroke="#ffffff" stroke-width="2.2"/><circle cx="725" cy="540" r="6" fill="#ffffff"/><text x="778" y="601" fill="#ffffff" font-size="19" font-weight="700">\u2460 \u4E9E\u76E4\u5047\u7A81\u7834\uFF0B4H/1H \u529B\u7AED\u5F71\u7DDA/\u541E\u566C</text>`
     ),
-    caption: "做：確認 5M BOS 回調觸及未測 OB（可切 3M）或 OTE 61.8%～79% 掛限價，停損放結構外（EU ≥ 5 pips）；有亞盤假突破為高勝率加分",
+    caption: "\u5224\uFF1A\u78BA\u8A8D 5M \u5F37\u52D5\u80FD BOS \u5F8C\u6162\u56DE\u8ABF\u89F8\u53CA\u672A\u6E2C OB\uFF08\u53EF\u5207 3M\uFF09\uFF0FOTE 60%\uFF5E79%\uFF0F5M EMA50\uFF1B\u505A\uFF1A\u639B\u9650\u50F9\u9032\u5834\uFF0CSL \u653E\u7D50\u69CB\uFF0F1H \u5F71\u7DDA\u5916\uFF08\u4E9E\u76E4\u5047\u7A81\u7834\u70BA\u9AD8\u52DD\u7387\u52A0\u5206\uFF09",
     guardrail: "嚴禁為湊 1:3R 硬縮止損；不回調直接起飛不追高。",
-    source: { label: "\u{1F4FA} 29\u8AB2 \xB7 09:30 \xB7 13:02", notePath: NOTE_29 }
+    source: { label: "\u{1F4FA} 29\u8AB2 \u00B7 11:50 | 5M BOS \u6162\u56DE\u8ABF OB/OTE \u00B7 12:38 | \u5BE6\u76E4\u56DE\u8E29 OB \u9032\u5834 \u00B7 16:12 | \u4E9E\u76E4\u5047\u7A81\u7834\u52A0\u5206 / v5_day2 \u00B7 15:40 | M5 \u627E\u5716\u5F62\u627E\u5171\u8B58", notePath: NOTE_29 }
   },
   rev_tl_be: {
     imgCode: "REV-11",
@@ -1654,7 +1681,7 @@ var STRATEGY_DIAGRAMS = {
     ),
     caption: "\u505A\uFF1A\u9054 0.8~1.0R\u3001\u9023\u4E09\u6B21\u53D7\u963B\u6216\u9000\u5316\u70BA\u901A\u9053\u5167\u5C0F\u901A\u9053\u6642\u62C9\u8FD1\u6B62\u640D\u780D\u534A\u81F3 -0.5R\uFF08\u5009\u4F4D\u4E0D\u8B8A\uFF09\uFF1B\u7981\uFF1A\u52D5\u80FD\u56DE\u6D41\u56B4\u7981\u904E\u65E9\u90E8\u5206\u5E73\u5009",
     guardrail: "\u52D5\u80FD\u56DE\u6D41\u56B4\u7981\u904E\u65E9\u90E8\u5206\u5E73\u5009\uFF0C\u907F\u514D\u7A00\u91CB\u5927 R \u500D\u6578\u3002",
-    source: { label: "📺 v5_day4 · 47:49 / 29課 · 11:06 / 1103 直播 · 50:04", notePath: "Allen/\u56DE\u653E\u300A\u76F4\u64AD\u4EA4\u6613\u300B+ \u300A\u4EA4\u6613\u89E3\u5256\u300B/2026 \u7B2C\u56DB\u5B63\u5EA6/\u300A\u4EA4\u6613\u76F4\u64AD\u300B1103 - \u770B \u6211\u5982\u4F55\u7BA1\u7406A+\u7D1A\u5225\u7684\u4EA4\u6613(\u6574\u7406).md" }
+    source: { label: "\u{1F4FA} v5_day4 \u00B7 47:49 | \u5747\u8667\u63A7\u5236 -0.5R / 29\u8AB2 \u00B7 11:06 | \u76E1\u5FEB\u98A8\u96AA\u780D\u534A\u8207\u63A8 BE / 1103 \u76F4\u64AD \u00B7 50:04 | \u9023\u4E09\u6B21\u53D7\u963B\u58D3\u7E2E\u6B62\u640D", notePath: "Allen/\u56DE\u653E\u300A\u76F4\u64AD\u4EA4\u6613\u300B+ \u300A\u4EA4\u6613\u89E3\u5256\u300B/2026 \u7B2C\u56DB\u5B63\u5EA6/\u300A\u4EA4\u6613\u76F4\u64AD\u300B1103 - \u770B \u6211\u5982\u4F55\u7BA1\u7406A+\u7D1A\u5225\u7684\u4EA4\u6613(\u6574\u7406).md" }
   },
   rev_tl_trail: {
     imgCode: "REV-12",
@@ -1680,7 +1707,7 @@ var STRATEGY_DIAGRAMS = {
     ),
     caption: "\u5224\uFF1A\u9032\u5834\u5F8C\u9023\u8D70 8 \u6839 1H \u7121\u52D5\u80FD\uFF0C\u6216 OB \u5C62\u89F8\u7121\u6CD5\u885D\u51FA\uFF1B\u505A\uFF1A\u7ACB\u5373\u4E3B\u52D5\u624B\u52D5\u5E73\u5009\u4FDD\u672C\u96E2\u5834",
     guardrail: "\u4E45\u76E4\u5148\u6383\u640D\u518D\u98DB\u7684\u6A5F\u7387\u9060\u9AD8\u65BC\u96E2\u5834\u5F8C\u76F4\u63A5\u98DB\uFF0C\u52FF\u6E1B\u534A\u786C\u625B\u3002",
-    source: { label: "\u{1F4FA} 0724 \u89E3\u5256 \xB7 10:09 / 1030 \u89E3\u5256 \xB7 05:40", notePath: NOTE_0724 }
+    source: { label: "\u{1F4FA} 0724 \u89E3\u5256 \u00B7 10:09 | \u6A6B\u76E4\u6EFF 8 \u5C0F\u6642\u7121\u52D5\u80FD\u96E2\u5834 / 1030 \u89E3\u5256 \u00B7 05:40 | \u8DE8\u76E4\u6574\u6642\u6BB5\u63A8\u4E0D\u52D5\u624B\u52D5\u5E73\u5009", notePath: NOTE_0724 }
   },
   sq_sub_1: {
     imgCode: "BRK-07",
@@ -1753,9 +1780,9 @@ var STRATEGY_DIAGRAMS = {
     svg: wrapSvg16x9(
       // 雙欄對照：左＝15~100K 影線點觸＋8/21 順排緊貼 ✅ ｜ 右＝超 100K / 8/21 交叉 / 遠離 8EMA ❌
       `<line x1="600" y1="18" x2="600" y2="657" stroke="#ffffff" stroke-width="3" stroke-opacity="0.75"/><rect x="120" y="220" width="380" height="92" fill="none" stroke="#089981" stroke-width="2" stroke-dasharray="7 5"/><path d="M80 480 Q290 425 530 340" fill="none" stroke="#ffffff" stroke-width="3.2"/><path d="M80 526 Q290 472 530 388" fill="none" stroke="#f23645" stroke-width="3"/>` + tvBar(140, 240, 54, true, 222, 304, 22) + tvBar(188, 250, 48, false, 232, 306, 22) + tvBar(236, 242, 52, true, 222, 304, 22) + tvBar(284, 252, 46, false, 234, 306, 22) + tvBar(332, 240, 54, true, 222, 304, 22) + tvBar(380, 250, 46, false, 232, 304, 22) + tvBar(428, 242, 52, true, 222, 302, 22) + `<circle cx="151" cy="222" r="5.5" fill="#089981"/><circle cx="343" cy="222" r="5.5" fill="#089981"/><circle cx="439" cy="222" r="5.5" fill="#089981"/><path d="M670 430 Q840 370 1100 410" fill="none" stroke="#ffffff" stroke-width="3"/><path d="M670 400 Q840 420 1100 375" fill="none" stroke="#f23645" stroke-width="3"/>` + tvBar(690, 256, 98, true, 240, 368, 22) + tvBar(746, 286, 110, false, 270, 412, 22) + tvBar(802, 238, 108, true, 224, 360, 22) + tvBar(858, 274, 118, false, 260, 404, 22) + tvBar(914, 248, 96, true, 232, 358, 22) + tvBar(970, 282, 108, false, 268, 402, 22) + badgeNo(1062, 326, 28) + // 第一層文字
-      `<text x="275" y="64" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">15\uFF5E100K \uFF0B 8/21 \u9806\u6392</text>` + badgeOk(474, 54, 16) + `<text x="310" y="196" fill="#089981" font-size="20" font-weight="800" text-anchor="middle">\u5F71\u7DDA\u5C0D\u5F71\u7DDA \u2265 3 \u6B21\u9EDE\u89F8</text><text x="530" y="330" fill="#ffffff" font-size="18" font-weight="700" text-anchor="end">8EMA \u7DCA\u8CBC</text><text x="530" y="418" fill="#f23645" font-size="18" font-weight="700" text-anchor="end">21EMA \u9806\u6392\u7121\u4EA4\u53C9</text><text x="875" y="64" fill="#f23645" font-size="30" font-weight="800" text-anchor="middle">\u5BEC\u5E45 / \u4EA4\u53C9 / \u9060\u96E2 8EMA</text>` + badgeNo(1082, 54, 16) + `<text x="900" y="544" fill="#f23645" font-size="20" font-weight="800" text-anchor="middle">&lt;15K\u3001&gt;100K \u5BEC\u5E45\u6216 8/21 \u4EA4\u53C9 \u2192 \u8DF3\u904E</text>`
+      `<text x="275" y="64" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">15\uFF5E100K \uFF0B 8/21 \u9806\u6392</text>` + badgeOk(474, 54, 16) + `<text x="310" y="196" fill="#089981" font-size="20" font-weight="800" text-anchor="middle">15\uFF5E100K \u7D2F\u7A4D\u30FB\u963B\u529B \u00D73 \u89F8\u78B0</text><text x="530" y="330" fill="#ffffff" font-size="18" font-weight="700" text-anchor="end">\u4E0D\u96E2 8EMA \u592A\u9060</text><text x="530" y="418" fill="#f23645" font-size="18" font-weight="700" text-anchor="end">8/21 \u9806\u6392\uFF08\u78B0 21EMA \u66F4\u4F73\uFF09</text><text x="875" y="64" fill="#f23645" font-size="30" font-weight="800" text-anchor="middle">\u5BEC\u5E45 / \u4EA4\u53C9 / \u9060\u96E2 8EMA</text>` + badgeNo(1082, 54, 16) + `<text x="900" y="544" fill="#f23645" font-size="20" font-weight="800" text-anchor="middle">&lt;15K\u3001&gt;100K \u5BEC\u5E45\u6216 8/21 \u4EA4\u53C9 \u2192 \u8DF3\u904E</text>`
     ),
-    caption: "\u5224\uFF1AShift \u91CF\u6E2C 15\uFF5E100 \u6839 K\uFF08\u22653 \u6B21\u89F8\u78B0\uFF09\uFF1B\u505A\uFF1A\u5165\u5834\u8207\u7B2C 1/2 \u6846 8/21 EMA \u9806\u6392\u4E14\u7DCA\u8CBC 8EMA",
+    caption: "\u5224\uFF1A\u5165\u5834\u8207\u7B2C 1/2 \u6846 HH/HL\uFF08\u6216 LL/LH\uFF09\u4E14\u5168 MA \u9806\u6392\u300115\uFF5E100 \u6839\u7D2F\u7A4D\uFF08\u963B\u529B\u00D73\uFF09\uFF1B\u505A\uFF1A\u78BA\u8A8D\u7B2C 1/2 \u6846\u4E0D\u96E2 8EMA \u592A\u9060\uFF08\u78B0 21EMA \u66F4\u4F73\uFF09",
     source: { label: "\u{1F4FA} v5_day3_\u52D5\u80FD\u58D3\u7E2E\u7834\u4F4D \xB7 05:46 | 15\uFF5E100 \u6839\u7A84\u7BB1\u4F11\u606F\u7AD9 \xB7 10:39 | 8/21 EMA \u9806\u6392\u6AA2\u6838", notePath: NOTE_V5_D3 }
   },
   sq_brk: {
@@ -1798,9 +1825,9 @@ var STRATEGY_DIAGRAMS = {
     title: "+1.2R \u96F6\u98A8\u96AA\u9EDE \uFF0B 4R \u6590\u6CE2\u9396\u5229",
     svg: wrapSvg16x9(
       // 全寬動態移損：進場（未到 1.2R 不減險）→ 觸 +1.2R 平 25%（鎖 +0.3R）移損破位前高低 → 4R 鎖 75%
-      `<line x1="68" y1="538" x2="460" y2="538" stroke="#f23645" stroke-width="2.6"/><line x1="360" y1="490" x2="720" y2="490" stroke="#089981" stroke-width="2.4" stroke-dasharray="7 5"/><line x1="68" y1="444" x2="1080" y2="444" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 5"/><line x1="68" y1="316" x2="1080" y2="316" stroke="#089981" stroke-width="2.4" stroke-dasharray="8 5"/><line x1="68" y1="156" x2="1080" y2="156" stroke="#089981" stroke-width="2.8" stroke-dasharray="8 5"/>` + tvBar(140, 408, 42, true, 394, 464, 24) + tvBar(196, 366, 46, true, 352, 424, 24) + tvBar(252, 382, 38, false, 368, 434, 22) + tvBar(308, 314, 72, true, 300, 398, 24) + tvBar(364, 242, 74, true, 228, 328, 24) + tvBar(420, 152, 92, true, 138, 258, 24) + `<circle cx="320" cy="316" r="6" fill="#ffffff"/><line x1="320" y1="316" x2="320" y2="490" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="5 4"/><line x1="348" y1="532" x2="348" y2="496" stroke="#089981" stroke-width="3.6"/><polyline points="338,510 348,496 358,510" fill="none" stroke="#089981" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><text x="600" y="54" fill="#ffffff" font-size="32" font-weight="800" text-anchor="middle">+1.2R \u96F6\u98A8\u96AA\u9EDE\uFF08\u5E73 25% \u9396 +0.3R\uFF09\uFF0B 4R \u9396\u5229</text><text x="68" y="568" fill="#f23645" font-size="18" font-weight="700">\u539F\u6B62\u640D SL</text><text x="720" y="518" fill="#089981" font-size="19" font-weight="800" text-anchor="end">\u79FB\u81F3\u7834\u4F4D\u524D\u9AD8\u4F4E\u4F4D\uFF08\u5269 0.3R \u98A8\u96AA\u4E92\u62B5\u6B78\u96F6\uFF09</text><text x="1076" y="430" fill="#ffffff" font-size="18" font-weight="700" text-anchor="end">\u9032\u5834\u50F9\uFF08\u4E0D\u6025\u8457\u62C9 BE \u9632\u88AB\u56DE\u8ABF\u6D17\u6389\uFF09</text><text x="1076" y="302" fill="#089981" font-size="21" font-weight="800" text-anchor="end">\u2460 \u89F8 +1.2R\uFF1A\u5E73 25% \u5165\u888B +0.3R</text><text x="1076" y="142" fill="#089981" font-size="21" font-weight="800" text-anchor="end">\u2461 &gt; 4R\uFF1A\u6590\u6CE2\u9396 75% \u6216\u6E05\u5009</text>` + badgeNo(320, 622, 14) + `<text x="344" y="629" fill="#f23645" font-size="19" font-weight="800">\u672A\u9054 +1.2R \u524D\u4E0D\u96A8\u4FBF\u6E1B\u96AA\u6216\u63A8 BE\uFF080724 \u9435\u5F8B\uFF09</text>`
+      `<line x1="68" y1="538" x2="460" y2="538" stroke="#f23645" stroke-width="2.6"/><line x1="360" y1="490" x2="720" y2="490" stroke="#089981" stroke-width="2.4" stroke-dasharray="7 5"/><line x1="68" y1="444" x2="1080" y2="444" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 5"/><line x1="68" y1="316" x2="1080" y2="316" stroke="#089981" stroke-width="2.4" stroke-dasharray="8 5"/><line x1="68" y1="156" x2="1080" y2="156" stroke="#089981" stroke-width="2.8" stroke-dasharray="8 5"/>` + tvBar(140, 408, 42, true, 394, 464, 24) + tvBar(196, 366, 46, true, 352, 424, 24) + tvBar(252, 382, 38, false, 368, 434, 22) + tvBar(308, 314, 72, true, 300, 398, 24) + tvBar(364, 242, 74, true, 228, 328, 24) + tvBar(420, 152, 92, true, 138, 258, 24) + `<circle cx="320" cy="316" r="6" fill="#ffffff"/><line x1="320" y1="316" x2="320" y2="490" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="5 4"/><line x1="348" y1="532" x2="348" y2="496" stroke="#089981" stroke-width="3.6"/><polyline points="338,510 348,496 358,510" fill="none" stroke="#089981" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><text x="600" y="54" fill="#ffffff" font-size="32" font-weight="800" text-anchor="middle">+1.2R \u96F6\u98A8\u96AA\u9EDE\uFF08\u5E73 25% \u9396 +0.3R\uFF09\uFF0B 4R \u9396\u5229</text><text x="68" y="568" fill="#f23645" font-size="18" font-weight="700">\u539F\u6B62\u640D SL</text><text x="720" y="518" fill="#089981" font-size="19" font-weight="800" text-anchor="end">\u62C9\u81F3\u7834\u4F4D\u524D\u9AD8\u4F4E\u4F4D\uFF08\u9760\u963B\u529B/\u652F\u6490\uFF0C1 \u624B\u5E73 0.25\uFF09</text><text x="1076" y="430" fill="#ffffff" font-size="18" font-weight="700" text-anchor="end">\u9032\u5834\u50F9\uFF08\u4E0D\u6025\u8457\u62C9 BE \u9632\u88AB\u56DE\u8ABF\u6D17\u6389\uFF09</text><text x="1076" y="302" fill="#089981" font-size="21" font-weight="800" text-anchor="end">\u2460 \u89F8 +1.2R\uFF1A\u5E73 25% \u5165\u888B +0.3R</text><text x="1076" y="142" fill="#089981" font-size="21" font-weight="800" text-anchor="end">\u2461 &gt; 4R\uFF1A\u6590\u6CE2\u9396 75% \u6216\u6E05\u5009</text>` + badgeNo(320, 622, 14) + `<text x="344" y="629" fill="#f23645" font-size="19" font-weight="800">\u672A\u9054 +1.2R \u524D\u4E0D\u96A8\u4FBF\u6E1B\u96AA\u6216\u63A8 BE\uFF080724 \u9435\u5F8B\uFF09</text>`
     ),
-    caption: "\u505A\uFF1A\u89F8 +1.2R \u5148\u5E73 25% \u4E26\u79FB\u640D\u9396 +0.3R\uFF1B\u505A\uFF1A4R \u6590\u6CE2\u9396 75%\uFF0C\u5927\u8D77\u98DB\u6539\u8DDF M15 EMA21",
+    caption: "\u5224\uFF1A\u672A\u9054 +1.2R \u524D\u4E0D\u6E1B\u96AA\uFF08\u98A8\u96AA\u79FB\u9664\u2192\u5229\u6F64\u6700\u5927\u5316\u2192\u9396\u5229\uFF09\uFF1B\u505A\uFF1A\u89F8 +1.2R \u5E73 25%\uFF081 \u624B\u5E73 0.25\uFF09\u4E26\u628A\u6B62\u640D\u62C9\u5230\u7834\u4F4D\u524D\u9AD8\u4F4E\u4F4D\u9644\u8FD1\uFF08\u9760\u963B\u529B/\u652F\u6490\uFF09",
     source: { label: "\u{1F4FA} v5_day3_\u52D5\u80FD\u58D3\u7E2E\u7834\u4F4D \xB7 24:04 | +1.2R \u964D\u98A8\u96AA\u63A8\u6B62\u640D / 0724 A+ \u8986\u76E4 \xB7 25:14 | \u672A\u9054 1:1.2 \u4E0D\u6E1B\u96AA", notePath: NOTE_V5_D3 }
   },
   sq_tf_5m: {
@@ -1828,9 +1855,9 @@ var STRATEGY_DIAGRAMS = {
     svg: wrapSvg16x9(
       // 雙欄實戰：左＝<4R 25% / 超長 K 中點 40%~50% / >4R 75% ｜ 右＝大起飛 M15 EMA21 / 盤整無動能離場 K 線對照
       `<line x1="600" y1="18" x2="600" y2="657" stroke="#ffffff" stroke-width="3" stroke-opacity="0.75"/><line x1="74" y1="510" x2="544" y2="510" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 5"/><line x1="74" y1="350" x2="544" y2="350" stroke="#089981" stroke-width="2.2" stroke-dasharray="8 5"/><line x1="160" y1="256" x2="544" y2="256" stroke="#ffffff" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="5 4"/><line x1="74" y1="168" x2="544" y2="168" stroke="#089981" stroke-width="2.6" stroke-dasharray="8 5"/>` + tvBar(100, 426, 82, true, 412, 518, 22) + tvBar(150, 350, 76, true, 336, 438, 22) + tvBar(200, 174, 174, true, 160, 362, 26) + `<circle cx="213" cy="256" r="6" fill="#ffffff"/><circle cx="213" cy="168" r="6" fill="#089981"/><path d="M666 364 Q870 300 1090 166" fill="none" stroke="#f23645" stroke-width="3"/>` + tvBar(700, 290, 54, true, 276, 356, 20) + tvBar(746, 226, 64, true, 212, 302, 20) + tvBar(792, 162, 64, true, 148, 238, 20) + tvBar(838, 176, 38, false, 162, 226, 20) + tvBar(884, 118, 62, true, 106, 192, 20) + `<line x1="848" y1="322" x2="848" y2="270" stroke="#089981" stroke-width="3"/><polyline points="839,282 848,270 857,282" fill="none" stroke="#089981" stroke-width="3"/><line x1="656" y1="416" x2="1136" y2="416" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.5"/>` + tvBar(690, 480, 34, true, 468, 526, 20) + tvBar(740, 484, 30, false, 470, 524, 20) + tvBar(790, 480, 34, true, 468, 526, 20) + tvBar(840, 484, 32, false, 470, 526, 20) + badgeNo(940, 496, 22) + // 第一層文字
-      `<text x="275" y="64" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">4R \u6590\u6CE2\u5206\u6BB5\u9396\u5229</text>` + badgeOk(454, 54, 16) + `<text x="540" y="496" fill="#ffffff" font-size="18" font-weight="700" text-anchor="end">\u9032\u5834\u50F9\uFF08\u5DF2\u904E +1.2R \u6E1B 25%\uFF09</text><text x="540" y="336" fill="#089981" font-size="18" font-weight="800" text-anchor="end">&lt; 4R \u4F9D\u6590\u6CE2\u9396 25%</text><text x="540" y="244" fill="#ffffff" font-size="18" font-weight="700" text-anchor="end">\u8D85\u9577 K \u9396\u4E2D\u9EDE 40%\uFF5E50%</text><text x="540" y="154" fill="#089981" font-size="19" font-weight="800" text-anchor="end">&gt; 4R \u9396 75% \u6D6E\u76C8\u6216\u6E05\u5009</text><text x="875" y="64" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">\u5747\u7DDA\u8FFD\u8E64\u8207\u76E4\u6574\u96E2\u5834</text>` + badgeOk(1062, 54, 16) + `<text x="1116" y="154" fill="#f23645" font-size="18" font-weight="800" text-anchor="end">\u5927\u8D77\u98DB\u8DDF M15 EMA21</text><text x="1116" y="346" fill="#ffffff" font-size="17" font-weight="700" text-anchor="end">K \u904E\u5927\u98DB\u8D70\u5E73 25% \u8DDF 8EMA</text><text x="900" y="576" fill="#f23645" font-size="19" font-weight="800" text-anchor="middle">\u6301\u7E8C\u76E4\u6574\u7121\u52D5\u80FD \u2192 \u4E3B\u52D5\u624B\u52D5\u96E2\u5834</text>`
+      `<text x="275" y="64" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">4R \u6590\u6CE2\u5206\u6BB5\u9396\u5229</text>` + badgeOk(454, 54, 16) + `<text x="540" y="496" fill="#ffffff" font-size="18" font-weight="700" text-anchor="end">\u9032\u5834\u50F9\uFF08\u5DF2\u904E +1.2R \u6E1B 25%\uFF09</text><text x="540" y="336" fill="#089981" font-size="18" font-weight="800" text-anchor="end">&lt; 4R \u4F9D\u6590\u6CE2\u9396 25%</text><text x="540" y="244" fill="#ffffff" font-size="18" font-weight="700" text-anchor="end">\u6CE2\u52D5\u592A\u5FEB\uFF1A\u51FA 25%\uFF0B\u79FB\u640D 40%</text><text x="540" y="154" fill="#089981" font-size="19" font-weight="800" text-anchor="end">&gt; 4R \u9396 75% \u6D6E\u76C8\u6216\u6E05\u5009</text><text x="875" y="64" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">\u5747\u7DDA\u8FFD\u8E64\u8207\u76E4\u6574\u96E2\u5834</text>` + badgeOk(1062, 54, 16) + `<text x="1116" y="154" fill="#f23645" font-size="18" font-weight="800" text-anchor="end">\u8F49\u4E2D\u9577\u7DDA\u8DDF\u7B2C\u4E00\u6642\u6846 EMA21</text><text x="1116" y="346" fill="#ffffff" font-size="17" font-weight="700" text-anchor="end">\u5927\u6578\u64DA\u5FEB\u516C\u5E03\uFF1A\u76F4\u63A5\u51FA\u5B8C\uFF0F\u90E8\u5206</text><text x="900" y="576" fill="#f23645" font-size="19" font-weight="800" text-anchor="middle">\u6C92\u52D5\u80FD\u4E00\u6BB5\u6642\u9593 \u2192 \u4E3B\u52D5\u624B\u52D5\u51FA\u5834</text>`
     ),
-    caption: "\u505A\uFF1A<4R \u6590\u6CE2\u9396 25%\uFF08\u9577 K \u9396\u4E2D\u9EDE\uFF09\u3001>4R \u9396 75% \u6216\u6E05\u5009\uFF1B\u505A\uFF1A\u5927\u8D77\u98DB\u8DDF M15 EMA21\uFF0CK \u98DB\u8D70\u5E73 25% \u8DDF 8EMA\uFF0C\u76E4\u6574\u624B\u52D5\u8D70",
+    caption: "\u5224\uFF1A< 4R \u79FB\u640D 25%\u3001> 4R \u79FB\u640D 75%\uFF08\u6CE2\u52D5\u592A\u5FEB\u51FA 25%\uFF0B\u79FB\u640D 40%\uFF09\uFF1B\u505A\uFF1A\u8F49\u4E2D\u9577\u7DDA\u8DDF\u7B2C\u4E00\u6642\u6846 EMA21\uFF0C\u5927\u6578\u64DA\u5FEB\u516C\u5E03\u76F4\u63A5\u51FA\u5B8C\uFF0F\u4E00\u90E8\u5206",
     source: { label: "\u{1F4FA} v5_day3_\u52D5\u80FD\u58D3\u7E2E\u7834\u4F4D \xB7 28:25 | < 4R \u9396 25% \xB7 50:20 | \u6590\u6CE2 0.25/0.6/0.75 \xB7 52:17 | > 4R \u9396 75%", notePath: NOTE_V5_D3 }
   },
   sq_tl_rule: {
@@ -2100,7 +2127,7 @@ function saveGlobalDiagMetaOverride(app, diagramKey, patch) {
   return task;
 }
 function renderVideoSourceEditor(container, opts) {
-  const { getValue, setValue, defaultValue = "", notePath = "", onChange } = opts;
+  const { getValue, setValue, defaultValue = "", notePath = "", onChange, getDefaultTopic } = opts;
   const wrap = container.createDiv({ cls: "tos-vs-editor" });
   const chipsBox = wrap.createDiv({ cls: "tos-vs-rows" });
   const addBar = wrap.createDiv({ cls: "tos-vs-add-bar" });
@@ -2116,10 +2143,10 @@ function renderVideoSourceEditor(container, opts) {
     const topicByPair = new Map(resolved.map((r) => [`${r.courseLabel}#${r.timeLabel}`, r.topic]));
     for (const seg of String(labelStr || "").split(/\s+\/\s+/).map((s) => s.trim()).filter(Boolean)) {
       const clean = seg.replace(/^📺\s*/, "").trim();
-      const rawCourse = clean.replace(/\b\d{1,2}:\d{2}(?::\d{2})?(?:\|[^·/]+)?\b/g, "").replace(/[·\s]+$/g, "").replace(/^[·\s]+/g, "").trim();
+      const rawCourse = clean.replace(/\b\d{1,2}:\d{2}(?::\d{2})?(?:\s*\|\s*[^·/]+)?/g, "").replace(/[·\s]+$/g, "").replace(/^[·\s]+/g, "").trim();
       const matchedHint = SEGMENT_NOTE_HINTS.find((h) => rawCourse.includes(h.kw) || rawCourse === h.short);
       const course = matchedHint ? matchedHint.short : (rawCourse || "29課");
-      const rx = /\b(\d{1,2}:\d{2}(?::\d{2})?)(?:\|([^·/]+))?/g;
+      const rx = /\b(\d{1,2}:\d{2}(?::\d{2})?)(?:\s*\|\s*([^·/]+))?/g;
       let mm;
       let foundAny = false;
       while ((mm = rx.exec(clean)) !== null) {
@@ -2184,7 +2211,7 @@ function renderVideoSourceEditor(container, opts) {
             opt.selected = true;
           }
           const tIn = rowEl.createEl("input", { type: "text", cls: "tos-vs-time", value: ent.time, placeholder: "MM:SS" });
-          const topicIn = rowEl.createEl("input", { type: "text", cls: "tos-vs-topic", value: ent.topic || "", placeholder: "主題說明(選填)" });
+          const topicIn = rowEl.createEl("input", { type: "text", cls: "tos-vs-topic", value: ent.topic || "", placeholder: "主題說明（選填／留空自動生成）" });
           cSel.onchange = () => {
             entries[idx].course = cSel.value;
             commitEntries(entries);
@@ -2237,7 +2264,12 @@ function renderVideoSourceEditor(container, opts) {
     courseSel.createEl("option", { value: h.short, text: h.short });
   }
   const timeIn = addBar.createEl("input", { type: "text", cls: "tos-vs-time", placeholder: "MM:SS" });
-  const topicAddIn = addBar.createEl("input", { type: "text", cls: "tos-vs-topic", placeholder: "主題說明(選填)" });
+  const fallbackTopicHint = typeof getDefaultTopic === "function" ? String(getDefaultTopic() || "").trim() : "";
+  const topicAddIn = addBar.createEl("input", {
+    type: "text",
+    cls: "tos-vs-topic",
+    placeholder: fallbackTopicHint ? `主題說明（留空帶入：${fallbackTopicHint}）` : "主題說明（留空帶入目前卡片標題）"
+  });
   const addBtn = addBar.createEl("button", { type: "button", cls: "tos-vs-add-btn", text: "+ 加入" });
   const doAdd = () => {
     const tm = timeIn.value.trim();
@@ -2245,12 +2277,15 @@ function renderVideoSourceEditor(container, opts) {
       new import_obsidian3.Notice("請輸入正確時間格式（例如 03:45 或 1:35:38）");
       return;
     }
+    const rawTp = topicAddIn.value.trim().replace(/[|·]/g, " ");
+    const curCardTopic = (typeof getDefaultTopic === "function" ? String(getDefaultTopic() || "") : "").trim().replace(/[|·]/g, " ");
+    const tp = rawTp || curCardTopic || `${courseSel.value} (${tm})`;
     const curStr = getEffective();
     const entries = curStr === "__NONE__" ? [] : parseEntries(curStr);
     entries.push({
       course: courseSel.value,
       time: tm,
-      topic: topicAddIn.value.trim().replace(/[|·]/g, " ")
+      topic: tp
     });
     commitEntries(entries);
     timeIn.value = "";
@@ -2259,6 +2294,9 @@ function renderVideoSourceEditor(container, opts) {
   };
   addBtn.onclick = doAdd;
   timeIn.onkeydown = (ev) => {
+    if (ev.key === "Enter") { ev.preventDefault(); doAdd(); }
+  };
+  topicAddIn.onkeydown = (ev) => {
     if (ev.key === "Enter") { ev.preventDefault(); doAdd(); }
   };
 
@@ -5316,7 +5354,8 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
           });
         },
         defaultValue: "",
-        notePath: activeSpec.source?.notePath || ""
+        notePath: activeSpec.source?.notePath || "",
+        getDefaultTopic: () => tInp?.value || activeSpec.title || ""
       });
       lastInp = jInp;
       const commitSsot = (immediate = false) => {
@@ -6919,16 +6958,29 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
         this.textField(metaBox, "\u89D2\u6A19", st, "pill");
         this.textField(metaBox, "\u9810\u8A2D\u5EFA\u5361 Setup", st, "defaultSetup", "\u4F8B\uFF1A\u52D5\u80FD\u56DE\u6D41 1");
         this.textField(metaBox, "\u539F\u8AB2\u9435\u5F8B", st, "rule");
+        st.ruleSource || (st.ruleSource = { label: "", notePath: "" });
+        this.textField(metaBox, "鐵律出處時間戳", st.ruleSource, "label", "例：📺 29課 · 01:14");
         this.renderStrategyLadders(main, st, false);
         this.renderStrategyChecksList(main, st, "\u9032\u5834\u786C\u6A19\u6E96\u3001\u5426\u6C7A\u7D05\u7DDA\uFF08\u9023\u52D5\u4ECA\u65E5\u4F5C\u6230\uFF09", false);
+        for (const _sp of (st.specs || [])) {
+          if (!_sp.source) _sp.source = { label: "", notePath: "" };
+          if (_sp._srcLabel === void 0) _sp._srcLabel = _sp.source.label || "";
+        }
         this.buildList(
           main,
           "\u6307\u6A19\u8207\u4ECB\u9762\u898F\u683C",
-          ["k", "v"],
+          ["k", "v", "_srcLabel"],
           st.specs || (st.specs = []),
-          { k: "\u540D\u7A31", v: "\u5167\u5BB9" },
-          () => ({ k: "", v: "" }),
-          {},
+          { k: "\u540D\u7A31", v: "\u5167\u5BB9", _srcLabel: "出處時間戳" },
+          () => ({ k: "", v: "", _srcLabel: "", source: { label: "", notePath: "" } }),
+          {
+            onChange: () => {
+              for (const _sp of (st.specs || [])) {
+                if (!_sp.source) _sp.source = { label: "", notePath: "" };
+                _sp.source.label = String(_sp._srcLabel || "").trim();
+              }
+            }
+          },
           false
         );
         this.renderStrategySubSetups(main, st, false);
@@ -7166,17 +7218,17 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
         rightLabel: "\u{1F3AF} \u76EE\u6A19 1:3R\uFF08\u5168\u90E8\u6B62\u76C8\uFF09",
         rightR: 3,
         rightDesc: "\u5168\u5E73\u8CFA {usd}",
-        ruleNote: "\u{1F4CC} \u78B0\u5230\u7B2C 1 \u500B Pivot \u7ACB\u523B\u5C07\u6B62\u640D\u63A8\u81F3\u6210\u672C\u50F9 (BE)\uFF5C\u52D5\u80FD\u56DE\u6D41\u56B4\u7981\u63D0\u524D\u5E73\u5009\u4E00\u90E8\u5206"
+        ruleNote: "\u{1F4CC} \u5165\u5834\uFF1A5M BOS \u56DE\u8E29\u672A\u6E2C OB / OTE 60%~79% / 5M EMA50\uFF5C\u89F8\u9996\u500B Pivot \u63A8 BE\uFF1B\u56B4\u7981\u63D0\u524D\u90E8\u5206\u5E73\u5009"
       },
       squeeze: {
         leftLabel: "\u{1F4B0} \u6D6E\u76C8 +1.2R\uFF08\u5148\u5E73 25%\uFF09",
         leftR: 1.2,
         leftRiskMult: 0.3,
         leftDesc: "\u5148\u5165\u888B {usd}",
-        rightLabel: "\u{1F3AF} \u76EE\u6A19 4R\uFF08\u6590\u6CE2\u9396 75%\uFF09",
+        rightLabel: "\u{1F3AF} >4R \u9396\u5229\uFF08\u79FB\u52D5\u6B62\u640D 75%\uFF09",
         rightR: 4,
         rightDesc: "\u9396\u5229 75% \u8CFA {usd}",
-        ruleNote: "\u{1F4CC} 0721 \u6536\u76E4\u639B Limit\uFF1A\u8D85\u904E 2 \u6839 K \u672A\u9032\u5834\uFF0C\u6216\u5148\u78B0\u5230 +1.2R\uFF0C\u7ACB\u5373\u64A4\u55AE"
+        ruleNote: "\u{1F4CC} \u78BA\u8A8D\u7121\u5927\u6578\u64DA\u3001\u76C8\u8667\u6BD4 \u2265 1:2R\uFF5C+1.2R \u5E73 25% \u79FB\u640D\u7834\u4F4D\u524D\u9AD8\u4F4E\uFF08\u9760\u963B/\u652F\uFF09\uFF1B\u5927\u6578\u64DA\u5FEB\u516C\u5E03\u76F4\u63A5\u51FA\u5B8C/\u90E8\u5206"
       },
       v7: {
         leftLabel: "\u{1F6E1}\uFE0F 1:1.3R\uFF08\u5B89\u5168\u505C\u640D\u9580\u6ABB\uFF09",
@@ -7534,7 +7586,8 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
             }
           },
           defaultValue: defLabel,
-          notePath: defSpec?.source?.notePath || ""
+          notePath: defSpec?.source?.notePath || "",
+          getDefaultTopic: () => obj.title || obj.name || obj.head || obj.lbl || defSpec?.title || ""
         });
       } else if (ft.type === "select") {
         const sel = cell.createEl("select", { cls: "tos-select" });
@@ -8952,7 +9005,7 @@ var DEFAULT_STRATEGIES = [
       { key: "rev_d1", tag: "D1", cls: "", title: "D1 \u7D14\u5F37\u52D5\u80FD K\uFF08\u7121\u969C\u7919\uFF09\uFF1F", txt: "\u524D\u6839\u6536\u76E4\u5728\u6975\u7AEF\u524D 1/3\uFF08\u5254\u9664\u91D8\u578B\uFF0F\u541E\u566C\uFF0F\u5305\u8986\uFF0F\u6668\u661F\u591C\u661F\uFF0F\u9AD8\u91CD\u758A\uFF09\uFF1B\u524D\u65B9\u7121 **D1 EMA50\uFF0F\u6708 Pivot\uFF0F\u7DCA\u901A\u9053**\u5361\u4F4D\uFF080918\uFF09\u2192 \u7A7A\u9593\u4E7E\u6DE8\u624D\u5F80\u4E0B\u770B" },
       { key: "rev_1h", tag: "\u5426\u6C7A", cls: "veto", title: "1H \u56DE\u8ABF EMA50\uFF0B\u672A\u78B0\u6628\u65E5\u9AD8\u4F4E\u4F4D\uFF1F", txt: "1H \u5F37\u52D5\u80FD\u91CB\u653E\u5F8C**\u6162\u901F\u56DE\u8ABF EMA50**\uFF0C\u4E14\u56DE\u8ABF\u524D**\u672A\u89F8\u78B0\u6628\u65E5\u9AD8\u4F4E\u4F4D**\uFF080721\uFF0C\u9031\u4E00\u4E8C\u958B\u76E4\u8DF3\u7A7A\u7121\u8996\uFF09\u2192 {red:\u5DF2\u78B0\u6628\u9AD8\u4F4E\u76F4\u63A5\u653E\u68C4}" },
       { key: "rev_4h", tag: "\u5171\u8B58", cls: "", title: "\u5C6C\u65B0\u4E09\u5927\u62DB\uFF0B4H/1H \u715E\u8ECA\u529B\u7AED\uFF1F", txt: "4H \u5C6C\u65B0 1/2/3 \u62DB\uFF08\u6DD8\u6C70 38% \u820A\u7B2C\u4E09\u62DB\uFF09\uFF1B4H\uFF081~2 \u6839\uFF09\u8207 1H \u898B\u9577\u5F71\u7DDA\uFF0F\u91D8\u5F62\uFF0F\u541E\u566C\u715E\u8ECA\u5373\u5C6C\u9AD8\u52DD\u7387\uFF08\u8E29 **1H/4H OB** \u53CD\u8F49\u8CEA\u91CF\u66F4\u9AD8\uFF09" },
-      { key: "rev_5m", tag: "\u5426\u6C7A", cls: "veto", title: "5M \u7834\u7D50\u69CB\u56DE\u8ABF OB/OTE \u4E14 \u2265 1:3R\uFF1F", txt: "\u7B49 5M \u7834\u7D50\u69CB\uFF08BOS\uFF09\u56DE\u8ABF\u672A\u6E2C **OB\uFF08\u53EF\u5207 3M\uFF09\uFF0FOTE 61.8%~79%**\uFF0C\u6B50\u7F8E SL \u2265 **5 \u9EDE**\uFF08\u5275\u9AD8\u7528\u53CD\u5411 **1.272**\uFF0C0504\uFF09\u2192 {red:\u56B4\u7981\u7E2E\u640D\u6E4A 1:3R}" }
+      { key: "rev_5m", tag: "\u5426\u6C7A", cls: "veto", title: "5M \u7834\u7D50\u69CB\u56DE\u8ABF OB/OTE \u4E14 \u2265 1:3R\uFF1F", txt: "\u7B49 5M \u5F37\u52D5\u80FD\u7834\u7D50\u69CB\uFF08BOS\uFF09\u6162\u56DE\u8ABF\u9032\u672A\u6E2C **OB\uFF08\u53EF\u5207 3M\uFF09\uFF0FOTE 60%~79%\uFF0F5M EMA50**\uFF1BSL \u653E\u7D50\u69CB\uFF0F1H \u5F71\u7DDA\u5916\uFF08\u7559\u8DB3\u9EDE\u5DEE\u7A7A\u9593\uFF09 \u2192 {red:\u56B4\u7981\u786C\u7E2E\u6B62\u640D\u6E4A 1:3R}" }
     ],
     subSetups: [
       { name: "\u65B0\u7B2C\u4E00\u62DB", diagramKey: "rev_sub_1", desc: "\u770B\u5716\uFF1A**1H \u56DE\u8ABF EMA50 \uFF0B 4H \u4E5F\u525B\u597D\u78B0 EMA50** \u2192 \u96D9\u6642\u6846\u5171\u632F\uFF0C{green:\u52DD\u7387\u6700\u9AD8}\uFF0C\u9806\u52E2\u770B\u9060\u65B9\u76EE\u6A19\uFF08\u2265 1:3R\uFF09", keys: ["\u52D5\u80FD\u56DE\u6D41 1"] },
@@ -8961,7 +9014,7 @@ var DEFAULT_STRATEGIES = [
       { name: "\u539F\u7B2C\u4E09\u62DB", diagramKey: "rev_sub_ban", desc: "\u770B\u5716\uFF1A**4H \u96D6\u78B0 EMA50\uFF0C\u4F46 1H \u5DF2\u6536\u7834\u53CD\u5074** \u2192 \u52DD\u7387\u50C5 38%\uFF0810 \u55AE\u8667 6.5 \u55AE\uFF09\uFF0C{red:\u770B\u5230\u76F4\u63A5\u8DF3\u904E}", keys: [], ban: true, staticKpi: "\u6C38\u4E45\u6DD8\u6C70" }
     ],
     timeline: [
-      { cls: "", diagramKey: "rev_tl_entry", head: "\u9032\u5834\u57F7\u884C\uFF08OB / OTE\uFF09", desc: "4H / 1H \u715E\u8ECA\u529B\u7AED\u5F8C\uFF0C\u5207 5M \u7B49\u7834\u7D50\u69CB\uFF08BOS\uFF09\u2192 \u76F4\u63A5\u639B\u9650\u50F9\u5728\u672A\u6E2C **OB\uFF08\u53EF\u5207 3M\uFF09** \u6216 **OTE 61.8%~79%**\uFF1B\u82E5\u6709\u4E9E\u76E4\u5047\u7A81\u7834\u5247\u52DD\u7387\u5927\u5E45\u52A0\u5206" },
+      { cls: "", diagramKey: "rev_tl_entry", head: "M5 \u6A19\u6E96\u5165\u5834\u9EDE\uFF08BOS \u2192 OB / OTE\uFF09", desc: "4H / 1H \u715E\u8ECA\u529B\u7AED\u5F8C\uFF0C\u7B49 **5M \u5F37\u52D5\u80FD\u7834\u7D50\u69CB\uFF08BOS\uFF09** \u2192 \u6162\u56DE\u8ABF\u9032\u672A\u6E2C **OB\uFF08\u53EF\u5207 3M\uFF09\uFF0FOTE 60%~79%\uFF0F5M EMA50** \u639B\u9650\u50F9\u9032\u5834\uFF0CSL \u653E\u7D50\u69CB\uFF0F1H \u5F71\u7DDA\u5916\uFF08\u78BA\u4FDD \u2265 1:3R\uFF09\uFF1B\u758A\u52A0**\u4E9E\u76E4\u9AD8\u4F4E\u5047\u7A81\u7834\uFF0BPivot \u5171\u8B58**\u52DD\u7387\u6700\u9AD8\uFF08\u8E0F\u7A7A\u4E0D\u8FFD\uFF09" },
       { cls: "guard", diagramKey: "rev_tl_be", head: "\u98A8\u96AA\u780D\u534A\u81F3 -0.5R", desc: "\u6D6E\u76C8\u9054 **0.8\uFF5E1.0R**\u3001\u6216\u9032\u5834\u5F8C**\u9023\u4E09\u6B21\u53D7\u963B\uFF0F\u9000\u5316\u6210\u5C0F\u901A\u9053\uFF081103\uFF09** \u2192 \u7ACB\u523B\u62C9\u8FD1\u6B62\u640D\u81F3 {amber:-0.5R}\uFF08\u5009\u4F4D\u4E0D\u8B8A\uFF09\uFF1B\u52D5\u80FD\u56DE\u6D41{red:\u56B4\u7981\u63D0\u524D\u90E8\u5206\u5E73\u5009}" },
       { cls: "guard", diagramKey: "rev_tl_trail", head: "\u5E73\u50F9\u4FDD\u8B77\u8207 1H EMA50 \u79FB\u640D", desc: "\u78B0\u5230\u7B2C 1 \u500B **Pivot \u6A1E\u8EF8\u7DDA** \u2192 \u6B62\u640D\u63A8\u6210\u672C\u50F9\uFF08BE\uFF09\u4FDD\u672C\uFF1B\u5F8C\u7E8C\u6CBF **1H EMA50** \u53CA **1H \u7D50\u69CB\u524D\u9AD8\u4F4E**\u79FB\u52D5\u6B62\u640D\u8B93\u5229\u6F64\u5954\u8DD1\uFF08\u5275\u6B77\u53F2\u65B0\u9AD8\u6539\u7528\u53CD\u5411 **1.272** \u6B62\u76C8\uFF0C0504\uFF09" },
       { cls: "exit", diagramKey: "rev_tl_time_exit", head: "\u8DE8\u6642\u6BB5\u7121\u52D5\u80FD\uFF0F8h \u96E2\u5834", desc: "\u9032\u5834\u5F8C\u6A6B\u76E4\u6EFF **8 \u5C0F\u6642**\u7121\u52D5\u80FD\uFF080724\uFF09\u3001\u6216\u5F9E**\u502B\u6566\u76E4\u62D6\u5230\u7D10\u7D04\u76E4\u4ECD\u63A8\u4E0D\u52D5\uFF081030\uFF09**\u3001\u6216 **OB \u5C62\u89F8\u4E0D\u5F48** \u2192 \u4E3B\u52D5\u6E1B\u534A\u6216\u76F4\u63A5\u624B\u52D5\u5E73\u5009" }
@@ -8987,13 +9040,14 @@ var DEFAULT_STRATEGIES = [
       { lbl: "15M \u8D77\u6B65", diagramKey: "sq_tf_15m", steps: [["\u5165\u5834", "15M"], ["\u7B2C 1/2 \u6846", "1H \xB7 4H"], ["\u7B2C 3/4 \u6846", "1D \xB7 1W"]] }
     ],
     specs: [
-      { k: "\u7368\u7ACB\u56DB\u5747\u7DDA", v: "\u9ED1 **8EMA** \xB7 \u85CD **21EMA** \xB7 {red:\u7D05 50EMA} \xB7 \u9752 **200SMA**" },
-      { k: "\u6392\u5217\u9435\u5F8B", v: "\u5165\u5834\u8207\u7B2C 1/2 \u6642\u6846\u9808 **8 / 21 EMA \u9806\u6392\u7121\u4EA4\u53C9**\u3001\u7DCA\u8CBC **8EMA**\uFF08\u525B\u7531 **21EMA** \u63A8\u51FA\u6700\u5F37\uFF09" },
-      { k: "\u91CF\u6E2C\u5DE5\u5177", v: "\u9396\u5229\u6590\u6CE2\u523B\u5EA6 **0 / 0.25 / 0.6 / 0.75 / 1.25**\uFF1B\u6309\u4F4F **Shift** \u9375\u62C9\u8A08 K \u7DDA\u6578" }
+      { k: "\u7368\u7ACB\u56DB\u5747\u7DDA", v: "\u9ED1 **8EMA** \u00B7 \u85CD **21EMA** \u00B7 {red:\u7D05 50EMA} \u00B7 \u9752 **200SMA**" },
+      { k: "\u8DA8\u52E2\u8207\u9806\u6392", v: "\u5165\u5834\u30FB\u7B2C 1\u30FB\u7B2C 2 \u6642\u6846\u9808 **HH/HL** \u6216 **LL/LH**\uFF08\u6240\u6709 MA \u9806\u6392\u66F4\u597D\uFF09\uFF1B**8 / 21 EMA** \u9806\u6392\u7121\u4EA4\u53C9" },
+      { k: "\u8CBC\u7DDA\u9435\u5F8B", v: "**\u7B2C 1\uFF06\u7B2C 2 \u6642\u6846**\u50F9\u683C\u4E0D\u53EF\u96E2 **8EMA** \u592A\u9060\uFF1B\u6709\u78B0\u5230 **21EMA** \u66F4\u4F73\uFF08\u525B\u63A8\u51FA\u6700\u5F37\uFF09" },
+      { k: "\u91CF\u6E2C\u5DE5\u5177", v: "\u9396\u5229\u6590\u6CE2\u523B\u5EA6 **0 / 0.25 / 0.6 / 0.75 / 1**\uFF080.6\uFF1D\u79FB\u640D 40% \u9396 60%\uFF09\uFF1B\u6309\u4F4F **Shift** \u9375\u62C9\u8A08 K \u7DDA\u6578" }
     ],
     checks: [
       { key: "sq_path", tag: "0721", cls: "bonus", title: "\u7B26\u5408 0721 \u4E09\u5927\u5408\u6CD5\u8DEF\u5F91\u4E4B\u4E00\uFF1F", txt: "\u2460 \u6628\u9AD8\u4F4E\u5167\u58D3\u7E2E\u76F4\u7834\uFF08\u6700\u9AD8\u52DD\u7B97\uFF09\uFF1B\u2461 \u5916\u5074\u58D3\u7E2E 3~5 \u6839\u518D\u7834\uFF1B\u2462 \u5047\u7834\u56DE\u5167\u58D3\u7E2E\u53CD\u8F49\uFF08\u53EF\u6293 1:4R\uFF09\u2192 \u64C7\u4E00\u6210\u7ACB\u624D\u505A" },
-      { key: "sq_box", tag: "\u84C4\u529B", cls: "", title: "15\uFF5E100 \u6839\u7A84\u7BB1\uFF0B\u22653 \u89F8\uFF0B8/21 \u9806\u6392\uFF1F", txt: "Shift \u8A08\u6578 **15\uFF5E100 \u6839 K** \u6C34\u5E73\u7A84\u7BB1 \u2265 **3 \u6B21**\u9EDE\u89F8\uFF08\u5F71\u7DDA\u5C0D\u5F71\u7DDA\u6700\u4F73\uFF09\uFF0C\u4E09\u6846 **8/21** \u9806\u6392\u7121\u4EA4\u53C9\u4E14\u8CBC **8EMA** \u2192 \u4E0D\u7B26\u76F4\u63A5\u8DF3\u904E" },
+      { key: "sq_box", tag: "\u84C4\u529B", cls: "", title: "15\uFF5E100 \u6839\u7D2F\u7A4D\uFF0B\u963B\u529B\u00D73\uFF0B8/21 \u9806\u6392\uFF1F", txt: "\u5165\u5834\u30FB\u7B2C 1/2 \u6846 **HH/HL**\uFF08\u6216 LL/LH\uFF09\uFF0B\u5168 MA \u9806\u6392\uFF1BShift \u8A08 **15\uFF5E100 \u6839 K** \u52D5\u80FD\u7D2F\u7A4D\u4E14 **\u963B\u529B \u00D73 \u89F8\u78B0**\uFF1B\u7B2C 1/2 \u6846\u50F9\u683C\u4E0D\u96E2 **8EMA** \u592A\u9060\uFF08\u78B0 **21EMA** \u66F4\u4F73\uFF09 \u2192 \u4E0D\u7B26\u76F4\u63A5\u8DF3\u904E" },
       { key: "sq_brk", tag: "\u5426\u6C7A", cls: "veto", title: "\u6495\u88C2\u6700\u9577\u5F71\u7DDA\uFF0F\u6536\u76E4\u639B Limit\uFF1F", txt: "\u5927\u5BE6\u9AD4\u5FB9\u5E95\u8D85\u8D8A**\u6700\u9577\u5F71\u7DDA**\uFF08\u5E02\u50F9\u9032\u6536 Pinbar \u79D2\u5E73\uFF1B0721 \u6536\u76E4\u65BC**\u56DE\u8ABF\u7D50\u69CB\u8655**\u639B Limit\uFF0C15M+ 79% \u4E0D\u56DE\u8ABF\u8E0F\u7A7A\uFF09\u2192 {red:\u56B4\u7981\u8FFD\u55AE}" },
       { key: "sq_obs", tag: "\u5426\u6C7A", cls: "veto", title: "\u9032\u5834\u5F8C\u534A\uFF5E1h \u7121\u6578\u64DA\uFF0B\u5927\u6846\u7A7A\u9593\u5920\uFF1F", txt: "\u9032\u5834\u5F8C **0.5\uFF5E1h** \u7121\u5927\u6578\u64DA\uFF08\u7F8E\u6307\u7B49 **09:30** \u5F8C\uFF1B\u6578\u64DA\u524D\u5148\u6E1B\u5E73\uFF09\uFF1B\u907F\u9060\u96E2 8EMA \u8CBC **4H 200SMA**\u3001\u96D9\u969C\u7919\u8207\u9285\u9251\u91D1\uFF1B\u9006\u5927\u6846\u9396 OB \u2265 {green:1:2R}" }
     ],
@@ -9006,8 +9060,8 @@ var DEFAULT_STRATEGIES = [
     ],
     timeline: [
       { cls: "", diagramKey: "sq_tl_limit", head: "4 \u500D\u624B\u6578\u8207 0721 \u639B\u55AE", desc: "\u4E0B\u55AE\u4E00\u5F8B\u7528 **0.04 / 0.4 / 4 \u624B**\uFF084 \u7684\u500D\u6578\u65B9\u4FBF\u6E1B\u5009\uFF09\uFF1B0721 \u7B49\u7A81\u7834 K \u6536\u76E4\u65BC\u56DE\u8ABF\u7D50\u69CB\u8655\u639B Limit \u2192 \u903E **2 \u6839 K** \u672A\u6210\u4EA4\u6216\u5148\u89F8 **1:1.2** \u2192 {red:\u7ACB\u5373\u64A4\u55AE}\uFF1B\u5E02\u50F9\u9032\u82E5\u6536 Pinbar \u2192 {red:\u79D2\u5E73\u96E2\u5834}" },
-      { cls: "guard", diagramKey: "sq_tl_be", head: "+1.2R \u96F6\u98A8\u96AA\u9EDE", desc: "\u672A\u9054 **1:1.2R** \u524D \u2192 \u4E0D\u96A8\u4FBF\u6E1B\u96AA\uFF080724\uFF09\uFF1B\u89F8\u53CA {green:+1.2R} \u2192 \u5148\u5E73 **25%**\uFF08\u9396\u4F4F {green:+0.3R}\uFF09\u4E26\u628A\u6B62\u640D\u63A8\u5230\u7834\u4F4D\u524D\u9AD8\u4F4E\u4F4D" },
-      { cls: "guard", diagramKey: "sq_tl_4r", head: "4R \u6590\u6CE2\u5206\u6BB5\u9396\u5229", desc: "**< 4R** \u2192 \u4F9D\u6590\u6CE2\u9396 25%\uFF08\u8D85\u9577 K \u9396\u4E2D\u9EDE 40%~50%\uFF09\uFF1B**> 4R** \u2192 {green:\u9396 75% \u6216\u6E05\u5009}\uFF1B\u5927\u8D77\u98DB\u6539\u8DDF **M15 EMA21**\uFF1B**K \u7DDA\u904E\u5927\u98DB\u8D70**\u5148\u5E73 25% \u8DDF **8EMA**\uFF1B**\u76E4\u6574\u7121\u52D5\u80FD** \u2192 \u4E3B\u52D5\u96E2\u5834" },
+      { cls: "guard", diagramKey: "sq_tl_be", head: "+1.2R \u96F6\u98A8\u96AA\u9EDE", desc: "\u4E09\u5927\u76EE\u6A19\uFF1A**\u2460 \u98A8\u96AA\u79FB\u9664 \u2192 \u2461 \u5229\u6F64\u6700\u5927\u5316 \u2192 \u2462 \u9396\u4F4F\u5229\u6F64**\uFF1B\u672A\u9054 **1:1.2R** \u524D\u4E0D\u6E1B\u96AA\uFF08\u6B62\u640D\u51FA\u5834 -R\uFF09\uFF1B\u89F8\u53CA {green:+1.2R} \u2192 \u5148\u5E73 **25%**\uFF08\u4F8B 1 \u624B\u5E73 0.25\uFF0C\u9396 {green:+0.3R}\uFF09\u4E26\u628A\u6B62\u640D\u62C9\u5230**\u7834\u4F4D\u524D\u9AD8\u4F4E\u4F4D\u9644\u8FD1\uFF08\u9760\u8FD1\u963B\u529B\uFF0F\u652F\u6490\uFF09**" },
+      { cls: "guard", diagramKey: "sq_tl_4r", head: "4R \u6590\u6CE2\u9396\u5229\u8207\u4E3B\u89C0\u8655\u7F6E", desc: "**< 4R** \u2192 \u79FB\u52D5\u6B62\u640D **25%** \u5229\u6F64\uFF1B**> 4R** \u2192 {green:\u79FB\u52D5\u6B62\u640D **75%** \u5229\u6F64}\uFF1B**\u6CE2\u52D5\u592A\u5FEB** \u2192 \u5E73 **25%**\u3001\u79FB\u52D5\u6B62\u640D **40%**\uFF08\u6590\u6CE2 0.6\uFF09\uFF1B**\u6C92\u52D5\u80FD\u4E00\u6BB5\u6642\u9593** \u2192 \u624B\u52D5\u51FA\u5834\uFF1B**\u5927\u6578\u64DA\u5FEB\u516C\u5E03** \u2192 {red:\u76F4\u63A5\u51FA\u5B8C\uFF0F\u4E00\u90E8\u5206}\uFF1B**\u8F49\u4E2D\u9577\u7DDA\u6A5F\u6703** \u2192 \u79FB\u52D5\u6B62\u640D\u8DDF**\u7B2C\u4E00\u6642\u6846 EMA21**" },
       { cls: "exit", diagramKey: "sq_tl_rule", head: "\u4E0D\u904E\u591C\u8207\u505C\u76E4\u7D05\u7DDA", desc: "**1M / 5M** \u77ED\u7DDA\u55AE \u2192 {red:\u56B4\u7981\u904E\u591C}\uFF08AXI \u9808\u6301\u6EFF 3 \u5206\u9418\uFF09\uFF1B\u65E5\u9023\u8667 **3**\uFF0F\u9031 **5**\uFF0F\u6708 **10**\uFF08\u5E73\u4FDD\u4E0D\u7B97\uFF09\u2192 {red:\u5F37\u5236\u95DC\u6A5F\u505C\u76E4}" }
     ],
     links: [
@@ -11221,17 +11275,17 @@ ${block}`;
           rightLabel: "\u{1F3AF} \u76EE\u6A19 1:3R\uFF08\u5168\u90E8\u6B62\u76C8\uFF09",
           rightR: 3,
           rightDesc: "\u5168\u5E73\u8CFA {usd}",
-          ruleNote: "\u{1F4CC} \u78B0\u5230\u7B2C 1 \u500B Pivot \u7ACB\u523B\u5C07\u6B62\u640D\u63A8\u81F3\u6210\u672C\u50F9 (BE)\uFF5C\u52D5\u80FD\u56DE\u6D41\u56B4\u7981\u63D0\u524D\u5E73\u5009\u4E00\u90E8\u5206"
+          ruleNote: "\u{1F4CC} \u5165\u5834\uFF1A5M BOS \u56DE\u8E29\u672A\u6E2C OB / OTE 60%~79% / 5M EMA50\uFF5C\u89F8\u9996\u500B Pivot \u63A8 BE\uFF1B\u56B4\u7981\u63D0\u524D\u90E8\u5206\u5E73\u5009"
         },
         squeeze: {
           leftLabel: "\u{1F4B0} \u6D6E\u76C8 +1.2R\uFF08\u5148\u5E73 25%\uFF09",
           leftR: 1.2,
           leftRiskMult: 0.3,
           leftDesc: "\u5148\u5165\u888B {usd}",
-          rightLabel: "\u{1F3AF} \u76EE\u6A19 4R\uFF08\u6590\u6CE2\u9396 75%\uFF09",
+          rightLabel: "\u{1F3AF} >4R \u9396\u5229\uFF08\u79FB\u52D5\u6B62\u640D 75%\uFF09",
           rightR: 4,
           rightDesc: "\u9396\u5229 75% \u8CFA {usd}",
-          ruleNote: "\u{1F4CC} 0721 \u6536\u76E4\u639B Limit\uFF1A\u8D85\u904E 2 \u6839 K \u672A\u9032\u5834\uFF0C\u6216\u5148\u78B0\u5230 +1.2R\uFF0C\u7ACB\u5373\u64A4\u55AE"
+          ruleNote: "\u{1F4CC} \u78BA\u8A8D\u7121\u5927\u6578\u64DA\u3001\u76C8\u8667\u6BD4 \u2265 1:2R\uFF5C+1.2R \u5E73 25% \u79FB\u640D\u7834\u4F4D\u524D\u9AD8\u4F4E\uFF08\u9760\u963B/\u652F\uFF09\uFF1B\u5927\u6578\u64DA\u5FEB\u516C\u5E03\u76F4\u63A5\u51FA\u5B8C/\u90E8\u5206"
         },
         v7: {
           leftLabel: "\u{1F6E1}\uFE0F 1:1.3R\uFF08\u5B89\u5168\u505C\u640D\u9580\u6ABB\uFF09",
@@ -12420,8 +12474,10 @@ ${block}`;
     const topCard = scratch.createDiv({ cls: "tos-card tos-strat-top-card" });
     const topHdr = topCard.createDiv({ cls: "tos-card-title" });
     topHdr.createSpan({ text: uiTitle("card_strat_selector", "\u{1F4D0} \u4E09\u8ECC\u7B56\u7565\u5207\u63DB\u3001\u539F\u8AB2\u9435\u5F8B") });
-    topHdr.createSpan({ cls: `tos-strat-collapsed-pill is-${cur.id}`, text: cur.title });
-    const replayBtn = topHdr.createEl("button", {
+    const cov = countCoveredDiagrams(this.app);
+    const topToolbar = topHdr.createDiv({ cls: "tos-strat-toolbar" });
+    topToolbar.onclick = (ev) => ev.stopPropagation();
+    const replayBtn = topToolbar.createEl("button", {
       cls: "tos-filter-pill tos-replay-launch-btn",
       text: "\u{1F9ED} \u5BE6\u6230\u62C6\u89E3",
       title: "\u958B\u555F\u4E09\u8ECC\u7B56\u7565\u5168\u5716\u89E3\u9010\u6B65\u62C6\u89E3\u5C0E\u89BD\uFF08\u52D5\u80FD\u56DE\u6D41\uFF0F\u58D3\u7E2E\u7834\u4F4D\uFF0F\u6D41\u52D5\u6027\uFF09"
@@ -12432,9 +12488,6 @@ ${block}`;
         onOpenNote: (p, hints) => this.openNotePath(p, hints)
       }).open();
     };
-    const cov = countCoveredDiagrams(this.app);
-    const topToolbar = topHdr.createDiv({ cls: "tos-strat-toolbar" });
-    topToolbar.onclick = (ev) => ev.stopPropagation();
     const stagePills = topToolbar.createDiv({ cls: "tos-strat-stage-pills" });
     const STAGES = [
       { id: "all", label: "\u5168\u90E8" },
@@ -12490,7 +12543,8 @@ ${block}`;
     }
     const ruleToneCls = cur.id === "squeeze" ? "is-amber" : cur.id === "v7" ? "is-blue" : "is-red";
     const ruleBanner = topCard.createDiv({ cls: `tos-red-rule-banner tos-rule-banner-row ${ruleToneCls}` });
-    ruleBanner.createSpan({ text: cur.rule });
+    ruleBanner.createSpan({ cls: "tos-rule-banner-txt", text: cur.rule });
+    if (cur.ruleSource) renderInlineSourceJumps(ruleBanner, cur.ruleSource, `${cur.title} 原課鐵律`, this.app, (p, hints) => this.openNotePath(p, hints));
     const mEntries = Object.entries(stats?.mistakeCounts || {}).sort((a, b) => (b[1]?.count || 0) - (a[1]?.count || 0)).slice(0, 2);
     if (mEntries.length > 0) {
       const mRow = topCard.createDiv({ cls: "tos-strat-weakness-row" });
@@ -12646,10 +12700,64 @@ ${block}`;
     specSec.createDiv({ cls: "tos-sec-title", text: uiTitle("sec_strat_specs", "\u6307\u6A19\u3001\u4ECB\u9762\u898F\u683C") });
     const specList = specSec.createDiv({ cls: "tos-spec-list" });
     for (const sp of cur.specs) {
-      const item = specList.createDiv({ cls: "tos-spec-item" });
+      const spSrc = sp.source && sp.source.label ? sp.source : (sp._srcLabel ? { label: sp._srcLabel, notePath: "" } : null);
+      const jumps = spSrc ? resolveDiagramVideoJumps(spSrc) : [];
+      const notes = spSrc ? resolveDiagramNotes(spSrc) : [];
+      const hasSrc = Boolean(jumps.length > 0 || notes.length > 0);
+      const item = specList.createDiv({ cls: `tos-spec-item${hasSrc ? " is-diag-item" : ""}` });
       item.createSpan({ cls: "tos-spec-k", text: sp.k });
-      const vEl = item.createSpan({ cls: "tos-spec-v" });
+      const vRow = item.createDiv({ cls: "tos-spec-v-row" });
+      const vEl = vRow.createSpan({ cls: "tos-spec-v" });
       appendRich(vEl, sp.v);
+      let spCaret = null;
+      if (hasSrc) {
+        spCaret = vRow.createSpan({ cls: "tos-diag-caret", text: "\u25B8" });
+        item.onclick = () => {
+          const isSame = activeLeftCard === item;
+          if (activeLeftDrawer) { activeLeftDrawer.remove(); activeLeftDrawer = null; }
+          if (activeLeftCard) activeLeftCard.classList.remove("is-diag-open");
+          if (activeLeftCaret) activeLeftCaret.textContent = "\u25B8";
+          if (isSame) {
+            activeLeftCard = null;
+            activeLeftCaret = null;
+            return;
+          }
+          activeLeftCard = item;
+          activeLeftCaret = spCaret;
+          item.classList.add("is-diag-open");
+          spCaret.textContent = "\u25BE";
+          const drawer = item.createDiv({ cls: "tos-diag-drawer is-source-only" });
+          drawer.title = "點擊空白處關閉出處";
+          drawer.onclick = (ev) => {
+            if (!ev.target || ev.target.closest("button, a")) return;
+            ev.stopPropagation();
+            if (activeLeftDrawer) { activeLeftDrawer.remove(); activeLeftDrawer = null; }
+            item.classList.remove("is-diag-open");
+            spCaret.textContent = "\u25B8";
+            activeLeftCard = null;
+            activeLeftCaret = null;
+          };
+          const head = drawer.createDiv({ cls: "tos-diag-head" });
+          const headLeft = head.createDiv({ cls: "tos-diag-head-left" });
+          headLeft.createSpan({ cls: "tos-diag-code-pill", text: sp.k });
+          headLeft.createSpan({ cls: "tos-diag-src-kind is-svg", text: "第一手出處" });
+          const headActions = head.createDiv({ cls: "tos-diag-head-actions" });
+          if (jumps.length > 0) {
+            const first = jumps[0];
+            const playBtn = headActions.createEl("button", {
+              cls: "tos-diag-action-btn is-primary",
+              text: jumps.length > 1 ? `▶ ${first.timeLabel} (+${jumps.length - 1})` : `▶ ${first.timeLabel}`
+            });
+            playBtn.title = "直跳原課影片定位：\n" + jumps.map((j) => `• ${j.courseLabel} ${j.timeLabel}：${j.topic}`).join("\n");
+            playBtn.onclick = (ev) => {
+              ev.stopPropagation();
+              new VideoJumpModal(this.app, `${cur.title} · ${sp.k}`, jumps, 0, (p, hints) => this.openNotePath(p, hints)).open();
+            };
+          }
+          renderNotesActionBtn(headActions, notes, (p, hints) => this.openNotePath(p, hints), jumps, `${cur.title} · ${sp.k}`);
+          activeLeftDrawer = drawer;
+        };
+      }
     }
     const rightPanel = scratch.createDiv({ cls: "tos-card tos-panel" });
     rightPanel.createDiv({ cls: "tos-panel-hdr", text: uiTitle("card_strat_right", "\u{1F3AF} \u5B50\u62DB\u5F0F\u6230\u7E3E\u3001\u6301\u5009\u6642\u9593\u8EF8") });
@@ -13422,10 +13530,13 @@ function tosBuildExactRx(q, globalFlag = false) {
 
 var TOS_FORMAL_TERMS_PROTECT = new Set([
   "強動能釋放", "動能釋放", "動能回流", "壓縮破位", "壓縮突破", "假突破", "流動性",
-  "強動能", "釋放", "回流", "回調", "突破", "止損", "止盈", "止損點", "止盈點", "保本", "平價保護",
-  "支撐", "壓力", "多頭", "空頭", "牛市", "熊市", "趨勢", "均線", "影線",
-  "結構", "訂單塊", "訂單流", "開倉", "平倉", "持倉", "進場", "離場", "點差",
-  "EMA50", "EMA20", "EMA21", "200SMA", "OB", "OTE", "BOS", "BE", "SL", "TP"
+  "強動能", "釋放", "回流", "回調", "突破", "止損", "止盈", "止損點", "止損點位", "止盈點", "保本", "平價保護",
+  "支撐", "壓力", "多頭", "空頭", "牛市", "熊市", "趨勢", "均線", "影線", "長影線",
+  "結構", "結構破壞", "破結構", "樞軸", "樞軸線", "失衡區", "訂單塊", "訂單流",
+  "斐波那契", "黃金分割", "釘形", "吞噬", "包覆", "風險回報比", "盈虧比",
+  "亞盤", "倫敦盤", "紐約盤", "獵殺時段",
+  "開倉", "平倉", "持倉", "進場", "離場", "點差",
+  "EMA50", "EMA20", "EMA21", "200SMA", "SMA", "FVG", "OB", "OTE", "BOS", "BE", "SL", "TP"
 ]);
 
 function tosClassifySubLearnPair(wrong, right) {
@@ -14700,6 +14811,13 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       ta.rows = Math.max(1, ta.value.split("\n").length);
       this.dirty = true;
       this._updateSaveBtn();
+    };
+    ta.onkeydown = (ev) => {
+      if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing && ev.keyCode !== 229) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        ta.blur();
+      }
     };
     body.appendChild(ta);
 

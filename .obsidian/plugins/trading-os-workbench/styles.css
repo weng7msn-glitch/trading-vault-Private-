@@ -12225,3 +12225,65 @@ body.theme-light .tos-wrap .tos-sizer-rstrip-2 .tos-rstrip-item:not(:last-child)
   line-height: 1.3 !important;
   min-height: 36px !important;
 }
+
+/* C1：策略聖經 specs 與 rule 紅線極簡無框跳轉列 */
+.tos-rule-banner-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tos-rule-banner-txt {
+  flex: 1 1 auto;
+  min-width: 240px;
+}
+.tos-spec-v-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.tos-inline-jumps {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+.tos-inline-jumps button.tos-diag-action-btn {
+  background: transparent;
+  border: none;
+  padding: 1px 4px;
+  min-height: 18px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--tos-text-dim);
+  opacity: 0.78;
+  box-shadow: none;
+}
+.tos-inline-jumps button.tos-diag-action-btn:hover {
+  background: color-mix(in srgb, var(--interactive-accent) 12%, transparent);
+  color: var(--text-normal);
+  opacity: 1;
+}
+
+/* specs 比照圖說點擊展開抽屜 */
+.tos-spec-v-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.tos-spec-item.is-diag-item {
+  cursor: pointer;
+}
+.tos-spec-item.is-diag-item:hover {
+  background: color-mix(in srgb, var(--background-modifier-hover) 45%, transparent);
+}
+.tos-spec-item .tos-diag-drawer.is-source-only {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+}
