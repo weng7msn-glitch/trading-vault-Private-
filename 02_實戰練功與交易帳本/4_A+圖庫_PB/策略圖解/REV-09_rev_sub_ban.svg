@@ -25,58 +25,48 @@
       <polygon points="0,1 7,4 0,7" fill="#FBBF24"/>
     </marker>
   </defs>
-  <line x1="796" y1="22" x2="796" y2="618" stroke="#3B455B" stroke-width="1.2" stroke-opacity="0.42"/>
   <text x="20" y="28" fill="#64748B" font-size="12.5" font-weight="700" font-family="ui-monospace,monospace" opacity="0.72">REV-09</text>
-  <text x="768" y="28" fill="#64748B" font-size="12.5" font-weight="600" text-anchor="end">唯一均線：紅 4H / 1H EMA50</text>
-  <!-- 上格 4H -->
-  <rect x="30" y="50" width="742" height="270" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.4"/>
-  <text x="48" y="76" fill="#E2E8F0" font-size="16" font-weight="800">4H 看似碰觸 EMA50（視覺陷阱）</text>
+  <text x="1176" y="28" fill="#64748B" font-size="12.5" font-weight="600" text-anchor="end">歷史回測淘汰：勝率僅 38%</text>
+  <rect x="32" y="48" width="556" height="524" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
+  <text x="52" y="78" fill="#E2E8F0" font-size="17" font-weight="800">4H 看似碰觸 EMA50（誘多視覺陷阱）</text>
+  <line x1="94.0" y1="157.5" x2="94.0" y2="234.0" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="80.0" y="174.9" width="28.0" height="48.7" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="180.8" y1="213.2" x2="180.8" y2="286.2" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="166.8" y="223.6" width="28.0" height="52.2" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="267.6" y1="265.3" x2="267.6" y2="331.4" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="253.6" y="275.8" width="28.0" height="41.7" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="354.4" y1="296.6" x2="354.4" y2="348.8" stroke="#CBD5E1" stroke-width="2.0"/>
+  <rect x="340.4" y="307.0" width="28.0" height="10.4" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="441.2" y1="289.7" x2="441.2" y2="341.8" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="427.2" y="307.0" width="28.0" height="17.4" fill="#161A23" stroke="#38BDF8" stroke-width="2.2"/>
+  <polyline points="94.0,369.6 180.8,360.9 267.6,352.2 354.4,343.6 441.2,336.6" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="60.0" y="387.6" fill="#F23645" font-size="13" font-weight="800">4H EMA50</text>
+  <circle cx="441.2" cy="265.7" r="13.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
+  <text x="441.2" y="270.7" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">1</text>
 
-  <line x1="78.0" y1="139.0" x2="78.0" y2="170.4" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="68.5" y="146.9" width="19.0" height="18.9" fill="#161A23" stroke="#64748B" stroke-width="1.3"/>
-  <line x1="239.5" y1="161.0" x2="239.5" y2="190.9" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="230.0" y="165.7" width="19.0" height="20.4" fill="#161A23" stroke="#64748B" stroke-width="1.3"/>
-  <line x1="401.0" y1="181.4" x2="401.0" y2="208.1" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="391.5" y="186.1" width="19.0" height="17.3" fill="#161A23" stroke="#64748B" stroke-width="1.3"/>
-  <line x1="562.5" y1="192.4" x2="562.5" y2="217.6" stroke="#CBD5E1" stroke-width="1.9"/>
-  <rect x="553.0" y="198.7" width="19.0" height="4.7" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.3"/>
-  <line x1="724.0" y1="189.3" x2="724.0" y2="214.4" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="714.5" y="198.7" width="19.0" height="6.3" fill="#161A23" stroke="#38BDF8" stroke-width="2.2"/>
-  <polyline points="78.0,223.9 239.5,220.7 401.0,217.6 562.5,214.4 724.0,211.3" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="48.0" y="240.9" fill="#F23645" font-size="12.5" font-weight="800">4H EMA50</text>
-  <circle cx="724.0" cy="161.0" r="13.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
-  <text x="724.0" y="166.0" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">1</text>
+  <rect x="612" y="48" width="556" height="524" fill="#23161D" fill-opacity="0.45" stroke="#F23645" stroke-width="1.1" stroke-opacity="0.45"/>
+  <text x="632" y="78" fill="#FDA4AF" font-size="17" font-weight="800">1H 實體已跌破 EMA50 → 永久淘汰（勝率僅 38%）</text>
+  <rect x="898.4" y="331.4" width="260" height="165.2" fill="#F23645" fill-opacity="0.14" stroke="#F23645" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="1028.4" y="484.4" fill="#FB7185" font-size="14" font-weight="800" text-anchor="middle">10 筆虧 6.5 筆・無條件棄單</text>
+  <line x1="672.0" y1="161.0" x2="672.0" y2="227.1" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="658.0" y="174.9" width="28.0" height="45.2" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="758.8" y1="209.7" x2="758.8" y2="279.2" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="744.8" y="220.1" width="28.0" height="52.2" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="845.6" y1="265.3" x2="845.6" y2="338.3" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="831.6" y="272.3" width="28.0" height="59.1" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="932.4" y1="324.4" x2="932.4" y2="428.7" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="918.4" y="331.4" width="28.0" height="86.9" fill="#161A23" stroke="#F23645" stroke-width="2.2"/>
+  <line x1="1019.2" y1="400.9" x2="1019.2" y2="484.4" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="1005.2" y="418.3" width="28.0" height="48.7" fill="#161A23" stroke="#F23645" stroke-width="2.2"/>
+  <polyline points="672.0,303.6 758.8,308.8 845.6,317.5 932.4,331.4 1019.2,347.0" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="638.0" y="321.6" fill="#F23645" font-size="13" font-weight="800">1H EMA50</text>
+  <circle cx="932.4" cy="279.6" r="13.5" fill="#DC2626" stroke="#FFE4E6" stroke-width="1.6"/>
+  <text x="932.4" y="284.6" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">✕</text>
 
-  <!-- 下格 1H -->
-  <rect x="30" y="334" width="742" height="272" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.4"/>
-  <text x="48" y="360" fill="#E2E8F0" font-size="16" font-weight="800">1H 實體已跌破 EMA50 → 永久刪除舊第三招</text>
-  <rect x="440" y="472" width="310" height="114" fill="#F23645" fill-opacity="0.13" stroke="#F23645" stroke-width="1.2" stroke-dasharray="5,4"/>
-  <text x="595" y="572" fill="#FB7185" font-size="14" font-weight="800" text-anchor="middle">1H 實體已跌破 EMA50（勝率僅 38%）</text>
-  <line x1="78.0" y1="421.5" x2="78.0" y2="449.2" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="68.5" y="429.4" width="19.0" height="15.9" fill="#161A23" stroke="#64748B" stroke-width="1.3"/>
-  <line x1="239.5" y1="442.1" x2="239.5" y2="472.2" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="230.0" y="445.3" width="19.0" height="23.8" fill="#161A23" stroke="#64748B" stroke-width="1.3"/>
-  <line x1="401.0" y1="465.9" x2="401.0" y2="499.2" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="391.5" y="469.1" width="19.0" height="25.4" fill="#161A23" stroke="#64748B" stroke-width="1.3"/>
-  <line x1="562.5" y1="491.3" x2="562.5" y2="535.7" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="553.0" y="494.4" width="19.0" height="36.5" fill="#161A23" stroke="#F23645" stroke-width="2.2"/>
-  <line x1="724.0" y1="523.0" x2="724.0" y2="557.9" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="714.5" y="530.9" width="19.0" height="20.6" fill="#161A23" stroke="#F23645" stroke-width="2.2"/>
-  <polyline points="78.0,481.8 239.5,483.3 401.0,486.5 562.5,492.9 724.0,499.2" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="48.0" y="498.8" fill="#F23645" font-size="12.5" font-weight="800">1H EMA50</text>
-  <circle cx="562.5" cy="459.6" r="13.5" fill="#DC2626" stroke="#FFE4E6" stroke-width="1.6"/>
-  <text x="562.5" y="464.6" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">✕</text>
-
-  <circle cx="836" cy="40" r="10.5" fill="#F23645"/>
-  <line x1="831" y1="35" x2="841" y2="45" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-  <line x1="841" y1="35" x2="831" y2="45" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-  <text x="858" y="48" fill="#FDA4AF" font-size="19.5" font-weight="800">兩大否決禁區（觸犯即跳過）</text>
-  <text x="900" y="206" fill="#FB7185" font-size="34" font-weight="900" text-anchor="middle">38%</text><text x="900" y="234" fill="#94A3B8" font-size="12" font-weight="700" text-anchor="middle">10 筆虧 6.5 筆</text>
-  <text x="1084" y="182" fill="#FB7185" font-size="18.5" font-weight="800" text-anchor="middle">❌ 回測勝率僅 38%</text>
-  <text x="1084" y="212" fill="#CBD5E1" font-size="15" font-weight="600" text-anchor="middle">負期望值徹底刪除</text>
-  <line x1="824" y1="322" x2="1172" y2="322" stroke="#3B455B" stroke-width="1.1" stroke-dasharray="5,5" stroke-opacity="0.55"/>
-  <line x1="840" y1="420" x2="960" y2="480" stroke="#F23645" stroke-width="4" stroke-linecap="round"/><line x1="960" y1="420" x2="840" y2="480" stroke="#F23645" stroke-width="4" stroke-linecap="round"/>
-  <text x="1084" y="438" fill="#FB7185" font-size="18.5" font-weight="800" text-anchor="middle">❌ 1H 破 50 無條件棄</text>
-  <text x="1084" y="468" fill="#CBD5E1" font-size="15" font-weight="600" text-anchor="middle">嚴禁誤當便宜買點</text>
+  <line x1="32" y1="590" x2="1168" y2="590" stroke="#F23645" stroke-width="1" stroke-opacity="0.28"/>
+  <circle cx="48" cy="613" r="9" fill="#DC2626"/>
+  <line x1="44" y1="609" x2="52" y2="617" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <line x1="52" y1="609" x2="44" y2="617" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <text x="66" y="618" fill="#FDA4AF" font-size="14" font-weight="700">禁區紅線：見 1H 實體跌破 EMA50 即代表動能已失守，無條件永久淘汰原第三招，嚴禁誤當便宜買點。</text>
 
 </svg>

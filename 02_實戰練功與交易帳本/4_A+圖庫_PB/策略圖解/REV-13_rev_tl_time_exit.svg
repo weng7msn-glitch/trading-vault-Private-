@@ -25,62 +25,47 @@
       <polygon points="0,1 7,4 0,7" fill="#FBBF24"/>
     </marker>
   </defs>
-  <line x1="796" y1="22" x2="796" y2="618" stroke="#3B455B" stroke-width="1.2" stroke-opacity="0.42"/>
   <text x="20" y="28" fill="#64748B" font-size="12.5" font-weight="700" font-family="ui-monospace,monospace" opacity="0.72">REV-13</text>
-  <text x="768" y="28" fill="#64748B" font-size="12.5" font-weight="600" text-anchor="end">時間風控：1H 時框 8 根上限</text>
-  <!-- 8 根 1H 橫盤無動能盒 -->
-  <rect x="174.4" y="318.0" width="453.3" height="76.6" fill="#F59E0B" fill-opacity="0.12" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="6,4"/>
-  <text x="401.0" y="306.0" fill="#FBBF24" font-size="14.5" font-weight="800" text-anchor="middle">連續 8 根 1H 橫盤停滯（OB 屢觸衝不出去）</text>
+  <text x="1176" y="28" fill="#64748B" font-size="12.5" font-weight="600" text-anchor="end">時間風控：1H 時框 8 根上限</text>
+  <rect x="254.7" y="281.4" width="690.5" height="110.6" fill="#F59E0B" fill-opacity="0.12" stroke="#F59E0B" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="600.0" y="267.4" fill="#FBBF24" font-size="16" font-weight="800" text-anchor="middle">連續 8 根 1H 橫盤無動能（OB 屢觸無法衝出）</text>
 
-  <!-- 進場保本線 -->
-  <line x1="46" y1="362.4" x2="756" y2="362.4" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3" stroke-opacity="0.6"/>
-  <text x="752" y="354.4" fill="#94A3B8" font-size="12" font-weight="700" text-anchor="end">保本離場區</text>
+  <line x1="56" y1="344.6" x2="1144" y2="344.6" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4,3" stroke-opacity="0.6"/>
+  <text x="1140" y="334.6" fill="#94A3B8" font-size="13" font-weight="700" text-anchor="end">保本平倉線</text>
 
-  <!-- 主動離場提示 -->
-  <path d="M 633.6,366.4 L 703.6,366.4" fill="none" stroke="#34D399" stroke-width="2.2" marker-end="url(#arrG)"/>
-  <text x="667.6" y="388.4" fill="#34D399" font-size="13" font-weight="800" text-anchor="middle">主動平倉保本</text>
+  <path d="M 951.3,349.9 L 1071.3,349.9" fill="none" stroke="#34D399" stroke-width="2.4" marker-end="url(#arrG)"/>
+  <text x="1011.3" y="373.9" fill="#34D399" font-size="14.5" font-weight="800" text-anchor="middle">立即主動平倉保本</text>
 
-  <!-- 1~8 根計數刻度 -->
-  <text x="190.4" y="412.6" fill="#94A3B8" font-size="11.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">1H</text><text x="250.5" y="412.6" fill="#94A3B8" font-size="11.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">2H</text><text x="310.7" y="412.6" fill="#94A3B8" font-size="11.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">3H</text><text x="370.9" y="412.6" fill="#94A3B8" font-size="11.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">4H</text><text x="431.1" y="412.6" fill="#94A3B8" font-size="11.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">5H</text><text x="491.3" y="412.6" fill="#94A3B8" font-size="11.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">6H</text><text x="551.5" y="412.6" fill="#94A3B8" font-size="11.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">7H</text><text x="611.6" y="412.6" fill="#94A3B8" font-size="11.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">8H</text>
+  <text x="276.7" y="414.0" fill="#94A3B8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">1H</text><text x="369.1" y="414.0" fill="#94A3B8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">2H</text><text x="461.5" y="414.0" fill="#94A3B8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">3H</text><text x="553.8" y="414.0" fill="#94A3B8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">4H</text><text x="646.2" y="414.0" fill="#94A3B8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">5H</text><text x="738.5" y="414.0" fill="#94A3B8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">6H</text><text x="830.9" y="414.0" fill="#94A3B8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">7H</text><text x="923.3" y="414.0" fill="#94A3B8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">8H</text>
 
-  <line x1="70.0" y1="406.7" x2="70.0" y2="455.1" stroke="#CBD5E1" stroke-width="1.9"/>
-  <rect x="60.5" y="414.8" width="19.0" height="24.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.3"/>
-  <line x1="130.2" y1="350.3" x2="130.2" y2="422.9" stroke="#CBD5E1" stroke-width="1.9"/>
-  <rect x="120.7" y="362.4" width="19.0" height="52.4" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.3"/>
-  <line x1="190.4" y1="334.1" x2="190.4" y2="378.5" stroke="#CBD5E1" stroke-width="1.9"/>
-  <rect x="180.9" y="350.3" width="19.0" height="12.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.3"/>
-  <line x1="250.5" y1="330.1" x2="250.5" y2="374.5" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="241.0" y="350.3" width="19.0" height="16.1" fill="#161A23" stroke="#64748B" stroke-width="1.3"/>
-  <line x1="310.7" y1="338.2" x2="310.7" y2="382.5" stroke="#CBD5E1" stroke-width="1.9"/>
-  <rect x="301.2" y="354.3" width="19.0" height="12.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.3"/>
-  <line x1="370.9" y1="332.1" x2="370.9" y2="376.5" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="361.4" y="354.3" width="19.0" height="14.1" fill="#161A23" stroke="#64748B" stroke-width="1.3"/>
-  <line x1="431.1" y1="340.2" x2="431.1" y2="380.5" stroke="#CBD5E1" stroke-width="1.9"/>
-  <rect x="421.6" y="356.3" width="19.0" height="12.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.3"/>
-  <line x1="491.3" y1="334.1" x2="491.3" y2="378.5" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="481.8" y="356.3" width="19.0" height="14.1" fill="#161A23" stroke="#64748B" stroke-width="1.3"/>
-  <line x1="551.5" y1="342.2" x2="551.5" y2="382.5" stroke="#CBD5E1" stroke-width="1.9"/>
-  <rect x="542.0" y="360.3" width="19.0" height="10.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.3"/>
-  <line x1="611.6" y1="338.2" x2="611.6" y2="380.5" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="602.1" y="360.3" width="19.0" height="6.1" fill="#161A23" stroke="#34D399" stroke-width="2.2"/>
-  <circle cx="401.0" cy="276.0" r="13.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
-  <text x="401.0" y="281.0" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">1</text>
-  <circle cx="667.6" cy="340.4" r="13.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
-  <text x="667.6" y="345.4" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">2</text>
-
-  <circle cx="836" cy="40" r="10.5" fill="#F23645"/>
-  <line x1="831" y1="35" x2="841" y2="45" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-  <line x1="841" y1="35" x2="831" y2="45" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-  <text x="858" y="48" fill="#FDA4AF" font-size="19.5" font-weight="800">兩大否決禁區（觸犯即跳過）</text>
-  <polyline points="834,196 882,194 912,248 962,148" fill="none" stroke="#F23645" stroke-width="2.3" marker-end="url(#arrR)"/>
-  <line x1="830" y1="238" x2="972" y2="238" stroke="#F23645" stroke-width="1.6" stroke-dasharray="4,3"/>
-  <text x="900" y="260" fill="#FB7185" font-size="11.5" font-weight="800" text-anchor="middle">先掃止損再起飛</text>
-  <text x="1084" y="182" fill="#FB7185" font-size="18.5" font-weight="800" text-anchor="middle">❌ 久盤極易遭掃損</text>
-  <text x="1084" y="212" fill="#CBD5E1" font-size="15" font-weight="600" text-anchor="middle">先掃再飛機率遠高於直飛</text>
-  <line x1="824" y1="322" x2="1172" y2="322" stroke="#3B455B" stroke-width="1.1" stroke-dasharray="5,5" stroke-opacity="0.55"/>
-  <rect x="844" y="410" width="112" height="58" fill="#F23645" fill-opacity="0.14" stroke="#F23645" stroke-width="1.2"/>
-  <text x="900" y="444" fill="#FDA4AF" font-size="13.5" font-weight="800" text-anchor="middle">硬扛超過 8H</text>
-  <text x="1084" y="438" fill="#FB7185" font-size="18.5" font-weight="800" text-anchor="middle">❌ 勿減半幻想硬扛</text>
-  <text x="1084" y="468" fill="#CBD5E1" font-size="15" font-weight="600" text-anchor="middle">時間到即果斷抽身</text>
+  <line x1="92.0" y1="402.5" x2="92.0" y2="465.7" stroke="#CBD5E1" stroke-width="2.0"/>
+  <rect x="79.5" y="413.1" width="25.0" height="31.6" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="184.4" y1="328.8" x2="184.4" y2="423.6" stroke="#CBD5E1" stroke-width="2.0"/>
+  <rect x="171.9" y="344.6" width="25.0" height="68.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="276.7" y1="307.7" x2="276.7" y2="365.7" stroke="#CBD5E1" stroke-width="2.0"/>
+  <rect x="264.2" y="328.8" width="25.0" height="15.8" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="369.1" y1="302.5" x2="369.1" y2="360.4" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="356.6" y="328.8" width="25.0" height="21.1" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="461.5" y1="313.0" x2="461.5" y2="370.9" stroke="#CBD5E1" stroke-width="2.0"/>
+  <rect x="449.0" y="334.1" width="25.0" height="15.8" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="553.8" y1="305.1" x2="553.8" y2="363.0" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="541.3" y="334.1" width="25.0" height="18.4" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="646.2" y1="315.6" x2="646.2" y2="368.3" stroke="#CBD5E1" stroke-width="2.0"/>
+  <rect x="633.7" y="336.7" width="25.0" height="15.8" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="738.5" y1="307.7" x2="738.5" y2="365.7" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="726.0" y="336.7" width="25.0" height="18.4" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="830.9" y1="318.3" x2="830.9" y2="370.9" stroke="#CBD5E1" stroke-width="2.0"/>
+  <rect x="818.4" y="342.0" width="25.0" height="13.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="923.3" y1="313.0" x2="923.3" y2="368.3" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="910.8" y="342.0" width="25.0" height="7.9" fill="#161A23" stroke="#34D399" stroke-width="2.2"/>
+  <circle cx="600.0" cy="235.4" r="13.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
+  <text x="600.0" y="240.4" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">1</text>
+  <circle cx="1011.3" cy="321.9" r="13.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
+  <text x="1011.3" y="326.9" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">2</text>
+  <line x1="32" y1="590" x2="1168" y2="590" stroke="#F23645" stroke-width="1" stroke-opacity="0.28"/>
+  <circle cx="48" cy="613" r="9" fill="#DC2626"/>
+  <line x1="44" y1="609" x2="52" y2="617" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <line x1="52" y1="609" x2="44" y2="617" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <text x="66" y="618" fill="#FDA4AF" font-size="14" font-weight="700">禁區紅線：久盤先掃損再飛的機率遠高於離場後直飛，達 8H 切勿減半幻想硬扛，果斷抽身保本。</text>
 
 </svg>
