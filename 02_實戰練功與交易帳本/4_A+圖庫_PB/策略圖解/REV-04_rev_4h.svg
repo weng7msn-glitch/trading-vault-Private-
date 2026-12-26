@@ -1,77 +1,517 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg class="tos-diag-svg" data-tos-v2="1" data-v2-titles='{"judge": "判｜4H / 1H 同步見煞車力竭", "act": "做｜確認後切 5M 等 BOS", "ban": "禁｜否決紅線"}' viewBox="0 0 1200 640"
-     font-family="'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif"
-     xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="obGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.26"/>
-      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.08"/>
+<svg data-tos-v2="1" data-v2-titles='{"judge": "判｜4H / 1H 同步見煞車力竭", "act": "做｜確認後切 5M 等 BOS", "ban": "禁｜否決紅線"}'
+   class="tos-diag-svg"
+   viewBox="0 0 1200 675"
+   font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif"
+   version="1.1"
+   id="svg26"
+   sodipodi:docname="REV-04_rev_4h.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview_std"
+     pagecolor="#262626"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#262626"
+     showguides="true"
+     inkscape:current-layer="svg26" />
+  <text
+     id="guard-id"
+     x="34"
+     y="38"
+     fill="#333333"
+     font-size="15"
+     font-weight="700"
+     font-family="ui-monospace,monospace">REV-04</text>
+  <defs
+     id="defs3">
+    <linearGradient
+       id="rev04-ob-grad"
+       x1="725"
+       y1="0"
+       x2="1148"
+       y2="0"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0%"
+         stop-color="#F59E0B"
+         stop-opacity="0.16"
+         id="stop1" />
+      <stop
+         offset="35%"
+         stop-color="#F59E0B"
+         stop-opacity="0.34"
+         id="stop2" />
+      <stop
+         offset="100%"
+         stop-color="#F59E0B"
+         stop-opacity="0.34"
+         id="stop3" />
     </linearGradient>
-    <linearGradient id="tpGrad" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#10B981" stop-opacity="0.15"/>
-    </linearGradient>
-    <linearGradient id="slGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#F23645" stop-opacity="0.15"/>
-      <stop offset="100%" stop-color="#F23645" stop-opacity="0.05"/>
-    </linearGradient>
-    <marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <polygon points="0,1 7,4 0,7" fill="#F23645"/>
-    </marker>
-    <marker id="arrG" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <polygon points="0,1 7,4 0,7" fill="#34D399"/>
-    </marker>
-    <marker id="arrA" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <polygon points="0,1 7,4 0,7" fill="#FBBF24"/>
-    </marker>
   </defs>
-  <text x="20" y="28" fill="#64748B" font-size="12.5" font-weight="700" font-family="ui-monospace,monospace" opacity="0.72">REV-04</text>
-  <text x="1176" y="28" fill="#64748B" font-size="12.5" font-weight="600" text-anchor="end">唯一均線：紅 4H / 1H EMA50</text>
-  <rect x="32" y="48" width="556" height="568" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="52" y="78" fill="#E2E8F0" font-size="17" font-weight="800">4H 煞車力竭（1～2 根長影線／釘形／吞噬）</text>
-  <rect x="172" y="444.4" width="394" height="85.7" fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1.2" stroke-opacity="0.72"/>
-  <text x="556" y="511.0" fill="#FBBF24" font-size="12.5" font-weight="800" text-anchor="end">4H OB 結構位</text>
-  <line x1="86.0" y1="130.1" x2="86.0" y2="234.9" stroke="#64748B" stroke-width="2.0"/>
-  <rect x="73.0" y="151.5" width="26.0" height="69.0" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="160.7" y1="201.5" x2="160.7" y2="315.8" stroke="#64748B" stroke-width="2.0"/>
-  <rect x="147.7" y="220.6" width="26.0" height="81.0" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="235.3" y1="287.2" x2="235.3" y2="401.5" stroke="#64748B" stroke-width="2.0"/>
-  <rect x="222.3" y="301.5" width="26.0" height="85.7" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="310.0" y1="373.0" x2="310.0" y2="463.4" stroke="#64748B" stroke-width="2.0"/>
-  <rect x="297.0" y="387.2" width="26.0" height="52.4" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="384.7" y1="392.0" x2="384.7" y2="549.1" stroke="#CBD5E1" stroke-width="2.0"/>
-  <rect x="371.7" y="411.0" width="26.0" height="28.6" fill="#8B9BB4" stroke="#38BDF8" stroke-width="2.2"/>
-  <line x1="459.3" y1="292.0" x2="459.3" y2="430.1" stroke="#CBD5E1" stroke-width="2.0"/>
-  <rect x="446.3" y="306.3" width="26.0" height="104.8" fill="#8B9BB4" stroke="#34D399" stroke-width="2.2"/>
-  <polyline points="86.0,496.8 160.7,492.0 235.3,487.2 310.0,482.5 384.7,473.0 459.3,456.3" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="56.0" y="514.8" fill="#F23645" font-size="13" font-weight="800">4H EMA50</text>
-  <circle cx="384.7" cy="344.2" r="13.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
-  <text x="384.7" y="349.2" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">1</text>
-
-  <rect x="612" y="48" width="556" height="568" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="632" y="78" fill="#E2E8F0" font-size="17" font-weight="800">1H 同步見煞車 → 切 5M 等強動能 BOS</text>
-  <rect x="752" y="444.4" width="392" height="85.7" fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1.2" stroke-opacity="0.72"/>
-  <text x="1134" y="511.0" fill="#FBBF24" font-size="12.5" font-weight="800" text-anchor="end">1H OB 共振位</text>
-  <line x1="664.0" y1="158.7" x2="664.0" y2="244.4" stroke="#64748B" stroke-width="2.0"/>
-  <rect x="652.0" y="175.3" width="24.0" height="59.5" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="728.6" y1="220.6" x2="728.6" y2="311.0" stroke="#64748B" stroke-width="2.0"/>
-  <rect x="716.6" y="234.9" width="24.0" height="61.9" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="793.1" y1="282.5" x2="793.1" y2="368.2" stroke="#64748B" stroke-width="2.0"/>
-  <rect x="781.1" y="296.8" width="24.0" height="57.1" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="857.7" y1="342.0" x2="857.7" y2="420.6" stroke="#64748B" stroke-width="2.0"/>
-  <rect x="845.7" y="353.9" width="24.0" height="52.4" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="922.3" y1="396.8" x2="922.3" y2="463.4" stroke="#64748B" stroke-width="2.0"/>
-  <rect x="910.3" y="406.3" width="24.0" height="42.9" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="986.9" y1="430.1" x2="986.9" y2="539.6" stroke="#CBD5E1" stroke-width="2.0"/>
-  <rect x="974.9" y="439.6" width="24.0" height="9.5" fill="#8B9BB4" stroke="#38BDF8" stroke-width="2.2"/>
-  <line x1="1051.4" y1="325.3" x2="1051.4" y2="453.9" stroke="#CBD5E1" stroke-width="2.0"/>
-  <rect x="1039.4" y="339.6" width="24.0" height="100.0" fill="#8B9BB4" stroke="#34D399" stroke-width="2.2"/>
-  <polyline points="664.0,496.8 728.6,494.4 793.1,489.6 857.7,487.2 922.3,482.5 986.9,475.3 1051.4,461.0" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="636.0" y="514.8" fill="#F23645" font-size="13" font-weight="800">1H EMA50</text>
-  <circle cx="1051.4" cy="291.8" r="13.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
-  <text x="1051.4" y="296.8" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">2</text>
-  <text x="1051.4" y="269.8" fill="#34D399" font-size="13" font-weight="800" text-anchor="middle">確認收盤 → 切 5M</text>
-
-
-
+  <!-- 頂部雙欄副標題 ＋ 中央同步綠勾 -->
+  <text
+     x="604.44067"
+     y="76"
+     fill="#989898"
+     font-size="26.67px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text3"><tspan
+   style="fill:#00ffff"
+   id="tspan3">1H / 4H</tspan> 見力竭 勝率高 +（在 <tspan
+   style="fill:#00ffff"
+   id="tspan1">1H</tspan> OB / <tspan
+   style="fill:#00ffff"
+   id="tspan2">4H</tspan> 結構位 反轉 質量高）</text>
+  <!-- 中央垂直分隔線 -->
+  <line
+     x1="600"
+     y1="134"
+     x2="600"
+     y2="635"
+     stroke="#333333"
+     stroke-width="1.8"
+     stroke-opacity="1"
+     id="sep-mid" />
+  <!-- ==================== 左欄：4H 力竭表態（1～2 根） ==================== -->
+  <!-- 左欄 K 線 -->
+  <g
+     id="g30"
+     transform="translate(65.447928)">
+    <line
+       x1="204.96399"
+       y1="204"
+       x2="204.96399"
+       y2="320"
+       stroke="#64748B"
+       stroke-width="3"
+       stroke-linecap="round"
+       id="line6" />
+    <rect
+       x="191.96399"
+       y="224"
+       width="26"
+       height="72"
+       fill="#161A23"
+       id="rect6" stroke="#64748B" stroke-width="1.3" />
+  </g>
+  <g
+     id="g31"
+     transform="translate(63.734093)">
+    <line
+       x1="246.96399"
+       y1="278"
+       x2="246.96399"
+       y2="389"
+       stroke="#64748B"
+       stroke-width="3"
+       stroke-linecap="round"
+       id="line7" />
+    <rect
+       x="233.96399"
+       y="296"
+       width="26"
+       height="68"
+       fill="#161A23"
+       id="rect7" stroke="#64748B" stroke-width="1.3" />
+  </g>
+  <g
+     id="g33"
+     transform="translate(73.42767)">
+    <line
+       x1="330.96399"
+       y1="389"
+       x2="330.96399"
+       y2="520"
+       stroke="#64748B"
+       stroke-width="3"
+       stroke-linecap="round"
+       id="line9" />
+    <rect
+       x="317.96399"
+       y="412"
+       width="26"
+       height="36"
+       fill="#161A23"
+       id="rect9" stroke="#64748B" stroke-width="1.3" />
+  </g>
+  <g
+     id="g26"
+     transform="matrix(1,0,0,0.79050157,71.713835,102.26453)">
+    <line
+       x1="372.96399"
+       y1="256"
+       x2="372.96399"
+       y2="458"
+       stroke="#CBD5E1"
+       stroke-width="3"
+       stroke-linecap="round"
+       id="line10" />
+    <rect
+       x="359.96399"
+       y="279"
+       width="26"
+       height="169"
+       fill="#8B9BB4"
+       id="rect10" stroke="#CBD5E1" stroke-width="1.3" />
+  </g>
+  <!-- 左欄標註 -->
+  <line
+     x1="350.98425"
+     y1="346"
+     x2="350.98425"
+     y2="502"
+     stroke="#64748B"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line8" />
+  <rect
+     x="337.98425"
+     y="364"
+     width="26"
+     height="48"
+     fill="#161A23"
+     id="rect8" stroke="#64748B" stroke-width="1.3" />
+  <circle
+     cx="352.19696"
+     cy="488.52744"
+     r="6"
+     fill="#ffffff"
+     id="circle11" />
+  <circle
+     cx="404.29312"
+     cy="508.4924"
+     r="6"
+     fill="#ffffff"
+     id="circle11-2" />
+  <line
+     x1="352.1767"
+     y1="488.52744"
+     x2="461.1767"
+     y2="530.52747"
+     stroke="#ffffff"
+     stroke-width="2"
+     id="line12" />
+  <text
+     x="226.0675"
+     y="567.50946"
+     fill="#e6e6e6"
+     font-size="20px"
+     font-weight="700"
+     id="text12">① 力竭（1~2 根長影／釘形／吞噬）</text>
+  <text
+     x="851.27161"
+     y="568.25"
+     fill="#e6e6e6"
+     font-size="20px"
+     font-weight="700"
+     id="text12-9">① 回調</text>
+  <circle
+     cx="444.92957"
+     cy="431.24658"
+     r="6"
+     fill="#ffffff"
+     id="circle12" />
+  <g
+     id="g27"
+     transform="translate(70.167774)">
+    <line
+       x1="159.95798"
+       y1="220.00301"
+       x2="159.95798"
+       y2="342.00299"
+       stroke="#CBD5E1"
+       stroke-width="3"
+       stroke-linecap="round"
+       id="line11-5" />
+    <rect
+       x="146.95798"
+       y="242.00301"
+       width="26"
+       height="85"
+       fill="#8B9BB4"
+       id="rect11-1" stroke="#CBD5E1" stroke-width="1.3" />
+  </g>
+  <g
+     id="g28"
+     transform="translate(71.545466)">
+    <line
+       x1="118.29412"
+       y1="290.34634"
+       x2="118.29412"
+       y2="412.34631"
+       stroke="#CBD5E1"
+       stroke-width="3"
+       stroke-linecap="round"
+       id="line11-5-1" />
+    <rect
+       x="105.29412"
+       y="312.34634"
+       width="26"
+       height="85"
+       fill="#8B9BB4"
+       id="rect11-1-5" stroke="#CBD5E1" stroke-width="1.3" />
+  </g>
+  <line
+     x1="149.55342"
+     y1="333.37994"
+     x2="149.55342"
+     y2="455.37991"
+     stroke="#CBD5E1"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line11-5-1-7" />
+  <rect
+     x="136.55342"
+     y="347.37994"
+     width="26"
+     height="85"
+     fill="#8B9BB4"
+     id="rect11-1-5-6" stroke="#CBD5E1" stroke-width="1.3" />
+  <line
+     x1="107.34954"
+     y1="381.94424"
+     x2="107.34954"
+     y2="456.96854"
+     stroke="#CBD5E1"
+     stroke-width="2.35257"
+     stroke-linecap="round"
+     id="line11-5-1-7-7" />
+  <rect
+     x="94.349541"
+     y="399.88226"
+     width="26"
+     height="35.861984"
+     fill="#8B9BB4"
+     id="rect11-1-5-6-1"
+     style="stroke-width:0.649543" stroke="#CBD5E1" stroke-width="1.3" />
+  <line
+     x1="460.9119"
+     y1="531.05499"
+     x2="444.98764"
+     y2="426.12833"
+     stroke="#ffffff"
+     stroke-width="2.32518"
+     id="line13"
+     inkscape:transform-center-x="6.8573582"
+     inkscape:transform-center-y="-51.01981"
+     style="stroke-width:2;stroke-dasharray:none" />
+  <text
+     x="57.384266"
+     y="484.7023"
+     fill="#e6e6e6"
+     font-size="20px"
+     font-weight="700"
+     id="text13-2"
+     style="font-size:18px"><tspan
+   style="font-size:18px;fill:#00ffff"
+   id="tspan34"><tspan
+   style="font-size:18px;fill:#cccccc"
+   id="tspan35">②</tspan> 4H</tspan> 結構位（加分）</text>
+  <!-- ==================== 右欄：1H 踩線 ＋ 未測 OB（加分） ==================== -->
+  <!-- 未測 OB 多方漸層區 -->
+  <rect
+     x="725"
+     y="394"
+     width="423"
+     height="72"
+     fill="url(#rev04-ob-grad)"
+     id="ob-zone" />
+  <text
+     x="1151.6943"
+     y="491.80347"
+     fill="#089981"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text14">② 未測OB（加分）</text>
+  <!-- 1H EMA50 紅線 -->
+  <path
+     d="M 645,492 Q 900,472 1150,418"
+     fill="none"
+     stroke="#f23645"
+     stroke-width="4.5"
+     id="path13" />
+  <text
+     x="741.26892"
+     y="516.72272"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text15"><tspan
+   fill="#00ffff"
+   id="tspan14">1H</tspan> EMA50</text>
+  <!-- 右欄 K 線：創造未測 OB → 回踩 1H EMA50＋OB 出現長影線煞車 → 強陽吞噬反轉 -->
+  <!-- K1 陰線 -->
+  <line
+     x1="681"
+     y1="320"
+     x2="681"
+     y2="412"
+     stroke="#64748B"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line15" />
+  <rect
+     x="669"
+     y="338"
+     width="24"
+     height="60"
+     fill="#161A23"
+     id="rect15" stroke="#64748B" stroke-width="1.3" />
+  <!-- K2 OB 來源陰線（未破 1H EMA50） -->
+  <line
+     x1="725"
+     y1="380"
+     x2="725"
+     y2="462"
+     stroke="#64748B"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line16" />
+  <rect
+     x="713"
+     y="394"
+     width="24"
+     height="54"
+     fill="#161A23"
+     id="rect16" stroke="#64748B" stroke-width="1.3" />
+  <!-- K3 強陽起飛 -->
+  <line
+     x1="769"
+     y1="264"
+     x2="769"
+     y2="438"
+     stroke="#CBD5E1"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line17" />
+  <rect
+     x="757"
+     y="282"
+     width="24"
+     height="142"
+     fill="#8B9BB4"
+     id="rect17" stroke="#CBD5E1" stroke-width="1.3" />
+  <!-- K4 陽線續推 -->
+  <line
+     x1="813"
+     y1="186"
+     x2="813"
+     y2="298"
+     stroke="#CBD5E1"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line18" />
+  <rect
+     x="801"
+     y="206"
+     width="24"
+     height="76"
+     fill="#8B9BB4"
+     id="rect18" stroke="#CBD5E1" stroke-width="1.3" />
+  <!-- K5 回調陰線 1 -->
+  <line
+     x1="857"
+     y1="208"
+     x2="857"
+     y2="312"
+     stroke="#64748B"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line19" />
+  <rect
+     x="845"
+     y="224"
+     width="24"
+     height="70"
+     fill="#161A23"
+     id="rect19" stroke="#64748B" stroke-width="1.3" />
+  <!-- K6 回調陰線 2 -->
+  <line
+     x1="901"
+     y1="280"
+     x2="901"
+     y2="396"
+     stroke="#64748B"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line20" />
+  <rect
+     x="889"
+     y="296"
+     width="24"
+     height="82"
+     fill="#161A23"
+     id="rect20" stroke="#64748B" stroke-width="1.3" />
+  <!-- K7 1H 煞車長影線（精準踩住 1H EMA50 y≈455 ＋ 未測 OB） -->
+  <line
+     x1="945"
+     y1="358"
+     x2="945"
+     y2="456"
+     stroke="#64748B"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line21" />
+  <rect
+     x="933"
+     y="372"
+     width="24"
+     height="42"
+     fill="#161A23"
+     id="rect21" stroke="#64748B" stroke-width="1.3" />
+  <!-- K8 強陽吞噬確認 -->
+  <line
+     x1="989"
+     y1="278"
+     x2="989"
+     y2="428"
+     stroke="#CBD5E1"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line22" />
+  <rect
+     x="977"
+     y="298"
+     width="24"
+     height="114"
+     fill="#8B9BB4"
+     id="rect22" stroke="#CBD5E1" stroke-width="1.3" />
+  <!-- K9 延伸陽線 -->
+  <!-- 右欄標註（皆位於 OB 框外側乾淨空白處） -->
+  <circle
+     cx="945"
+     cy="456"
+     r="6"
+     fill="#ffffff"
+     id="circle23" />
+  <line
+     x1="945"
+     y1="456"
+     x2="885"
+     y2="538"
+     stroke="#ffffff"
+     stroke-width="2"
+     id="line24" />
+  <line
+     x1="57.109642"
+     y1="457.26297"
+     x2="546.80536"
+     y2="457.26297"
+     stroke="#ffffff"
+     stroke-width="2.1676"
+     stroke-dasharray="7, 5"
+     stroke-opacity="0.75"
+     id="line5-1"
+     style="stroke:#ffffff;stroke-width:2;stroke-dasharray:7, 5;stroke-opacity:0.75" />
 </svg>

@@ -1,120 +1,91 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg class="tos-diag-svg" data-tos-v2="1" data-v2-titles='{"judge": "判｜四分屏與唯一紅 EMA50", "act": "做｜5M 純 P 軸與 Killzones", "ban": "禁｜否決紅線"}' viewBox="0 0 1200 640"
-     font-family="'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif"
-     xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="obGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.26"/>
-      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.08"/>
-    </linearGradient>
-    <linearGradient id="tpGrad" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#10B981" stop-opacity="0.15"/>
-    </linearGradient>
-    <linearGradient id="slGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#F23645" stop-opacity="0.15"/>
-      <stop offset="100%" stop-color="#F23645" stop-opacity="0.05"/>
-    </linearGradient>
-    <marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <polygon points="0,1 7,4 0,7" fill="#F23645"/>
-    </marker>
-    <marker id="arrG" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <polygon points="0,1 7,4 0,7" fill="#34D399"/>
-    </marker>
-    <marker id="arrA" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <polygon points="0,1 7,4 0,7" fill="#FBBF24"/>
-    </marker>
-  </defs>
-  <text x="20" y="28" fill="#64748B" font-size="12.5" font-weight="700" font-family="ui-monospace,monospace" opacity="0.72">REV-01</text>
-  <text x="1176" y="28" fill="#64748B" font-size="12.5" font-weight="600" text-anchor="end">全域同步：商品＋十字準線＋時間</text>
-  <rect x="28" y="46" width="560" height="276" fill="#19202D" fill-opacity="0.55" stroke="#3B455B" stroke-width="1" stroke-opacity="0.5"/>
-  <text x="44" y="74" fill="#E2E8F0" font-size="17" font-weight="800">1D 日線｜大局空間</text>
-  <text x="572" y="73" fill="#94A3B8" font-size="13" font-weight="600" text-anchor="end">上月高低 ＋ 紅 1D EMA50</text>
-  <line x1="40" y1="96" x2="576" y2="96" stroke="#C084FC" stroke-width="1.4" stroke-dasharray="6,4" stroke-opacity="0.7"/>
-  <text x="570" y="90" fill="#C084FC" font-size="11.5" font-weight="700" text-anchor="end">上月高 / 月 Pivot</text>
-  <polyline points="58,274 170,258 290,238 415,212 548,186" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round"/>
-  <line x1="98" y1="210" x2="98" y2="270" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="90" y="220" width="16" height="40" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <line x1="156" y1="184" x2="156" y2="246" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="148" y="194" width="16" height="42" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <line x1="214" y1="156" x2="214" y2="220" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="206" y="166" width="16" height="44" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <line x1="272" y1="144" x2="272" y2="190" stroke="#64748B" stroke-width="1.8"/>
-  <rect x="264" y="154" width="16" height="26" fill="#161A23" stroke="#64748B" stroke-width="1.2"/>
-  <line x1="330" y1="122" x2="330" y2="184" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="322" y="132" width="16" height="42" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <line x1="392" y1="100" x2="392" y2="160" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="384" y="110" width="16" height="40" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <line x1="456" y1="84" x2="456" y2="134" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="448" y="94" width="16" height="30" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <rect x="612" y="46" width="560" height="276" fill="#19202D" fill-opacity="0.55" stroke="#3B455B" stroke-width="1" stroke-opacity="0.5"/>
-  <text x="628" y="74" fill="#E2E8F0" font-size="17" font-weight="800">4H 四小時｜秒定新三招</text>
-  <text x="1156" y="73" fill="#94A3B8" font-size="13" font-weight="600" text-anchor="end">上週高低 ＋ 紅 4H EMA50</text>
-  <line x1="624" y1="106" x2="1158" y2="106" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="6,4" stroke-opacity="0.65"/>
-  <text x="1152" y="100" fill="#38BDF8" font-size="11.5" font-weight="700" text-anchor="end">上週高</text>
-  <polyline points="638,272 750,258 870,242 995,224 1128,206" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round"/>
-  <line x1="682" y1="210" x2="682" y2="264" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="674" y="220" width="16" height="34" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <line x1="742" y1="180" x2="742" y2="240" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="734" y="190" width="16" height="40" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <line x1="802" y1="156" x2="802" y2="212" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="794" y="166" width="16" height="36" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <line x1="862" y1="172" x2="862" y2="220" stroke="#64748B" stroke-width="1.8"/>
-  <rect x="854" y="182" width="16" height="28" fill="#161A23" stroke="#64748B" stroke-width="1.2"/>
-  <line x1="922" y1="192" x2="922" y2="240" stroke="#64748B" stroke-width="1.8"/>
-  <rect x="914" y="202" width="16" height="28" fill="#161A23" stroke="#64748B" stroke-width="1.2"/>
-  <line x1="986" y1="178" x2="986" y2="236" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="978" y="188" width="16" height="38" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <line x1="1050" y1="148" x2="1050" y2="208" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="1042" y="158" width="16" height="40" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <rect x="28" y="340" width="560" height="278" fill="#19202D" fill-opacity="0.55" stroke="#3B455B" stroke-width="1" stroke-opacity="0.5"/>
-  <text x="44" y="368" fill="#E2E8F0" font-size="17" font-weight="800">1H 一小時｜慢回調不碰昨高低</text>
-  <text x="572" y="367" fill="#94A3B8" font-size="13" font-weight="600" text-anchor="end">昨日高低 ＋ 紅 1H EMA50</text>
-  <line x1="40" y1="400" x2="576" y2="400" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="6,4" stroke-opacity="0.75"/>
-  <text x="570" y="394" fill="#FBBF24" font-size="11.5" font-weight="700" text-anchor="end">PDH 昨日高（回調前禁碰）</text>
-  <polyline points="58,568 170,554 290,534 415,516 548,500" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round"/>
-  <line x1="98" y1="502" x2="98" y2="562" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="90" y="512" width="16" height="40" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <line x1="156" y1="456" x2="156" y2="524" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="148" y="466" width="16" height="48" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <line x1="214" y1="430" x2="214" y2="488" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="206" y="440" width="16" height="38" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <line x1="272" y1="446" x2="272" y2="494" stroke="#64748B" stroke-width="1.8"/>
-  <rect x="264" y="456" width="16" height="28" fill="#161A23" stroke="#64748B" stroke-width="1.2"/>
-  <line x1="330" y1="470" x2="330" y2="520" stroke="#64748B" stroke-width="1.8"/>
-  <rect x="322" y="480" width="16" height="30" fill="#161A23" stroke="#64748B" stroke-width="1.2"/>
-  <line x1="390" y1="488" x2="390" y2="532" stroke="#64748B" stroke-width="1.8"/>
-  <rect x="382" y="498" width="16" height="24" fill="#161A23" stroke="#64748B" stroke-width="1.2"/>
-  <line x1="452" y1="476" x2="452" y2="528" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="444" y="486" width="16" height="32" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <rect x="612" y="340" width="560" height="278" fill="#19202D" fill-opacity="0.55" stroke="#3B455B" stroke-width="1" stroke-opacity="0.5"/>
-  <text x="628" y="368" fill="#E2E8F0" font-size="17" font-weight="800">5M 執行圖｜純 P 軸 ＋ Killzones</text>
-  <text x="1156" y="367" fill="#94A3B8" font-size="13" font-weight="600" text-anchor="end">日週月純 P 線（關 S/R）＋ 紅 5M EMA50</text>
-  <rect x="652" y="380" width="136" height="224" fill="#38BDF8" fill-opacity="0.06"/>
-  <text x="720" y="396" fill="#38BDF8" font-size="11" font-weight="700" text-anchor="middle" opacity="0.85">亞盤 KZ 19-23</text>
-  <rect x="854" y="380" width="166" height="224" fill="#10B981" fill-opacity="0.06"/>
-  <text x="937" y="396" fill="#34D399" font-size="11" font-weight="700" text-anchor="middle" opacity="0.85">倫敦 KZ 01-05</text>
-  <line x1="624" y1="432" x2="1158" y2="432" stroke="#10B981" stroke-width="1.3" stroke-dasharray="5,4" stroke-opacity="0.65"/>
-  <text x="1152" y="426" fill="#34D399" font-size="11.5" font-weight="700" text-anchor="end">Pivot 純 P 軸（S/R 全關）</text>
-  <polyline points="638,572 750,560 870,542 995,524 1128,508" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round"/>
-  <line x1="678" y1="512" x2="678" y2="562" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="670" y="522" width="16" height="30" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <line x1="732" y1="484" x2="732" y2="538" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="724" y="494" width="16" height="34" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <line x1="786" y1="452" x2="786" y2="512" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="778" y="462" width="16" height="40" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <line x1="840" y1="468" x2="840" y2="514" stroke="#64748B" stroke-width="1.8"/>
-  <rect x="832" y="478" width="16" height="26" fill="#161A23" stroke="#64748B" stroke-width="1.2"/>
-  <line x1="894" y1="488" x2="894" y2="536" stroke="#64748B" stroke-width="1.8"/>
-  <rect x="886" y="498" width="16" height="28" fill="#161A23" stroke="#64748B" stroke-width="1.2"/>
-  <line x1="948" y1="502" x2="948" y2="546" stroke="#64748B" stroke-width="1.8"/>
-  <rect x="940" y="512" width="16" height="24" fill="#161A23" stroke="#64748B" stroke-width="1.2"/>
-  <line x1="1006" y1="478" x2="1006" y2="534" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="998" y="488" width="16" height="36" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <circle cx="600.0" cy="48.0" r="13.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
-  <text x="600.0" y="53.0" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">1</text>
-  <circle cx="612.0" cy="318.0" r="13.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
-  <text x="612.0" y="323.0" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">2</text>
+<svg data-tos-v2="1" data-v2-titles='{"judge": "判｜四分屏與唯一紅 EMA50", "act": "做｜5M 純 P 軸與 Killzones", "ban": "禁｜否決紅線"}'
+   class="tos-diag-svg"
+   viewBox="0 0 1200 675"
+   font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
+   version="1.1"
+   id="svg35"
+   sodipodi:docname="REV-01_rev_tf_4.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs id="defs35" />
+  <sodipodi:namedview
+     id="namedview_std"
+     pagecolor="#262626"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#262626"
+     showguides="true"
+     inkscape:current-layer="svg35" />
+  <text id="guard-id" x="34" y="38" fill="#333333" font-size="15" font-weight="700" font-family="ui-monospace,monospace">REV-01</text>
+  <!-- 分隔十字線與頂線 -->
+  <line x1="600" y1="88" x2="600" y2="594" stroke="#333333" stroke-width="1.8" style="fill:none;stroke:#333333;stroke-opacity:0.65" id="line1" />
+  <line x1="28" y1="340" x2="1172" y2="340" stroke="#333333" stroke-width="1.8" style="fill:none;stroke:#333333;stroke-opacity:0.65" id="line2" />
+  <line x1="28" y1="88" x2="1172" y2="88" stroke="#333333" stroke-width="1.8" style="fill:none;stroke:#333333;stroke-opacity:0.65" id="line3" />
 
+  <!-- 左上：1D（兼看 W1 / MN） -->
+  <path d="M 56,310 Q 300,280 560,236" fill="none" stroke="#f23645" stroke-width="4" id="path3" />
+  <line x1="121" y1="212" x2="121" y2="288" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" id="line4" />
+  <rect x="110" y="228" width="22" height="46" fill="#8B9BB4" id="rect4" stroke="#CBD5E1" stroke-width="1.3" />
+  <line x1="159" y1="176" x2="159" y2="244" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" id="line5" />
+  <rect x="148" y="190" width="22" height="40" fill="#8B9BB4" id="rect5" stroke="#CBD5E1" stroke-width="1.3" />
+  <line x1="197" y1="180" x2="197" y2="240" stroke="#64748B" stroke-width="3" stroke-linecap="round" id="line6" />
+  <rect x="186" y="194" width="22" height="32" fill="#161A23" id="rect6" stroke="#64748B" stroke-width="1.3" />
+  <line x1="235" y1="148" x2="235" y2="228" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" id="line7" />
+  <rect x="224" y="162" width="22" height="54" fill="#8B9BB4" id="rect7" stroke="#CBD5E1" stroke-width="1.3" />
+  <text x="56" y="132" fill="#ffffff" font-size="26px" font-weight="800" id="text22" style="fill:#808080"><tspan style="fill:#00ffff" id="tspan35">1D</tspan>（兼看 W1 / MN）</text>
+  <text x="560" y="167" fill="#ae2eff" font-size="18px" font-weight="600" text-anchor="end" id="text23"><tspan style="fill:#e6e6e6" id="tspan41">FX365：</tspan>上月 / 去年高低</text>
+  <text x="560" y="272" fill="#f23645" font-size="19px" font-weight="700" text-anchor="end" id="text24">EMA50</text>
 
+  <!-- 右上：5M 執行圖（對齊 Allen 實盤右上角） -->
+  <rect x="642" y="152" width="128" height="178" fill="#efff00" style="opacity:0.05" id="rect16" />
+  <rect x="820" y="142" width="140" height="188" fill="#00ff47" style="opacity:0.05" id="rect17" />
+  <line x1="642" y1="182" x2="1144" y2="182" stroke="#089981" stroke-width="2" stroke-dasharray="8, 6" id="line17" />
+  <path d="m 642,308 q 248,-28 502,-72" fill="none" stroke="#f23645" stroke-width="4" id="path17" />
+  <line x1="714" y1="212" x2="714" y2="284" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" id="line18" />
+  <rect x="704" y="226" width="20" height="44" fill="#8B9BB4" id="rect18" stroke="#CBD5E1" stroke-width="1.3" />
+  <line x1="748" y1="190" x2="748" y2="256" stroke="#64748B" stroke-width="3" stroke-linecap="round" id="line19" />
+  <rect x="738" y="204" width="20" height="36" fill="#161A23" id="rect19" stroke="#64748B" stroke-width="1.3" />
+  <line x1="858" y1="216" x2="858" y2="290" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" id="line20" />
+  <rect x="848" y="232" width="20" height="42" fill="#8B9BB4" id="rect20" stroke="#CBD5E1" stroke-width="1.3" />
+  <line x1="892" y1="176" x2="892" y2="254" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" id="line21" />
+  <rect x="882" y="192" width="20" height="48" fill="#8B9BB4" id="rect21" stroke="#CBD5E1" stroke-width="1.3" />
+  <text x="642" y="132" fill="#ffffff" font-size="26px" font-weight="800" id="text31" style="fill:#808080"><tspan style="fill:#00ffff" id="tspan45">5M</tspan> 執行圖</text>
+  <text x="1148" y="168" fill="#089981" font-size="18px" font-weight="700" text-anchor="end" id="text32">日/週/月 Pivot（僅 P 線，關 S/R）</text>
+  <text x="1144" y="272" fill="#f23645" font-size="19px" font-weight="700" text-anchor="end" id="text33">EMA50</text>
+  <text x="960" y="324" fill="#e6e6e6" font-size="18" font-weight="700" text-anchor="middle" id="text34">Killzones 時段 ＋ Weekly Open</text>
+
+  <!-- 左下：4H（對齊 Allen 實盤左下角） -->
+  <path d="M 56,560 Q 300,532 560,488" fill="none" stroke="#f23645" stroke-width="4" id="path11" />
+  <line x1="121" y1="464" x2="121" y2="538" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" id="line12" />
+  <rect x="110" y="478" width="22" height="46" fill="#8B9BB4" id="rect12" stroke="#CBD5E1" stroke-width="1.3" />
+  <line x1="159" y1="426" x2="159" y2="494" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" id="line13" />
+  <rect x="148" y="440" width="22" height="40" fill="#8B9BB4" id="rect13" stroke="#CBD5E1" stroke-width="1.3" />
+  <line x1="197" y1="436" x2="197" y2="512" stroke="#64748B" stroke-width="3" stroke-linecap="round" id="line14" />
+  <rect x="186" y="450" width="22" height="48" fill="#161A23" id="rect14" stroke="#64748B" stroke-width="1.3" />
+  <line x1="235" y1="404" x2="235" y2="486" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" id="line15" />
+  <rect x="224" y="418" width="22" height="54" fill="#8B9BB4" id="rect15" stroke="#CBD5E1" stroke-width="1.3" />
+  <text x="56" y="384" fill="#ffffff" font-size="26px" font-weight="800" id="text25"><tspan style="fill:#00ffff" id="tspan36">4H</tspan></text>
+  <text x="560" y="419" fill="#089981" font-size="18px" font-weight="600" text-anchor="end" id="text26"><tspan style="fill:#e6e6e6" id="tspan42">FX365：</tspan>上週高低</text>
+  <text x="560" y="524" fill="#f23645" font-size="19px" font-weight="700" text-anchor="end" id="text30">EMA50</text>
+
+  <!-- 右下：1H（對齊 Allen 實盤右下角） -->
+  <path d="m 642,562 q 248,-30 502,-74" fill="none" stroke="#f23645" stroke-width="4" id="path7" />
+  <line x1="709" y1="464" x2="709" y2="536" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" id="line8" />
+  <rect x="698" y="478" width="22" height="44" fill="#8B9BB4" id="rect8" stroke="#CBD5E1" stroke-width="1.3" />
+  <line x1="747" y1="428" x2="747" y2="494" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" id="line9" />
+  <rect x="736" y="442" width="22" height="38" fill="#8B9BB4" id="rect9" stroke="#CBD5E1" stroke-width="1.3" />
+  <line x1="785" y1="436" x2="785" y2="512" stroke="#64748B" stroke-width="3" stroke-linecap="round" id="line10" />
+  <rect x="774" y="450" width="22" height="46" fill="#161A23" id="rect10" stroke="#64748B" stroke-width="1.3" />
+  <line x1="823" y1="406" x2="823" y2="486" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" id="line11" />
+  <rect x="812" y="420" width="22" height="52" fill="#8B9BB4" id="rect11" stroke="#CBD5E1" stroke-width="1.3" />
+  <text x="642" y="384" fill="#ffffff" font-size="26px" font-weight="800" id="text28"><tspan style="fill:#00ffff" id="tspan37">1H</tspan></text>
+  <text x="1144" y="419" fill="#e6e6e6" font-size="18px" font-weight="600" text-anchor="end" id="text29">FX365：<tspan style="fill:#b3b3b3" id="tspan43">昨日高低（PDH/PDL）</tspan></text>
+  <text x="1144" y="524" fill="#f23645" font-size="19px" font-weight="700" text-anchor="end" id="text27">EMA50</text>
 </svg>
