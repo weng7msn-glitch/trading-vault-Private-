@@ -1,483 +1,89 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg
-   class="tos-diag-svg"
-   viewBox="0 0 1200 675"
-   font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
-   version="1.1"
-   id="svg22"
-   sodipodi:docname="REV-08_rev_sub_3.svg"
-   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg">
-  <sodipodi:namedview
-     pagecolor="#1a1c26"
-     bordercolor="#333333"
-     borderopacity="0.65"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#1a1c26"
-     id="namedview1"
-     inkscape:showpageshadow="2"
-     inkscape:zoom="1.2014815"
-     inkscape:cx="599.67633"
-     inkscape:cy="337.5"
-     inkscape:window-width="1920"
-     inkscape:window-height="1046"
-     inkscape:window-x="-11"
-     inkscape:window-y="-11"
-     inkscape:window-maximized="1"
-     inkscape:current-layer="svg22"
-     showguides="false" />
-  <defs
-     id="defs1">
-    <marker
-       id="rev08-arrow-green"
-       style="overflow:visible"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.7)"
-         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
-         style="fill:#089981;fill-rule:evenodd;stroke:none"
-         id="path1" />
+<svg class="tos-diag-svg" data-tos-v2="1" data-v2-titles='{"judge": "判｜1H 回調、4H 仍在反側", "act": "做｜保守止盈鎖 4H EMA50", "ban": "禁｜否決紅線"}' viewBox="0 0 1200 640"
+     font-family="'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif"
+     xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="obGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="tpGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="slGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F23645" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#F23645" stop-opacity="0.05"/>
+    </linearGradient>
+    <marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#F23645"/>
     </marker>
-    <marker
-       id="rev08-arrow-green-9"
-       style="overflow:visible"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.7)"
-         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
-         style="fill:#089981;fill-rule:evenodd;stroke:none"
-         id="path1-4" />
+    <marker id="arrG" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#34D399"/>
+    </marker>
+    <marker id="arrA" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#FBBF24"/>
     </marker>
   </defs>
-  <!-- 降噪分隔線 -->
-  <line
-     x1="600"
-     y1="24"
-     x2="600"
-     y2="651"
-     stroke="#333333"
-     stroke-width="3"
-     stroke-opacity="0.65"
-     id="line1" />
-  <!-- ==================== 左欄：4H 仍在 EMA50 反側（偏逆勢） ==================== -->
-  <text
-     x="300"
-     y="56"
-     fill="#ffffff"
-     font-size="30"
-     font-weight="800"
-     text-anchor="middle"
-     id="text2"><tspan
-   fill="#00ffff"
-   id="tspan1">4H</tspan> 仍在 <tspan
-   fill="#f23645"
-   id="tspan2">EMA50</tspan> 反側（偏逆勢）</text>
-  <!-- 4H EMA50 紅線（在上方，與下方 TP 目標線平行留距不交叉） -->
-  <path
-     d="m 47.568631,264.20943 q 251.999999,8 505.999999,22"
-     fill="none"
-     stroke="#f23645"
-     stroke-width="4.5"
-     id="path2" />
-  <text
-     x="552.75916"
-     y="315.63861"
-     fill="#f23645"
-     font-size="18px"
-     font-weight="700"
-     text-anchor="end"
-     id="text3"><tspan
-   style="fill:#00ffff"
-   id="tspan27">4H</tspan> EMA50</text>
-  <!-- 保守止盈目標線 -->
-  <text
-     x="552.99353"
-     y="261.48972"
-     fill="#089981"
-     font-size="18"
-     font-weight="700"
-     text-anchor="end"
-     id="text4"
-     style="font-size:20px;fill:#ececec">① 宜保守止盈</text>
-  <!-- 左欄 K 線 -->
-  <!-- 偏逆勢推進箭頭至目標線 -->
-  <!-- ==================== 右欄：1H 回調 EMA50 ✅ ==================== -->
-  <text
-     x="875"
-     y="56"
-     fill="#ffffff"
-     font-size="32"
-     font-weight="800"
-     text-anchor="middle"
-     id="text12"><tspan
-   fill="#00ffff"
-   id="tspan11">1H</tspan> 回調 <tspan
-   fill="#f23645"
-   id="tspan12">EMA50</tspan></text>
-  <!-- 止盈：4H EMA50 / 日線結構 -->
-  <!-- 1H EMA50 紅線 -->
-  <path
-     d="M 646,494 Q 900,458 1152,388"
-     fill="none"
-     stroke="#f23645"
-     stroke-width="4.5"
-     id="path13" />
-  <text
-     x="1148"
-     y="448"
-     fill="#f23645"
-     font-size="18px"
-     font-weight="700"
-     text-anchor="end"
-     id="text14"><tspan
-   fill="#00ffff"
-   id="tspan14">1H</tspan> EMA50</text>
-  <!-- 右欄 K 線 -->
-  <line
-     x1="778.76447"
-     y1="292.18619"
-     x2="778.76447"
-     y2="430.18619"
-     stroke="#089981"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line14" />
-  <rect
-     x="765.76447"
-     y="306.18619"
-     width="26"
-     height="106"
-     fill="#089981"
-     id="rect14" />
-  <line
-     x1="693.29718"
-     y1="439.41663"
-     x2="693.29718"
-     y2="561.12463"
-     stroke="#089981"
-     stroke-width="2.81735"
-     stroke-linecap="round"
-     id="line14-8" />
-  <rect
-     x="680.29718"
-     y="451.76382"
-     width="26"
-     height="93.485893"
-     fill="#089981"
-     id="rect14-8"
-     style="stroke-width:0.939118" />
-  <line
-     x1="735.23547"
-     y1="379.41711"
-     x2="735.23547"
-     y2="466.91211"
-     stroke="#089981"
-     stroke-width="2.38876"
-     stroke-linecap="round"
-     id="line14-0" />
-  <rect
-     x="722.23547"
-     y="388.29343"
-     width="26"
-     height="67.206284"
-     fill="#089981"
-     id="rect14-6"
-     style="stroke-width:0.796255" />
-  <g
-     id="g7"
-     transform="translate(79.764487,-107.81381)">
-    <line
-       x1="739"
-       y1="288"
-       x2="739"
-       y2="428"
-       stroke="#089981"
-       stroke-width="3"
-       stroke-linecap="round"
-       id="line15" />
-    <rect
-       x="726"
-       y="304"
-       width="26"
-       height="110"
-       fill="#089981"
-       id="rect15" />
-  </g>
-  <g
-     id="g1"
-     transform="translate(79.139563,-107.81381)">
-    <line
-       x1="777"
-       y1="292"
-       x2="777"
-       y2="354"
-       stroke="#f23645"
-       stroke-width="3"
-       stroke-linecap="round"
-       id="line16" />
-    <rect
-       x="764"
-       y="306"
-       width="26"
-       height="34"
-       fill="#f23645"
-       id="rect16"
-       style="stroke-width:1.20185" />
-  </g>
-  <g
-     id="g15"
-     transform="matrix(1,0,0,1.3136225,79.764487,-220.40428)">
-    <g
-       id="g2"
-       transform="translate(8.750152)">
-      <line
-         x1="805"
-         y1="326"
-         x2="805"
-         y2="392"
-         stroke="#f23645"
-         stroke-width="3"
-         stroke-linecap="round"
-         id="line17" />
-      <rect
-         x="792"
-         y="340"
-         width="26"
-         height="38"
-         fill="#f23645"
-         id="rect17"
-         style="stroke-width:1.20185" />
-    </g>
-  </g>
-  <g
-     id="g3"
-     transform="translate(97.889715,-93.81381)">
-    <line
-       x1="833"
-       y1="364"
-       x2="833"
-       y2="432"
-       stroke="#f23645"
-       stroke-width="3"
-       stroke-linecap="round"
-       id="line18" />
-    <rect
-       x="820"
-       y="378"
-       width="26"
-       height="40"
-       fill="#f23645"
-       id="rect18"
-       style="stroke-width:1.20185" />
-  </g>
-  <g
-     id="g4"
-     transform="matrix(1,0,0,1.0993621,79.764487,-133.81203)">
-    <line
-       x1="888.50031"
-       y1="404"
-       x2="888.50031"
-       y2="478"
-       stroke="#f23645"
-       stroke-width="3"
-       stroke-linecap="round"
-       id="line19" />
-    <rect
-       x="875.50031"
-       y="418"
-       width="26"
-       height="44"
-       fill="#f23645"
-       id="rect19"
-       style="stroke-width:1.20185" />
-  </g>
-  <g
-     id="g6"
-     transform="translate(116.63987,-96.99383)">
-    <line
-       x1="889"
-       y1="448"
-       x2="889"
-       y2="530"
-       stroke="#f23645"
-       stroke-width="3"
-       stroke-linecap="round"
-       id="line20" />
-    <rect
-       x="876"
-       y="462"
-       width="26"
-       height="46"
-       fill="#f23645"
-       id="rect20"
-       style="stroke-width:1.20185" />
-  </g>
-  <!-- 推進箭頭＋② 回調 -->
-  <line
-     x1="358.99042"
-     y1="536.31378"
-     x2="437.63452"
-     y2="297.95615"
-     stroke="#089981"
-     stroke-width="2.8936"
-     stroke-dasharray="8, 6"
-     marker-end="url(#rev08-arrow-green-9)"
-     id="line21-2"
-     style="stroke-width:3;stroke-dasharray:6, 6;stroke-dashoffset:0;marker-end:url(#rev08-arrow-green-9)" />
-  <g
-     id="g5"
-     transform="translate(116.38594,-100.32306)">
-    <circle
-       cx="889"
-       cy="526"
-       r="6"
-       fill="#ffffff"
-       id="circle21" />
-    <line
-       x1="889"
-       y1="526"
-       x2="940"
-       y2="612"
-       stroke="#ffffff"
-       stroke-width="2"
-       id="line22" />
-  </g>
-  <circle
-     cx="-273.85583"
-     cy="-445.4812"
-     r="6"
-     fill="#ffffff"
-     id="circle21-66"
-     transform="rotate(154.03558)" />
-  <text
-     x="1064.386"
-     y="518.67694"
-     fill="#e6e6e6"
-     font-size="20px"
-     font-weight="700"
-     id="text22">② 回調</text>
-  <g
-     id="g9"
-     transform="translate(0,12)">
-    <line
-       x1="125.70531"
-       y1="174.4063"
-       x2="125.70531"
-       y2="266.40631"
-       stroke="#089981"
-       stroke-width="3"
-       stroke-linecap="round"
-       id="line12" />
-    <rect
-       x="112.70531"
-       y="190.4063"
-       width="26"
-       height="62"
-       fill="#089981"
-       id="rect12" />
-  </g>
-  <line
-     x1="165.70531"
-     y1="146.40628"
-     x2="165.70531"
-     y2="224.4063"
-     stroke="#089981"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line13" />
-  <rect
-     x="152.70531"
-     y="162.40628"
-     width="26"
-     height="46"
-     fill="#089981"
-     id="rect13" />
-  <line
-     x1="205.70531"
-     y1="152.40628"
-     x2="205.70531"
-     y2="268.40631"
-     stroke="#f23645"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line14-4" />
-  <rect
-     x="192.70531"
-     y="166.40628"
-     width="26"
-     height="86"
-     fill="#f23645"
-     id="rect14-88" />
-  <line
-     x1="246.70531"
-     y1="238.4063"
-     x2="246.70531"
-     y2="400.40628"
-     stroke="#f23645"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line15-2" />
-  <rect
-     x="232.70531"
-     y="252.4063"
-     width="28"
-     height="128"
-     fill="#f23645"
-     id="rect15-4" />
-  <line
-     x1="286.70529"
-     y1="366.40628"
-     x2="286.70529"
-     y2="496.40628"
-     stroke="#f23645"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line16-5" />
-  <rect
-     x="272.70529"
-     y="380.40628"
-     width="28"
-     height="96"
-     fill="#f23645"
-     id="rect16-5" />
-  <g
-     id="g8"
-     transform="translate(54.596793,64.136868)">
-    <line
-       x1="272"
-       y1="419.5"
-       x2="272"
-       y2="549.5"
-       stroke="#f23645"
-       stroke-width="3"
-       stroke-linecap="round"
-       id="line16-5-5" />
-    <rect
-       x="258"
-       y="433.5"
-       width="28"
-       height="96"
-       fill="#f23645"
-       id="rect16-5-2" />
-  </g>
-  <path
-     style="fill:#089981;fill-opacity:1;stroke:#089981;stroke-width:0.882794;stroke-linecap:round;stroke-dasharray:none;paint-order:fill markers stroke"
-     d="m 82.600054,342.44509 c -0.254865,-0.25487 -0.353118,-2.30181 -0.353118,-7.35662 v -7.00349 H 76.214513 70.18209 v -41.78557 -41.78556 h 6.032423 6.032423 v -6.87919 c 0,-7.5088 0.0372,-7.67517 1.674226,-7.48747 l 0.827023,0.0948 0.0788,7.13592 0.0788,7.13591 h 6.027192 6.027191 v 41.78556 41.78557 h -6.032423 -6.032423 v 7.00349 c 0,7.35363 -0.06116,7.70973 -1.32419,7.70973 -0.339876,0 -0.776859,-0.1589 -0.971073,-0.35311 z"
-     id="path8" />
+  <line x1="796" y1="22" x2="796" y2="618" stroke="#3B455B" stroke-width="1.2" stroke-opacity="0.42"/>
+  <text x="20" y="28" fill="#64748B" font-size="12.5" font-weight="700" font-family="ui-monospace,monospace" opacity="0.72">REV-08</text>
+  <text x="768" y="28" fill="#64748B" font-size="12.5" font-weight="600" text-anchor="end">唯一均線：紅 4H / 1H EMA50</text>
+  <!-- 上格 4H -->
+  <rect x="30" y="50" width="742" height="270" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="48" y="76" fill="#E2E8F0" font-size="16" font-weight="800">4H 仍在 EMA50 反側（上方 4H EMA50 即強阻力）</text>
+  <text x="748" y="136" fill="#FBBF24" font-size="12.5" font-weight="800" text-anchor="end">▲ 保守止盈目標鎖 4H EMA50 / 1D 結構</text>
+  <line x1="78.0" y1="170.4" x2="78.0" y2="209.7" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="68.5" y="178.3" width="19.0" height="26.7" fill="#161A23" stroke="#64748B" stroke-width="1.3"/>
+  <line x1="185.7" y1="200.3" x2="185.7" y2="237.2" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="176.2" y="205.0" width="19.0" height="26.7" fill="#161A23" stroke="#64748B" stroke-width="1.3"/>
+  <line x1="293.3" y1="225.4" x2="293.3" y2="263.1" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="283.8" y="231.7" width="19.0" height="25.1" fill="#161A23" stroke="#64748B" stroke-width="1.3"/>
+  <line x1="401.0" y1="245.9" x2="401.0" y2="274.1" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="391.5" y="250.6" width="19.0" height="6.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.3"/>
+  <line x1="508.7" y1="223.9" x2="508.7" y2="255.3" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="499.2" y="228.6" width="19.0" height="22.0" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.3"/>
+  <line x1="616.3" y1="201.9" x2="616.3" y2="233.3" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="606.8" y="208.1" width="19.0" height="20.4" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.3"/>
+  <line x1="724.0" y1="190.9" x2="724.0" y2="212.9" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="714.5" y="195.6" width="19.0" height="12.6" fill="#8B9BB4" stroke="#38BDF8" stroke-width="2.2"/>
+  <polyline points="78.0,129.6 185.7,134.3 293.3,139.0 401.0,142.9 508.7,145.3 616.3,146.9 724.0,148.4" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48.0" y="146.6" fill="#F23645" font-size="12.5" font-weight="800">4H EMA50</text>
+  <circle cx="724.0" cy="165.7" r="13.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
+  <text x="724.0" y="170.7" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">1</text>
+
+  <!-- 下格 1H -->
+  <rect x="30" y="334" width="742" height="272" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="48" y="360" fill="#E2E8F0" font-size="16" font-weight="800">1H 慢回調踩 EMA50 → 僅做至 4H EMA50 保守止盈</text>
+
+  <line x1="78.0" y1="532.5" x2="78.0" y2="556.3" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="68.5" y="537.3" width="19.0" height="11.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.3"/>
+  <line x1="185.7" y1="496.8" x2="185.7" y2="540.4" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="176.2" y="500.8" width="19.0" height="36.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.3"/>
+  <line x1="293.3" y1="457.2" x2="293.3" y2="504.8" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="283.8" y="461.1" width="19.0" height="39.6" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.3"/>
+  <line x1="401.0" y1="433.4" x2="401.0" y2="465.1" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="391.5" y="438.9" width="19.0" height="22.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.3"/>
+  <line x1="508.7" y1="435.8" x2="508.7" y2="464.3" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="499.2" y="438.9" width="19.0" height="20.6" fill="#161A23" stroke="#64748B" stroke-width="1.3"/>
+  <line x1="616.3" y1="456.4" x2="616.3" y2="488.1" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="606.8" y="459.6" width="19.0" height="22.2" fill="#161A23" stroke="#64748B" stroke-width="1.3"/>
+  <line x1="724.0" y1="465.9" x2="724.0" y2="494.4" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="714.5" y="472.2" width="19.0" height="9.5" fill="#8B9BB4" stroke="#34D399" stroke-width="2.2"/>
+  <polyline points="78.0,534.1 185.7,528.5 293.3,519.8 401.0,510.3 508.7,504.0 616.3,498.4 724.0,493.6" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48.0" y="551.1" fill="#F23645" font-size="12.5" font-weight="800">1H EMA50</text>
+  <circle cx="724.0" cy="435.8" r="13.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
+  <text x="724.0" y="440.8" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">2</text>
+
+  <circle cx="836" cy="40" r="10.5" fill="#F23645"/>
+  <line x1="831" y1="35" x2="841" y2="45" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="841" y1="35" x2="831" y2="45" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="858" y="48" fill="#FDA4AF" font-size="19.5" font-weight="800">兩大否決禁區（觸犯即跳過）</text>
+  <line x1="828" y1="156" x2="972" y2="156" stroke="#F23645" stroke-width="2.0"/><polyline points="846,238 900,158 954,234" fill="none" stroke="#F23645" stroke-width="2.2" marker-end="url(#arrR)"/>
+  <text x="1084" y="182" fill="#FB7185" font-size="18.5" font-weight="800" text-anchor="middle">❌ 無視 4H EMA50</text>
+  <text x="1084" y="212" fill="#CBD5E1" font-size="15" font-weight="600" text-anchor="middle">抵強阻力硬扛遭反殺</text>
+  <line x1="824" y1="322" x2="1172" y2="322" stroke="#3B455B" stroke-width="1.1" stroke-dasharray="5,5" stroke-opacity="0.55"/>
+  <rect x="844" y="410" width="112" height="58" fill="#F23645" fill-opacity="0.16" stroke="#F23645" stroke-width="1.2"/><text x="900" y="444" fill="#FDA4AF" font-size="13.5" font-weight="800" text-anchor="middle">偏逆勢反抽</text>
+  <text x="1084" y="438" fill="#FB7185" font-size="18.5" font-weight="800" text-anchor="middle">❌ 貪戀無限格局</text>
+  <text x="1084" y="468" fill="#CBD5E1" font-size="15" font-weight="600" text-anchor="middle">偏逆勢必保守收割</text>
+
 </svg>
