@@ -11363,15 +11363,15 @@ body.tos-hide-win-btns .titlebar-button-container.mod-right {
 .tos-diag-zoom-stage.is-v2-split {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
   align-items: stretch;
-  padding: 10px 14px 12px;
+  padding: 4px 10px 6px;
 }
 .tos-diag-zoom-stage.is-v2-split .tos-diag-zoom-media {
   flex: 1 1 0%;
   min-width: 0;
   min-height: 0;
-  padding-right: 0;
+  padding: 0;
 }
 .tos-diag-zoom-stage.is-v2-split .tos-diag-nav-btn.is-next {
   right: 12px;
@@ -11380,10 +11380,10 @@ body.tos-hide-win-btns .titlebar-button-container.mod-right {
   flex: 0 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
   min-width: 0;
-  border-top: 1px solid rgba(148, 163, 184, 0.16);
-  padding: 10px 2px 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  padding: 6px 2px 0;
   user-select: text;
   cursor: default;
 }

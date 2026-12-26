@@ -3815,8 +3815,6 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
           stage.classList.add("is-v2-split");
           body.style.display = "none";
           v2Side.style.display = "";
-          const hdr = v2Side.createDiv({ cls: "tos-v2-side-hdr" });
-          hdr.createSpan({ cls: "tos-v2-side-title", text: "\u5716\u4E0A 1 / 2 / 3 \u57F7\u884C\u6AA2\u6838\uFF08SSOT \u5373\u6642\u540C\u6B65\uFF09" });
           const stepsBox = v2Side.createDiv({ cls: "tos-v2-steps" });
           const pickHeading = (fallback, rawText) => {
             const s = String(rawText || "").trim();
