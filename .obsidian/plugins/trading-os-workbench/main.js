@@ -3822,7 +3822,12 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
             if (mBr) return { title: mBr[1], body: mBr[2] || s };
             return { title: fallback, body: s };
           };
-          const customTitles = activeSpec.v2Titles || {};
+          let svgTitles = {};
+          try {
+            const rawT = mediaBox.querySelector("svg")?.getAttribute("data-v2-titles");
+            if (rawT) svgTitles = JSON.parse(rawT) || {};
+          } catch {}
+          const customTitles = { ...svgTitles, ...(activeSpec.v2Titles || {}) };
           const jInfo = pickHeading(customTitles.judge || "\u5224\uFF5C\u7D50\u69CB\u8207\u7A7A\u9593", jSeg);
           const aInfo = pickHeading(customTitles.act || "\u505A\uFF5C\u5171\u632F\u8207\u57F7\u884C", aSeg);
           const bInfo = pickHeading(customTitles.ban || "\u7981\uFF5C\u5426\u6C7A\u7D05\u7DDA", bSeg);
