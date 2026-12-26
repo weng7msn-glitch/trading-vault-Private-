@@ -3842,20 +3842,6 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
             const valEl = txtWrap.createDiv({ cls: "tos-v2-step-val" });
             renderHighlightedCaption(valEl, r.text);
           }
-          if (activeSpec.source?.label) {
-            const srcRow = v2Side.createDiv({ cls: "tos-v2-source-row" });
-            const srcBtn = srcRow.createEl("button", { cls: "tos-v2-source-btn", text: activeSpec.source.label });
-            srcBtn.type = "button";
-            if (activeSpec.source.notePath && typeof this.openNotePath === "function") {
-              srcBtn.title = "\u9EDE\u64CA\u958B\u555F\u539F\u8AB2\u7B46\u8A18";
-              srcBtn.onclick = (ev) => {
-                ev.stopPropagation();
-                void this.openNotePath(activeSpec.source.notePath);
-              };
-            } else {
-              srcBtn.disabled = true;
-            }
-          }
           if (hintMsg) {
             const hint = v2Side.createDiv({ cls: "tos-diag-audit-hint" });
             hint.textContent = `\u26A0\uFE0F \u5716\u6587\u5FAE\u9632\u5446\uFF1A${hintMsg}${entry.diagramKey ? "\uFF08\u9EDE\u53F3\u4E0A \u270F\uFE0F \u53EF\u5FEB\u901F\u4FEE\u6B63\uFF09" : ""}`;
