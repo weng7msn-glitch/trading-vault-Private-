@@ -3662,7 +3662,7 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
       const activeSpec = resolvedSvg ? { ...baseSpec, svg: resolvedSvg } : baseSpec;
       this.spec = activeSpec;
       this.title = activeSpec.title;
-      const codePrefix = activeSpec.imgCode ? `${activeSpec.imgCode}\uFF5C` : "";
+      const codePrefix = "";
       const posSuffix = "";
       this.setTitle(`${codePrefix}${activeSpec.title}${posSuffix}`);
       updateHeaderBtns(entry);

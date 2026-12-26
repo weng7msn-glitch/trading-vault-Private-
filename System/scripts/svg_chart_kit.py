@@ -62,6 +62,12 @@ class SvgChartBuilder:
     def add(self, svg_snippet: str) -> None:
         self.elements.append(svg_snippet)
 
+    def add_code_watermark(self, code: str, x: float = 20.0, y: float = 28.0) -> None:
+        self.add(
+            f'  <text x="{x:.1f}" y="{y:.1f}" fill="#64748B" font-size="12.5" font-weight="700" '
+            f'font-family="ui-monospace,monospace" opacity="0.72">{code}</text>'
+        )
+
     def add_header(self, title_markup: str, right_note: str = "唯一均線：紅 5M EMA50", x: float = 28.0, y: float = 34.0) -> None:
         self.add(f'''
   <circle cx="{x + 9:.1f}" cy="{y:.1f}" r="9" fill="{GREEN_OB}"/>
