@@ -603,84 +603,93 @@ def gen_rev_07() -> str:
 
 
 def gen_rev_10() -> str:
-    # 精雕重鑄 REV-10（完全對齊 REV-05 寬敞舒展比例與 0 壓字標準！焦點：亞盤區間 Sweep 核彈加分 → 5M BOS → 回踩 OB/OTE/EMA50 掛 Limit）
-    b = ChartBounds(36, 766, 54, 592, 90.5, 121.0, 17, pad_x=22)
-    candles = [
-        (100.8, 102.0, 99.6, 100.0),   # 0: 亞盤震盪
-        (100.0, 101.6, 99.2, 101.2),   # 1: 亞盤震盪
-        (101.2, 102.4, 99.3, 99.8),    # 2: 亞盤震盪（亞盤低 99.2，高 102.4）
-        (99.8, 101.4, 99.2, 100.4),    # 3: 亞盤尾聲
-        (100.4, 100.8, 94.0, 99.8),    # 4: 倫敦盤長影線 Sweep 亞盤低點（最低 94.0）！
-        (99.8, 102.8, 99.0, 102.0),    # 5: 吞噬拉起（未測 OB 基礎）
-        (102.0, 107.6, 101.4, 106.8),  # 6: 強動能實體收破 BOS（突破 102.4）！
-        (106.8, 111.2, 106.2, 110.4),  # 7: 波段高點 Fib 0% = 111.2
-        (110.4, 110.8, 107.8, 108.2),  # 8: 慢回調 1
-        (108.2, 108.6, 105.0, 105.6),  # 9: 慢回調 2
-        (105.6, 106.0, 102.2, 102.8),  # 10: 慢回調 3
-        (102.8, 103.2, 98.4, 100.2),   # 11: 精準踩進 OB/OTE/EMA50 觸發 Limit！
-    ]
-    ema = [95.0, 95.1, 95.1, 95.0, 94.8, 95.1, 95.8, 96.6, 97.2, 97.7, 98.1, 98.4]
-
-    # 精算 Fib (100%=94.0 -> 0%=111.2, range=17.2)
-    # 60% = 111.2 - 0.60*17.2 = 100.88; 79% = 111.2 - 0.79*17.2 = 97.61
-    entry_p = 99.0
-    sl_p = 92.6        # 1H/結構影線外側(94.0) + 點差 = 92.6 -> R = 6.4
-    tp_p = entry_p + 3.0 * (entry_p - sl_p)  # 99.0 + 19.2 = 118.2 (精確 3.0R!)
-
-    cx4, cx6, cx7, cx11 = b.bx(4), b.bx(6), b.bx(7), b.bx(11)
-    y_asia_hi, y_asia_lo = b.py(102.4), b.py(99.2)
-    yt, ye, ys = b.py(tp_p), b.py(entry_p), b.py(sl_p)
-    y_ote60, y_ote79 = b.py(100.88), b.py(97.61)
-
-    body = f'''  <!-- 亞盤區間箱（Asia Session Box） -->
-  <rect x="{b.bx(0) - 14:.1f}" y="{y_asia_hi:.1f}" width="{b.bx(3) - b.bx(0) + 28:.1f}" height="{y_asia_lo - y_asia_hi:.1f}"
-        fill="#A78BFA" fill-opacity="0.10" stroke="#A78BFA" stroke-width="1.1" stroke-dasharray="4,3" stroke-opacity="0.65"/>
-  <text x="{(b.bx(0)+b.bx(3))/2:.1f}" y="{y_asia_hi - 10:.1f}" fill="#C084FC" font-size="12.5" font-weight="800" text-anchor="middle">亞盤區間 (Asia)</text>
-  <line x1="{b.bx(0) - 14:.1f}" y1="{y_asia_lo:.1f}" x2="{cx4 + 26:.1f}" y2="{y_asia_lo:.1f}" stroke="#C084FC" stroke-width="1.4" stroke-dasharray="5,4"/>
-
-  <!-- 亞盤 Sweep 核彈加分標記 -->
-  <circle cx="{cx4:.1f}" cy="{b.py(94.0):.1f}" r="5.5" fill="#C084FC" fill-opacity="0.32" stroke="#C084FC" stroke-width="1.6"/>
-  <text x="{cx4:.1f}" y="{ys + 20:.1f}" fill="#C084FC" font-size="12.5" font-weight="800" text-anchor="middle">★ Sweep 亞盤低點（核彈加分）</text>
+    # 直接繼承 REV-05 終極黃金 K 線骨架（100% 同等舒展比例、0 穿字、0 落差）
+    # 在 REV-05 基礎上高亮左段「亞盤區間」＋ 第 4 根長下影「★ 亞盤 Sweep（加分）」＋ 1H 影線外 SL 規格
+    body = '''  <!-- 亞盤區間（Asia Session）淡紫框：包住前 4 根震盪 K 棒，不壓縮任何比例 -->
+  <rect x="38.0" y="318.0" width="162.0" height="118.0" fill="#A78BFA" fill-opacity="0.08" stroke="#A78BFA" stroke-width="1.1" stroke-dasharray="4,3" stroke-opacity="0.65"/>
+  <text x="119.0" y="308.0" fill="#C084FC" font-size="12.5" font-weight="800" text-anchor="middle">亞盤區間 (Asia)</text>
+  <line x1="38.0" y1="436.0" x2="246.0" y2="436.0" stroke="#C084FC" stroke-width="1.3" stroke-dasharray="5,4" stroke-opacity="0.78"/>
 
   <!-- Fib 100% -> 0% 極淡錨點 -->
-  <line x1="{cx4:.1f}" y1="{b.py(94.0):.1f}" x2="{cx7:.1f}" y2="{b.py(111.2):.1f}" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4,4" stroke-opacity="0.3"/>
-  <text x="{cx7:.1f}" y="{b.py(111.2) - 10:.1f}" fill="#94A3B8" font-size="11.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">Fib 0%</text>
+  <line x1="219.9" y1="527.2" x2="422.2" y2="134.9" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4" stroke-opacity="0.32"/>
+  <circle cx="219.9" cy="527.2" r="5.5" fill="#C084FC" fill-opacity="0.32" stroke="#C084FC" stroke-width="1.6"/>
+  <circle cx="422.2" cy="134.9" r="3" fill="#94A3B8" fill-opacity="0.72"/>
+  <text x="422.2" y="125.9" fill="#94A3B8" font-size="11.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">Fib 0%</text>
+  <text x="219.9" y="568.0" fill="#C084FC" font-size="12.5" font-weight="800" text-anchor="middle">★ Sweep 亞盤低點（加分）</text>
 
   <!-- TP = 3.0R / SL = 1.0R 柔和 1px 細框盒 -->
-  <rect x="{cx11:.1f}" y="{yt:.1f}" width="{766 - cx11:.1f}" height="{ye - yt:.1f}" fill="url(#tpGrad)" stroke="#10B981" stroke-width="1" stroke-opacity="0.32"/>
-  <rect x="{cx11:.1f}" y="{ye:.1f}" width="{766 - cx11:.1f}" height="{ys - ye:.1f}" fill="url(#slGrad)" stroke="#F23645" stroke-width="1" stroke-opacity="0.38"/>
-  <text x="{cx11 + 10:.1f}" y="{yt + 22:.1f}" fill="#34D399" font-size="15" font-weight="800">TP = 3.0R</text>
-  <text x="758" y="{ys - 10:.1f}" fill="#FB7185" font-size="13" font-weight="800" text-anchor="end">SL = 1.0R（1H 影線外+點差）</text>
+  <rect x="584.1" y="102.2" width="181.9" height="333.5" fill="url(#tpGrad)" stroke="#10B981" stroke-width="1" stroke-opacity="0.32"/>
+  <rect x="584.1" y="435.7" width="181.9" height="111.2" fill="url(#slGrad)" stroke="#F23645" stroke-width="1" stroke-opacity="0.38"/>
+  <text x="594.1" y="124.2" fill="#34D399" font-size="15" font-weight="800" text-anchor="start">TP = 3.0R</text>
+  <text x="758.0" y="536.8" fill="#FB7185" font-size="13" font-weight="800" text-anchor="end">SL = 1.0R（1H 影線外+點差）</text>
 
   <!-- 藍色 OTE 60%~79% -->
-  <rect x="{cx7:.1f}" y="{y_ote60:.1f}" width="{cx11 + 14 - cx7:.1f}" height="{y_ote79 - y_ote60:.1f}"
-        fill="#38BDF8" fill-opacity="0.07" stroke="#38BDF8" stroke-width="1.1" stroke-dasharray="5,4" stroke-opacity="0.6"/>
-  <text x="{cx7 + 6:.1f}" y="{y_ote60 + 15:.1f}" fill="#38BDF8" font-size="12" font-weight="700">OTE 60%~79%</text>
+  <rect x="422.2" y="370.3" width="183.9" height="74.5" fill="#38BDF8" fill-opacity="0.07" stroke="#38BDF8" stroke-width="1.1" stroke-dasharray="5,4" stroke-opacity="0.6"/>
+  <text x="428.2" y="386.3" fill="#38BDF8" font-size="12.5" font-weight="700">OTE 60%~79%</text>
+  <text x="416.2" y="374.3" fill="#38BDF8" font-size="11" font-weight="700" text-anchor="end" font-family="ui-monospace,monospace">60%</text>
+  <text x="416.2" y="448.8" fill="#38BDF8" font-size="11" font-weight="700" text-anchor="end" font-family="ui-monospace,monospace">79%</text>
 
-  <!-- 琥珀金未測 OB（右緣收齊進場棒 0 壓線） -->
-  <rect x="{b.bx(5) - 10:.1f}" y="{b.py(99.6):.1f}" width="{cx11 + 10 - (b.bx(5) - 10):.1f}" height="{b.py(96.8) - b.py(99.6):.1f}"
-        fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1.2" stroke-opacity="0.72"/>
-  <text x="{(b.bx(5)+cx11)/2:.1f}" y="{b.py(97.3):.1f}" fill="#FBBF24" font-size="12" font-weight="800" text-anchor="middle">未測 OB (可切 3M)</text>
+  <!-- 琥珀金未測 OB（右緣收齊進場棒、文字在紅 EMA50 下方 0 穿字） -->
+  <rect x="289.8" y="433.1" width="304.3" height="52.3" fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1.2" stroke-opacity="0.72"/>
+  <text x="442.0" y="474.4" fill="#FBBF24" font-size="12.5" font-weight="800" text-anchor="middle">未測 OB (可切 3M)</text>
 
   <!-- BOS 線 ＋ Limit 線 ＋ SL 線 -->
-  <line x1="{b.bx(2):.1f}" y1="{y_asia_hi:.1f}" x2="{cx6 + 34:.1f}" y2="{y_asia_hi:.1f}" stroke="#E2E8F0" stroke-width="1.7" stroke-dasharray="6,4" stroke-opacity="0.85"/>
-  <text x="{cx6 + 40:.1f}" y="{y_asia_hi + 4:.1f}" fill="#E2E8F0" font-size="13.5" font-weight="800">BOS</text>
-  <line x1="{cx11 - 14:.1f}" y1="{ye:.1f}" x2="766" y2="{ye:.1f}" stroke="#34D399" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <line x1="{cx4 - 16:.1f}" y1="{ys:.1f}" x2="766" y2="{ys:.1f}" stroke="#F23645" stroke-width="1.8"/>
+  <line x1="126.9" y1="318.0" x2="415.8" y2="318.0" stroke="#E2E8F0" stroke-width="1.8" stroke-dasharray="6,4" stroke-opacity="0.85"/>
+  <text x="422.0" y="322.5" fill="#E2E8F0" font-size="14" font-weight="800">BOS</text>
+  <line x1="568.1" y1="435.7" x2="766.0" y2="435.7" stroke="#34D399" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="203.9" y1="546.8" x2="766.0" y2="546.8" stroke="#F23645" stroke-width="1.8"/>
 
-  <!-- 進場當下預期虛線箭頭（不畫未來 K 棒） -->
-  <path d="M {cx11 + 22:.1f},{ye - 24:.1f} Q {cx11 + 88:.1f},{(ye+yt)/2:.1f} 738,{yt + 16:.1f}"
-        fill="none" stroke="#34D399" stroke-width="2.0" stroke-dasharray="6,5" stroke-opacity="0.78" marker-end="url(#arrG)"/>
+  <!-- 14 根黃金比例直角 K 棒（與 REV-05 完全同頻） -->
+  <line x1="58.0" y1="350.7" x2="58.0" y2="422.6" stroke="#64748B" stroke-width="2"/>
+  <rect x="48.5" y="370.3" width="19.0" height="39.2" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="98.5" y1="337.6" x2="98.5" y2="416.1" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="89.0" y="357.2" width="19.0" height="52.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="138.9" y1="318.0" x2="138.9" y2="376.8" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="129.4" y="333.7" width="19.0" height="23.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="179.4" y1="328.5" x2="179.4" y2="435.7" stroke="#64748B" stroke-width="2"/>
+  <rect x="169.9" y="333.7" width="19.0" height="88.9" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <!-- idx 4: 倫敦盤長下影 Sweep 亞盤低點（紫框高亮） -->
+  <line x1="219.9" y1="412.2" x2="219.9" y2="527.2" stroke="#C084FC" stroke-width="2.2"/>
+  <rect x="210.4" y="422.6" width="19.0" height="58.8" fill="#161A23" stroke="#C084FC" stroke-width="2.0"/>
+  <line x1="260.4" y1="425.2" x2="260.4" y2="490.6" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="250.9" y="433.1" width="19.0" height="48.4" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="300.8" y1="420.0" x2="300.8" y2="485.4" stroke="#64748B" stroke-width="2"/>
+  <rect x="291.3" y="433.1" width="19.0" height="41.8" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="341.3" y1="337.6" x2="341.3" y2="477.5" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="331.8" y="346.8" width="19.0" height="128.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="381.8" y1="219.9" x2="381.8" y2="357.2" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="372.3" y="236.9" width="19.0" height="109.8" fill="#8B9BB4" stroke="#38BDF8" stroke-width="2.2"/>
+  <line x1="422.2" y1="134.9" x2="422.2" y2="250.0" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="412.7" y="154.5" width="19.0" height="82.4" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="462.7" y1="148.0" x2="462.7" y2="233.0" stroke="#64748B" stroke-width="2"/>
+  <rect x="453.2" y="154.5" width="19.0" height="69.3" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="503.2" y1="213.4" x2="503.2" y2="304.9" stroke="#64748B" stroke-width="2"/>
+  <rect x="493.7" y="223.8" width="19.0" height="70.6" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="543.6" y1="281.4" x2="543.6" y2="376.8" stroke="#64748B" stroke-width="2"/>
+  <rect x="534.1" y="294.5" width="19.0" height="69.3" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="584.1" y1="354.6" x2="584.1" y2="446.2" stroke="#64748B" stroke-width="2"/>
+  <rect x="574.6" y="363.8" width="19.0" height="48.4" fill="#161A23" stroke="#34D399" stroke-width="2.2"/>
 
-{draw_candles(b, candles, width=19.0, hl={4: PURPLE_PIVOT, 6: CYAN_BOS, 11: GREEN_TXT})}
-{draw_ema(b, ema, label="5M EMA50")}
+  <!-- 進場當下預期方向（純淨無未來 K 棒） -->
+  <path d="M 604.0,408.0 Q 658.0,272.0 736.0,116.0" fill="none" stroke="#34D399" stroke-width="2.0" stroke-dasharray="6,5" stroke-opacity="0.78" marker-end="url(#arrG)"/>
 
-  <polygon points="{cx11:.1f},{ye + 2:.1f} {cx11 - 6.5:.1f},{ye + 13:.1f} {cx11 + 6.5:.1f},{ye + 13:.1f}" fill="#34D399"/>
-  <text x="{cx11 + 16:.1f}" y="{ye + 12:.1f}" fill="#34D399" font-size="12" font-weight="800">Limit 進場</text>
-{badge(cx6, b.py(107.6) - 24, "1", "judge")}
-{badge(cx11, b.py(103.2) - 24, "2", "act")}
+  <!-- 紅 5M EMA50（精準托底、0 穿字） -->
+  <polyline points="58.0,537.7 98.5,531.2 138.9,524.6 179.4,522.0 219.9,523.3 260.4,520.7 300.8,518.1 341.3,511.5 381.8,502.4 422.2,491.9 462.7,485.4 503.2,481.5 543.6,477.5 584.1,473.6" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36.0" y="555.7" fill="#F23645" font-size="13" font-weight="800">5M EMA50</text>
 
-{right_veto_header()}
+  <polygon points="584.1,437.7 577.6,448.7 590.6,448.7" fill="#34D399"/>
+  <text x="600.0" y="447.7" fill="#34D399" font-size="12" font-weight="800">Limit 進場</text>
+
+  <circle cx="381.8" cy="195.9" r="13.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
+  <text x="381.8" y="200.9" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">1</text>
+  <circle cx="584.1" cy="330.6" r="13.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
+  <text x="584.1" y="335.6" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">2</text>
+
+  <circle cx="836" cy="40" r="10.5" fill="#F23645"/>
+  <line x1="831" y1="35" x2="841" y2="45" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="841" y1="35" x2="831" y2="45" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="858" y="48" fill="#FDA4AF" font-size="19.5" font-weight="800">兩大否決禁區（觸犯即跳過）</text>
+
   <!-- 上格：硬縮 SL 湊 1:3R -->
   <line x1="824" y1="140" x2="982" y2="140" stroke="#C084FC" stroke-width="2" stroke-dasharray="7,5"/>
   <text x="982" y="130" fill="#C084FC" font-size="13.5" font-weight="800" text-anchor="end">近距障礙</text>
@@ -691,7 +700,9 @@ def gen_rev_10() -> str:
   <text x="903" y="219" fill="#FDA4AF" font-size="13" font-weight="800" text-anchor="middle">極窄 SL</text>
   <text x="1086" y="182" fill="#FB7185" font-size="19" font-weight="800" text-anchor="middle">❌ 嚴禁硬縮止損</text>
   <text x="1086" y="214" fill="#CBD5E1" font-size="15.5" font-weight="600" text-anchor="middle">點差一掃即無謂停損</text>
-{veto_divider()}
+
+  <line x1="824" y1="322" x2="1172" y2="322" stroke="#3B455B" stroke-width="1.1" stroke-dasharray="5,5" stroke-opacity="0.55"/>
+
   <!-- 下格：不回調直接起飛 -->
   <rect x="832" y="486" width="134" height="28" fill="#F59E0B" fill-opacity="0.22" stroke="#F59E0B" stroke-width="1.1" stroke-opacity="0.72"/>
   <text x="840" y="504" fill="#FBBF24" font-size="12" font-weight="700">OB 未回踩</text>
@@ -703,8 +714,7 @@ def gen_rev_10() -> str:
   <rect x="918" y="392" width="16" height="28" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
   <path d="M 944,396 L 980,374" fill="none" stroke="#F23645" stroke-width="2.6" stroke-dasharray="5,4" marker-end="url(#arrR)"/>
   <text x="1086" y="444" fill="#FB7185" font-size="19" font-weight="800" text-anchor="middle">❌ 不回調直接起飛</text>
-  <text x="1086" y="476" fill="#CBD5E1" font-size="15.5" font-weight="600" text-anchor="middle">寧可錯過，絕不追高</text>
-'''
+  <text x="1086" y="476" fill="#CBD5E1" font-size="15.5" font-weight="600" text-anchor="middle">寧可錯過，絕不追高</text>'''
     return svg_shell("REV-10", {"judge": "判｜BOS ＋ 亞盤 Sweep 加分", "act": "做｜三重共振掛 Limit ＋ 外側 SL", "ban": "禁｜否決紅線"}, body, "唯一均線：紅 5M EMA50")
 
 
