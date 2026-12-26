@@ -3597,6 +3597,8 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
     syncHideWinBtns(this.modalEl, true);
     const stage = contentEl.createDiv({ cls: "tos-diag-zoom-stage" });
     const mediaBox = stage.createDiv({ cls: "tos-diag-zoom-media" });
+    const v2Side = stage.createDiv({ cls: "tos-diag-v2-side" });
+    v2Side.style.display = "none";
     const body = contentEl.createDiv({ cls: "tos-diag-body" });
     const capEl = body.createDiv({ cls: "tos-diag-caption" });
     const fsStorageKey = "tos_diag_zoom_fullscreen";
@@ -3676,8 +3678,13 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
       const rawCap = entry.diagramKey ? resolvedImg ? sanitizeCaptionForCustomImage(activeSpec.caption) : activeSpec.caption : this.displayCaption || activeSpec.caption;
       const capLines = String(rawCap || "").split(/[；]/).map((s) => s.trim()).filter(Boolean);
       const guardrailText = activeSpec.guardrail ? String(activeSpec.guardrail).replace(/[；]+/g, " \uFF5C ").trim() : "";
+      const isV2Svg = !resolvedImg && Boolean(activeSpec.svg && /data-tos-v2=["']1["']/.test(activeSpec.svg));
       capEl.empty();
+      v2Side.empty();
       if (this.isEditing && entry.diagramKey) {
+        this.modalEl.classList.remove("is-v2-split");
+        stage.classList.remove("is-v2-split");
+        v2Side.style.display = "none";
         body.style.display = "";
         const panel = capEl.createDiv({ cls: "tos-diag-edit-panel" });
         let lastInp = null;
@@ -3795,22 +3802,68 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
         } else {
           triLines = capLines.slice(0, 3);
         }
-        if (triLines.length > 0) {
-          body.style.display = "";
-          renderHighlightedCaption(capEl, triLines.join("；"));
-          const rawAll = `${activeSpec.title || ""} ${triLines.join(" ")}`;
-          const fmtIssue = checkFormatIssues(rawAll);
-          const jSeg = triLines.find((l) => l.startsWith("判："))?.replace(/^判：/, "") || "";
-          const aSeg = triLines.find((l) => l.startsWith("做："))?.replace(/^做：/, "") || "";
-          const bSeg = triLines.find((l) => l.startsWith("禁："))?.replace(/^禁：/, "") || "";
-          const auditIssues = auditDiagramConsistency(activeSpec.imgCode, activeSpec.svg, jSeg, aSeg, bSeg, false);
-          const hintMsg = fmtIssue || auditIssues[0] || "";
+        const rawAll = `${activeSpec.title || ""} ${triLines.join(" ")}`;
+        const fmtIssue = checkFormatIssues(rawAll);
+        const jSeg = triLines.find((l) => l.startsWith("\u5224\uFF1A"))?.replace(/^\u5224\uFF1A/, "").trim() || "";
+        const aSeg = triLines.find((l) => l.startsWith("\u505A\uFF1A"))?.replace(/^\u505A\uFF1A/, "").trim() || "";
+        const bSeg = triLines.find((l) => l.startsWith("\u7981\uFF1A"))?.replace(/^\u7981\uFF1A/, "").trim() || "";
+        const auditIssues = auditDiagramConsistency(activeSpec.imgCode, activeSpec.svg, jSeg, aSeg, bSeg, false);
+        const hintMsg = fmtIssue || auditIssues[0] || "";
+        if (isV2Svg && triLines.length > 0) {
+          // v2 純圖表模式：底部判/做/禁升級為右側動態 SSOT 1/2/3 步驟卡（零文字重複、100% 同步 config）
+          this.modalEl.classList.add("is-v2-split");
+          stage.classList.add("is-v2-split");
+          body.style.display = "none";
+          v2Side.style.display = "";
+          const hdr = v2Side.createDiv({ cls: "tos-v2-side-hdr" });
+          hdr.createSpan({ cls: "tos-v2-side-title", text: "\u5716\u4E0A 1 / 2 / 3 \u57F7\u884C\u6AA2\u6838\uFF08SSOT \u5373\u6642\u540C\u6B65\uFF09" });
+          const stepsBox = v2Side.createDiv({ cls: "tos-v2-steps" });
+          const rows = [
+            { num: "1", cls: "is-judge", label: "\u5224\uFF5C\u5224\u65B7\u689D\u4EF6", text: jSeg },
+            { num: "2", cls: "is-act", label: "\u505A\uFF5C\u57F7\u884C\u52D5\u4F5C", text: aSeg },
+            { num: "3", cls: "is-ban", label: "\u7981\uFF5C\u5426\u6C7A\u7D05\u7DDA", text: bSeg }
+          ].filter((r) => r.text);
+          for (const r of rows) {
+            const card = stepsBox.createDiv({ cls: `tos-v2-step-card ${r.cls}` });
+            const badge = card.createDiv({ cls: `tos-v2-step-num ${r.cls}`, text: r.num });
+            badge.setAttribute("aria-hidden", "true");
+            const txtWrap = card.createDiv({ cls: "tos-v2-step-body" });
+            txtWrap.createDiv({ cls: `tos-v2-step-lbl ${r.cls}`, text: r.label });
+            const valEl = txtWrap.createDiv({ cls: "tos-v2-step-val" });
+            renderHighlightedCaption(valEl, r.text);
+          }
+          if (activeSpec.source?.label) {
+            const srcRow = v2Side.createDiv({ cls: "tos-v2-source-row" });
+            const srcBtn = srcRow.createEl("button", { cls: "tos-v2-source-btn", text: activeSpec.source.label });
+            srcBtn.type = "button";
+            if (activeSpec.source.notePath && typeof this.openNotePath === "function") {
+              srcBtn.title = "\u9EDE\u64CA\u958B\u555F\u539F\u8AB2\u7B46\u8A18";
+              srcBtn.onclick = (ev) => {
+                ev.stopPropagation();
+                void this.openNotePath(activeSpec.source.notePath);
+              };
+            } else {
+              srcBtn.disabled = true;
+            }
+          }
           if (hintMsg) {
-            const hint = capEl.createDiv({ cls: "tos-diag-audit-hint" });
-            hint.textContent = `⚠️ 圖文微防呆：${hintMsg}${entry.diagramKey ? "（點右上 ✏️ 可快速修正）" : ""}`;
+            const hint = v2Side.createDiv({ cls: "tos-diag-audit-hint" });
+            hint.textContent = `\u26A0\uFE0F \u5716\u6587\u5FAE\u9632\u5446\uFF1A${hintMsg}${entry.diagramKey ? "\uFF08\u9EDE\u53F3\u4E0A \u270F\uFE0F \u53EF\u5FEB\u901F\u4FEE\u6B63\uFF09" : ""}`;
           }
         } else {
-          body.style.display = "none";
+          this.modalEl.classList.remove("is-v2-split");
+          stage.classList.remove("is-v2-split");
+          v2Side.style.display = "none";
+          if (triLines.length > 0) {
+            body.style.display = "";
+            renderHighlightedCaption(capEl, triLines.join("\uFF1B"));
+            if (hintMsg) {
+              const hint = capEl.createDiv({ cls: "tos-diag-audit-hint" });
+              hint.textContent = `\u26A0\uFE0F \u5716\u6587\u5FAE\u9632\u5446\uFF1A${hintMsg}${entry.diagramKey ? "\uFF08\u9EDE\u53F3\u4E0A \u270F\uFE0F \u53EF\u5FEB\u901F\u4FEE\u6B63\uFF09" : ""}`;
+            }
+          } else {
+            body.style.display = "none";
+          }
         }
       }
     };
@@ -3886,7 +3939,7 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
       if (window.getSelection()?.toString()) {
         return;
       }
-      if (target.closest(".tos-diag-zoom-media, svg, img.tos-diag-zoom-img") || target.closest("button") || target.closest(".modal-title") || target.closest(".tos-diag-edit-panel, input, textarea")) {
+      if (target.closest(".tos-diag-zoom-media, .tos-diag-v2-side, svg, img.tos-diag-zoom-img") || target.closest("button") || target.closest(".modal-title") || target.closest(".tos-diag-edit-panel, input, textarea")) {
         return;
       }
       this.close();
