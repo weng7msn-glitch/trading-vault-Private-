@@ -58,9 +58,17 @@ MEDIA_LIB_DIR = SYSTEM_DIR / "media-lib"
 GDRIVE_ROOT = Path(r"G:\我的雲端硬碟")
 
 GROQ_API_URL = "https://api.groq.com/openai/v1/audio/transcriptions"
-GROQ_MODEL = "whisper-large-v3-turbo"
+GROQ_CHAT_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_MODEL = "whisper-large-v3"
+GROQ_LLM_MODEL = "qwen/qwen3.8-27b"
+GROQ_LLM_FALLBACK = "openai/gpt-oss-120b"
 MAX_UPLOAD_BYTES = 24 * 1024 * 1024  # Groq 上限 25MB，留 1MB 安全緩衝
 CHUNK_SECONDS = 40 * 60              # 超大檔案自動按 40 分鐘切分
+
+HALLUCINATION_EXACT = {
+    "謝謝", "謝謝。", "謝謝觀看", "謝謝觀看。", "感謝觀看", "感謝觀看。",
+    "感謝收看", "感謝收看。", "字幕由", "請不吝點讚", "訂閱", "按讚",
+}
 
 VIDEO_EXTS = {".mp4", ".mkv", ".mov", ".m4v", ".webm", ".avi"}
 
@@ -551,14 +559,201 @@ def extract_audio_chunks(video_path: Path, work_dir: Path) -> List[Tuple[Path, f
     return chunks
 
 
-def call_groq_whisper(audio_path: Path, api_key: str, prompt: str, max_retries: int = 4) -> Dict[str, Any]:
-    """呼叫 Groq API `whisper-large-v3-turbo` 取得高精度 verbose_json（含自動重試）。"""
+class AuthError(RuntimeError):
+    """API 金鑰認證錯誤（401/403），應立即中斷批次而非浪費時間重試。"""
+
+
+def filter_whisper_hallucinations(segments: List[Dict[str, Any]], total_duration: float = 0.0) -> Tuple[List[Dict[str, Any]], int]:
+    """
+    從源頭自動過濾 Whisper 靜音幻覺與異常鬼打牆片段：
+    1. no_speech_prob >= 0.65 直接丟棄
+    2. compression_ratio > 2.4 直接丟棄
+    3. avg_logprob < -1.0 且 no_speech_prob >= 0.40 丟棄
+    4. 片尾孤立致謝幻覺（「謝謝。」等）或連續兩段完全重複文本直接去重
+    """
+    cleaned: List[Dict[str, Any]] = []
+    dropped = 0
+    for i, seg in enumerate(segments):
+        txt = str(seg.get("text", "")).strip()
+        if not txt:
+            dropped += 1
+            continue
+        no_speech = float(seg.get("no_speech_prob", 0.0) or 0.0)
+        avg_logprob = float(seg.get("avg_logprob", 0.0) or 0.0)
+        comp_ratio = float(seg.get("compression_ratio", 1.0) or 1.0)
+        s_start = float(seg.get("start", 0.0) or 0.0)
+        s_end = float(seg.get("end", s_start) or s_start)
+
+        if no_speech >= 0.65:
+            dropped += 1
+            continue
+        if comp_ratio > 2.4:
+            dropped += 1
+            continue
+        if avg_logprob < -1.0 and no_speech >= 0.40:
+            dropped += 1
+            continue
+
+        norm_t = to_traditional_tw(txt).strip()
+        # 片尾孤立幻覺（「謝謝。」等）
+        is_tail = (i == len(segments) - 1) and (total_duration <= 0 or s_start >= total_duration - 3.5)
+        if norm_t in HALLUCINATION_EXACT and (is_tail or no_speech >= 0.30):
+            dropped += 1
+            continue
+
+        # 連續完全相同的重複段（典型 Whisper 靜音循環幻覺）
+        if cleaned:
+            prev_norm = to_traditional_tw(str(cleaned[-1].get("text", "")).strip())
+            if norm_t == prev_norm and (s_end - s_start) <= 4.0:
+                # 連同前一筆若也是短靜音重複則一併檢視，至少先丟掉重複的第二筆
+                dropped += 1
+                continue
+
+        cleaned.append(seg)
+
+    # 若原始段出現連續重複（如停頓 4 秒連續 2 條相同幻覺句），且第一筆 logprob 偏低，也一併移除
+    if len(segments) >= 2:
+        dup_texts = set()
+        for a, b in zip(segments, segments[1:]):
+            ta = to_traditional_tw(str(a.get("text", "")).strip())
+            tb = to_traditional_tw(str(b.get("text", "")).strip())
+            if ta and ta == tb and len(ta) >= 4:
+                dup_texts.add(ta)
+        if dup_texts:
+            final_cleaned = []
+            for seg in cleaned:
+                nt = to_traditional_tw(str(seg.get("text", "")).strip())
+                if nt in dup_texts and (
+                    float(seg.get("no_speech_prob", 0.0) or 0.0) >= 0.20
+                    or float(seg.get("avg_logprob", 0.0) or 0.0) < -0.55
+                ):
+                    dropped += 1
+                    continue
+                final_cleaned.append(seg)
+            cleaned = final_cleaned
+
+    return cleaned, dropped
+
+
+def call_groq_llm_proofread(
+    cues: List[Dict[str, Any]],
+    api_key: str,
+    scope: str,
+    llm_model: str = GROQ_LLM_MODEL,
+) -> Tuple[List[Dict[str, Any]], int]:
+    """
+    同金鑰串接 Groq LLM 自動語意同音糾錯（時間軸 0 變動、嚴格 1:1 條數對齊）：
+    - 僅修 ASR 同音錯別字與標點，不增刪句子、不改講者口語結構
+    - 嚴格遵循 Vesper 頂端字幕標準（繁體中文、全形標點、保留句尾句號「。」）
+    - 內建安全驗證：若單條字數異常變化或條數不符則自動防呆回退
+    """
+    if requests is None or not cues:
+        return cues, 0
+
+    domain_hint = LECTURER_PROMPTS.get(scope, LECTURER_PROMPTS["common"])
+    system_prompt = (
+        "你是專業繁體中文（台灣）交易課程字幕校對員，專職修正語音辨識（ASR）的同音錯別字。\n"
+        f"課程領域與正確專詞參考：{domain_hint}\n"
+        "嚴格規則：\n"
+        "1. 輸入是 JSON 物件 {\"items\": [{\"id\": 1, \"t\": \"...\"}, ...]}，你必須回傳相同格式 JSON 物件 {\"items\": [{\"id\": 1, \"t\": \"...\"}, ...]}。\n"
+        "2. 必須嚴格保持 1:1 對應，id 數量與順序完全一致，絕對不可合併、拆分、新增或刪除任何一條。\n"
+        "3. 只修正明顯的語音同音錯別字（例如：這門客→這門課、抽走指→抽走紙、把枝蓋回去→把紙蓋回去、復盤→覆盤、砍圖不難→看圖不難、軍線→均線、第二世紀→第二十集、手盤前→收盤前、長上來→漲上來、無字站邊堆了兩次→五次站邊對了兩次、圖成一條袋子→塗成一條帶子、寄下來→記下來、整文刻→這門課、現在就可以是→現在就可以試）與標點錯漏。\n"
+        "4. 格式嚴格對齊 Vesper 頂端標準：純繁體中文（台灣慣用詞）、標準全形標點（，、：；？！），完整句尾必須保留全形句號「。」；保護數字時間（09:30）、盈虧比（1:3）、小數（100.1）。\n"
+        "5. 不可改寫講者原意或口語風格，原本正確的句子請原字不動保留。\n"
+        "6. 只輸出合法 JSON，不要輸出任何說明、推理或 markdown 區塊。"
+    )
+
+    payload_items = [{"id": i + 1, "t": c["text"]} for i, c in enumerate(cues)]
+    user_content = json.dumps({"items": payload_items}, ensure_ascii=False)
+
+    models_to_try = [llm_model] + ([GROQ_LLM_FALLBACK] if llm_model != GROQ_LLM_FALLBACK else [])
+    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+
+    parsed = None
+    for mdl in models_to_try:
+        body: Dict[str, Any] = {
+            "model": mdl,
+            "temperature": 0,
+            "response_format": {"type": "json_object"},
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_content},
+            ],
+        }
+        # Qwen3 系列關閉冗長思考模式以加速並防 JSON 外洩
+        if "qwen" in mdl.lower():
+            body["reasoning_effort"] = "none"
+
+        for attempt in range(1, 4):
+            try:
+                resp = requests.post(GROQ_CHAT_URL, headers=headers, json=body, timeout=180)
+                if resp.status_code == 200:
+                    content = resp.json()["choices"][0]["message"]["content"]
+                    # 去除可能殘留的 <think>...</think> 或 code fence
+                    content = re.sub(r"<think>.*?</think>", "", content, flags=re.S).strip()
+                    content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.S).strip()
+                    parsed = json.loads(content)
+                    break
+                if resp.status_code == 400 and "reasoning_effort" in body:
+                    body.pop("reasoning_effort", None)
+                    continue
+                if resp.status_code in (429, 500, 502, 503, 504) and attempt < 3:
+                    wait_s = float(resp.headers.get("Retry-After", str(4 * attempt)))
+                    time.sleep(wait_s)
+                    continue
+                break
+            except Exception:
+                if attempt < 3:
+                    time.sleep(2)
+        if parsed and isinstance(parsed.get("items"), list):
+            break
+
+    if not parsed or not isinstance(parsed.get("items"), list):
+        print("  [WARN] LLM 語意精校回應異常，安全保留原 ASR 字幕。")
+        return cues, 0
+
+    id_map: Dict[int, str] = {}
+    for it in parsed["items"]:
+        if isinstance(it, dict) and "id" in it and "t" in it:
+            try:
+                id_map[int(it["id"])] = str(it["t"]).strip()
+            except Exception:
+                pass
+
+    glossary = load_safe_glossary(scope)
+    fixed_count = 0
+    out_cues: List[Dict[str, Any]] = []
+    for idx, c in enumerate(cues, 1):
+        orig = c["text"]
+        cand = id_map.get(idx)
+        if cand:
+            cand = normalize_vesper_style(cand, glossary)
+            # 防呆：禁止 LLM 過度擴寫或截斷（字數變化需在合理區間）
+            len_diff = abs(len(cand) - len(orig))
+            if cand and len_diff <= max(6, int(len(orig) * 0.45)):
+                if cand != orig:
+                    fixed_count += 1
+                out_cues.append({"start": c["start"], "end": c["end"], "text": cand})
+                continue
+        out_cues.append(dict(c))
+
+    return out_cues, fixed_count
+
+
+def call_groq_whisper(
+    audio_path: Path,
+    api_key: str,
+    prompt: str,
+    whisper_model: str = GROQ_MODEL,
+    max_retries: int = 4,
+) -> Dict[str, Any]:
+    """呼叫 Groq API `whisper-large-v3` 取得高精度 verbose_json（含自動重試）。"""
     if requests is None:
         raise RuntimeError("缺少 requests 套件，請先安裝 requests。")
 
     headers = {"Authorization": f"Bearer {api_key}"}
     data = {
-        "model": GROQ_MODEL,
+        "model": whisper_model,
         "language": "zh",
         "response_format": "verbose_json",
         "temperature": "0",
@@ -582,6 +777,8 @@ def call_groq_whisper(audio_path: Path, api_key: str, prompt: str, max_retries: 
             )
         if resp.status_code == 200:
             return resp.json()
+        if resp.status_code in (401, 403):
+            raise AuthError(f"Groq API 認證失敗 ({resp.status_code})，請檢查 System/.env 內的 GROQ_API_KEY：{resp.text[:200]}")
         if resp.status_code in (429, 500, 502, 503, 504) and attempt < max_retries:
             wait_s = float(resp.headers.get("Retry-After", str(5 * attempt)))
             print(f"  [Groq {resp.status_code}] 等待 {wait_s:.1f}s 後重試（{attempt}/{max_retries}）...")
@@ -705,6 +902,8 @@ def process_single_video(
     scope_override: Optional[str],
     force: bool,
     sync_transcript_dir: Optional[Path],
+    whisper_model: str = GROQ_MODEL,
+    enable_llm_proofread: bool = True,
 ) -> Dict[str, Any]:
     srt_path = video_path.with_suffix(".srt")
     scope = scope_override or detect_lecturer_scope(str(video_path))
@@ -714,12 +913,14 @@ def process_single_video(
         print(f"[SKIP] 已有字幕（加 --force 可覆蓋）：{video_path.name}")
         return {"video": video_path.name, "status": "skipped"}
 
-    print(f"[START] {video_path.name} | 講師分區={scope} | 安全辭庫={len(glossary)}條")
+    print(f"[START] {video_path.name} | 講師分區={scope} | 模型={whisper_model} | 辭庫={len(glossary)}條")
 
     with tempfile.TemporaryDirectory(prefix="vault_srt_") as tmp:
         work_dir = Path(tmp)
         segments: List[Dict[str, Any]] = []
-        engine_label = f"Groq {GROQ_MODEL}"
+        engine_label = f"Groq {whisper_model}" + (f" + {GROQ_LLM_MODEL}" if enable_llm_proofread else "")
+        total_dur = probe_duration_sec(video_path)
+        dropped_hallucinations = 0
 
         # L0：檢查影片內嵌軟字幕軌
         sub_idx = probe_embedded_subtitle_stream(video_path)
@@ -727,7 +928,6 @@ def process_single_video(
             tmp_srt = work_dir / "embedded.srt"
             if extract_embedded_srt(video_path, sub_idx, tmp_srt):
                 engine_label = "L0 Embedded Soft Sub"
-                # 解析抽出的 SRT 為 segments 統一進 Vesper 格式正規化
                 raw_blocks = re.split(r"\r?\n\r?\n", tmp_srt.read_text(encoding="utf-8", errors="ignore").strip())
                 for blk in raw_blocks:
                     ls = blk.splitlines()
@@ -739,7 +939,7 @@ def process_single_video(
                             "text": " ".join(ls[2:]),
                         })
 
-        # L1：主力 Groq whisper-large-v3-turbo
+        # L1：主力 Groq whisper-large-v3
         if not segments:
             if not api_key:
                 raise RuntimeError(
@@ -748,15 +948,24 @@ def process_single_video(
             prompt = LECTURER_PROMPTS.get(scope, LECTURER_PROMPTS["common"])
             chunks = extract_audio_chunks(video_path, work_dir)
             for chunk_mp3, offset in chunks:
-                res = call_groq_whisper(chunk_mp3, api_key, prompt)
+                res = call_groq_whisper(chunk_mp3, api_key, prompt, whisper_model=whisper_model)
                 for seg in res.get("segments", []):
                     segments.append({
                         "start": float(seg.get("start", 0.0)) + offset,
                         "end": float(seg.get("end", 0.0)) + offset,
                         "text": str(seg.get("text", "")),
+                        "no_speech_prob": seg.get("no_speech_prob", 0.0),
+                        "avg_logprob": seg.get("avg_logprob", 0.0),
+                        "compression_ratio": seg.get("compression_ratio", 1.0),
                     })
+            segments, dropped_hallucinations = filter_whisper_hallucinations(segments, total_dur)
 
         cues = build_vesper_standard_cues(segments, glossary, keep_period=True)
+
+        llm_fixed = 0
+        if enable_llm_proofread and api_key and engine_label != "L0 Embedded Soft Sub":
+            cues, llm_fixed = call_groq_llm_proofread(cues, api_key, scope)
+
         report = audit_cues(cues)
         if not report["passed"]:
             raise RuntimeError(f"字幕門禁未通過：{report}")
@@ -771,6 +980,7 @@ def process_single_video(
 
         print(
             f"[DONE] {video_path.name} → {report['total_cues']} 條 | "
+            f"濾幻覺={dropped_hallucinations} | LLM精校={llm_fixed}條 | "
             f"重疊={report['overlaps']} | 孤兒={report['orphans']} | "
             f"media-lib={ml_srt.name}"
             + (f" | 逐字稿已同步={synced_md.name}" if synced_md else "")
@@ -828,6 +1038,17 @@ def run_self_test() -> int:
     for idx, c in enumerate(cues, 1):
         print(f"         #{idx} [{format_srt_ts(c['start'])} --> {format_srt_ts(c['end'])}] {c['text']}")
 
+    # 4. 靜音幻覺自動濾除測試
+    mock_halluc = [
+        {"start": 0.0, "end": 3.0, "text": "看圖不難，難的是遮住右邊。", "no_speech_prob": 0.02, "avg_logprob": -0.15, "compression_ratio": 1.2},
+        {"start": 3.0, "end": 5.0, "text": "你會不會回到最後的路線？", "no_speech_prob": 0.35, "avg_logprob": -0.75, "compression_ratio": 1.3},
+        {"start": 5.0, "end": 7.0, "text": "你會不會回到最後的路線？", "no_speech_prob": 0.35, "avg_logprob": -0.75, "compression_ratio": 1.3},
+        {"start": 10.0, "end": 12.0, "text": "謝謝。", "no_speech_prob": 0.45, "avg_logprob": -0.60, "compression_ratio": 1.0},
+    ]
+    clean_segs, dropped = filter_whisper_hallucinations(mock_halluc, total_duration=12.0)
+    assert len(clean_segs) == 1 and dropped == 3, f"幻覺濾除失敗：clean={clean_segs} dropped={dropped}"
+    print(f"  [PASS] 靜音與重複幻覺自動濾除測試（濾除 {dropped}/3 條幻覺）")
+
     print("=== 全部自測通過！ ===")
     return 0
 
@@ -837,6 +1058,8 @@ def main() -> int:
     parser.add_argument("--input", help="單支影片路徑或影片資料夾路徑")
     parser.add_argument("--scope", choices=["allen", "vesper", "jeafx", "jlaw", "common"], help="強制指定講師分區（預設自動偵測）")
     parser.add_argument("--api-key", help="Groq API Key（預設讀環境變數或 System/.env）")
+    parser.add_argument("--whisper-model", default=GROQ_MODEL, help=f"Groq Whisper 模型（預設 {GROQ_MODEL}）")
+    parser.add_argument("--no-llm-proofread", action="store_true", help="停用同金鑰 Groq LLM 語意同音自動精校")
     parser.add_argument("--force", action="store_true", help="強制覆蓋既有 .srt（重轉舊 base 字幕時使用）")
     parser.add_argument("--sync-transcript-dir", help="同步更新對應逐字稿 .md 資料夾（完整保留 frontmatter）")
     parser.add_argument("--self-test", action="store_true", help="執行離線單元測試（免 API Key）")
@@ -870,11 +1093,22 @@ def main() -> int:
     fail_cnt = 0
     for v in videos:
         try:
-            res = process_single_video(v, api_key, args.scope, args.force, sync_dir)
+            res = process_single_video(
+                v,
+                api_key,
+                args.scope,
+                args.force,
+                sync_dir,
+                whisper_model=args.whisper_model,
+                enable_llm_proofread=not args.no_llm_proofread,
+            )
             if res["status"] == "ok":
                 ok_cnt += 1
             else:
                 skip_cnt += 1
+        except AuthError as e:
+            print(f"[FATAL] {e}")
+            return 3
         except Exception as e:
             fail_cnt += 1
             print(f"[FAIL] {v.name}: {e}")
