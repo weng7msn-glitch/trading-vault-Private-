@@ -28,94 +28,91 @@
   <text x="768" y="28" fill="#64748B" font-size="12.5" font-weight="600" text-anchor="end">唯一均線：紅 5M EMA50</text>
 
   <!-- 亞盤區間箱（Asia Session） -->
-  <rect x="43.0" y="375.1" width="167.2" height="110.8"
+  <rect x="43.0" y="376.0" width="167.2" height="103.5"
         fill="#A78BFA" fill-opacity="0.08" stroke="#A78BFA" stroke-width="1.1" stroke-dasharray="4,3" stroke-opacity="0.68"/>
-  <text x="126.6" y="365.1" fill="#C084FC" font-size="12.5" font-weight="800" text-anchor="middle">亞盤區間 (Asia)</text>
-  <line x1="43.0" y1="485.8" x2="266.9" y2="485.8" stroke="#C084FC" stroke-width="1.4" stroke-dasharray="5,4" stroke-opacity="0.82"/>
+  <text x="126.6" y="366.0" fill="#C084FC" font-size="12.5" font-weight="800" text-anchor="middle">亞盤區間 (Asia)</text>
+  <line x1="43.0" y1="479.5" x2="266.9" y2="479.5" stroke="#C084FC" stroke-width="1.4" stroke-dasharray="5,4" stroke-opacity="0.82"/>
 
   <!-- Fib 100% -> 0% 極淡錨點 -->
-  <line x1="240.9" y1="545.8" x2="378.1" y2="190.5" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4" stroke-opacity="0.32"/>
-  <circle cx="240.9" cy="545.8" r="5.5" fill="#C084FC" fill-opacity="0.32" stroke="#C084FC" stroke-width="1.6"/>
-  <circle cx="378.1" cy="190.5" r="3" fill="#94A3B8" fill-opacity="0.72"/>
-  <text x="378.1" y="180.5" fill="#94A3B8" font-size="11.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">Fib 0%</text>
-  <text x="244.9" y="586.3" fill="#C084FC" font-size="12.5" font-weight="800" text-anchor="middle">★ 影線 Sweep 亞盤低點收回（加分）</text>
+  <line x1="240.9" y1="533.5" x2="378.1" y2="191.5" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4" stroke-opacity="0.32"/>
+  <circle cx="240.9" cy="533.5" r="5.5" fill="#C084FC" fill-opacity="0.32" stroke="#C084FC" stroke-width="1.6"/>
+  <circle cx="378.1" cy="191.5" r="3" fill="#94A3B8" fill-opacity="0.72"/>
+  <text x="378.1" y="181.5" fill="#94A3B8" font-size="11.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">Fib 0%</text>
+  <text x="244.9" y="578.0" fill="#C084FC" font-size="12.5" font-weight="800" text-anchor="middle">★ Sweep 亞盤低點踩 EMA50 收回（加分）</text>
 
   <!-- TP = 3.0R / SL = 1.0R 柔和 1px 細框盒 -->
-  <rect x="561.1" y="121.2" width="204.9" height="332.3" fill="url(#tpGrad)" stroke="#10B981" stroke-width="1" stroke-opacity="0.32"/>
-  <rect x="561.1" y="453.5" width="204.9" height="110.8" fill="url(#slGrad)" stroke="#F23645" stroke-width="1" stroke-opacity="0.38"/>
-  <text x="571.1" y="143.2" fill="#34D399" font-size="15" font-weight="800">TP = 3.0R</text>
-  <text x="758.0" y="554.3" fill="#FB7185" font-size="13" font-weight="800" text-anchor="end">SL = 1.0R（1H 影線外+點差）</text>
+  <rect x="561.1" y="124.0" width="204.9" height="324.0" fill="url(#tpGrad)" stroke="#10B981" stroke-width="1" stroke-opacity="0.32"/>
+  <rect x="561.1" y="448.0" width="204.9" height="108.0" fill="url(#slGrad)" stroke="#F23645" stroke-width="1" stroke-opacity="0.38"/>
+  <text x="571.1" y="146.0" fill="#34D399" font-size="15" font-weight="800">TP = 3.0R</text>
+  <text x="758.0" y="546.0" fill="#FB7185" font-size="13" font-weight="800" text-anchor="end">SL = 1.0R（1H 影線外+點差）</text>
 
-  <!-- 藍色 OTE 60%~79%（寬敞呼吸高度 >= 64px） -->
-  <rect x="378.1" y="403.7" width="196.9" height="67.5"
+  <!-- 藍色 OTE 60%~79% -->
+  <rect x="378.1" y="396.7" width="194.9" height="65.0"
         fill="#38BDF8" fill-opacity="0.07" stroke="#38BDF8" stroke-width="1.1" stroke-dasharray="5,4" stroke-opacity="0.6"/>
-  <text x="386.1" y="421.7" fill="#38BDF8" font-size="12.5" font-weight="700">OTE 60%~79%</text>
-  <text x="372.1" y="407.7" fill="#38BDF8" font-size="11" font-weight="700" text-anchor="end" font-family="ui-monospace,monospace">60%</text>
-  <text x="372.1" y="475.2" fill="#38BDF8" font-size="11" font-weight="700" text-anchor="end" font-family="ui-monospace,monospace">79%</text>
+  <text x="386.1" y="413.7" fill="#38BDF8" font-size="12.5" font-weight="700">OTE 60%~79%</text>
 
-  <!-- 琥珀金未測 OB（寬敞高度 >= 42px，右緣收齊進場棒 0 壓線） -->
-  <rect x="276.7" y="442.0" width="294.4" height="46.2"
+  <!-- 琥珀金未測 OB（100% 精準包覆第 6 根陰線完整高低，文字清淨置底不碰任何線） -->
+  <rect x="276.7" y="430.0" width="294.4" height="54.0"
         fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1.2" stroke-opacity="0.72"/>
-  <text x="473.6" y="480.2" fill="#FBBF24" font-size="12.5" font-weight="800" text-anchor="middle">未測 OB (可切 3M)</text>
+  <text x="469.6" y="478.0" fill="#FBBF24" font-size="12.5" font-weight="800" text-anchor="middle">未測 OB (可切 3M)</text>
 
   <!-- BOS 水平虛線 ＋ Limit 進場線 ＋ 外側 SL 紅線 -->
-  <line x1="149.5" y1="375.1" x2="366.4" y2="375.1" stroke="#E2E8F0" stroke-width="1.8" stroke-dasharray="6,4" stroke-opacity="0.85"/>
-  <text x="372.4" y="380.1" fill="#E2E8F0" font-size="14" font-weight="800">BOS</text>
-  <line x1="547.1" y1="453.5" x2="766.0" y2="453.5" stroke="#34D399" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <line x1="224.9" y1="564.3" x2="766.0" y2="564.3" stroke="#F23645" stroke-width="1.8"/>
+  <line x1="149.5" y1="376.0" x2="366.4" y2="376.0" stroke="#E2E8F0" stroke-width="1.8" stroke-dasharray="6,4" stroke-opacity="0.85"/>
+  <text x="372.4" y="381.0" fill="#E2E8F0" font-size="14" font-weight="800">BOS</text>
+  <line x1="547.1" y1="448.0" x2="766.0" y2="448.0" stroke="#34D399" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="224.9" y1="556.0" x2="766.0" y2="556.0" stroke="#F23645" stroke-width="1.8"/>
 
-  <!-- 進場當下預期方向虛線箭頭（不畫實心未來 K 棒） -->
-  <path d="M 583.1,427.5 Q 649.1,287.4 736.0,139.2"
+  <!-- 進場當下預期方向虛線箭頭 -->
+  <path d="M 583.1,422.0 Q 649.1,286.0 736.0,142.0"
         fill="none" stroke="#34D399" stroke-width="2.0" stroke-dasharray="6,5" stroke-opacity="0.78" marker-end="url(#arrG)"/>
 
   <!-- 12 根直角 K 棒 -->
-  <line x1="58.0" y1="391.2" x2="58.0" y2="467.4" stroke="#64748B" stroke-width="2.0"/>
-  <rect x="48.5" y="416.6" width="19.0" height="36.9" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="103.7" y1="384.3" x2="103.7" y2="472.0" stroke="#CBD5E1" stroke-width="2.0"/>
-  <rect x="94.2" y="398.2" width="19.0" height="55.4" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
-  <line x1="149.5" y1="375.1" x2="149.5" y2="439.7" stroke="#64748B" stroke-width="2.0"/>
-  <rect x="140.0" y="398.2" width="19.0" height="32.3" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="195.2" y1="414.3" x2="195.2" y2="485.8" stroke="#64748B" stroke-width="2.0"/>
-  <rect x="185.7" y="430.5" width="19.0" height="36.9" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="240.9" y1="425.8" x2="240.9" y2="545.8" stroke="#C084FC" stroke-width="2.0"/>
-  <rect x="231.4" y="435.1" width="19.0" height="32.3" fill="#8B9BB4" stroke="#C084FC" stroke-width="2.2"/>
-  <line x1="286.7" y1="423.5" x2="286.7" y2="488.2" stroke="#64748B" stroke-width="2.0"/>
-  <rect x="277.2" y="435.1" width="19.0" height="36.9" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="332.4" y1="264.3" x2="332.4" y2="481.2" stroke="#CBD5E1" stroke-width="2.0"/>
-  <rect x="322.9" y="282.8" width="19.0" height="189.2" fill="#8B9BB4" stroke="#38BDF8" stroke-width="2.2"/>
-  <line x1="378.1" y1="190.5" x2="378.1" y2="296.6" stroke="#CBD5E1" stroke-width="2.0"/>
-  <rect x="368.6" y="208.9" width="19.0" height="73.8" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
-  <line x1="423.9" y1="199.7" x2="423.9" y2="278.2" stroke="#64748B" stroke-width="2.0"/>
-  <rect x="414.4" y="208.9" width="19.0" height="60.0" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="469.6" y1="259.7" x2="469.6" y2="342.8" stroke="#64748B" stroke-width="2.0"/>
-  <rect x="460.1" y="268.9" width="19.0" height="64.6" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="515.3" y1="324.3" x2="515.3" y2="402.8" stroke="#64748B" stroke-width="2.0"/>
-  <rect x="505.8" y="333.5" width="19.0" height="60.0" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="561.1" y1="384.3" x2="561.1" y2="467.4" stroke="#64748B" stroke-width="2.0"/>
-  <rect x="551.6" y="393.5" width="19.0" height="46.2" fill="#161A23" stroke="#34D399" stroke-width="2.2"/>
+  <line x1="58.0" y1="391.8" x2="58.0" y2="461.5" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="48.5" y="416.5" width="19.0" height="31.5" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="103.7" y1="385.0" x2="103.7" y2="466.0" stroke="#CBD5E1" stroke-width="2.0"/>
+  <rect x="94.2" y="398.5" width="19.0" height="49.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="149.5" y1="376.0" x2="149.5" y2="434.5" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="140.0" y="398.5" width="19.0" height="27.0" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="195.2" y1="412.0" x2="195.2" y2="479.5" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="185.7" y="425.5" width="19.0" height="36.0" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="240.9" y1="425.5" x2="240.9" y2="533.5" stroke="#C084FC" stroke-width="2.0"/>
+  <rect x="231.4" y="434.5" width="19.0" height="27.0" fill="#8B9BB4" stroke="#C084FC" stroke-width="2.2"/>
+  <line x1="286.7" y1="430.0" x2="286.7" y2="484.0" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="277.2" y="434.5" width="19.0" height="36.0" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="332.4" y1="268.0" x2="332.4" y2="479.5" stroke="#CBD5E1" stroke-width="2.0"/>
+  <rect x="322.9" y="286.0" width="19.0" height="184.5" fill="#8B9BB4" stroke="#38BDF8" stroke-width="2.2"/>
+  <line x1="378.1" y1="191.5" x2="378.1" y2="299.5" stroke="#CBD5E1" stroke-width="2.0"/>
+  <rect x="368.6" y="209.5" width="19.0" height="76.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="423.9" y1="200.5" x2="423.9" y2="277.0" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="414.4" y="209.5" width="19.0" height="58.5" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="469.6" y1="259.0" x2="469.6" y2="340.0" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="460.1" y="268.0" width="19.0" height="63.0" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="515.3" y1="322.0" x2="515.3" y2="398.5" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="505.8" y="331.0" width="19.0" height="58.5" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="561.1" y1="380.5" x2="561.1" y2="461.5" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="551.6" y="389.5" width="19.0" height="45.0" fill="#161A23" stroke="#34D399" stroke-width="2.2"/>
 
-  <!-- 紅 5M EMA50 托底（收在 OB 底部下方，0 穿字） -->
-  <polyline points="58.0,536.6 103.7,532.0 149.5,527.4 195.2,525.1 240.9,527.4 286.7,522.8 332.4,511.2 378.1,499.7 423.9,492.8 469.6,485.8 515.3,481.2 561.1,476.6" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="36.0" y="554.6" fill="#F23645" font-size="13" font-weight="800">5M EMA50</text>
+  <!-- 紅 5M EMA50（全程在 OB 下方托底，0 穿 OB、0 穿字） -->
+  <polyline points="58.0,547.0 103.7,540.3 149.5,535.8 195.2,533.5 240.9,533.5 286.7,529.0 332.4,520.0 378.1,511.0 423.9,504.3 469.6,499.8 515.3,495.3 561.1,493.0" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36.0" y="565.0" fill="#F23645" font-size="13" font-weight="800">5M EMA50</text>
 
-  <!-- Limit 進場箭頭標記 -->
-  <polygon points="561.1,455.5 554.6,466.5 567.6,466.5" fill="#34D399"/>
-  <text x="577.1" y="465.5" fill="#34D399" font-size="12" font-weight="800">Limit 進場</text>
+  <!-- Limit 進場標記（乾淨放在綠虛線右側外部，不壓框） -->
+  <polygon points="561.1,450.0 555.1,460.0 567.1,460.0" fill="#34D399"/>
+  <text x="577.1" y="460.0" fill="#34D399" font-size="12" font-weight="800">Limit 進場</text>
 
   <!-- 藍 1 (判) / 綠 2 (做) 步驟球 -->
-  <circle cx="332.4" cy="240.3" r="13.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
-  <text x="332.4" y="245.3" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">1</text>
+  <circle cx="332.4" cy="244.0" r="13.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
+  <text x="332.4" y="249.0" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">1</text>
 
-  <circle cx="561.1" cy="360.3" r="13.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
-  <text x="561.1" y="365.3" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">2</text>
+  <circle cx="561.1" cy="356.5" r="13.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
+  <text x="561.1" y="361.5" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">2</text>
 
-  <!-- 右側 36%：兩大否決禁區（紅 ✕ 禁） -->
+  <!-- 右側 36%：兩大否決禁區 -->
   <circle cx="836" cy="40" r="10.5" fill="#F23645"/>
   <line x1="831" y1="35" x2="841" y2="45" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
   <line x1="841" y1="35" x2="831" y2="45" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
   <text x="858" y="48" fill="#FDA4AF" font-size="19.5" font-weight="800">兩大否決禁區（觸犯即跳過）</text>
 
-  <!-- 上格：嚴禁硬縮 SL 湊 1:3R -->
   <line x1="824" y1="140" x2="982" y2="140" stroke="#C084FC" stroke-width="2" stroke-dasharray="7,5"/>
   <text x="982" y="130" fill="#C084FC" font-size="13.5" font-weight="800" text-anchor="end">近距障礙</text>
   <rect x="842" y="140" width="122" height="58" fill="#10B981" fill-opacity="0.14"/>
@@ -128,7 +125,6 @@
 
   <line x1="824" y1="322" x2="1172" y2="322" stroke="#3B455B" stroke-width="1.1" stroke-dasharray="5,5" stroke-opacity="0.55"/>
 
-  <!-- 下格：不回調直接起飛 -->
   <rect x="832" y="486" width="134" height="28" fill="#F59E0B" fill-opacity="0.22" stroke="#F59E0B" stroke-width="1.1" stroke-opacity="0.72"/>
   <text x="840" y="504" fill="#FBBF24" font-size="12" font-weight="700">OB 未回踩</text>
   <line x1="862" y1="454" x2="862" y2="494" stroke="#CBD5E1" stroke-width="1.8"/>
