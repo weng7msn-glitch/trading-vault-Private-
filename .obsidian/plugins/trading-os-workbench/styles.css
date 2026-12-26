@@ -11359,15 +11359,16 @@ body.tos-hide-win-btns .titlebar-button-container.mod-right {
   display: none !important;
 }
 
-/* v2 滿版 16:9 雙欄架構：底部完全清空最大化；左 64% 滿高大主圖 ↔ 右 36%（上：無框動態 SSOT 1/2/3 ＋ 下：視覺禁區） */
+/* v2 最終定版上下架構：上方 100% 全寬 16:9 純圖（左主圖＋右禁區）↔ 下方橫排三欄無框動態 SSOT 1/2/3 下文 */
 .tos-diag-zoom-stage.is-v2-split {
-  display: grid;
-  grid-template-columns: minmax(0, 64%) minmax(310px, 36%);
-  gap: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   align-items: stretch;
-  padding: 6px 10px;
+  padding: 4px 10px 6px;
 }
 .tos-diag-zoom-stage.is-v2-split .tos-diag-zoom-media {
+  flex: 1 1 0%;
   min-width: 0;
   min-height: 0;
   padding: 0;
@@ -11381,18 +11382,16 @@ body.tos-hide-win-btns .titlebar-button-container.mod-right {
   max-height: 100%;
 }
 .tos-diag-zoom-stage.is-v2-split .tos-diag-nav-btn.is-next {
-  right: calc(36% + 14px);
+  right: 12px;
 }
 .tos-diag-v2-side {
+  flex: 0 0 auto;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
+  gap: 4px;
   min-width: 0;
-  min-height: 0;
-  overflow-y: auto;
-  border-left: 1px solid rgba(148, 163, 184, 0.14);
-  padding: 4px 2px 4px 14px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  padding: 8px 4px 2px;
   user-select: text;
   cursor: default;
 }
@@ -11400,19 +11399,25 @@ body.tos-hide-win-btns .titlebar-button-container.mod-right {
   display: none;
 }
 .tos-v2-steps {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding-top: 4px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  align-items: start;
 }
 .tos-v2-step-card {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 0;
+  padding: 2px 16px;
   border-radius: 0;
   background: transparent;
   border: none;
+}
+.tos-v2-step-card:first-child {
+  padding-left: 4px;
+}
+.tos-v2-step-card:not(:first-child) {
+  border-left: 1px solid rgba(148, 163, 184, 0.14);
 }
 .tos-v2-step-num {
   flex: 0 0 26px;
@@ -11458,21 +11463,8 @@ body.tos-hide-win-btns .titlebar-button-container.mod-right {
   padding: 0;
   border: none !important;
 }
-.tos-v2-ban-host {
-  flex: 0 0 auto;
-  width: 100%;
-  margin-top: auto;
-}
-.tos-v2-ban-svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-.tos-diag-zoom-shell.is-fullscreen .tos-diag-zoom-stage.is-v2-split {
-  grid-template-columns: minmax(0, 68%) minmax(320px, 32%);
-}
-.tos-diag-zoom-shell.is-fullscreen .tos-diag-zoom-stage.is-v2-split .tos-diag-nav-btn.is-next {
-  right: calc(32% + 14px);
+.tos-diag-zoom-shell.is-fullscreen .tos-diag-zoom-stage.is-v2-split .tos-diag-v2-side {
+  display: none !important;
 }
 
 /* 長影片字幕快修面板虛擬捲動＋點選展開編輯樣式 */
