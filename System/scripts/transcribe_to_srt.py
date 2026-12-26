@@ -25,6 +25,7 @@ Trading Vault 零重工・影片轉標準 SRT 統一管線 (v3.0 旗艦長片＋
 """
 
 import argparse
+import difflib
 import hashlib
 import json
 import math
@@ -86,6 +87,15 @@ FORBIDDEN_TRAILING_WORDS = (
     "因為", "如果", "要是", "只要", "就算", "而且", "或者", "還是", "就是",
 )
 
+STARTER_WORDS = (
+    "然後呢", "然後", "但是", "可是", "不過", "所以", "因為", "如果", "要是",
+    "比如說", "舉個例子", "第一", "第二", "第三", "第四", "第五",
+    "其實", "就是", "另外", "而且", "或者", "那為什麼", "那麼", "OK", "Alright",
+)
+FORBIDDEN_LEADING_CHARS = set("的得地了著過嗎呢吧啊呀哦嘛")
+RESEGMENT_PARAS_PER_CALL = 3
+RESEGMENT_TARGET_CHARS = 240
+RESEGMENT_MAX_GAP = 1.50
 HALLUCINATION_EXACT = {
     "謝謝", "謝謝。", "謝謝觀看", "謝謝觀看。", "感謝觀看", "感謝觀看。",
     "感謝收看", "感謝收看。", "字幕由", "請不吝點讚", "訂閱", "按讚",
@@ -430,15 +440,34 @@ def _split_long_clause(text: str, start: float, end: float) -> List[Dict[str, An
         candidates.sort(key=lambda x: x[0])
         cut = candidates[0][1]
     else:
-        cut = int(round(mid))
-        for offset in range(0, min(8, n // 3)):
-            for cand in (cut + offset, cut - offset):
-                if 5 <= cand <= n - 5 and not has_forbidden_trailing(text[:cand]):
-                    cut = cand
+        # 無標點長句：優先尋找天然起句詞（然後/但是/所以/第一/第二/如果/OK...）之前切分，且禁切在「的/得/地/了/著」之前
+        starter_cands: List[Tuple[float, int]] = []
+        for w in STARTER_WORDS:
+            start_pos = 5
+            while True:
+                idx = text.find(w, start_pos)
+                if idx == -1 or idx > n - 5:
                     break
-            else:
-                continue
-            break
+                if not has_forbidden_trailing(text[:idx]) and text[idx] not in FORBIDDEN_LEADING_CHARS:
+                    starter_cands.append((abs(idx - mid), idx))
+                start_pos = idx + len(w)
+        if starter_cands:
+            starter_cands.sort(key=lambda x: x[0])
+            cut = starter_cands[0][1]
+        else:
+            cut = int(round(mid))
+            for offset in range(0, min(10, n // 3)):
+                for cand in (cut + offset, cut - offset):
+                    if (
+                        5 <= cand <= n - 5
+                        and not has_forbidden_trailing(text[:cand])
+                        and text[cand] not in FORBIDDEN_LEADING_CHARS
+                    ):
+                        cut = cand
+                        break
+                else:
+                    continue
+                break
 
     left_txt = text[:cut].strip()
     right_txt = text[cut:].strip()
@@ -730,6 +759,340 @@ def call_groq_llm_proofread(
         if total_batches > 1 and ((b_idx + 1) % 5 == 0 or b_idx + 1 == total_batches):
             print(f"    [LLM分批] {b_idx + 1}/{total_batches} 批完成（累計精校 {total_fixed} 條）")
     return out_all, total_fixed
+
+
+# ── 段落語意重斷句 ＋ 字元錨點時間回投（根治既有舊 SRT 排版斷句問題） ────────
+def _extract_core_chars(text: str) -> Tuple[str, List[int]]:
+    """取出中文字與英數字元（小寫化供對齊）及其在原字串中的索引。"""
+    chars: List[str] = []
+    positions: List[int] = []
+    for i, ch in enumerate(text):
+        if re.match(r"[\u4e00-\u9fffA-Za-z0-9]", ch):
+            chars.append(ch.lower())
+            positions.append(i)
+    return "".join(chars), positions
+
+
+def _group_into_paragraphs(segments: List[Dict[str, Any]]) -> List[List[Dict[str, Any]]]:
+    """依靜音大停頓（>=1.5s）與字數上限（~240字）將原 SRT 聚合成自然語音段落。"""
+    paras: List[List[Dict[str, Any]]] = []
+    cur: List[Dict[str, Any]] = []
+    cur_chars = 0
+    for seg in segments:
+        txt = str(seg.get("text", "")).strip()
+        if not txt:
+            continue
+        if cur:
+            gap = float(seg["start"]) - float(cur[-1]["end"])
+            if gap >= RESEGMENT_MAX_GAP or (cur_chars + len(txt) > RESEGMENT_TARGET_CHARS and cur_chars >= 100):
+                paras.append(cur)
+                cur = []
+                cur_chars = 0
+        cur.append(seg)
+        cur_chars += len(txt)
+    if cur:
+        paras.append(cur)
+    return paras
+
+
+def project_lines_to_timestamps(
+    orig_segs: List[Dict[str, Any]],
+    new_lines: List[str],
+    min_similarity: float = 0.76,
+) -> Optional[List[Dict[str, Any]]]:
+    """
+    字元錨點時間回投（Character-Anchor Time Projection）：
+    - 建立原段落每個核心字元的毫秒時間區間
+    - 透過 SequenceMatcher 將重斷句後的每一行精準映射回原片真實起迄毫秒
+    - 若相似度低於門禁（防漏句/幻覺），回傳 None 觸發安全回退
+    """
+    orig_core_chars: List[str] = []
+    char_times: List[Tuple[float, float]] = []
+    for seg in orig_segs:
+        s_t = float(seg["start"])
+        e_t = max(s_t + 0.1, float(seg["end"]))
+        core, _ = _extract_core_chars(str(seg["text"]))
+        if not core:
+            continue
+        k = len(core)
+        for j, ch in enumerate(core):
+            orig_core_chars.append(ch)
+            t0 = s_t + (e_t - s_t) * (j / k)
+            t1 = s_t + (e_t - s_t) * ((j + 1) / k)
+            char_times.append((t0, t1))
+
+    if not orig_core_chars:
+        return None
+
+    clean_lines = [ln.strip() for ln in new_lines if ln and ln.strip()]
+    if not clean_lines:
+        return None
+
+    new_core_chars: List[str] = []
+    line_spans: List[Tuple[int, int]] = []
+    for ln in clean_lines:
+        core, _ = _extract_core_chars(ln)
+        s_idx = len(new_core_chars)
+        new_core_chars.extend(list(core))
+        e_idx = len(new_core_chars)
+        line_spans.append((s_idx, e_idx))
+
+    if not new_core_chars:
+        return None
+
+    orig_str = "".join(orig_core_chars)
+    new_str = "".join(new_core_chars)
+    sm = difflib.SequenceMatcher(None, orig_str, new_str, autojunk=False)
+    ratio = sm.ratio()
+    len_ratio = len(new_str) / max(1, len(orig_str))
+    if ratio < min_similarity or len_ratio < 0.75 or len_ratio > 1.28:
+        return None
+
+    # 建立 new_idx -> orig_idx 的連續對映（精確匹配直接取錨點，其餘線性內插）
+    n_new = len(new_core_chars)
+    n_orig = len(orig_core_chars)
+    mapped_orig: List[Optional[float]] = [None] * n_new
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            for k in range(j2 - j1):
+                mapped_orig[j1 + k] = float(i1 + k)
+        elif tag == "replace" and (j2 - j1) > 0 and (i2 - i1) > 0:
+            for k in range(j2 - j1):
+                frac = k / max(1, (j2 - j1) - 1) if (j2 - j1) > 1 else 0.5
+                mapped_orig[j1 + k] = i1 + frac * max(0, (i2 - i1) - 1)
+
+    # 填補 insert 空缺：線性內插前後已知錨點
+    known = [(idx, val) for idx, val in enumerate(mapped_orig) if val is not None]
+    if not known:
+        return None
+    for idx in range(n_new):
+        if mapped_orig[idx] is not None:
+            continue
+        if idx < known[0][0]:
+            mapped_orig[idx] = max(0.0, known[0][1] - (known[0][0] - idx))
+        elif idx > known[-1][0]:
+            mapped_orig[idx] = min(float(n_orig - 1), known[-1][1] + (idx - known[-1][0]))
+        else:
+            # 找左右最近錨點
+            left_k = max(p for p in known if p[0] < idx)
+            right_k = min(p for p in known if p[0] > idx)
+            frac = (idx - left_k[0]) / max(1, right_k[0] - left_k[0])
+            mapped_orig[idx] = left_k[1] + frac * (right_k[1] - left_k[1])
+
+    def _idx_to_time(pos_f: float, is_end: bool) -> float:
+        i_clamped = max(0, min(n_orig - 1, int(round(pos_f))))
+        return char_times[i_clamped][1] if is_end else char_times[i_clamped][0]
+
+    projected: List[Dict[str, Any]] = []
+    para_start = float(orig_segs[0]["start"])
+    para_end = float(orig_segs[-1]["end"])
+    for ln, (s_i, e_i) in zip(clean_lines, line_spans):
+        if e_i <= s_i:
+            continue
+        t_s = _idx_to_time(mapped_orig[s_i], False)
+        t_e = _idx_to_time(mapped_orig[e_i - 1], True)
+        if t_e <= t_s:
+            t_e = min(para_end, t_s + 0.6)
+        projected.append({"start": max(para_start, t_s), "end": min(para_end, t_e), "text": ln})
+
+    return projected if projected else None
+
+
+def _resegment_para_batch(
+    para_batch: List[Tuple[int, List[Dict[str, Any]]]],
+    key_pool: GroqKeyPool,
+    scope: str,
+    llm_model: str = GROQ_LLM_MODEL,
+) -> Dict[int, List[str]]:
+    domain_hint = LECTURER_PROMPTS.get(scope, LECTURER_PROMPTS["common"])
+    allen_extra = (
+        "6. 講者為 Allen（馬來西亞華語並夾雜粵語口語及英文交易術語），必須完整保留原口語（呢、OK、對吧、蠻足夠）與英文專詞（BOS/CHoCH/OB/FVG/Sweep/EMA50/Pivot/FX365/Killzones/R倍數/OANDA），絕不可摘要或改寫成生硬文章。\n"
+        if scope == "allen"
+        else ""
+    )
+    system_prompt = (
+        "你是專業繁體中文交易課程字幕重斷句與標點專家，目標是將斷句凌亂或缺少標點的舊字幕，重排為「Vesper 頂端字幕黃金標準」。\n"
+        f"領域專詞參考：{domain_hint}\n"
+        "嚴格規則：\n"
+        "1. 輸入 JSON 為 {\"paragraphs\": [{\"pid\": 1, \"raw\": \"連續口語段落\"}, ...]}，請回傳相同 pid 的 JSON：{\"paragraphs\": [{\"pid\": 1, \"lines\": [\"第一行。\", \"第二行，\", ...]}, ...]}。\n"
+        "2. 必須 100% 忠實保留原話所有內容與詞序，不可刪減、不可摘要、不可增補新內容；僅修正明顯的同音錯別字。\n"
+        "3. 補齊清晰自然的標準全形標點（，、：；？！），完整句尾必須保留全形句號「。」；修正原本把半句停頓誤標成句號「。」的碎句；保護數字時間（09:30）、盈虧比（1:3）、小數（100.1）。\n"
+        "4. 斷行黃金標準：\n"
+        "   - 每行約 10～24 字（單屏一行易讀，絕不超過 28 字，不產生 2～5 字碎條）；\n"
+        "   - 嚴格按語意完整處斷行，把「OK、然後、但是、可是、所以、因為、如果、第一、第二、第三、第四、比如說、那、其實」等起句詞一律放在新行開頭，絕不留在上一行句尾；\n"
+        "   - 絕不可在詞語中間斷開（嚴禁切在「的/得/地/了/著」前後，如禁止「長線」/「的系統」、「然」/「後」）。\n"
+        "5. 只輸出合法 JSON，不要任何說明或 markdown。\n"
+        + allen_extra
+    )
+
+    items = []
+    for pid, segs in para_batch:
+        # 去除原本舊 SRT 的錯誤換行與多餘空白，保留文字流讓 LLM 重新標點斷句
+        raw_joined = "".join(str(s["text"]).strip() for s in segs)
+        raw_joined = re.sub(r"\s+", " ", raw_joined).strip()
+        items.append({"pid": pid, "raw": raw_joined})
+
+    user_content = json.dumps({"paragraphs": items}, ensure_ascii=False)
+    models_to_try = [llm_model] + ([GROQ_LLM_FALLBACK] if llm_model != GROQ_LLM_FALLBACK else [])
+
+    parsed = None
+    for mdl in models_to_try:
+        body: Dict[str, Any] = {
+            "model": mdl,
+            "temperature": 0,
+            "response_format": {"type": "json_object"},
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_content},
+            ],
+        }
+        if "qwen" in mdl.lower():
+            body["reasoning_effort"] = "none"
+
+        max_attempts = max(4, len(key_pool) * 2)
+        for attempt in range(1, max_attempts + 1):
+            api_key = key_pool.acquire()
+            headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+            try:
+                resp = requests.post(GROQ_CHAT_URL, headers=headers, json=body, timeout=180)
+                if resp.status_code == 200:
+                    content = resp.json()["choices"][0]["message"]["content"]
+                    content = re.sub(r"<think>.*?</think>", "", content, flags=re.S).strip()
+                    content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.S).strip()
+                    parsed = json.loads(content)
+                    break
+                if resp.status_code in (401, 403):
+                    raise AuthError(f"Groq LLM 認證失敗 ({resp.status_code})：{resp.text[:200]}")
+                if resp.status_code == 400 and "reasoning_effort" in body:
+                    body.pop("reasoning_effort", None)
+                    continue
+                if resp.status_code == 429:
+                    wait_s = float(resp.headers.get("Retry-After", "8"))
+                    key_pool.mark_rate_limited(api_key, wait_s)
+                    continue
+                if resp.status_code in (500, 502, 503, 504) and attempt < max_attempts:
+                    time.sleep(3 * min(attempt, 3))
+                    continue
+                break
+            except AuthError:
+                raise
+            except Exception:
+                if attempt < max_attempts:
+                    time.sleep(2)
+        if parsed and isinstance(parsed.get("paragraphs"), list):
+            break
+
+    out: Dict[int, List[str]] = {}
+    if parsed and isinstance(parsed.get("paragraphs"), list):
+        for p in parsed["paragraphs"]:
+            if isinstance(p, dict) and "pid" in p and isinstance(p.get("lines"), list):
+                try:
+                    out[int(p["pid"])] = [str(x).strip() for x in p["lines"] if str(x).strip()]
+                except Exception:
+                    pass
+    return out
+
+
+def resegment_existing_srt(
+    srt_path: Path,
+    key_pool: GroqKeyPool,
+    scope_override: Optional[str],
+) -> Dict[str, Any]:
+    """
+    段落語意重斷句 ＋ 字元錨點時間回投（專治既有舊 SRT 排版斷句爛）：
+    - 自動備份原檔至 System/backups/srt_pre_v3/（若已備份則保留最原始版）
+    - 依語音自然段落送 Qwen3.8 重新補標點與語意斷行，再用字元錨點精準回投原時間軸
+    - 任何段落若未通過相似度門禁，自動安全回退本地增強斷句版（絕不漏句）
+    """
+    scope = scope_override or detect_lecturer_scope(str(srt_path))
+    glossary = load_safe_glossary(scope)
+    orig_segments = parse_srt_file(srt_path)
+    if not orig_segments:
+        return {"srt": srt_path.name, "status": "empty"}
+
+    backup_original_srt(srt_path)
+    paras = _group_into_paragraphs(orig_segments)
+    total_calls = math.ceil(len(paras) / RESEGMENT_PARAS_PER_CALL)
+    print(f"[RESEG] {srt_path.name} ({len(orig_segments)} 條 → {len(paras)} 段 / {total_calls} 批, 分區={scope}, Key數={len(key_pool)})...", flush=True)
+
+    reseg_ok_paras = 0
+    fallback_paras = 0
+    final_cues: List[Dict[str, Any]] = []
+
+    for call_i in range(total_calls):
+        start_p = call_i * RESEGMENT_PARAS_PER_CALL
+        batch = [(p_idx, paras[p_idx]) for p_idx in range(start_p, min(len(paras), start_p + RESEGMENT_PARAS_PER_CALL))]
+        llm_map = _resegment_para_batch(batch, key_pool, scope)
+
+        for p_idx, segs in batch:
+            lines = llm_map.get(p_idx)
+            projected = None
+            if lines:
+                norm_lines = [normalize_vesper_style(ln, glossary) for ln in lines]
+                norm_lines = [ln for ln in norm_lines if ln]
+                projected = project_lines_to_timestamps(segs, norm_lines)
+            if projected:
+                # 若 LLM 偶爾回傳單行 > HARD_MAX_CHARS+2，再走一次本地安全拆分
+                for item in projected:
+                    final_cues.extend(_split_long_clause(item["text"], item["start"], item["end"]))
+                reseg_ok_paras += 1
+            else:
+                final_cues.extend(build_vesper_standard_cues(segs, glossary, keep_period=True))
+                fallback_paras += 1
+
+        if total_calls > 1 and ((call_i + 1) % 8 == 0 or call_i + 1 == total_calls):
+            print(f"    [重斷句進度] {call_i + 1}/{total_calls} 批完成（成功 {reseg_ok_paras} 段 / 回退 {fallback_paras} 段）", flush=True)
+
+    # 最後時間軸遞增零重疊與句尾句號收尾門禁
+    for i, c in enumerate(final_cues):
+        txt = normalize_vesper_style(c["text"], glossary)
+        if txt and txt[-1] not in (STRONG_END_PUNCT | SOFT_BREAK_PUNCT | set("…")):
+            next_gap = (final_cues[i + 1]["start"] - c["end"]) if i + 1 < len(final_cues) else 9.9
+            if next_gap >= 0.35:
+                txt += "。"
+        c["text"] = txt
+        if c["start"] < 0:
+            c["start"] = 0.0
+        if i > 0 and c["start"] < final_cues[i - 1]["end"]:
+            c["start"] = final_cues[i - 1]["end"]
+        min_end = c["start"] + MIN_CUE_DURATION
+        if c["end"] < min_end:
+            if i + 1 < len(final_cues):
+                c["end"] = min(min_end, max(c["start"] + 0.25, final_cues[i + 1]["start"]))
+            else:
+                c["end"] = min_end
+
+    final_cues = [c for c in final_cues if c["text"]]
+    report = audit_cues(final_cues)
+    if not report["passed"]:
+        raise RuntimeError(f"重斷句門禁未通過 ({srt_path.name}): {report}")
+
+    new_text = render_srt(final_cues)
+    srt_path.write_text(new_text, encoding="utf-8", newline="\n")
+
+    ml_synced = False
+    for ext in VIDEO_EXTS:
+        cand_vid = srt_path.with_suffix(ext)
+        if cand_vid.is_file():
+            find_or_create_media_lib_srt(cand_vid, new_text)
+            ml_synced = True
+            break
+
+    print(
+        f"[DONE] {srt_path.name} | {len(orig_segments)}→{len(final_cues)} 條 | "
+        f"重斷句成功={reseg_ok_paras}/{len(paras)}段 | 回退={fallback_paras}段 | "
+        f"重疊={report['overlaps']} | media-lib={'OK' if ml_synced else '-'}",
+        flush=True,
+    )
+    return {
+        "srt": srt_path.name,
+        "status": "ok",
+        "before_cues": len(orig_segments),
+        "after_cues": len(final_cues),
+        "reseg_ok": reseg_ok_paras,
+        "fallback": fallback_paras,
+        "ml_synced": ml_synced,
+    }
 
 
 # ── L0 軟字幕 / 音訊抽取 / Groq Whisper ──────────────────────────────────────
@@ -1175,6 +1538,22 @@ def run_self_test() -> int:
     assert len(clean_segs) == 1 and dropped == 3
     print(f"  [PASS] 靜音與重複幻覺自動濾除測試（濾除 {dropped}/3 條）")
 
+    # 6. 字元錨點時間回投測試（直接用 v5.0 Day1 真實爛斷句案例）
+    bad_v5_segs = [
+        {"start": 3342.313, "end": 3345.289, "text": "上到下那個是比較容易用的它算是長線"},
+        {"start": 3345.289, "end": 3348.265, "text": "的系統中長線然後還有中短線的系統。"},
+    ]
+    reseg_lines = [
+        "上到下那個是比較容易用的，它算是長線的系統。",
+        "中長線，然後還有中短線的系統。",
+    ]
+    proj = project_lines_to_timestamps(bad_v5_segs, reseg_lines)
+    assert proj is not None and len(proj) == 2, f"字元錨點回投失敗：{proj}"
+    assert proj[0]["start"] >= 3342.3 and proj[0]["end"] > 3345.3 and proj[1]["end"] <= 3348.3, f"時間回投偏差：{proj}"
+    print(f"  [PASS] 字元錨點時間回投測試：")
+    for p in proj:
+        print(f"         [{format_srt_ts(p['start'])} --> {format_srt_ts(p['end'])}] {p['text']}")
+
     print("=== 全部 v3 自測通過！ ===")
     return 0
 
@@ -1183,7 +1562,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Trading Vault 零重工・影片轉標準 SRT 統一管線 v3")
     parser.add_argument("--input", help="新轉錄：單支影片或資料夾")
     parser.add_argument("--reformat-srt", help="純本地 0 API：重整既有 .srt 檔案或資料夾（自動備份＋同步 media-lib）")
-    parser.add_argument("--proofread-srt", help="純文字分批 LLM：精校既有 .srt 檔案或資料夾（不重轉音訊、自動備份＋同步 media-lib）")
+    parser.add_argument("--proofread-srt", help="純文字分批 LLM：精校既有 .srt 檔案或資料夾（單條 1:1，不改斷句邊界）")
+    parser.add_argument("--resegment-srt", help="段落語意重斷句＋字元錨點時間回投：徹底根治舊 SRT 無標點長句與跨行爛斷句")
     parser.add_argument("--scope", choices=["allen", "vesper", "jeafx", "jlaw", "common"], help="強制指定講師分區")
     parser.add_argument("--api-key", help="Groq API Key（支援逗號分隔多把 Key）")
     parser.add_argument("--whisper-model", default=GROQ_MODEL, help=f"Groq Whisper 模型（預設 {GROQ_MODEL}）")
@@ -1239,6 +1619,29 @@ def main() -> int:
                 fail += 1
                 print(f"[FAIL] {s.name}: {e}")
         print(f"\n=== 分批 LLM 精校完成：總計 {len(srts)} | 成功 {ok} | 累計精校 {total_fixed} 條 | media-lib同步 {synced} | 失敗 {fail} ===")
+        return 0 if fail == 0 else 2
+
+    # 模式 B2：段落語意重斷句 ＋ 字元錨點時間回投
+    if args.resegment_srt:
+        srts = collect_srts(Path(args.resegment_srt))
+        if not srts:
+            print(f"找不到 .srt：{args.resegment_srt}")
+            return 1
+        pool = load_groq_key_pool(args.api_key)
+        ok = synced = fail = 0
+        for s in srts:
+            try:
+                r = resegment_existing_srt(s, pool, args.scope)
+                if r["status"] == "ok":
+                    ok += 1
+                    synced += int(r["ml_synced"])
+            except AuthError as e:
+                print(f"[FATAL] {e}")
+                return 3
+            except Exception as e:
+                fail += 1
+                print(f"[FAIL] {s.name}: {e}")
+        print(f"\n=== 段落語意重斷句完成：總計 {len(srts)} | 成功 {ok} | media-lib同步 {synced} | 失敗 {fail} ===")
         return 0 if fail == 0 else 2
 
     # 模式 C：影片轉新 SRT
