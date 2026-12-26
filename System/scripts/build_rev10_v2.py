@@ -94,7 +94,7 @@ def build_rev10() -> str:
         candle_lines.append(f'  <rect x="{cx - 9.5:.1f}" y="{top_y:.1f}" width="19.0" height="{bh:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>')
 
     ema_pts = " ".join(f"{b.bx(i):.1f},{b.py(v):.1f}" for i, v in enumerate(ema50))
-    titles = {"judge": "判｜亞盤 Sweep ＋ 5M BOS", "act": "做｜三重共振掛 Limit ＋ 外側 SL", "ban": "禁｜否決紅線"}
+    titles = {"judge": "判｜亞盤 Sweep 加分 ＋ BOS", "act": "做｜算手數掛 Limit（限 2K）", "ban": "禁｜撤單紅線"}
     t_attr = json.dumps(titles, ensure_ascii=False).replace("'", "&apos;")
 
     svg = f'''<?xml version="1.0" encoding="UTF-8" standalone="no"?>
@@ -172,9 +172,10 @@ def build_rev10() -> str:
   <polyline points="{ema_pts}" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="36.0" y="{b.py(ema50[0]) + 18:.1f}" fill="#F23645" font-size="13" font-weight="800">5M EMA50</text>
 
-  <!-- Limit 進場標記（乾淨放在綠虛線右側外部，不壓框） -->
+  <!-- Limit 進場標記（乾淨放在綠虛線右側外部，標註限 2K ＋ Position Sizer） -->
   <polygon points="{cx11:.1f},{ye + 2:.1f} {cx11 - 6.0:.1f},{ye + 12:.1f} {cx11 + 6.0:.1f},{ye + 12:.1f}" fill="#34D399"/>
-  <text x="{cx11 + 16:.1f}" y="{ye + 12:.1f}" fill="#34D399" font-size="12" font-weight="800">Limit 進場</text>
+  <text x="{cx11 + 16:.1f}" y="{ye + 12:.1f}" fill="#34D399" font-size="12" font-weight="800">Limit 掛單（限 2K）</text>
+  <text x="{cx11 + 16:.1f}" y="{ye + 29:.1f}" fill="#94A3B8" font-size="11" font-weight="700">Position Sizer 算手數</text>
 
   <!-- 藍 1 (判) / 綠 2 (做) 步驟球 -->
   <circle cx="{cx6:.1f}" cy="{b.py(candles[6][1]) - 24:.1f}" r="13.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
@@ -183,35 +184,39 @@ def build_rev10() -> str:
   <circle cx="{cx11:.1f}" cy="{b.py(candles[11][1]) - 24:.1f}" r="13.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
   <text x="{cx11:.1f}" y="{b.py(candles[11][1]) - 19:.1f}" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">2</text>
 
-  <!-- 右側 36%：兩大否決禁區 -->
+  <!-- 右側 36%：兩大掛單撤單紅線（與 REV-05 徹底去重！） -->
   <circle cx="836" cy="40" r="10.5" fill="#F23645"/>
   <line x1="831" y1="35" x2="841" y2="45" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
   <line x1="841" y1="35" x2="831" y2="45" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-  <text x="858" y="48" fill="#FDA4AF" font-size="19.5" font-weight="800">兩大否決禁區（觸犯即跳過）</text>
+  <text x="858" y="48" fill="#FDA4AF" font-size="19.5" font-weight="800">兩大撤單紅線（觸犯即撤）</text>
 
-  <line x1="824" y1="140" x2="982" y2="140" stroke="#C084FC" stroke-width="2" stroke-dasharray="7,5"/>
-  <text x="982" y="130" fill="#C084FC" font-size="13.5" font-weight="800" text-anchor="end">近距障礙</text>
-  <rect x="842" y="140" width="122" height="58" fill="#10B981" fill-opacity="0.14"/>
-  <rect x="842" y="198" width="122" height="32" fill="#F23645" fill-opacity="0.24" stroke="#F23645" stroke-width="1.2"/>
-  <line x1="824" y1="198" x2="982" y2="198" stroke="#E2E8F0" stroke-width="1.5"/>
-  <text x="903" y="174" fill="#34D399" font-size="14" font-weight="800" text-anchor="middle">硬湊 3R</text>
-  <text x="903" y="219" fill="#FDA4AF" font-size="13" font-weight="800" text-anchor="middle">極窄 SL</text>
-  <text x="1086" y="182" fill="#FB7185" font-size="19" font-weight="800" text-anchor="middle">❌ 嚴禁硬縮止損</text>
-  <text x="1086" y="214" fill="#CBD5E1" font-size="15.5" font-weight="600" text-anchor="middle">點差一掃即無謂停損</text>
+  <!-- 上格：Limit 逾 2 根 K 線未成交立即撤單 -->
+  <line x1="824" y1="226" x2="982" y2="226" stroke="#34D399" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="826" y="244" fill="#34D399" font-size="11.5" font-weight="700">Limit 掛單線（未觸及）</text>
+  <line x1="854" y1="158" x2="854" y2="206" stroke="#64748B" stroke-width="1.8"/>
+  <rect x="846" y="168" width="16" height="26" fill="#161A23" stroke="#64748B" stroke-width="1.2"/>
+  <text x="854" y="148" fill="#94A3B8" font-size="11.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">1K</text>
+  <line x1="896" y1="162" x2="896" y2="208" stroke="#CBD5E1" stroke-width="1.8"/>
+  <rect x="888" y="172" width="16" height="24" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="896" y="148" fill="#94A3B8" font-size="11.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">2K</text>
+  <line x1="938" y1="156" x2="938" y2="204" stroke="#F23645" stroke-width="1.8"/>
+  <rect x="930" y="166" width="16" height="26" fill="#161A23" stroke="#F23645" stroke-width="1.6"/>
+  <text x="938" y="148" fill="#FB7185" font-size="11.5" font-weight="800" text-anchor="middle" font-family="ui-monospace,monospace">3K ✕</text>
+  <text x="1086" y="182" fill="#FB7185" font-size="19" font-weight="800" text-anchor="middle">❌ 逾 2K 未成交</text>
+  <text x="1086" y="214" fill="#CBD5E1" font-size="15.5" font-weight="600" text-anchor="middle">動能遞減立即撤單</text>
 
   <line x1="824" y1="322" x2="1172" y2="322" stroke="#3B455B" stroke-width="1.1" stroke-dasharray="5,5" stroke-opacity="0.55"/>
 
-  <rect x="832" y="486" width="134" height="28" fill="#F59E0B" fill-opacity="0.22" stroke="#F59E0B" stroke-width="1.1" stroke-opacity="0.72"/>
-  <text x="840" y="504" fill="#FBBF24" font-size="12" font-weight="700">OB 未回踩</text>
-  <line x1="862" y1="454" x2="862" y2="494" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="854" y="460" width="16" height="28" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <line x1="894" y1="418" x2="894" y2="462" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="886" y="424" width="16" height="32" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <line x1="926" y1="386" x2="926" y2="426" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="918" y="392" width="16" height="28" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <path d="M 944,396 L 980,374" fill="none" stroke="#F23645" stroke-width="2.6" stroke-dasharray="5,4" marker-end="url(#arrR)"/>
-  <text x="1086" y="444" fill="#FB7185" font-size="19" font-weight="800" text-anchor="middle">❌ 不回調直接起飛</text>
-  <text x="1086" y="476" fill="#CBD5E1" font-size="15.5" font-weight="600" text-anchor="middle">寧可錯過，絕不追高</text>
+  <!-- 下格：未成交前已先觸及 1:1.2R 目標立即撤單 -->
+  <line x1="824" y1="398" x2="982" y2="398" stroke="#C084FC" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="980" y="388" fill="#C084FC" font-size="12.5" font-weight="800" text-anchor="end">先觸 1:1.2R 目標</text>
+  <line x1="824" y1="504" x2="982" y2="504" stroke="#34D399" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="826" y="522" fill="#34D399" font-size="11.5" font-weight="700">Limit 仍未成交</text>
+  <polyline points="842,482 874,442 908,396 942,458 966,518" fill="none" stroke="#F23645" stroke-width="2.4" marker-end="url(#arrR)"/>
+  <circle cx="908" cy="396" r="5" fill="#C084FC"/>
+  <text x="1086" y="444" fill="#FB7185" font-size="19" font-weight="800" text-anchor="middle">❌ 先抵 1:1.2R 目標</text>
+  <text x="1086" y="476" fill="#CBD5E1" font-size="15.5" font-weight="600" text-anchor="middle">未成先走即刻撤單</text>
+  <text x="1086" y="504" fill="#94A3B8" font-size="13" font-weight="600" text-anchor="middle">（再回踩易成反轉接刀）</text>
 </svg>
 '''
     ET.fromstring(svg)
