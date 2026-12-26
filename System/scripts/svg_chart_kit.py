@@ -101,6 +101,7 @@ class SvgChartBuilder:
     def add_candles(
         self, b: ChartBounds, candles: List[Tuple[float, float, float, float]],
         width: float = 20.0, highlight_strokes: Optional[Dict[int, str]] = None,
+        future_from_idx: Optional[int] = None, future_opacity: float = 0.24,
     ) -> None:
         hl = highlight_strokes or {}
         for idx, (o, h, l, c) in enumerate(candles):
@@ -113,12 +114,24 @@ class SvgChartBuilder:
             stroke = hl.get(idx, BULL_STROKE if is_bull else BEAR_STROKE)
             wick = BULL_WICK if is_bull else BEAR_WICK
             sw = "2.2" if idx in hl else "1.35"
-            self.add(f'  <line x1="{cx:.1f}" y1="{yh:.1f}" x2="{cx:.1f}" y2="{yl:.1f}" stroke="{wick}" stroke-width="2"/>')
-            self.add(f'  <rect x="{cx - width/2:.1f}" y="{top_y:.1f}" width="{width:.1f}" height="{body_h:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>')
+            op = f' opacity="{future_opacity:.2f}"' if (future_from_idx is not None and idx >= future_from_idx) else ""
+            self.add(f'  <line x1="{cx:.1f}" y1="{yh:.1f}" x2="{cx:.1f}" y2="{yl:.1f}" stroke="{wick}" stroke-width="2"{op}/>')
+            self.add(f'  <rect x="{cx - width/2:.1f}" y="{top_y:.1f}" width="{width:.1f}" height="{body_h:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{op}/>')
 
-    def add_ema50(self, b: ChartBounds, vals: List[float], label: str = "5M EMA50") -> None:
-        pts = " ".join(f"{b.bx(i):.1f},{b.py(v):.1f}" for i, v in enumerate(vals))
-        self.add(f'''
+    def add_ema50(
+        self, b: ChartBounds, vals: List[float], label: str = "5M EMA50",
+        future_from_idx: Optional[int] = None,
+    ) -> None:
+        if future_from_idx is not None and 0 < future_from_idx < len(vals):
+            pts_past = " ".join(f"{b.bx(i):.1f},{b.py(v):.1f}" for i, v in enumerate(vals[:future_from_idx + 1]))
+            pts_fut = " ".join(f"{b.bx(i):.1f},{b.py(v):.1f}" for i, v in enumerate(vals[future_from_idx:], start=future_from_idx))
+            self.add(f'''
+  <polyline points="{pts_past}" fill="none" stroke="{EMA50_RED}" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="{pts_fut}" fill="none" stroke="{EMA50_RED}" stroke-width="1.6" stroke-dasharray="4,4" stroke-opacity="0.32" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="{b.x0:.1f}" y="{b.py(vals[0]) + 18:.1f}" fill="{EMA50_RED}" font-size="13" font-weight="800">{label}</text>''')
+        else:
+            pts = " ".join(f"{b.bx(i):.1f},{b.py(v):.1f}" for i, v in enumerate(vals))
+            self.add(f'''
   <polyline points="{pts}" fill="none" stroke="{EMA50_RED}" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="{b.x0:.1f}" y="{b.py(vals[0]) + 18:.1f}" fill="{EMA50_RED}" font-size="13" font-weight="800">{label}</text>''')
 
@@ -148,6 +161,9 @@ class SvgChartBuilder:
     </linearGradient>
     <marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
       <polygon points="0,1 7,4 0,7" fill="#F23645"/>
+    </marker>
+    <marker id="arrG" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#34D399"/>
     </marker>{self.defs_extra}
   </defs>
 {body}
