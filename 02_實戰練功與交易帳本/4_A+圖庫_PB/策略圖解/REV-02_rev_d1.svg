@@ -1,744 +1,81 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg data-tos-v2="1" data-v2-titles='{"judge": "判｜前日 K 收極端前 1/3", "act": "做｜確認前方開闊無障礙", "ban": "禁｜否決紅線"}'
-   class="tos-diag-svg"
-   viewBox="0 0 1200 675"
-   font-family="'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif"
-   version="1.1"
-   id="svg23"
-   sodipodi:docname="REV-02_rev_d1.svg"
-   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg">
-  <sodipodi:namedview
-     id="namedview23"
-     pagecolor="#262626"
-     bordercolor="#000000"
-     borderopacity="0.25"
-     inkscape:showpageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#262626"
-     inkscape:current-layer="svg23"
-     showguides="true" />
-  <defs
-     id="defs2">
-    <marker
-       style="overflow:visible"
-       id="Stop"
-       refX="0"
-       refY="0"
-       orient="auto"
-       inkscape:stockid="Stop"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       inkscape:isstock="true"
-       inkscape:collect="always"
-       preserveAspectRatio="xMidYMid">
-      <path
-         style="fill:none;stroke:context-stroke;stroke-width:1"
-         d="M 0,4 V -4"
-         id="path23" />
-    </marker>
-    <marker
-       style="overflow:visible"
-       id="ConcaveTriangle"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       inkscape:stockid="Concave triangle arrow"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       inkscape:isstock="true"
-       inkscape:collect="always"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.7)"
-         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
-         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
-         id="path7" />
-    </marker>
-    <linearGradient
-       id="rev02-ob"
-       x1="28.114053"
-       y1="1146.1883"
-       x2="168.68432"
-       y2="1146.1883"
-       gradientTransform="matrix(2.7032744,0,0,0.36992176,-7.1459713,141.21137)"
-       gradientUnits="userSpaceOnUse">
-      <stop
-         offset="0%"
-         stop-color="#F59E0B"
-         stop-opacity="0.12"
-         id="stop1" />
-      <stop
-         offset="100%"
-         stop-color="#F59E0B"
-         stop-opacity="0.28"
-         id="stop2" />
+<svg class="tos-diag-svg" data-tos-v2="1" data-v2-titles='{"judge": "判｜前日 K 收極端前 1/3", "act": "做｜確認前方開闊無障礙", "ban": "禁｜否決紅線"}' viewBox="0 0 1200 640"
+     font-family="'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif"
+     xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="obGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.08"/>
     </linearGradient>
-    <marker
-       id="rev02-arrow-g"
-       markerWidth="9"
-       markerHeight="9"
-       refX="6.5"
-       refY="4.5"
-       orient="auto">
-      <polygon
-         points="0,1 8,4.5 0,8"
-         fill="#089981"
-         id="polygon2" />
+    <linearGradient id="tpGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="slGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F23645" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#F23645" stop-opacity="0.05"/>
+    </linearGradient>
+    <marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#F23645"/>
     </marker>
-    <marker
-       id="rev02-arrow-g-0"
-       markerWidth="9"
-       markerHeight="9"
-       refX="6.5"
-       refY="4.5"
-       orient="auto">
-      <polygon
-         points="8,4.5 0,8 0,1 "
-         fill="#089981"
-         id="polygon2-9" />
+    <marker id="arrG" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#34D399"/>
     </marker>
-    <marker
-       style="overflow:visible"
-       id="Stop-5"
-       refX="0"
-       refY="0"
-       orient="auto"
-       inkscape:stockid="Stop"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       inkscape:isstock="true"
-       inkscape:collect="always"
-       preserveAspectRatio="xMidYMid">
-      <path
-         style="fill:none;stroke:context-stroke;stroke-width:1"
-         d="M 0,4 V -4"
-         id="path23-1" />
-    </marker>
-    <marker
-       style="overflow:visible"
-       id="ConcaveTriangle-7"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       inkscape:stockid="Concave triangle arrow"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       inkscape:isstock="true"
-       inkscape:collect="always"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.7)"
-         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
-         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
-         id="path7-1" />
-    </marker>
-    <marker
-       id="rev02-arrow-g-09"
-       markerWidth="9"
-       markerHeight="9"
-       refX="6.5"
-       refY="4.5"
-       orient="auto">
-      <polygon
-         points="8,4.5 0,8 0,1 "
-         fill="#089981"
-         id="polygon2-4" />
-    </marker>
-    <marker
-       id="rev02-arrow-g-09-2"
-       markerWidth="9"
-       markerHeight="9"
-       refX="6.5"
-       refY="4.5"
-       orient="auto">
-      <polygon
-         points="0,8 0,1 8,4.5 "
-         fill="#089981"
-         id="polygon2-4-4" />
-    </marker>
-    <marker
-       id="rev02-arrow-g-09-1"
-       markerWidth="9"
-       markerHeight="9"
-       refX="6.5"
-       refY="4.5"
-       orient="auto">
-      <polygon
-         points="0,8 0,1 8,4.5 "
-         fill="#089981"
-         id="polygon2-4-7" />
-    </marker>
-    <marker
-       id="rev02-arrow-g-09-1-1"
-       markerWidth="9"
-       markerHeight="9"
-       refX="6.5"
-       refY="4.5"
-       orient="auto">
-      <polygon
-         points="0,1 8,4.5 0,8 "
-         fill="#089981"
-         id="polygon2-4-7-4" />
-    </marker>
-    <marker
-       id="rev02-arrow-g-09-1-8"
-       markerWidth="9"
-       markerHeight="9"
-       refX="6.5"
-       refY="4.5"
-       orient="auto">
-      <polygon
-         points="0,1 8,4.5 0,8 "
-         fill="#089981"
-         id="polygon2-4-7-5" />
-    </marker>
-    <marker
-       id="rev02-arrow-g-09-1-8-1"
-       markerWidth="9"
-       markerHeight="9"
-       refX="6.5"
-       refY="4.5"
-       orient="auto">
-      <polygon
-         points="8,4.5 0,8 0,1 "
-         fill="#089981"
-         id="polygon2-4-7-5-8" />
-    </marker>
-    <marker
-       id="rev02-arrow-g-09-1-8-7"
-       markerWidth="9"
-       markerHeight="9"
-       refX="6.5"
-       refY="4.5"
-       orient="auto">
-      <polygon
-         points="8,4.5 0,8 0,1 "
-         fill="#089981"
-         id="polygon2-4-7-5-9" />
-    </marker>
-    <marker
-       id="rev02-arrow-g-09-1-8-7-3"
-       markerWidth="9"
-       markerHeight="9"
-       refX="6.5"
-       refY="4.5"
-       orient="auto">
-      <polygon
-         points="0,8 0,1 8,4.5 "
-         fill="#089981"
-         id="polygon2-4-7-5-9-4" />
-    </marker>
-    <marker
-       id="rev02-arrow-g-09-1-8-7-4"
-       markerWidth="9"
-       markerHeight="9"
-       refX="6.5"
-       refY="4.5"
-       orient="auto">
-      <polygon
-         points="0,8 0,1 8,4.5 "
-         fill="#089981"
-         id="polygon2-4-7-5-9-5" />
-    </marker>
-    <marker
-       id="rev02-arrow-g-09-1-8-7-4-7"
-       markerWidth="9"
-       markerHeight="9"
-       refX="6.5"
-       refY="4.5"
-       orient="auto">
-      <polygon
-         points="0,1 8,4.5 0,8 "
-         fill="#089981"
-         id="polygon2-4-7-5-9-5-1" />
+    <marker id="arrA" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#FBBF24"/>
     </marker>
   </defs>
-  <!-- 左上角極簡無框防呆編號 -->
-  <text
-     x="34"
-     y="38"
-     fill="#333333"
-     font-size="15"
-     font-weight="700"
-     font-family="ui-monospace,monospace"
-     id="text2">REV-02</text>
-  <!-- 64% : 36% 降噪分隔線 -->
-  <line
-     x1="760"
-     y1="54"
-     x2="760"
-     y2="620"
-     stroke="#333333"
-     stroke-width="2"
-     stroke-opacity="0.6"
-     id="line2" />
-  <!-- ======================================================================= -->
-  <!-- 左側主角區 (64%: x=48..724) -->
-  <!-- ======================================================================= -->
-  <circle
-     cx="250.2915"
-     cy="64"
-     r="12"
-     fill="#4caf50"
-     id="circle2"
-     style="fill:#4caf50;fill-opacity:1" />
-  <polyline
-     points="234,64 238.5,68.5 246.5,59.5"
-     fill="none"
-     stroke="#ffffff"
-     stroke-width="2.8"
-     stroke-linecap="round"
-     stroke-linejoin="round"
-     id="polyline2"
-     transform="translate(10.291498,3.1986392e-5)"
-     style="fill:#4caf50;fill-opacity:1" />
-  <text
-     x="272.2915"
-     y="74.26693"
-     fill="#999999"
-     font-size="24"
-     font-weight="800"
-     id="text3"
-     style="font-size:26.6667px;fill:#989898;fill-opacity:0.74117649">開燈：強動能＋無障礙</text>
-  <!-- 月 Pivot (同物一色 #ae2eff) -->
-  <line
-     x1="49.328705"
-     y1="238.96158"
-     x2="721.32867"
-     y2="238.96158"
-     stroke="#ae2eff"
-     stroke-width="2.2"
-     stroke-dasharray="8, 6"
-     id="line3" />
-  <text
-     x="179.17816"
-     y="223.64986"
-     fill="#ae2eff"
-     font-size="19px"
-     font-weight="800"
-     text-anchor="end"
-     id="text4">月 Pivot / 結構</text>
-  <!-- OB / 上月高低區 -->
-  <!-- 唯一紅 1D EMA50 -->
-  <path
-     d="m 46.802407,254.57826 q 306.000003,32 668.000003,74"
-     fill="none"
-     stroke="#f23645"
-     stroke-width="3.6"
-     stroke-linecap="round"
-     id="path5" />
-  <text
-     x="713.2334"
-     y="356.05966"
-     fill="#f23645"
-     font-size="19px"
-     font-weight="800"
-     text-anchor="end"
-     id="text6"><tspan
-   fill="#00ffff"
-   id="tspan5">1D</tspan> EMA50</text>
-  <!-- 7 根修長銳利直角 K 線 (width=22, stroke-width=2.5) -->
-  <!-- 回調進 OB 區 -->
-  <g
-     id="g6">
-    <line
-       x1="150.66315"
-       y1="503.88489"
-       x2="150.66315"
-       y2="585.88483"
-       stroke="#64748B"
-       stroke-width="2.5"
-       id="line6" />
-    <rect
-       x="139.66315"
-       y="515.88483"
-       width="22"
-       height="54"
-       fill="#161A23"
-       id="rect6" stroke="#64748B" stroke-width="1.3" />
-  </g>
-  <g
-     id="g5"
-     transform="translate(1.6)">
-    <line
-       x1="202.66315"
-       y1="547.88483"
-       x2="202.66315"
-       y2="609.88483"
-       stroke="#64748B"
-       stroke-width="2.5"
-       id="line7" />
-    <rect
-       x="191.66315"
-       y="557.88483"
-       width="22"
-       height="36"
-       fill="#161A23"
-       id="rect7" stroke="#64748B" stroke-width="1.3" />
-  </g>
-  <g
-     id="g4"
-     transform="translate(3.2)">
-    <line
-       x1="254.66315"
-       y1="563.88483"
-       x2="254.66315"
-       y2="619.88483"
-       stroke="#CBD5E1"
-       stroke-width="2.5"
-       id="line8" />
-    <rect
-       x="243.66315"
-       y="573.88483"
-       width="22"
-       height="26"
-       fill="#8B9BB4"
-       id="rect8" stroke="#CBD5E1" stroke-width="1.3" />
-  </g>
-  <!-- 啟動推進 -->
-  <g
-     id="g3"
-     transform="translate(4.8)">
-    <line
-       x1="306.66315"
-       y1="505.88489"
-       x2="306.66315"
-       y2="593.88483"
-       stroke="#CBD5E1"
-       stroke-width="2.5"
-       id="line9" />
-    <rect
-       x="295.66315"
-       y="517.88483"
-       width="22"
-       height="62"
-       fill="#8B9BB4"
-       id="rect9" stroke="#CBD5E1" stroke-width="1.3" />
-  </g>
-  <g
-     id="g2"
-     transform="translate(6.4)">
-    <line
-       x1="358.66315"
-       y1="417.79965"
-       x2="358.66315"
-       y2="573.97003"
-       stroke="#CBD5E1"
-       stroke-width="3.49297"
-       id="line10" />
-    <rect
-       x="347.66315"
-       y="426.63937"
-       width="22"
-       height="134.58678"
-       fill="#8B9BB4"
-       id="rect10"
-       style="stroke-width:1.57872" stroke="#CBD5E1" stroke-width="1.3" />
-  </g>
-  <!-- 前一根已收盤基準 K：實體飽滿收極端前 1/3 -->
-  <g
-     id="g1">
-    <line
-       x1="418.66315"
-       y1="337.88489"
-       x2="418.66315"
-       y2="497.88489"
-       stroke="#CBD5E1"
-       stroke-width="2.5"
-       id="line11" />
-    <rect
-       x="407.66315"
-       y="354.1243"
-       width="22"
-       height="125.76059"
-       fill="#8B9BB4"
-       id="rect11"
-       style="stroke-width:0.968768" stroke="#CBD5E1" stroke-width="1.3" />
-  </g>
-  <!-- 收盤前 1/3 短虛線刻線 -->
-  <line
-     x1="393.10544"
-     y1="391.94449"
-     x2="447.26697"
-     y2="391.94449"
-     stroke="#ffffff"
-     stroke-width="1.87341"
-     stroke-dasharray="4, 4"
-     stroke-opacity="0.85"
-     id="line12-9"
-     style="stroke-width:3;stroke-dasharray:6,6;stroke-dashoffset:0" />
-  <!-- ② 強動能收前 1/3 -->
-  <g
-     id="g25"
-     transform="rotate(-30,579.28251,232.53399)">
-    <circle
-       cx="367.03043"
-       cy="251.93248"
-       r="5"
-       fill="#ffffff"
-       id="circle12" />
-    <line
-       x1="367.03043"
-       y1="251.93248"
-       x2="305.03043"
-       y2="223.93248"
-       stroke="#ffffff"
-       stroke-width="1.8"
-       id="line13" />
-  </g>
-  <text
-     x="329.21494"
-     y="370.84283"
-     fill="#e6e6e6"
-     font-size="20px"
-     font-weight="800"
-     text-anchor="end"
-     id="text13">強動能收前 1/3</text>
-  <!-- ③ 開闊空間推進箭頭 -->
-  <path
-     d="M 459.89991,374.84986 Q 526.56535,273.35743 600.25795,168.44682"
-     fill="none"
-     stroke="#089981"
-     stroke-width="4.20413"
-     stroke-dasharray="7, 5"
-     marker-end="url(#rev02-arrow-g)"
-     id="path13"
-     style="fill:none;stroke:#089981;stroke-width:3.2;stroke-dasharray:7, 5;marker-end:url(#rev02-arrow-g-09-1-8-7-4)" />
-  <text
-     x="608.42908"
-     y="144.8156"
-     fill="#089981"
-     font-size="20px"
-     font-weight="800"
-     text-anchor="middle"
-     id="text14">空間充裕 <tspan
-   style="fill:#55d400"
-   id="tspan24">→</tspan> 切 <tspan
-   style="fill:#00ffff"
-   id="tspan25">4H·1H</tspan></text>
-  <text
-     x="649.51843"
-     y="283.72284"
-     fill="#089981"
-     font-size="20px"
-     font-weight="800"
-     text-anchor="middle"
-     id="text14-7">價格 離開再做多</text>
-  <!-- ======================================================================= -->
-  <!-- 右側警戒區 (36%: x=798..1152, 上下兩小反例) -->
-  <!-- ======================================================================= -->
-  <g
-     id="g24"
-     transform="translate(-6.520951)">
-    <circle
-       cx="886"
-       cy="64"
-       r="12"
-       fill="#f23645"
-       id="circle14" />
-    <line
-       x1="880"
-       y1="58"
-       x2="892"
-       y2="70"
-       stroke="#ffffff"
-       stroke-width="2.8"
-       stroke-linecap="round"
-       id="line14" />
-    <line
-       x1="892"
-       y1="58"
-       x2="880"
-       y2="70"
-       stroke="#ffffff"
-       stroke-width="2.8"
-       stroke-linecap="round"
-       id="line15" />
-    <text
-       x="908"
-       y="73.42057"
-       fill="#999999"
-       font-size="24"
-       font-weight="800"
-       id="text15"
-       style="font-size:26.6667px">壞 K / 夾擊跳過</text>
-  </g>
-  <!-- 上格：壞 K (釘型 + 包覆高重疊) -->
-  <!-- 長影釘形 K -->
-  <line
-     x1="852"
-     y1="144"
-     x2="852"
-     y2="280"
-     stroke="#64748B"
-     stroke-width="2.5"
-     id="line16" />
-  <rect
-     x="841"
-     y="236.01237"
-     width="22"
-     height="19.765425"
-     fill="#161A23"
-     id="rect16"
-     style="stroke-width:1.00328" stroke="#64748B" stroke-width="1.3" />
-  <!-- 高重疊包覆 -->
-  <line
-     x1="925.96301"
-     y1="176.60493"
-     x2="925.96301"
-     y2="264.60495"
-     stroke="#CBD5E1"
-     stroke-width="2.5"
-     id="line17" />
-  <rect
-     x="914.96301"
-     y="190.60493"
-     width="22"
-     height="58"
-     fill="#8B9BB4"
-     id="rect17"
-     style="stroke-width:1.10554" stroke="#CBD5E1" stroke-width="1.3" />
-  <line
-     x1="969.96301"
-     y1="170.60493"
-     x2="969.96301"
-     y2="270.60495"
-     stroke="#64748B"
-     stroke-width="2.5"
-     id="line18" />
-  <rect
-     x="958.96301"
-     y="184.60493"
-     width="22"
-     height="72"
-     fill="#161A23"
-     id="rect18"
-     style="stroke-width:1.10554" stroke="#64748B" stroke-width="1.3" />
-  <text
-     x="1062"
-     y="214"
-     fill="#f23645"
-     font-size="20px"
-     font-weight="800"
-     text-anchor="middle"
-     id="text18">釘型 / 包覆</text>
-  <text
-     x="1062"
-     y="244"
-     fill="#e6e6e6"
-     font-size="18px"
-     font-weight="700"
-     text-anchor="middle"
-     id="text19">無動能表態</text>
-  <!-- 中段細隔線 -->
-  <line
-     x1="798"
-     y1="337"
-     x2="1152"
-     y2="337"
-     stroke="#333333"
-     stroke-width="1.8"
-     stroke-opacity="0.55"
-     id="line19" />
-  <!-- 下格：夾擊卡位 (月 P 與 1D EMA50 中間) -->
-  <line
-     x1="798"
-     y1="408"
-     x2="1152"
-     y2="408"
-     stroke="#ae2eff"
-     stroke-width="2.2"
-     stroke-dasharray="8, 6"
-     id="line20" />
-  <text
-     x="1148"
-     y="394"
-     fill="#ae2eff"
-     font-size="18px"
-     font-weight="800"
-     text-anchor="end"
-     id="text20">月 Pivot</text>
-  <path
-     d="m 800,576 q 170,-14 348,-34"
-     fill="none"
-     stroke="#f23645"
-     stroke-width="3.4"
-     stroke-linecap="round"
-     id="path20" />
-  <text
-     x="892.74792"
-     y="601.49939"
-     fill="#f23645"
-     font-size="18px"
-     font-weight="800"
-     text-anchor="end"
-     id="text21"><tspan
-   fill="#00ffff"
-   id="tspan20">1D</tspan> EMA50</text>
-  <!-- 被夾在中間的 K 線 -->
-  <line
-     x1="893.07605"
-     y1="436"
-     x2="893.07605"
-     y2="526"
-     stroke="#CBD5E1"
-     stroke-width="2.5"
-     id="line21" />
-  <rect
-     x="882.07605"
-     y="452"
-     width="22"
-     height="58"
-     fill="#8B9BB4"
-     id="rect21"
-     style="stroke-width:1.10554" stroke="#CBD5E1" stroke-width="1.3" />
-  <line
-     x1="939.07605"
-     y1="450"
-     x2="939.07605"
-     y2="520"
-     stroke="#64748B"
-     stroke-width="2.5"
-     id="line22" />
-  <rect
-     x="928.07605"
-     y="462"
-     width="22"
-     height="44"
-     fill="#161A23"
-     id="rect22"
-     style="stroke-width:1.10554" stroke="#64748B" stroke-width="1.3" />
-  <text
-     x="1044"
-     y="474.82504"
-     fill="#f23645"
-     font-size="20px"
-     font-weight="800"
-     text-anchor="middle"
-     id="text22">夾擊卡位</text>
-  <text
-     x="1043.8228"
-     y="501.08398"
-     fill="#f23645"
-     font-size="19px"
-     font-weight="800"
-     text-anchor="middle"
-     id="text23">直接跳過</text>
-  <path
-     style="opacity:1;fill:#f23645;fill-opacity:1;stroke:#f23645;stroke-width:1.95447;stroke-linecap:round;stroke-dasharray:5.86342, 3.90895;marker-start:url(#Stop);marker-end:url(#ConcaveTriangle);paint-order:fill markers stroke"
-     d="m 1043.9805,512.58433 v 28.48444"
-     id="path24" />
-  <path
-     style="fill:#f23645;fill-opacity:1;stroke:#f23645;stroke-width:1.95447;stroke-linecap:round;stroke-dasharray:5.86342, 3.90895;marker-start:url(#Stop-5);marker-end:url(#ConcaveTriangle-7);paint-order:fill markers stroke"
-     d="M 1043.9805,447.95802 V 419.47358"
-     id="path24-5" />
+  <line x1="796" y1="22" x2="796" y2="618" stroke="#3B455B" stroke-width="1.2" stroke-opacity="0.42"/>
+  <text x="20" y="28" fill="#64748B" font-size="12.5" font-weight="700" font-family="ui-monospace,monospace" opacity="0.72">REV-02</text>
+  <text x="768" y="28" fill="#64748B" font-size="12.5" font-weight="600" text-anchor="end">唯一均線：紅 1D EMA50</text>
+  <rect x="460.7" y="78" width="248" height="122.0" fill="url(#tpGrad)" stroke="#10B981" stroke-width="1" stroke-opacity="0.32"/>
+  <text x="584.7" y="124" fill="#34D399" font-size="15.5" font-weight="800" text-anchor="middle">上方空間開闊</text>
+  <text x="584.7" y="148" fill="#94A3B8" font-size="13" font-weight="600" text-anchor="middle">無 1D EMA50 / 月 Pivot 阻擋</text>
+  <path d="M 484.7,192.0 L 584.7,176" fill="none" stroke="#34D399" stroke-width="2.0" stroke-dasharray="6,5" marker-end="url(#arrG)"/>
+
+  <rect x="384.7" y="187.9" width="104" height="63.5" fill="#F59E0B" fill-opacity="0.16" stroke="#F59E0B" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <line x1="384.7" y1="315.0" x2="488.7" y2="315.0" stroke="#64748B" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.6"/>
+  <text x="376.7" y="223.7" fill="#FBBF24" font-size="12.5" font-weight="800" text-anchor="end">極端上 1/3 收盤</text>
+
+  <line x1="80.0" y1="436.0" x2="80.0" y2="491.9" stroke="#CBD5E1" stroke-width="2.0"/>
+  <rect x="67.0" y="448.1" width="26.0" height="21.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="151.3" y1="423.9" x2="151.3" y2="466.2" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="138.3" y="448.1" width="26.0" height="9.1" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="222.7" y1="405.7" x2="222.7" y2="469.2" stroke="#CBD5E1" stroke-width="2.0"/>
+  <rect x="209.7" y="414.8" width="26.0" height="42.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="294.0" y1="381.5" x2="294.0" y2="431.4" stroke="#CBD5E1" stroke-width="2.0"/>
+  <rect x="281.0" y="390.6" width="26.0" height="24.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="365.3" y1="355.8" x2="365.3" y2="408.8" stroke="#CBD5E1" stroke-width="2.0"/>
+  <rect x="352.3" y="369.4" width="26.0" height="21.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="436.7" y1="187.9" x2="436.7" y2="378.5" stroke="#CBD5E1" stroke-width="2.0"/>
+  <rect x="423.7" y="200.0" width="26.0" height="169.4" fill="#8B9BB4" stroke="#38BDF8" stroke-width="2.2"/>
+  <polyline points="80.0,496.5 151.3,484.4 222.7,470.8 294.0,454.1 365.3,434.5 436.7,405.7" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50.0" y="514.5" fill="#F23645" font-size="13" font-weight="800">1D EMA50</text>
+  <circle cx="436.7" cy="161.9" r="13.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
+  <text x="436.7" y="166.9" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">1</text>
+  <circle cx="584.7" cy="86.0" r="13.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
+  <text x="584.7" y="91.0" fill="#FFFFFF" font-size="15.5" font-weight="900" text-anchor="middle">2</text>
+
+  <circle cx="836" cy="40" r="10.5" fill="#F23645"/>
+  <line x1="831" y1="35" x2="841" y2="45" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="841" y1="35" x2="831" y2="45" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="858" y="48" fill="#FDA4AF" font-size="19.5" font-weight="800">兩大否決禁區（觸犯即跳過）</text>
+  <line x1="830" y1="146" x2="972" y2="146" stroke="#C084FC" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="901" y="138" fill="#C084FC" font-size="12" font-weight="800" text-anchor="middle">月 Pivot</text>
+  <rect x="844" y="146" width="114" height="72" fill="#F23645" fill-opacity="0.14"/>
+  <line x1="830" y1="218" x2="972" y2="218" stroke="#F23645" stroke-width="2.2"/>
+  <text x="901" y="236" fill="#F23645" font-size="12" font-weight="800" text-anchor="middle">1D EMA50</text>
+  <text x="901" y="187" fill="#FDA4AF" font-size="13" font-weight="800" text-anchor="middle">夾心卡位區</text>
+  <text x="1084" y="182" fill="#FB7185" font-size="18.5" font-weight="800" text-anchor="middle">❌ 夾在雙障礙間</text>
+  <text x="1084" y="212" fill="#CBD5E1" font-size="15" font-weight="600" text-anchor="middle">尷尬卡位直接觀望</text>
+  <line x1="824" y1="322" x2="1172" y2="322" stroke="#3B455B" stroke-width="1.1" stroke-dasharray="5,5" stroke-opacity="0.55"/>
+  <line x1="864" y1="378" x2="864" y2="496" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="855" y="454" width="18" height="26" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="902" y1="398" x2="902" y2="492" stroke="#64748B" stroke-width="2"/>
+  <rect x="893" y="414" width="18" height="58" fill="#161A23" stroke="#64748B" stroke-width="1.2"/>
+  <line x1="940" y1="406" x2="940" y2="496" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="931" y="422" width="18" height="54" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="1084" y="438" fill="#FB7185" font-size="18.5" font-weight="800" text-anchor="middle">❌ 釘形／高重疊 K</text>
+  <text x="1084" y="468" fill="#CBD5E1" font-size="15" font-weight="600" text-anchor="middle">未收極端 1/3 即無效</text>
+
 </svg>

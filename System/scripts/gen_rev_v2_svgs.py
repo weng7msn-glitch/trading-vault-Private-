@@ -225,7 +225,7 @@ def gen_rev_04() -> str:
   <rect x="752" y="{b1.py(97.2):.1f}" width="392" height="{b1.py(93.6) - b1.py(97.2):.1f}" fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1.2" stroke-opacity="0.72"/>
   <text x="1134" y="{b1.py(94.4):.1f}" fill="#FBBF24" font-size="12.5" font-weight="800" text-anchor="end">1H OB 共振位</text>
 {draw_candles(b1, c1, width=24.0, hl={5: CYAN_BOS, 6: GREEN_TXT})}
-{draw_ema(b1, e1, label="1H EMA50")}
+{draw_ema(b1, e1, label="1H EMA50", label_pos="right")}
 {badge(b1.bx(6), b1.py(102.6) - 24, "2", "act")}
   <text x="{b1.bx(6):.1f}" y="{b1.py(102.6) - 46:.1f}" fill="#34D399" font-size="13" font-weight="800" text-anchor="middle">確認收盤 → 切 5M</text>
 
@@ -271,7 +271,7 @@ def gen_rev_08() -> str:
   <text x="632" y="78" fill="#E2E8F0" font-size="17" font-weight="800">1H 慢回調 EMA50 → 僅做到 4H EMA50 止盈</text>
   <path d="M {b1.bx(6) + 22:.1f},{b1.py(101.6):.1f} L {b1.bx(6) + 88:.1f},{b1.py(107.8):.1f}" fill="none" stroke="#34D399" stroke-width="2.0" stroke-dasharray="6,5" marker-end="url(#arrG)"/>
 {draw_candles(b1, c1, width=24.0, hl={6: GREEN_TXT})}
-{draw_ema(b1, e1, label="1H EMA50")}
+{draw_ema(b1, e1, label="1H EMA50", label_pos="right")}
 {badge(b1.bx(6), b1.py(102.2) - 24, "2", "act")}
 
 {bottom_veto_strip("禁區紅線：屬偏逆勢反抽結構，嚴禁貪戀無限格局或無視 4H EMA50 / 1D 強阻力硬扛遭反殺。")}
@@ -309,10 +309,10 @@ def gen_rev_09() -> str:
 
   <rect x="612" y="48" width="556" height="568" fill="#23161D" fill-opacity="0.45" stroke="#F23645" stroke-width="1.1" stroke-opacity="0.45"/>
   <text x="632" y="78" fill="#FDA4AF" font-size="17" font-weight="800">1H 實體已跌破 EMA50 → 永久淘汰（勝率僅 38%）</text>
-  <rect x="{b1.bx(3) - 34:.1f}" y="{b1.py(100.0):.1f}" width="260" height="{b1.py(90.5) - b1.py(100.0):.1f}" fill="#F23645" fill-opacity="0.14" stroke="#F23645" stroke-width="1.2" stroke-dasharray="5,4"/>
-  <text x="{b1.bx(3) + 96:.1f}" y="{b1.py(91.2):.1f}" fill="#FB7185" font-size="14" font-weight="800" text-anchor="middle">10 筆虧 6.5 筆・無條件棄單</text>
+  <rect x="{b1.bx(3) - 34:.1f}" y="{b1.py(100.0):.1f}" width="260" height="{b1.py(88.8) - b1.py(100.0):.1f}" fill="#F23645" fill-opacity="0.14" stroke="#F23645" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="{b1.bx(3) + 96:.1f}" y="{b1.py(89.4):.1f}" fill="#FB7185" font-size="14" font-weight="800" text-anchor="middle">10 筆虧 6.5 筆・無條件棄單</text>
 {draw_candles(b1, c1, width=28.0, hl={3: EMA50_RED, 4: EMA50_RED})}
-{draw_ema(b1, e1, label="1H EMA50")}
+{draw_ema(b1, e1, label="1H EMA50", label_pos="right")}
 {badge(b1.bx(3), b1.py(101.6) - 24, "✕", "ban")}
 
 {bottom_veto_strip("禁區紅線：見 1H 實體跌破 EMA50 即代表動能已失守，無條件永久淘汰原第三招，嚴禁誤當便宜買點。")}
@@ -385,7 +385,7 @@ def gen_rev_12() -> str:
     y_piv = b.py(104.0)
 
     body = f'''  <line x1="56" y1="{y_piv:.1f}" x2="{b.bx(4):.1f}" y2="{y_piv:.1f}" stroke="#C084FC" stroke-width="1.6" stroke-dasharray="6,4"/>
-  <text x="64" y="{y_piv - 8:.1f}" fill="#C084FC" font-size="13" font-weight="800">首個 Pivot 樞軸線（觸及即推 BE）</text>
+  <text x="64" y="{y_piv - 8:.1f}" fill="#C084FC" font-size="13" font-weight="800">首個 Pivot（觸及推 BE）</text>
 
   <polyline points="{b.bx(2):.1f},{y_e:.1f} {b.bx(5):.1f},{y_e:.1f} {b.bx(5):.1f},{b.py(100.4):.1f} {b.bx(8):.1f},{b.py(104.2):.1f} {b.bx(8):.1f},{b.py(115.6):.1f} {b.bx(10) + 60:.1f},{b.py(115.6):.1f}"
             fill="none" stroke="#34D399" stroke-width="2.2" stroke-dasharray="6,4"/>
@@ -517,7 +517,7 @@ def gen_rev_03() -> str:
   <text x="752" y="{y_pdh - 8:.1f}" fill="#C084FC" font-size="13.5" font-weight="800" text-anchor="end">PDH 昨日高點（回調前嚴禁觸碰）</text>
 
   <line x1="{cx4:.1f}" y1="{y_pdh + 4:.1f}" x2="{cx4:.1f}" y2="{b.py(110.2) - 4:.1f}" stroke="#34D399" stroke-width="1.6" stroke-dasharray="3,3"/>
-  <text x="{cx4 + 12:.1f}" y="{(y_pdh + b.py(110.2))/2 + 4:.1f}" fill="#34D399" font-size="12.5" font-weight="800">全程留在 PDH 內 ✓</text>
+  <text x="{cx4 + 22:.1f}" y="{(y_pdh + b.py(110.2))/2 + 4:.1f}" fill="#34D399" font-size="12.5" font-weight="800">全程留在 PDH 內 ✓</text>
 
   <path d="M {cx4 + 18:.1f},{b.py(109.2):.1f} L {cx8 - 10:.1f},{b.py(104.6):.1f}" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="5,4" stroke-opacity="0.7"/>
   <text x="{(cx4+cx8)/2 + 24:.1f}" y="{(b.py(109.2)+b.py(104.6))/2 - 12:.1f}" fill="#38BDF8" font-size="12.5" font-weight="700">低動能慢回調</text>
