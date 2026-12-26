@@ -8848,7 +8848,7 @@ button.tos-diag-action-btn.is-primary:hover,
 }
 
 .modal.tos-diag-zoom-shell .modal-header {
-  padding: 0 210px 4px 2px !important;
+  padding: 0 265px 4px 2px !important;
   margin: 0 !important;
   min-height: 24px !important;
   line-height: 1.2 !important;
@@ -8870,6 +8870,7 @@ button.tos-diag-action-btn.is-primary:hover,
   line-height: 24px !important;
 }
 
+.modal.tos-diag-zoom-shell .tos-diag-cap-btn,
 .modal.tos-diag-zoom-shell .tos-diag-edit-btn,
 .modal.tos-diag-zoom-shell .tos-diag-reset-btn,
 .modal.tos-diag-zoom-shell .tos-diag-fs-btn {
@@ -8885,6 +8886,21 @@ button.tos-diag-action-btn.is-primary:hover,
   color: rgba(148, 163, 184, 0.72) !important;
 }
 
+.modal.tos-diag-zoom-shell .tos-diag-cap-btn {
+  position: absolute;
+  right: 194px;
+  z-index: 20;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+
+.modal.tos-diag-zoom-shell .tos-diag-cap-btn:hover,
 .modal.tos-diag-zoom-shell .tos-diag-edit-btn:hover,
 .modal.tos-diag-zoom-shell .tos-diag-reset-btn:hover,
 .modal.tos-diag-zoom-shell .tos-diag-fs-btn:hover {
@@ -8893,12 +8909,14 @@ button.tos-diag-action-btn.is-primary:hover,
   color: var(--text-normal) !important;
 }
 
+.modal.tos-diag-zoom-shell .tos-diag-cap-btn.is-active,
 .modal.tos-diag-zoom-shell .tos-diag-edit-btn.is-active {
   background: rgba(8, 153, 129, 0.14) !important;
   border-color: rgba(8, 153, 129, 0.36) !important;
   color: #34d399 !important;
 }
 
+.theme-light .modal.tos-diag-zoom-shell .tos-diag-cap-btn:hover,
 .theme-light .modal.tos-diag-zoom-shell .tos-diag-edit-btn:hover,
 .theme-light .modal.tos-diag-zoom-shell .tos-diag-reset-btn:hover,
 .theme-light .modal.tos-diag-zoom-shell .tos-diag-fs-btn:hover {

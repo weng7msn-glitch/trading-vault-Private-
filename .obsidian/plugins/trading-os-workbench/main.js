@@ -3607,6 +3607,11 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
     } catch {
       this.isFullscreen = false;
     }
+    this.showV2Caption = false;
+    const capBtn = this.modalEl.createEl("button", { cls: "tos-diag-cap-btn", text: "\u{1F4DD} \u5716\u8AAA" });
+    capBtn.type = "button";
+    capBtn.title = "\u5C55\u958B / \u6536\u5408\u4E0B\u65B9\u5224/\u505A/\u7981\u5716\u8AAA\uFF08C\uFF09";
+    capBtn.style.display = "none";
     const editBtn = this.modalEl.createEl("button", { cls: "tos-diag-edit-btn" });
     editBtn.type = "button";
     const resetBtn = this.modalEl.createEl("button", { cls: "tos-diag-reset-btn", text: "\u21BA \u9084\u539F" });
@@ -3685,6 +3690,7 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
         this.modalEl.classList.remove("is-v2-split");
         stage.classList.remove("is-v2-split");
         v2Side.style.display = "none";
+        capBtn.style.display = "none";
         body.style.display = "";
         const panel = capEl.createDiv({ cls: "tos-diag-edit-panel" });
         let lastInp = null;
@@ -3810,11 +3816,19 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
         const auditIssues = auditDiagramConsistency(activeSpec.imgCode, activeSpec.svg, jSeg, aSeg, bSeg, false);
         const hintMsg = fmtIssue || auditIssues[0] || "";
         if (isV2Svg && triLines.length > 0) {
-          // v2 純圖表模式：底部判/做/禁升級為右側動態 SSOT 1/2/3 步驟卡（零文字重複、100% 同步 config）
+          // v2 純圖表模式：預設 100% 純圖最大化；點擊「圖說」(C) 或偵測到圖文數值衝突時展開下方 SSOT 三欄
           this.modalEl.classList.add("is-v2-split");
           stage.classList.add("is-v2-split");
           body.style.display = "none";
-          v2Side.style.display = "";
+          const shouldShowV2 = Boolean(this.showV2Caption || hintMsg);
+          v2Side.style.display = shouldShowV2 ? "" : "none";
+          capBtn.style.display = "";
+          capBtn.classList.toggle("is-active", shouldShowV2);
+          capBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            this.showV2Caption = !shouldShowV2;
+            renderCurrent(this.activeIdx);
+          };
           const stepsBox = v2Side.createDiv({ cls: "tos-v2-steps" });
           const pickHeading = (fallback, rawText) => {
             const s = String(rawText || "").trim();
@@ -3853,6 +3867,7 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
           this.modalEl.classList.remove("is-v2-split");
           stage.classList.remove("is-v2-split");
           v2Side.style.display = "none";
+          capBtn.style.display = "none";
           if (triLines.length > 0) {
             body.style.display = "";
             renderHighlightedCaption(capEl, triLines.join("\uFF1B"));
@@ -3921,6 +3936,10 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
       } else if ((ev.key === "f" || ev.key === "F") && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
         ev.preventDefault();
         applyFullscreen(!this.isFullscreen);
+      } else if ((ev.key === "c" || ev.key === "C") && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !this.isEditing && capBtn.style.display !== "none") {
+        ev.preventDefault();
+        this.showV2Caption = !this.showV2Caption;
+        renderCurrent(this.activeIdx);
       }
     };
     window.addEventListener("keydown", this.keydownHandler);
@@ -3962,6 +3981,7 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
       this.modalEl.removeEventListener("click", this.outsideClickHandler);
       this.outsideClickHandler = null;
     }
+    this.modalEl.querySelector(".tos-diag-cap-btn")?.remove();
     this.modalEl.querySelector(".tos-diag-edit-btn")?.remove();
     this.modalEl.querySelector(".tos-diag-reset-btn")?.remove();
     this.modalEl.querySelector(".tos-diag-fs-btn")?.remove();

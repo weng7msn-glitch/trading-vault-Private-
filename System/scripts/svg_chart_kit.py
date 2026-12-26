@@ -114,7 +114,7 @@ class SvgChartBuilder:
             wick = BULL_WICK if is_bull else BEAR_WICK
             sw = "2.2" if idx in hl else "1.35"
             self.add(f'  <line x1="{cx:.1f}" y1="{yh:.1f}" x2="{cx:.1f}" y2="{yl:.1f}" stroke="{wick}" stroke-width="2"/>')
-            self.add(f'  <rect x="{cx - width/2:.1f}" y="{top_y:.1f}" width="{width:.1f}" height="{body_h:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" rx="1.5"/>')
+            self.add(f'  <rect x="{cx - width/2:.1f}" y="{top_y:.1f}" width="{width:.1f}" height="{body_h:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>')
 
     def add_ema50(self, b: ChartBounds, vals: List[float], label: str = "5M EMA50") -> None:
         pts = " ".join(f"{b.bx(i):.1f},{b.py(v):.1f}" for i, v in enumerate(vals))
