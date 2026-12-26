@@ -1,0 +1,39 @@
+{
+  "_說明": "Vesper《遮住右邊》（Al Brooks 價格行為）專屬字幕校正字庫，與 Allen《交易倫》完全隔離。",
+  "version": "1.0.0",
+  "scope": "vesper",
+  "safe": [
+    { "wrong": "窄痛到", "right": "窄通道", "note": "Vesper 音近誤辨" },
+    { "wrong": "寬通到", "right": "寬通道", "note": "Vesper 音近誤辨" },
+    { "wrong": "宅通道", "right": "窄通道", "note": "Vesper 音近誤辨" },
+    { "wrong": "曲間", "right": "區間", "note": "Vesper 音近誤辨" },
+    { "wrong": "閉規", "right": "必虧", "note": "Vesper 音近誤辨" },
+    { "wrong": "詞字", "right": "尺子", "note": "Vesper 音近誤辨" },
+    { "wrong": "白動高點", "right": "擺動高點", "note": "Al Brooks 專詞" },
+    { "wrong": "白動低點", "right": "擺動低點", "note": "Al Brooks 專詞" },
+    { "wrong": "繁轉K線", "right": "反轉K線", "note": "Al Brooks 專詞" },
+    { "wrong": "上岩", "right": "上沿", "note": "區間邊界誤辨" },
+    { "wrong": "下岩", "right": "下沿", "note": "區間邊界誤辨" },
+    { "wrong": "換黨", "right": "換擋", "note": "趨勢換擋誤辨" },
+    { "wrong": "超頂", "right": "抄頂", "note": "音近誤辨" },
+    { "wrong": "駐子", "right": "柱子", "note": "K線實體誤辨" },
+    { "wrong": "遮主右邊", "right": "遮住右邊", "note": "口訣誤辨" },
+    { "wrong": "這主右邊", "right": "遮住右邊", "note": "口訣誤辨" },
+    { "wrong": "折築右邊", "right": "遮住右邊", "note": "口訣誤辨" },
+    { "wrong": "趨勢可以先", "right": "趨勢K線", "note": "Al Brooks 專詞" },
+    { "wrong": "勢可以線", "right": "勢K線", "note": "Al Brooks 專詞" }
+  ],
+  "context": [
+    { "wrong": "銀線", "right": "陰線", "note": "K線語境限定" },
+    { "wrong": "音線", "right": "陰線", "note": "K線語境限定" },
+    { "wrong": "地處", "right": "低處", "note": "價格位置語境限定" },
+    { "wrong": "把質", "right": "把紙", "note": "遮住右邊語境限定" },
+    { "wrong": "抽走指", "right": "抽走紙", "note": "遮住右邊語境限定" }
+  ],
+  "synonyms": [
+    ["Always In", "一直在場"],
+    ["窄通道", "緊通道", "Tight Channel"],
+    ["寬通道", "Broad Channel"],
+    ["震盪區間", "交易區間", "Trading Range"]
+  ]
+}

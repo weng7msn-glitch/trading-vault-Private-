@@ -3200,27 +3200,85 @@ function renderSmartFormatBar(host, getTargetEl, onAfterEdit, opts = {}) {
 }
 
 var SRT_GLOSSARY_PATH = "System/srt-glossary.json";
-var SRT_GLOSSARY_CACHE = null;
-async function loadSrtGlossary(app, forceReload = false) {
-  if (SRT_GLOSSARY_CACHE && !forceReload) return SRT_GLOSSARY_CACHE;
+var SRT_GLOSSARY_COMMON_PATH = "System/srt-glossary-common.json";
+var SRT_GLOSSARY_SCOPES = {
+  allen: { path: "System/srt-glossary.json", label: "Allen 交易倫" },
+  vesper: { path: "System/srt-glossary-vesper.json", label: "Vesper 遮住右邊" },
+  jeafx: { path: "System/srt-glossary-jeafx.json", label: "JeaFx" },
+  jlaw: { path: "System/srt-glossary-jlaw.json", label: "JLaw" }
+};
+var SRT_GLOSSARY_CACHE = {};
+function getSrtGlossaryScopeMeta(scope) {
+  const key = scope && SRT_GLOSSARY_SCOPES[scope] ? scope : "allen";
+  return { scope: key, ...SRT_GLOSSARY_SCOPES[key] };
+}
+function detectSrtGlossaryScope(editorView) {
   try {
-    const adapter = app?.vault?.adapter;
-    if (adapter && (await adapter.exists(SRT_GLOSSARY_PATH))) {
-      const raw = String(await adapter.read(SRT_GLOSSARY_PATH));
-      const parsed = JSON.parse(raw);
+    const raw = [
+      editorView?.gdriveSrtPath || "",
+      editorView?.videoName || "",
+      editorView?.vaultSrtFile?.path || "",
+      decodeURIComponent(String(editorView?.videoEl?.currentSrc || editorView?.videoEl?.src || ""))
+    ].join(" ");
+    if (/vesper|遮住右邊|遮住右边|(?:^|[\s/\\])EP\d{2}_/i.test(raw)) return "vesper";
+    if (/jeafx/i.test(raw)) return "jeafx";
+    if (/j\s*law|jlaw/i.test(raw)) return "jlaw";
+  } catch {
+  }
+  return "allen";
+}
+async function _readSingleGlossaryDoc(adapter, path) {
+  try {
+    if (adapter && (await adapter.exists(path))) {
+      const parsed = JSON.parse(String(await adapter.read(path)));
       if (parsed && typeof parsed === "object") {
-        SRT_GLOSSARY_CACHE = {
+        return {
           safe: Array.isArray(parsed.safe) ? parsed.safe : [],
           context: Array.isArray(parsed.context) ? parsed.context : [],
           synonyms: Array.isArray(parsed.synonyms) ? parsed.synonyms : []
         };
-        return SRT_GLOSSARY_CACHE;
       }
     }
   } catch {
   }
-  SRT_GLOSSARY_CACHE = { safe: [], context: [], synonyms: [] };
-  return SRT_GLOSSARY_CACHE;
+  return { safe: [], context: [], synonyms: [] };
+}
+async function loadSrtGlossary(app, forceReload = false, scope = "allen") {
+  const meta = getSrtGlossaryScopeMeta(scope);
+  if (SRT_GLOSSARY_CACHE[meta.scope] && !forceReload) return SRT_GLOSSARY_CACHE[meta.scope];
+  const adapter = app?.vault?.adapter;
+  const commonDoc = await _readSingleGlossaryDoc(adapter, SRT_GLOSSARY_COMMON_PATH);
+  const scopeDoc = await _readSingleGlossaryDoc(adapter, meta.path);
+  const seenSafe = new Set();
+  const mergedSafe = [];
+  for (const r of scopeDoc.safe) {
+    const w = String(r?.wrong || "").trim();
+    if (w && !seenSafe.has(w)) { seenSafe.add(w); mergedSafe.push({ ...r, _fromScope: meta.scope }); }
+  }
+  for (const r of commonDoc.safe) {
+    const w = String(r?.wrong || "").trim();
+    if (w && !seenSafe.has(w)) { seenSafe.add(w); mergedSafe.push({ ...r, _fromScope: "common" }); }
+  }
+  const seenCtx = new Set();
+  const mergedCtx = [];
+  for (const r of scopeDoc.context) {
+    const w = String(r?.wrong || "").trim();
+    if (w && !seenCtx.has(w)) { seenCtx.add(w); mergedCtx.push({ ...r, _fromScope: meta.scope }); }
+  }
+  for (const r of commonDoc.context) {
+    const w = String(r?.wrong || "").trim();
+    if (w && !seenCtx.has(w)) { seenCtx.add(w); mergedCtx.push({ ...r, _fromScope: "common" }); }
+  }
+  const res = {
+    scope: meta.scope,
+    scopeLabel: meta.label,
+    scopePath: meta.path,
+    safe: mergedSafe,
+    context: mergedCtx,
+    synonyms: [...scopeDoc.synonyms, ...commonDoc.synonyms]
+  };
+  SRT_GLOSSARY_CACHE[meta.scope] = res;
+  return res;
 }
 function expandQueryWithGlossary(query, glossary) {
   const baseTerms = String(query || "").split("|").map((s) => s.trim()).filter(Boolean);
@@ -13574,19 +13632,21 @@ function tosExtractSubDiffPair(oldTxt, newTxt) {
   return { wrong, right };
 }
 
-async function tosSaveSrtGlossaryEntry(app, kind, entry) {
+async function tosSaveSrtGlossaryEntry(app, kind, entry, scope = "allen") {
   const adapter = app?.vault?.adapter;
   if (!adapter) return { ok: false, err: "無法存取 Vault 檔案系統" };
+  const meta = getSrtGlossaryScopeMeta(scope);
   let doc = {
-    _說明: "Trading Vault 自進化字幕校正字庫與快搜同義詞表（SSOT）。safe=無歧義可安全直替；context=需依前後文語境判斷，禁止盲目全庫取代；synonyms=快搜自動擴展群組。",
+    _說明: `Trading Vault [${meta.label}] 專屬字幕校正字庫。safe=無歧義可安全直替；context=需依前後文語境判斷；synonyms=快搜同義詞。`,
     version: "1.0.0",
+    scope: meta.scope,
     safe: [],
     context: [],
     synonyms: []
   };
   try {
-    if (await adapter.exists(SRT_GLOSSARY_PATH)) {
-      const parsed = JSON.parse(String(await adapter.read(SRT_GLOSSARY_PATH)));
+    if (await adapter.exists(meta.path)) {
+      const parsed = JSON.parse(String(await adapter.read(meta.path)));
       if (parsed && typeof parsed === "object") doc = parsed;
     }
     if (!Array.isArray(doc.safe)) doc.safe = [];
@@ -13608,29 +13668,35 @@ async function tosSaveSrtGlossaryEntry(app, kind, entry) {
     } else {
       bucket.push({ wrong: entry.wrong, right: entry.right, note: entry.note || "快修邊改邊學" });
     }
-    await adapter.write(SRT_GLOSSARY_PATH, JSON.stringify(doc, null, 2));
-    SRT_GLOSSARY_CACHE = { safe: doc.safe, context: doc.context, synonyms: doc.synonyms };
-    return { ok: true, action };
+    await adapter.write(meta.path, JSON.stringify(doc, null, 2));
+    delete SRT_GLOSSARY_CACHE[meta.scope];
+    return { ok: true, action, scopeLabel: meta.label, scopePath: meta.path };
   } catch (e) {
     return { ok: false, err: String(e?.message || e) };
   }
 }
 
-async function tosRemoveSrtGlossaryEntry(app, kind, wrong, right) {
+async function tosRemoveSrtGlossaryEntry(app, kind, wrong, right, scope = "allen") {
   const adapter = app?.vault?.adapter;
   if (!adapter) return { ok: false, err: "無法存取 Vault 檔案系統" };
+  const meta = getSrtGlossaryScopeMeta(scope);
+  const pathsToTry = [meta.path, SRT_GLOSSARY_COMMON_PATH];
   try {
-    if (!(await adapter.exists(SRT_GLOSSARY_PATH))) return { ok: false, err: "找不到字庫檔" };
-    const doc = JSON.parse(String(await adapter.read(SRT_GLOSSARY_PATH)));
-    const bucket = kind === "context" ? doc.context : doc.safe;
-    if (!Array.isArray(bucket)) return { ok: false, err: "字庫格式異常" };
-    const next = bucket.filter((r) => !(String(r?.wrong || "") === wrong && String(r?.right || "") === right));
-    if (next.length === bucket.length) return { ok: false, err: "未找到該規則" };
-    if (kind === "context") doc.context = next;
-    else doc.safe = next;
-    await adapter.write(SRT_GLOSSARY_PATH, JSON.stringify(doc, null, 2));
-    SRT_GLOSSARY_CACHE = { safe: doc.safe || [], context: doc.context || [], synonyms: doc.synonyms || [] };
-    return { ok: true };
+    for (const targetPath of pathsToTry) {
+      if (!(await adapter.exists(targetPath))) continue;
+      const doc = JSON.parse(String(await adapter.read(targetPath)));
+      const bucket = kind === "context" ? doc.context : doc.safe;
+      if (!Array.isArray(bucket)) continue;
+      const next = bucket.filter((r) => !(String(r?.wrong || "") === wrong && String(r?.right || "") === right));
+      if (next.length !== bucket.length) {
+        if (kind === "context") doc.context = next;
+        else doc.safe = next;
+        await adapter.write(targetPath, JSON.stringify(doc, null, 2));
+        SRT_GLOSSARY_CACHE = {};
+        return { ok: true, targetPath };
+      }
+    }
+    return { ok: false, err: "未找到該規則" };
   } catch (e) {
     return { ok: false, err: String(e?.message || e) };
   }
@@ -13689,7 +13755,8 @@ class SrtGlossaryApplyModal extends _obsSub.Modal {
 
   onOpen() {
     this.modalEl.addClass("tos-glossary-modal");
-    this.titleEl.setText("🧹 套用字庫預覽（可拖曳標題列）");
+    const _scLbl = this.glossary?.scopeLabel || getSrtGlossaryScopeMeta(detectSrtGlossaryScope(this.editorView)).label;
+    this.titleEl.setText(`🧹 套用字庫預覽 [${_scLbl} + 共通]（可拖曳標題列）`);
     this._setupModalDrag();
     this.renderBody();
   }
@@ -13813,9 +13880,10 @@ class SrtGlossaryApplyModal extends _obsSub.Modal {
       const delRuleBtn = meta.createEl("button", { text: "🗑️ 刪規則", cls: "tos-glossary-del-rule" });
       delRuleBtn.title = `從 System/srt-glossary.json 永久移除「${m.wrong} → ${m.right}」規則（不影響影片字幕）`;
       delRuleBtn.onclick = async () => {
-        const res = await tosRemoveSrtGlossaryEntry(this.app, m.kind, m.wrong, m.right);
+        const _sc = this.glossary?.scope || detectSrtGlossaryScope(this.editorView);
+        const res = await tosRemoveSrtGlossaryEntry(this.app, m.kind, m.wrong, m.right, _sc);
         if (res.ok) {
-          this.glossary = await loadSrtGlossary(this.app, true);
+          this.glossary = await loadSrtGlossary(this.app, true, _sc);
           this.matches = [];
           this.selected.clear();
           this._scan();
@@ -14391,7 +14459,8 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       new _obsSub.Notice("請先偵測並載入影片字幕");
       return;
     }
-    const g = await loadSrtGlossary(this.app, true);
+    const scope = detectSrtGlossaryScope(this);
+    const g = await loadSrtGlossary(this.app, true, scope);
     new SrtGlossaryApplyModal(this.app, this, g).open();
   }
 
@@ -14400,7 +14469,7 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
     if (!pair) return;
     const key = `${pair.wrong}→${pair.right}`;
     if (this._ignoredLearnPairs?.has(key)) return;
-    const g = await loadSrtGlossary(this.app);
+    const g = await loadSrtGlossary(this.app, false, detectSrtGlossaryScope(this));
     const existsInGlossary = [...(g.safe || []), ...(g.context || [])].some(
       (r) => String(r?.wrong || "") === pair.wrong && String(r?.right || "") === pair.right
     );
@@ -14440,10 +14509,12 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       text: rec === "safe" ? "+ 通用字庫 · 推薦" : "+ 通用字庫"
     });
     addSafeBtn.title = "\u52A0\u5165 safe \u7121\u6B67\u7FA9\u5B57\u5EAB\uFF08\u5BEB\u56DE System/srt-glossary.json\uFF0C\u5FEB\u641C\u540C\u6B65\u751F\u6548\uFF09";
+    const _curScopeMeta = getSrtGlossaryScopeMeta(detectSrtGlossaryScope(this));
+    addSafeBtn.title = `寫入 [${_curScopeMeta.label}] 專屬字庫 (${_curScopeMeta.path})，絕不混入其他講師系統`;
     addSafeBtn.onclick = async () => {
-      const res = await tosSaveSrtGlossaryEntry(this.app, "safe", { wrong: p.wrong, right: p.right });
+      const res = await tosSaveSrtGlossaryEntry(this.app, "safe", { wrong: p.wrong, right: p.right }, _curScopeMeta.scope);
       if (res.ok) {
-        new _obsSub.Notice(`\u2705 \u5DF2${res.action === "updated" ? "\u66F4\u65B0" : "\u52A0\u5165"}\u901A\u7528\u5B57\u5EAB\uFF1A\u300C${p.wrong}\u300D\u2192\u300C${p.right}\u300D`);
+        new _obsSub.Notice(`✅ 已${res.action === "updated" ? "更新" : "加入"} [${_curScopeMeta.label}] 通用字庫：「${p.wrong}」→「${p.right}」`);
         this._pendingLearn = null;
         this._renderLearnBar();
       } else {
@@ -14455,10 +14526,11 @@ class TosSubtitleEditorView extends _obsSub.ItemView {
       text: rec === "context" ? "+ 語境字庫 · 推薦" : "+ 語境字庫"
     });
     addCtxBtn.title = "加入 context 需依語境判斷的字庫（套用預覽時預設不勾選）";
+    addCtxBtn.title = `寫入 [${_curScopeMeta.label}] 語境字庫 (${_curScopeMeta.path})，絕不混入其他講師系統`;
     addCtxBtn.onclick = async () => {
-      const res = await tosSaveSrtGlossaryEntry(this.app, "context", { wrong: p.wrong, right: p.right });
+      const res = await tosSaveSrtGlossaryEntry(this.app, "context", { wrong: p.wrong, right: p.right }, _curScopeMeta.scope);
       if (res.ok) {
-        new _obsSub.Notice(`✅ 已${res.action === "updated" ? "更新" : "加入"}語境字庫：「${p.wrong}」→「${p.right}」`);
+        new _obsSub.Notice(`✅ 已${res.action === "updated" ? "更新" : "加入"} [${_curScopeMeta.label}] 語境字庫：「${p.wrong}」→「${p.right}」`);
         this._pendingLearn = null;
         this._renderLearnBar();
       } else {
