@@ -53,7 +53,7 @@
      stroke-width="1.8"
      stroke-opacity="1"
      id="line1" />
-  <!-- 左欄：純內部震盪未破出 ❌ -->
+  <!-- 左欄：純內部震盪未破出 ✕ -->
   <circle
      cx="1022.2"
      cy="46"
@@ -273,7 +273,7 @@
      font-weight="800"
      text-anchor="middle"
      id="text15">未破出邊界只會震盪・100% 跳過</text>
-  <!-- 右欄：遠離 8EMA 貼 200SMA ❌ -->
+  <!-- 右欄：遠離 8EMA 貼 200SMA ✕ -->
   
   <circle
      cx="1062.2"

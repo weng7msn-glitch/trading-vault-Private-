@@ -256,7 +256,7 @@ def gen_rev_02() -> str:
 {badge((cx11 + 22 + 758)/2, 108, "2", "act")}
 
   <!-- 上卡：夾在雙障礙間（滿寬 358x288） -->
-{veto_card_shell(24, 288, "❌ 夾在雙障礙間", "尷尬卡位直接觀望")}
+{veto_card_shell(24, 288, "✕ 夾在雙障礙間", "尷尬卡位直接觀望")}
   <rect x="832" y="{y_piv_t:.1f}" width="326" height="{y_ema_t - y_piv_t:.1f}" fill="#F23645" fill-opacity="0.10"/>
   <line x1="832" y1="{y_piv_t:.1f}" x2="1158" y2="{y_piv_t:.1f}" stroke="{COLOR_MONTH}" stroke-width="1.8" stroke-dasharray="6,4"/>
   <text x="1154" y="{y_piv_t - 7:.1f}" fill="{COLOR_MONTH}" font-size="{FONT_L4}" font-weight="800" text-anchor="end">月 Pivot</text>
@@ -265,7 +265,7 @@ def gen_rev_02() -> str:
   <text x="1154" y="{y_ema_t + 19:.1f}" font-size="{FONT_L4}" font-weight="800" text-anchor="end"><tspan fill="{COLOR_TF}">1D</tspan><tspan fill="{EMA50_RED}" dx="4">EMA50</tspan></text>
 
   <!-- 下卡：釘形 / 高重疊 K（滿寬 358x288） -->
-{veto_card_shell(328, 288, "❌ 釘形／高重疊 K", "未收極端 1/3 即無效")}
+{veto_card_shell(328, 288, "✕ 釘形／高重疊 K", "未收極端 1/3 即無效")}
   <text x="898" y="396" fill="#94A3B8" font-size="{FONT_L4}" font-weight="700" text-anchor="middle">長影釘形</text>
   <line x1="898" y1="414" x2="898" y2="592" stroke="#CBD5E1" stroke-width="2.2"/>
   <rect x="886" y="528" width="24" height="40" fill="#8B9BB4" stroke="#F23645" stroke-width="1.8"/>
@@ -355,14 +355,14 @@ def gen_rev_03() -> str:
 {badge(cx17, b.py(103.9) - 26, "2", "act")}
 
   <!-- 上卡：先碰/破 PDH 假突破反殺（滿寬 358x288） -->
-{veto_card_shell(24, 288, "❌ 先碰 / 破 PDH", "易成假突破反轉跳過")}
+{veto_card_shell(24, 288, "✕ 先碰 / 破 PDH", "易成假突破反轉跳過")}
   <line x1="832" y1="{y_v1_pdh:.1f}" x2="1158" y2="{y_v1_pdh:.1f}" stroke="{COLOR_PDH}" stroke-width="1.7" stroke-dasharray="5,4" stroke-opacity="0.88"/>
   <text x="1154" y="{y_v1_pdh - 7:.1f}" fill="{COLOR_PDH}" font-size="{FONT_L4}" font-weight="700" text-anchor="end">PDH 昨日高</text>
 {draw_candles(bv1, c_v1, width=14.5, wick_w=1.6, hl={4: EMA50_RED, 5: EMA50_RED})}
   <circle cx="{bv1.bx(4):.1f}" cy="{bv1.py(112.4):.1f}" r="5" fill="#F23645"/>
 
   <!-- 下卡：V 型急砸穿破 1H EMA50（滿寬 358x288） -->
-{veto_card_shell(328, 288, "❌ V 型急砸穿均線", "動能消耗過度棄單")}
+{veto_card_shell(328, 288, "✕ V 型急砸穿均線", "動能消耗過度棄單")}
 {draw_candles(bv2, c_v2, width=14.5, wick_w=1.6, hl={5: EMA50_RED, 6: EMA50_RED})}
   <polyline points="{e_v2_pts}" fill="none" stroke="{EMA50_RED}" stroke-width="2.0" stroke-linecap="round"/>
   <text x="1154" y="{bv2.py(e_v2[-1]) - 10:.1f}" font-size="{FONT_L4}" font-weight="800" text-anchor="end"><tspan fill="{COLOR_TF}">1H</tspan><tspan fill="{EMA50_RED}" dx="4">EMA50</tspan></text>

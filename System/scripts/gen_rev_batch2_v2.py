@@ -223,7 +223,7 @@ def gen_rev_05() -> str:
 {badge(x24, b.py(candles[24][1]) - 26, "2", "act")}
 
   <!-- 上卡：起飛盲目追高（滿寬 358x288，清楚呈現破 BOS 不回調下方 OB 直接半空追高） -->
-{veto_card_shell(24, 288, "❌ 起飛盲目追高", "不回調直接放過不追")}
+{veto_card_shell(24, 288, "✕ 起飛盲目追高", "不回調直接放過不追")}
   <line x1="832" y1="{bv1.py(98.2):.1f}" x2="1040" y2="{bv1.py(98.2):.1f}" stroke="#E2E8F0" stroke-width="1.3" stroke-dasharray="5,4" stroke-opacity="0.72"/>
   <text x="1046" y="{bv1.py(98.2) + 4:.1f}" fill="#CBD5E1" font-size="12.5" font-weight="700">BOS</text>
   <rect x="{bv1.bx(3) - 8:.1f}" y="{bv1.py(96.0):.1f}" width="{1154 - (bv1.bx(3) - 8):.1f}" height="{bv1.py(93.8) - bv1.py(96.0):.1f}" fill="url(#obGrad)" stroke="{COLOR_OB}" stroke-width="1.1" stroke-opacity="0.75"/>
@@ -233,7 +233,7 @@ def gen_rev_05() -> str:
   <text x="{bv1.bx(7) - 10:.1f}" y="{bv1.py(110.0) - 6:.1f}" fill="#FB7185" font-size="13" font-weight="800" text-anchor="end">半空追高</text>
 
   <!-- 下卡：硬縮止損湊數（滿寬 358x288，清楚畫出空間不足＋硬縮 SL 遭影線掃出） -->
-{veto_card_shell(328, 288, "❌ 硬縮止損湊數", "空間不足 1:1.2R 跳過")}
+{veto_card_shell(328, 288, "✕ 硬縮止損湊數", "空間不足 1:1.2R 跳過")}
   <line x1="832" y1="{y_res2:.1f}" x2="1158" y2="{y_res2:.1f}" stroke="{COLOR_MONTH}" stroke-width="1.7" stroke-dasharray="5,4"/>
   <text x="1154" y="{y_res2 - 7:.1f}" fill="{COLOR_MONTH}" font-size="{FONT_L4}" font-weight="700" text-anchor="end">前方強阻（空間 &lt; 1.2R）</text>
   <rect x="{x_e2:.1f}" y="{y_res2:.1f}" width="{1156 - x_e2:.1f}" height="{y_e2 - y_res2:.1f}" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-width="1"/>
@@ -310,7 +310,7 @@ def gen_rev_06() -> str:
     )
     bv1 = auto_bounds(832, 1158, 82, 296, cv1, extra_prices=[109.2], pad_x=14, pad_top_ratio=0.10, pad_bot_ratio=0.08)
     v1_card = (
-        veto_card_shell(24, 288, "❌ 回調前已碰 PDH", "違反 0721 直接跳過") + "\n"
+        veto_card_shell(24, 288, "✕ 回調前已碰 PDH", "違反 0721 直接跳過") + "\n"
         f'  <line x1="832" y1="{bv1.py(109.2):.1f}" x2="1158" y2="{bv1.py(109.2):.1f}" stroke="{COLOR_PDH}" stroke-width="1.7" stroke-dasharray="5,4"/>\n'
         f'  <text x="1154" y="{bv1.py(109.2) - 7:.1f}" fill="{COLOR_PDH}" font-size="{FONT_L4}" font-weight="700" text-anchor="end">PDH 昨日高</text>\n'
         + draw_candles(bv1, cv1, width=14.5, wick_w=1.6, hl={4: EMA50_RED, 5: EMA50_RED})
@@ -327,7 +327,7 @@ def gen_rev_06() -> str:
     bv2 = auto_bounds(832, 1158, 386, 598, cv2, extra_prices=ev2, pad_x=14, pad_top_ratio=0.08, pad_bot_ratio=0.08)
     ev2_pts = " ".join(f"{bv2.bx(i):.1f},{bv2.py(v):.1f}" for i, v in enumerate(ev2))
     v2_card = (
-        veto_card_shell(328, 288, "❌ 1H 實體破 EMA50", "動能結構失效不做") + "\n"
+        veto_card_shell(328, 288, "✕ 1H 實體破 EMA50", "動能結構失效不做") + "\n"
         + draw_candles(bv2, cv2, width=14.5, wick_w=1.6, hl={5: EMA50_RED, 6: EMA50_RED})
         + f'\n  <polyline points="{ev2_pts}" fill="none" stroke="{EMA50_RED}" stroke-width="2.0"/>\n'
         + f'  <text x="836" y="{bv2.py(ev2[0]) + 22:.1f}" font-size="{FONT_L4}" font-weight="800"><tspan fill="{COLOR_TF}">1H</tspan><tspan fill="{EMA50_RED}" dx="4">EMA50</tspan></text>'
@@ -379,7 +379,7 @@ def gen_rev_07() -> str:
     cv1 = build_continuous_candles([100.4, 101.8, 100.2, 101.6, 99.8, 101.4, 100.0, 101.5, 100.4, 101.0], open0=99.8)
     bv1 = auto_bounds(832, 1158, 86, 290, cv1, extra_prices=[103.0, 98.4], pad_x=14, pad_top_ratio=0.14, pad_bot_ratio=0.16)
     v1_card = (
-        veto_card_shell(24, 288, "❌ 1D 卡雙障礙間", "夾在 EMA50／月 Pivot") + "\n"
+        veto_card_shell(24, 288, "✕ 1D 卡雙障礙間", "夾在 EMA50／月 Pivot") + "\n"
         f'  <rect x="832" y="{bv1.py(103.0):.1f}" width="326" height="{bv1.py(98.4) - bv1.py(103.0):.1f}" fill="#F23645" fill-opacity="0.10"/>\n'
         f'  <line x1="832" y1="{bv1.py(103.0):.1f}" x2="1158" y2="{bv1.py(103.0):.1f}" stroke="{COLOR_MONTH}" stroke-width="1.8" stroke-dasharray="6,4"/>\n'
         f'  <text x="1154" y="{bv1.py(103.0) - 7:.1f}" fill="{COLOR_MONTH}" font-size="{FONT_L4}" font-weight="800" text-anchor="end">月 Pivot</text>\n'
@@ -394,7 +394,7 @@ def gen_rev_07() -> str:
     x_e2 = bv2.bx(5)
     y_res2, y_e2, y_sl2 = bv2.py(102.4), bv2.py(100.4), bv2.py(97.8)
     v2_card = (
-        veto_card_shell(328, 288, "❌ 空間 &lt; 1:1.2R", "無保本空間直接跳過") + "\n"
+        veto_card_shell(328, 288, "✕ 空間 &lt; 1:1.2R", "無保本空間直接跳過") + "\n"
         f'  <line x1="832" y1="{y_res2:.1f}" x2="1158" y2="{y_res2:.1f}" stroke="{COLOR_MONTH}" stroke-width="1.8" stroke-dasharray="6,4"/>\n'
         f'  <text x="1154" y="{y_res2 - 7:.1f}" fill="{COLOR_MONTH}" font-size="{FONT_L4}" font-weight="800" text-anchor="end">前方強阻力</text>\n'
         f'  <rect x="{x_e2:.1f}" y="{y_res2:.1f}" width="{1156 - x_e2:.1f}" height="{y_e2 - y_res2:.1f}" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-width="1"/>\n'

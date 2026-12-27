@@ -118,7 +118,7 @@
 
   <!-- 上卡：起飛盲目追高（滿寬 358x288，清楚呈現破 BOS 不回調下方 OB 直接半空追高） -->
   <rect x="816.0" y="24.0" width="358.0" height="288.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
-  <text x="830.0" y="52.0" fill="#FB7185" font-size="16.5" font-weight="800">❌ 起飛盲目追高</text>
+  <text x="830.0" y="52.0" fill="#FB7185" font-size="16.5" font-weight="800">✕ 起飛盲目追高</text>
   <text x="1160.0" y="51.0" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">不回調直接放過不追</text>
   <line x1="828.0" y1="63.0" x2="1162.0" y2="63.0" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>
   <line x1="832" y1="233.6" x2="1040" y2="233.6" stroke="#E2E8F0" stroke-width="1.3" stroke-dasharray="5,4" stroke-opacity="0.72"/>
@@ -150,7 +150,7 @@
 
   <!-- 下卡：硬縮止損湊數（滿寬 358x288，清楚畫出空間不足＋硬縮 SL 遭影線掃出） -->
   <rect x="816.0" y="328.0" width="358.0" height="288.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
-  <text x="830.0" y="356.0" fill="#FB7185" font-size="16.5" font-weight="800">❌ 硬縮止損湊數</text>
+  <text x="830.0" y="356.0" fill="#FB7185" font-size="16.5" font-weight="800">✕ 硬縮止損湊數</text>
   <text x="1160.0" y="355.0" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">空間不足 1:1.2R 跳過</text>
   <line x1="828.0" y1="367.0" x2="1162.0" y2="367.0" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>
   <line x1="832" y1="420.6" x2="1158" y2="420.6" stroke="#C084FC" stroke-width="1.7" stroke-dasharray="5,4"/>

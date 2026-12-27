@@ -53,7 +53,7 @@
      stroke-width="1.8"
      stroke-opacity="1"
      id="line1" />
-  <!-- 左欄：逾 2K / 先觸 1:1.2 撤單 ❌ -->
+  <!-- 左欄：逾 2K / 先觸 1:1.2 撤單 ✕ -->
   <circle
      cx="1015.7"
      cy="46"
@@ -248,7 +248,7 @@
      stroke-width="6.24"
      stroke-linecap="round"
      id="line14" />
-  <!-- 右欄：成交深跌立即平出 ❌ -->
+  <!-- 右欄：成交深跌立即平出 ✕ -->
   
   <circle
      cx="1055.7"

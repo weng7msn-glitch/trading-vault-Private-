@@ -87,7 +87,7 @@
 
   <text x="300" y="612" fill="#089981" font-size="19" font-weight="800" text-anchor="middle">必須緊貼 10/20 EMA 壓縮 ＋ 等收盤站穩線外才進</text>
 
-  <!-- ==================== 右欄：❌ 禁做情境（搶跑／脫節／自營嚴禁） ==================== -->
+  <!-- ==================== 右欄：✕ 禁做情境（搶跑／脫節／自營嚴禁） ==================== -->
   <circle cx="722" cy="56" r="15" fill="#f23645" id="no-circle" />
   <line x1="715" y1="49" x2="729" y2="63" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" />
   <line x1="729" y1="49" x2="715" y2="63" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" />
@@ -110,7 +110,7 @@
   <rect x="776" y="276" width="20" height="48" fill="#161A23" stroke="#64748B" stroke-width="1.3" />
   <line x1="826" y1="314" x2="826" y2="412" stroke="#64748B" stroke-width="3" stroke-linecap="round" />
   <rect x="816" y="324" width="20" height="76" fill="#161A23" stroke="#64748B" stroke-width="1.3" />
-  <text x="786" y="168" fill="#f23645" font-size="18" font-weight="800" text-anchor="middle">❌ 未收盤搶跑（假破套牢）</text>
+  <text x="786" y="168" fill="#f23645" font-size="18" font-weight="800" text-anchor="middle">✕ 未收盤搶跑（假破套牢）</text>
 
   <!-- 情況 2：遠離 10/20 EMA 脫節追高 -->
   <line x1="978" y1="182" x2="978" y2="284" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" />
@@ -119,7 +119,7 @@
   <rect x="1014" y="170" width="20" height="64" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.3" />
   <!-- 脫節垂直虛線 -->
   <line x1="1024" y1="252" x2="1024" y2="412" stroke="#f23645" stroke-width="2.2" stroke-dasharray="5,4" />
-  <text x="1024" y="142" fill="#f23645" font-size="18" font-weight="800" text-anchor="middle">❌ 遠離均線脫節禁追</text>
+  <text x="1024" y="142" fill="#f23645" font-size="18" font-weight="800" text-anchor="middle">✕ 遠離均線脫節禁追</text>
   <text x="1040" y="340" fill="#f23645" font-size="16" font-weight="700" text-anchor="start">乖離過大</text>
 
   <!-- 底部紅線：自營考核嚴禁 -->

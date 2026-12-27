@@ -20,7 +20,7 @@ let ACTIVE_CONSTITUTION = CONSTITUTION_ITEMS;
 let ACTIVE_VACCINES = VACCINE_DICT;
 let ACTIVE_SERIES = ALLEN_SERIES;
 let ACTIVE_FILTERS = [
-  { key: "space", text: "D1 有開闊空間（非 D1 EMA50 / 月 Pivot 卡位）" },
+  { key: "space", text: "1D 有開闊空間（非 1D EMA50 / 月 Pivot 卡位）" },
   { key: "noYesterdayHL", text: "1H 慢回踩 EMA50 前未觸碰昨日高低位" },
   { key: "rrOk", text: "具 ≥ 1:1.2 保本空間且整體盈虧比 ≥ 1:3R" },
 ];
@@ -85,7 +85,7 @@ rep('filterBanner.textContent = "🔒 0 / 3 通過｜三重濾網要全過。";'
     'filterBanner.textContent = `🔒 0 / ${ACTIVE_FILTERS.length} 通過｜三重濾網要全過。`;')
 
 rep('''    const filters = [
-      { key: "space", text: "D1 有開闊空間（非 D1 EMA50 / 月 Pivot 卡位）" },
+      { key: "space", text: "1D 有開闊空間（非 1D EMA50 / 月 Pivot 卡位）" },
       { key: "noYesterdayHL", text: "1H 慢回踩 EMA50 前未觸碰昨日高低位" },
       { key: "rrOk", text: "具 ≥ 1:1.2 保本空間且整體盈虧比 ≥ 1:3R" },
     ];''', '''    const filters = ACTIVE_FILTERS;''')

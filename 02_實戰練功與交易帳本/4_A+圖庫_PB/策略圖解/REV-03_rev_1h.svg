@@ -88,7 +88,7 @@
 
   <!-- 上卡：先碰/破 PDH 假突破反殺（滿寬 358x288） -->
   <rect x="816.0" y="24.0" width="358.0" height="288.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
-  <text x="830.0" y="52.0" fill="#FB7185" font-size="16.5" font-weight="800">❌ 先碰 / 破 PDH</text>
+  <text x="830.0" y="52.0" fill="#FB7185" font-size="16.5" font-weight="800">✕ 先碰 / 破 PDH</text>
   <text x="1160.0" y="51.0" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">易成假突破反轉跳過</text>
   <line x1="828.0" y1="63.0" x2="1162.0" y2="63.0" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>
   <line x1="832" y1="131.4" x2="1158" y2="131.4" stroke="#CCCCCC" stroke-width="1.7" stroke-dasharray="5,4" stroke-opacity="0.88"/>
@@ -117,7 +117,7 @@
 
   <!-- 下卡：V 型急砸穿破 1H EMA50（滿寬 358x288） -->
   <rect x="816.0" y="328.0" width="358.0" height="288.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
-  <text x="830.0" y="356.0" fill="#FB7185" font-size="16.5" font-weight="800">❌ V 型急砸穿均線</text>
+  <text x="830.0" y="356.0" fill="#FB7185" font-size="16.5" font-weight="800">✕ V 型急砸穿均線</text>
   <text x="1160.0" y="355.0" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">動能消耗過度棄單</text>
   <line x1="828.0" y1="367.0" x2="1162.0" y2="367.0" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>
   <line x1="846.0" y1="512.5" x2="846.0" y2="534.6" stroke="#CBD5E1" stroke-width="1.6"/>

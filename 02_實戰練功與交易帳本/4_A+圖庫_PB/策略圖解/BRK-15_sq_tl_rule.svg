@@ -118,7 +118,7 @@
      stroke-width="1.8"
      stroke-opacity="1"
      id="line7" />
-  <!-- ① 1M / 5M 嚴禁過夜 ❌ -->
+  <!-- ① 1M / 5M 嚴禁過夜 ✕ -->
   <text
      x="180"
      y="128"
@@ -287,7 +287,7 @@
      id="text18">僅 <tspan
    fill="#00ffff"
    id="tspan17">1H</tspan> 以上可過夜</text>
-  <!-- ② 連虧強制停盤熔斷 ❌ -->
+  <!-- ② 連虧強制停盤熔斷 ✕ -->
   <text
      x="580"
      y="128"

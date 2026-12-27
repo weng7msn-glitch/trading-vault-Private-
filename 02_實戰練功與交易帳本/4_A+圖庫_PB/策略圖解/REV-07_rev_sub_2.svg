@@ -122,7 +122,7 @@
   <text x="744.0" y="445.6" fill="#FFFFFF" font-size="16.0" font-weight="900" text-anchor="middle">2</text>
 
   <rect x="816.0" y="24.0" width="358.0" height="288.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
-  <text x="830.0" y="52.0" fill="#FB7185" font-size="16.5" font-weight="800">❌ 1D 卡雙障礙間</text>
+  <text x="830.0" y="52.0" fill="#FB7185" font-size="16.5" font-weight="800">✕ 1D 卡雙障礙間</text>
   <text x="1160.0" y="51.0" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">夾在 EMA50／月 Pivot</text>
   <line x1="828.0" y1="63.0" x2="1162.0" y2="63.0" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>
   <rect x="832" y="108.0" width="326" height="156.9" fill="#F23645" fill-opacity="0.10"/>
@@ -151,7 +151,7 @@
   <line x1="832" y1="264.9" x2="1158" y2="264.9" stroke="#F23645" stroke-width="2.0"/>
   <text x="1154" y="283.9" font-size="13.5" font-weight="800" text-anchor="end"><tspan fill="#38BDF8">1D</tspan><tspan fill="#F23645" dx="4">EMA50</tspan></text>
   <rect x="816.0" y="328.0" width="358.0" height="288.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
-  <text x="830.0" y="356.0" fill="#FB7185" font-size="16.5" font-weight="800">❌ 空間 &lt; 1:1.2R</text>
+  <text x="830.0" y="356.0" fill="#FB7185" font-size="16.5" font-weight="800">✕ 空間 &lt; 1:1.2R</text>
   <text x="1160.0" y="355.0" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">無保本空間直接跳過</text>
   <line x1="828.0" y1="367.0" x2="1162.0" y2="367.0" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>
   <line x1="832" y1="415.7" x2="1158" y2="415.7" stroke="#C084FC" stroke-width="1.8" stroke-dasharray="6,4"/>
