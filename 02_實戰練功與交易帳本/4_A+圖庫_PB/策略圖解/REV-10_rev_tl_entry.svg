@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg class="tos-diag-svg" data-tos-v2="1" data-v2-titles='{"judge": "判｜假破 AL 跌回底部 OB", "act": "做｜算手數掛 Limit（限 2K）", "ban": "禁｜撤單紅線"}' viewBox="0 0 1200 640"
+<svg class="tos-diag-svg" data-tos-v2="1" data-v2-titles='{"judge": "判｜假破 ASH/ASL 跌回 OB", "act": "做｜回調 OB/EMA50 掛 Limit（易快推 BE）", "ban": "禁｜2K / 1:1.2R 撤單紅線"}' viewBox="0 0 1200 640"
      font-family="'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif"
      xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -40,13 +40,13 @@
         fill="#10B981" fill-opacity="0.045" stroke="#10B981" stroke-width="0.9" stroke-opacity="0.22"/>
   <text x="219.3" y="250.7" fill="#34D399" font-size="11.5" font-weight="700" opacity="0.85">倫敦盤 (London)</text>
 
-  <!-- AL 亞盤低位基準線（貫穿至假突破處） -->
+  <!-- ASH / ASL 亞盤高低位基準線（貫穿至假突破處） -->
   <line x1="40.0" y1="306.7" x2="455.4" y2="306.7" stroke="#C084FC" stroke-width="1.6" stroke-dasharray="6,4" stroke-opacity="0.88"/>
-  <text x="44.0" y="322.7" fill="#C084FC" font-size="12" font-weight="800">AL 亞盤低位</text>
+  <text x="44.0" y="322.7" fill="#C084FC" font-size="12" font-weight="800">ASH / ASL 亞盤高低位</text>
 
-  <!-- ★ 假突破 AL 後直接跌回底部 OB 示意弧線 -->
+  <!-- ★ 假突破 ASH/ASL 後直接跌回底部 OB 示意弧線 -->
   <circle cx="380.6" cy="261.0" r="5.5" fill="#C084FC" fill-opacity="0.32" stroke="#C084FC" stroke-width="1.6"/>
-  <text x="380.6" y="247.0" fill="#C084FC" font-size="12.5" font-weight="800" text-anchor="middle">★ 假突破 AL（不追）</text>
+  <text x="380.6" y="247.0" fill="#C084FC" font-size="12.5" font-weight="800" text-anchor="middle">★ 假突破 ASH/ASL（不追）</text>
   <path d="M 433.4,319.7 Q 523.9,355.6 529.9,398.0"
         fill="none" stroke="#C084FC" stroke-width="1.8" stroke-dasharray="4,3" stroke-opacity="0.85" marker-end="url(#arrP)"/>
 

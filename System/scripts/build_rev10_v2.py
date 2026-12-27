@@ -93,7 +93,7 @@ def build_rev10() -> str:
         candle_lines.append(f'  <rect x="{cx - 8.5:.1f}" y="{top_y:.1f}" width="17.0" height="{bh:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>')
 
     ema_pts = " ".join(f"{b.bx(i):.1f},{b.py(v):.1f}" for i, v in enumerate(ema50))
-    titles = {"judge": "判｜假破 AL 跌回底部 OB", "act": "做｜算手數掛 Limit（限 2K）", "ban": "禁｜撤單紅線"}
+    titles = {"judge": "判｜假破 ASH/ASL 跌回 OB", "act": "做｜回調 OB/EMA50 掛 Limit（易快推 BE）", "ban": "禁｜2K / 1:1.2R 撤單紅線"}
     t_attr = json.dumps(titles, ensure_ascii=False).replace("'", "&apos;")
 
     svg = f'''<?xml version="1.0" encoding="UTF-8" standalone="no"?>
@@ -138,13 +138,13 @@ def build_rev10() -> str:
         fill="#10B981" fill-opacity="0.045" stroke="#10B981" stroke-width="0.9" stroke-opacity="0.22"/>
   <text x="{cx4 + 2:.1f}" y="{y_al - 56:.1f}" fill="#34D399" font-size="11.5" font-weight="700" opacity="0.85">倫敦盤 (London)</text>
 
-  <!-- AL 亞盤低位基準線（貫穿至假突破處） -->
+  <!-- ASH / ASL 亞盤高低位基準線（貫穿至假突破處） -->
   <line x1="{cx0 - 14:.1f}" y1="{y_al:.1f}" x2="{cx9 + 34:.1f}" y2="{y_al:.1f}" stroke="#C084FC" stroke-width="1.6" stroke-dasharray="6,4" stroke-opacity="0.88"/>
-  <text x="{cx0 - 10:.1f}" y="{y_al + 16:.1f}" fill="#C084FC" font-size="12" font-weight="800">AL 亞盤低位</text>
+  <text x="{cx0 - 10:.1f}" y="{y_al + 16:.1f}" fill="#C084FC" font-size="12" font-weight="800">ASH / ASL 亞盤高低位</text>
 
-  <!-- ★ 假突破 AL 後直接跌回底部 OB 示意弧線 -->
+  <!-- ★ 假突破 ASH/ASL 後直接跌回底部 OB 示意弧線 -->
   <circle cx="{cx8:.1f}" cy="{b.py(106.8):.1f}" r="5.5" fill="#C084FC" fill-opacity="0.32" stroke="#C084FC" stroke-width="1.6"/>
-  <text x="{cx8:.1f}" y="{b.py(106.8) - 14:.1f}" fill="#C084FC" font-size="12.5" font-weight="800" text-anchor="middle">★ 假突破 AL（不追）</text>
+  <text x="{cx8:.1f}" y="{b.py(106.8) - 14:.1f}" fill="#C084FC" font-size="12.5" font-weight="800" text-anchor="middle">★ 假突破 ASH/ASL（不追）</text>
   <path d="M {cx9 + 12:.1f},{b.py(103.2):.1f} Q {cx12 - 20:.1f},{b.py(101.0):.1f} {cx12 - 14:.1f},{b.py(98.4):.1f}"
         fill="none" stroke="#C084FC" stroke-width="1.8" stroke-dasharray="4,3" stroke-opacity="0.85" marker-end="url(#arrP)"/>
 
