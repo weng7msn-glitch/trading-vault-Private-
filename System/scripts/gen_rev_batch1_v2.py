@@ -112,7 +112,7 @@ def draw_ema(b: ChartBounds, vals, tf_prefix="", label_pos="left", dy=22.0) -> s
     lbl = ""
     if tf_prefix or label_pos != "none":
         txt_inner = (
-            f'<tspan fill="{COLOR_TF}">{tf_prefix}</tspan><tspan fill="{EMA50_RED}"> EMA50</tspan>'
+            f'<tspan fill="{COLOR_TF}">{tf_prefix}</tspan><tspan fill="{EMA50_RED}" dx="4">EMA50</tspan>'
             if tf_prefix else f'<tspan fill="{EMA50_RED}">EMA50</tspan>'
         )
         if label_pos == "left":
@@ -258,12 +258,12 @@ def gen_rev_02() -> str:
   <text x="1084" y="180" fill="#FB7185" font-size="18.5" font-weight="800" text-anchor="middle">❌ 夾在雙障礙間</text>
   <text x="1084" y="210" fill="#CBD5E1" font-size="{FONT_L3}" font-weight="600" text-anchor="middle">尷尬卡位直接觀望</text>
 {veto_divider()}
-  <line x1="860" y1="378" x2="860" y2="496" stroke="#CBD5E1" stroke-width="2"/>
-  <rect x="851" y="454" width="18" height="26" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <line x1="898" y1="398" x2="898" y2="492" stroke="#64748B" stroke-width="2"/>
-  <rect x="889" y="414" width="18" height="58" fill="#161A23" stroke="#64748B" stroke-width="1.2"/>
-  <line x1="936" y1="406" x2="936" y2="496" stroke="#CBD5E1" stroke-width="2"/>
-  <rect x="927" y="422" width="18" height="54" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="846" y1="378" x2="846" y2="496" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="837" y="454" width="18" height="26" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="904" y1="398" x2="904" y2="492" stroke="#64748B" stroke-width="2"/>
+  <rect x="895" y="414" width="18" height="58" fill="#161A23" stroke="#64748B" stroke-width="1.2"/>
+  <line x1="938" y1="406" x2="938" y2="496" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="929" y="422" width="18" height="54" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
   <text x="1084" y="436" fill="#FB7185" font-size="18.5" font-weight="800" text-anchor="middle">❌ 釘形／高重疊 K</text>
   <text x="1084" y="466" fill="#CBD5E1" font-size="{FONT_L3}" font-weight="600" text-anchor="middle">未收極端 1/3 即無效</text>
 '''

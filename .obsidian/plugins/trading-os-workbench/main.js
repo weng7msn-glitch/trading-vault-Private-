@@ -3998,7 +3998,17 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
     this.contentEl.empty();
   }
 };
-var DIAG_KW_RE = /(≥\s*1:\d+(?:\.\d+)?R?|1:\d+(?:\.\d+)?(?:[~～]\d+(?:\.\d+)?)?R?|\d+(?:\.\d+)?[~～]\d+(?:\.\d+)?R|[+-]?\d+(?:\.\d+)?R|\b(?:1D|4H|1H|30M|15M|5M|3M|1M|EMA50|EMA20|200EMA|200SMA|8EMA|21EMA|10\/20\s*EMA|BOS\/MSS|BOS|MSS|OB\/FVG|OB\/OTE|OB|OTE|FVG|Sweep|Fakeout|Limit|Pinbar|Pin\s*Bar|PO3|QM|BE|PDH\/PDL|PMH\/PML|Pivot|Order\s*Flow|BSL|SSL)\b|\d+(?:\.\d+)?%[~～]\d+(?:\.\d+)?%|\d+(?:\.\d+)?%)/g;
+var DIAG_KW_RE = /(≥\s*1:\d+(?:\.\d+)?R?|1:\d+(?:\.\d+)?(?:[~～]\d+(?:\.\d+)?)?R?|\d+(?:\.\d+)?[~～]\d+(?:\.\d+)?R|[+-]?\d+(?:\.\d+)?R|\b(?:1D|4H|1H|30M|15M|5M|3M|1M|EMA50|EMA20|50EMA|200EMA|200SMA|8EMA|21EMA|10\/20\s*EMA|BOS\/MSS|BOS|MSS|OB\/FVG|OB\/OTE|OB|OTE|FVG|Sweep|Fakeout|Limit|Pinbar|Pin\s*Bar|PO3|QM|BE|SL|PDH\/PDL|PDH|PDL|PMH\/PML|ASH\/ASL|ASH|ASL|Pivot|Order\s*Flow|BSL|SSL)\b|\d+(?:\.\d+)?%[~～]\d+(?:\.\d+)?%|\d+(?:\.\d+)?%)/g;
+function diagKwClass(tok) {
+  if (/^(?:1D|4H|1H|30M|15M|5M|3M|1M)$/.test(tok)) return "tos-diag-kw tos-kw-tf";
+  if (/^(?:EMA50|50EMA|SL|-0\.5R|-1R)$/.test(tok)) return "tos-diag-kw tos-kw-ema";
+  if (/^(?:OB\/OTE|OB\/FVG|OB|OTE|FVG|\d+(?:\.\d+)?%[~～]\d+(?:\.\d+)?%)$/.test(tok)) return "tos-diag-kw tos-kw-ob";
+  if (/^(?:Limit|BE|BOS\/MSS|BOS|MSS|≥\s*1:\d+(?:\.\d+)?R?|1:\d+(?:\.\d+)?(?:[~～]\d+(?:\.\d+)?)?R?|\+?\d+(?:\.\d+)?R)$/.test(tok)) return "tos-diag-kw tos-kw-tp";
+  if (/^(?:Pivot|PMH\/PML)$/.test(tok)) return "tos-diag-kw tos-kw-month";
+  if (/^(?:PDH\/PDL|PDH|PDL)$/.test(tok)) return "tos-diag-kw tos-kw-pdh";
+  if (/^(?:ASH\/ASL|ASH|ASL)$/.test(tok)) return "tos-diag-kw tos-kw-asia";
+  return "tos-diag-kw";
+}
 function highlightPlainTextNodes(root) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const nodes = [];
@@ -4022,7 +4032,7 @@ function highlightPlainTextNodes(root) {
     while ((m = DIAG_KW_RE.exec(txt)) !== null) {
       if (m.index > lastIdx) frag.appendChild(document.createTextNode(txt.slice(lastIdx, m.index)));
       const span = document.createElement("span");
-      span.className = "tos-diag-kw";
+      span.className = diagKwClass(m[0]);
       span.textContent = m[0];
       frag.appendChild(span);
       lastIdx = m.index + m[0].length;
@@ -4039,7 +4049,7 @@ function appendHighlightedText(container, text) {
     if (m.index > lastIdx) {
       container.appendText(text.slice(lastIdx, m.index));
     }
-    container.createSpan({ cls: "tos-diag-kw", text: m[0] });
+    container.createSpan({ cls: diagKwClass(m[0]), text: m[0] });
     lastIdx = m.index + m[0].length;
   }
   if (lastIdx < text.length) {

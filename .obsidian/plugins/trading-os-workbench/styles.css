@@ -8803,6 +8803,20 @@ button.tos-diag-action-btn.is-primary:hover,
   font-variant-numeric: tabular-nums;
 }
 
+.tos-diag-kw.tos-kw-tf { color: #38bdf8; }
+.tos-diag-kw.tos-kw-ema { color: #fb7185; }
+.tos-diag-kw.tos-kw-ob { color: #fbbf24; }
+.tos-diag-kw.tos-kw-tp { color: #34d399; }
+.tos-diag-kw.tos-kw-month { color: #c4b5fd; }
+.tos-diag-kw.tos-kw-pdh { color: #e2e8f0; }
+.tos-diag-kw.tos-kw-asia { color: #60a5fa; }
+
+/* 禁區紅線欄位防呆：不出現綠字以免語意混淆 */
+.is-veto-row .tos-diag-kw.tos-kw-tp,
+.tos-v2-col-ban .tos-diag-kw.tos-kw-tp {
+  color: #fb7185;
+}
+
 .theme-light .tos-diag-kw {
   color: var(--tos-cyan-ink);
 }
