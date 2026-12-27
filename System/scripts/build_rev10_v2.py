@@ -71,31 +71,32 @@ def build_rev10() -> str:
     assert c_left[8][1] > asia_low and c_left[9][3] < asia_low
     assert ob_l_bot <= entry_l <= ob_l_top and sl_l < c_left[6][2]
 
-    # ===== 右半面板（x: 612..1172）：29 課 16:59 頭肩/雙頂底/海龜湯破位回調 OB / EMA50 做空 =====
+    # ===== 右半面板（x: 612..1172）：29 課 16:59 頭肩頂破頸線 → 回調「上方 OB」或「頸線 5M EMA50」（OR 關係） =====
     br = ChartBounds(x0=626.0, x1=1158.0, y0=92.0, y1=596.0, p_min=88.0, p_max=117.5, n_bars=15, pad_x=18.0)
-    neck = 103.5
+    neck = 102.8
     c_right = [
-        (101.0, 106.4, 100.6, 105.8),  # 0: 左肩上漲
-        (105.8, 111.4, 105.2, 110.6),  # 1: 左頂 / 左肩 (111.4)
-        (110.6, 111.0, 104.2, 104.8),  # 2: 回落頸線附近
-        (104.8, 110.2, 104.4, 109.6),  # 3: 再上衝
-        (109.6, 114.6, 109.0, 110.4),  # 4: ★ 頭部 / 雙頂海龜湯長上影假突破 (114.6 > 111.4)！
-        (110.4, 110.8, 104.6, 105.2),  # 5: 強勢轉空
-        (105.2, 105.8, 103.4, 104.2),  # 6: 頸線最後反抽陽線/陰線（空方 OB 基準）
-        (104.2, 104.8, 97.6, 98.4),    # 7: 強動能大陰線砸破頸線 (< 103.5)！
-        (98.4, 99.4, 95.8, 97.0),      # 8: 延伸低點
-        (97.0, 100.8, 96.6, 100.2),    # 9: 回調 1
-        (100.2, 103.4, 99.8, 102.6),   # 10: 回調 2
-        (102.6, 105.4, 101.8, 102.4),  # 11: ★ 精準回調踩進空方 OB ＋ 紅 5M EMA50 雙共振進場做空！
+        (100.0, 105.6, 99.6, 105.0),   # 0: 左肩起漲
+        (105.0, 110.2, 104.6, 109.2),  # 1: 左肩頂 (110.2)
+        (109.2, 109.6, 103.0, 103.6),  # 2: 回落頸線 (103.0)
+        (103.6, 110.8, 103.2, 110.0),  # 3: 衝頭
+        (110.0, 114.8, 109.4, 111.0),  # 4: 頭部最高 (114.8)
+        (111.0, 111.4, 103.2, 104.0),  # 5: 回落頸線 (103.2)
+        (104.0, 109.6, 103.6, 108.6),  # 6: 右肩頂 (109.6) -> 上方較深空方 Order Block [106.8, 109.6]！
+        (108.6, 109.0, 97.4, 98.2),    # 7: 強動能大陰線砸破頸線 (< 102.8)！
+        (98.2, 99.2, 95.6, 96.8),      # 8: 破位延伸低點
+        (96.8, 100.4, 96.4, 99.8),     # 9: 反抽 1
+        (99.8, 102.4, 99.4, 101.6),    # 10: 反抽 2
+        (101.6, 103.2, 100.4, 100.8),  # 11: ★ 淺回調精準踩在「頸線 ＋ 紅 5M EMA50 (102.6)」受阻入場做空！
     ]
-    e_right = [102.8, 104.6, 105.2, 106.0, 106.8, 106.6, 106.2, 105.6, 105.0, 104.6, 104.4, 104.2]
+    # 紅 5M EMA50：貼在頸線 (102.8) 一帶平緩走平，與上方右肩 OB (106.8~109.6) 明顯分層拉開！
+    e_right = [99.2, 101.0, 102.0, 102.6, 103.1, 103.2, 103.4, 103.3, 103.0, 102.8, 102.7, 102.6]
 
-    ob_r_top, ob_r_bot = 105.8, 103.4
-    entry_r, sl_r = 104.2, 108.4
-    assert c_right[4][1] > c_right[1][1]  # 頭部/海龜湯刺穿左頂
-    assert c_right[7][3] < neck           # 強動能砸破頸線
-    assert ob_r_bot <= entry_r <= ob_r_top
-    assert abs(e_right[11] - entry_r) < 0.5  # 紅 EMA50 與空方 OB 精準共振！
+    ob_r_top, ob_r_bot = 109.6, 106.8   # 上方較深 OB（右肩頂）
+    entry_r, sl_r = 102.6, 106.4        # 淺回調頸線 EMA50 入場做空
+    assert c_right[4][1] > c_right[1][1] and c_right[4][1] > c_right[6][1]  # 標準頭肩頂（頭高於左右肩）
+    assert c_right[7][3] < neck          # 強動能砸破頸線
+    assert ob_r_bot > neck + 3.0         # 上方 OB 與下方頸線 EMA50 清晰分層拉開！
+    assert abs(e_right[11] - entry_r) < 0.3  # 實盤精準回踩頸線 EMA50！
 
     # 左半關鍵座標
     lx0, lx3, lx4, lx6, lx8, lx9, lx12 = bl.bx(0), bl.bx(3), bl.bx(4), bl.bx(6), bl.bx(8), bl.bx(9), bl.bx(12)
@@ -185,42 +186,42 @@ def build_rev10() -> str:
   <circle cx="{lx8:.1f}" cy="{bl.py(106.8) - 42:.1f}" r="13" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.5"/>
   <text x="{lx8:.1f}" y="{bl.py(106.8) - 37:.1f}" fill="#FFFFFF" font-size="15" font-weight="900" text-anchor="middle">1</text>
 
-  <!-- ==================== 右半：頭肩/雙頂底/海龜湯破位回調 OB / EMA50 ==================== -->
+  <!-- ==================== 右半：頭肩頂破頸線 → 回調「上方 OB」或「頸線 EMA50」（OR 二選一） ==================== -->
   <rect x="612" y="46" width="560" height="572" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="632" y="76" fill="#E2E8F0" font-size="16.5" font-weight="800">② 頭肩／雙頂底／海龜湯 → 回調 OB／EMA50（快推 BE）</text>
+  <text x="632" y="76" fill="#E2E8F0" font-size="16.5" font-weight="800">② 頭肩／雙頂底／海龜湯 → 回調 OB「或」EMA50（快推 BE）</text>
 
-  <!-- 頂部假突破 / 海龜湯高點標記 -->
-  <line x1="{rx1 - 10:.1f}" y1="{br.py(111.4):.1f}" x2="{rx4 + 26:.1f}" y2="{br.py(111.4):.1f}" stroke="#C084FC" stroke-width="1.4" stroke-dasharray="5,4" stroke-opacity="0.8"/>
-  <circle cx="{rx4:.1f}" cy="{br.py(114.6):.1f}" r="5" fill="#C084FC" fill-opacity="0.32" stroke="#C084FC" stroke-width="1.5"/>
-  <text x="{rx4 + 14:.1f}" y="{br.py(114.6) + 4:.1f}" fill="#C084FC" font-size="12" font-weight="800">海龜湯 / 頭肩頂假破</text>
+  <!-- 頭肩頂標記（左肩 / 頭 / 右肩） -->
+  <text x="{rx1:.1f}" y="{br.py(110.2) - 10:.1f}" fill="#94A3B8" font-size="11.5" font-weight="700" text-anchor="middle">左肩</text>
+  <text x="{rx4:.1f}" y="{br.py(114.8) - 10:.1f}" fill="#C084FC" font-size="12" font-weight="800" text-anchor="middle">頭（假突破）</text>
+  <text x="{rx6:.1f}" y="{br.py(109.6) - 10:.1f}" fill="#FBBF24" font-size="11.5" font-weight="800" text-anchor="middle">右肩</text>
 
-  <!-- 頸線破位 -->
-  <line x1="{br.bx(2) - 10:.1f}" y1="{ry_neck:.1f}" x2="{rx7 + 26:.1f}" y2="{ry_neck:.1f}" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="5,4" stroke-opacity="0.75"/>
-  <text x="{br.bx(2) - 14:.1f}" y="{ry_neck + 4:.1f}" fill="#94A3B8" font-size="11.5" font-weight="700" text-anchor="end">頸線</text>
-
-  <!-- 空方琥珀金 OB 與紅 EMA50 共振區 -->
-  <rect x="{rx6 - 9:.1f}" y="{ry_ob_t:.1f}" width="{rx11 + 10 - (rx6 - 9):.1f}" height="{ry_ob_b - ry_ob_t:.1f}"
+  <!-- 上方較深回調區：右肩空方 Order Block（清晰分層於頸線上方！） -->
+  <rect x="{rx6 - 9:.1f}" y="{ry_ob_t:.1f}" width="{1156 - (rx6 - 9):.1f}" height="{ry_ob_b - ry_ob_t:.1f}"
         fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1.2" stroke-opacity="0.75"/>
-  <text x="{(rx6 + rx11)/2:.1f}" y="{ry_ob_t - 7:.1f}" fill="#FBBF24" font-size="11.5" font-weight="800" text-anchor="middle">回調 OB ＋ 5M EMA50 共振</text>
+  <text x="1150" y="{(ry_ob_t + ry_ob_b)/2 + 4:.1f}" fill="#FBBF24" font-size="12" font-weight="800" text-anchor="end">選項 A：較深回調 OB</text>
 
-  <!-- 空單 SL / 進場線 / 快速推 BE 目標線 -->
-  <line x1="{rx11 - 12:.1f}" y1="{ry_sl:.1f}" x2="1158" y2="{ry_sl:.1f}" stroke="#F23645" stroke-width="1.6"/>
-  <text x="1152" y="{ry_sl - 7:.1f}" fill="#FB7185" font-size="11.5" font-weight="800" text-anchor="end">SL 結構外</text>
-  <line x1="{rx11 - 10:.1f}" y1="{ry_e:.1f}" x2="1158" y2="{ry_e:.1f}" stroke="#34D399" stroke-width="1.4" stroke-dasharray="4,3"/>
-  <line x1="{rx11:.1f}" y1="{ry_be:.1f}" x2="1158" y2="{ry_be:.1f}" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="5,4"/>
-  <text x="1152" y="{ry_be - 7:.1f}" fill="#38BDF8" font-size="11.5" font-weight="800" text-anchor="end">啟動快 → 迅速推 BE</text>
+  <!-- 頸線水平線（貫穿至回踩處） -->
+  <line x1="{br.bx(2) - 14:.1f}" y1="{ry_neck:.1f}" x2="1156" y2="{ry_neck:.1f}" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="6,4" stroke-opacity="0.78"/>
+  <text x="{br.bx(2) - 18:.1f}" y="{ry_neck + 4:.1f}" fill="#94A3B8" font-size="11.5" font-weight="700" text-anchor="end">頸線</text>
+
+  <!-- 下方較淺回調區高亮圓圈（頸線 ＋ 紅 5M EMA50 實盤回踩處！） -->
+  <ellipse cx="{rx11:.1f}" cy="{ry_e:.1f}" rx="28" ry="18" fill="#F23645" fill-opacity="0.12" stroke="#F23645" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="{rx11 + 34:.1f}" y="{ry_e - 6:.1f}" fill="#34D399" font-size="12" font-weight="800">選項 B：淺回調 EMA50</text>
+  <text x="{rx11 + 34:.1f}" y="{ry_e + 11:.1f}" fill="#94A3B8" font-size="11" font-weight="700">（不一定要深回上方 OB）</text>
+
+  <!-- 快速推 BE 目標線 -->
+  <line x1="{rx11:.1f}" y1="{ry_be:.1f}" x2="1156" y2="{ry_be:.1f}" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="1150" y="{ry_be - 7:.1f}" fill="#38BDF8" font-size="11.5" font-weight="800" text-anchor="end">啟動快 → 迅速推 BE</text>
 
   <!-- 空單預期下殺虛線箭頭（不畫未來實心 K 棒） -->
-  <path d="M {rx11 + 14:.1f},{ry_e + 18:.1f} Q {rx11 + 48:.1f},{br.py(98.5):.1f} 1138,{br.py(90.5):.1f}"
+  <path d="M {rx11 + 12:.1f},{ry_e + 22:.1f} Q {rx11 + 44:.1f},{br.py(97.0):.1f} 1136,{br.py(90.2):.1f}"
         fill="none" stroke="#34D399" stroke-width="2.0" stroke-dasharray="6,5" stroke-opacity="0.82" marker-end="url(#arrG)"/>
 
 {draw_candles_list(br, c_right, width=15.0, hl={4: PURPLE_PIVOT, 7: CYAN_BOS, 11: GREEN_TXT}, wick_hl={4: PURPLE_PIVOT})}
   <polyline points="{ema_r_pts}" fill="none" stroke="#F23645" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="{br.bx(0) - 8:.1f}" y="{br.py(100.6) + 22:.1f}" fill="#F23645" font-size="11.5" font-weight="800">5M EMA50</text>
-  <polygon points="{rx11:.1f},{ry_e - 2:.1f} {rx11 - 5.5:.1f},{ry_e - 11:.1f} {rx11 + 5.5:.1f},{ry_e - 11:.1f}" fill="#34D399"/>
-  <text x="{rx11 + 12:.1f}" y="{ry_e - 5:.1f}" fill="#34D399" font-size="11.5" font-weight="800">回調入場</text>
-  <circle cx="{rx11:.1f}" cy="{br.py(105.4) - 42:.1f}" r="13" fill="#059669" stroke="#D1FAE5" stroke-width="1.5"/>
-  <text x="{rx11:.1f}" y="{br.py(105.4) - 37:.1f}" fill="#FFFFFF" font-size="15" font-weight="900" text-anchor="middle">2</text>
+  <text x="{br.bx(0) - 8:.1f}" y="{br.py(99.6) + 22:.1f}" fill="#F23645" font-size="11.5" font-weight="800">5M EMA50</text>
+  <circle cx="{rx11:.1f}" cy="{br.py(103.2) - 34:.1f}" r="13" fill="#059669" stroke="#D1FAE5" stroke-width="1.5"/>
+  <text x="{rx11:.1f}" y="{br.py(103.2) - 29:.1f}" fill="#FFFFFF" font-size="15" font-weight="900" text-anchor="middle">2</text>
 </svg>
 '''
     ET.fromstring(svg)
