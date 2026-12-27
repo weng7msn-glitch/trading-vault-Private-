@@ -46,7 +46,7 @@
 
   <!-- ★ 假突破 ASH/ASL 後直接跌回底部 OB 示意弧線 -->
   <circle cx="380.6" cy="261.0" r="5.5" fill="#C084FC" fill-opacity="0.32" stroke="#C084FC" stroke-width="1.6"/>
-  <text x="380.6" y="247.0" fill="#C084FC" font-size="12.5" font-weight="800" text-anchor="middle">★ 假突破 ASH/ASL（不追）</text>
+  <text x="380.6" y="247.0" fill="#C084FC" font-size="12.5" font-weight="800" text-anchor="middle">★ 假突破 ASH/ASL → 跌回 OB（加分）</text>
   <path d="M 433.4,319.7 Q 523.9,355.6 529.9,398.0"
         fill="none" stroke="#C084FC" stroke-width="1.8" stroke-dasharray="4,3" stroke-opacity="0.85" marker-end="url(#arrP)"/>
 

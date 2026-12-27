@@ -144,7 +144,7 @@ def build_rev10() -> str:
 
   <!-- ★ 假突破 ASH/ASL 後直接跌回底部 OB 示意弧線 -->
   <circle cx="{cx8:.1f}" cy="{b.py(106.8):.1f}" r="5.5" fill="#C084FC" fill-opacity="0.32" stroke="#C084FC" stroke-width="1.6"/>
-  <text x="{cx8:.1f}" y="{b.py(106.8) - 14:.1f}" fill="#C084FC" font-size="12.5" font-weight="800" text-anchor="middle">★ 假突破 ASH/ASL（不追）</text>
+  <text x="{cx8:.1f}" y="{b.py(106.8) - 14:.1f}" fill="#C084FC" font-size="12.5" font-weight="800" text-anchor="middle">★ 假突破 ASH/ASL → 跌回 OB（加分）</text>
   <path d="M {cx9 + 12:.1f},{b.py(103.2):.1f} Q {cx12 - 20:.1f},{b.py(101.0):.1f} {cx12 - 14:.1f},{b.py(98.4):.1f}"
         fill="none" stroke="#C084FC" stroke-width="1.8" stroke-dasharray="4,3" stroke-opacity="0.85" marker-end="url(#arrP)"/>
 
