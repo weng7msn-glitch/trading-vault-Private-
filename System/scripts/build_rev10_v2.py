@@ -94,7 +94,7 @@ def build_rev10() -> str:
     ema_pts = " ".join(f"{b.bx(i):.1f},{b.py(v):.1f}" for i, v in enumerate(ema50))
 
     titles = {
-        "judge": "判｜破亞盤假突破收回（加分）",
+        "judge": "判｜破亞盤假突破回調（加分）",
         "act": "做｜最理想直回未測 OB 掛單",
         "ban": "禁｜加分勿硬等・未破結構不追",
     }
@@ -131,10 +131,10 @@ def build_rev10() -> str:
     </marker>
   </defs>
 
-  <text x="20" y="29" font-size="{FONT_L4}" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">REV-10</tspan><tspan fill="#475569" dx="4">·</tspan><tspan fill="#38BDF8" font-weight="800" dx="4">5M</tspan></text>
+  <text x="20" y="29" font-size="{FONT_L4}" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">REV-10</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">5M</tspan></text>
 
   <rect x="28" y="46" width="1144" height="572" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="50" y="79" font-size="17" font-weight="800"><tspan fill="#93C5FD">① 跌破 ASL 掃低</tspan><tspan fill="#475569">  →  </tspan><tspan fill="#C4B5FD">★ 強勢收回</tspan><tspan fill="#475569">  →  </tspan><tspan fill="#34D399">② 直回未測 OB</tspan></text>
+  <text x="50" y="79" font-size="17" font-weight="800"><tspan fill="#93C5FD">① 跌破 ASL 掃低</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#C4B5FD" dx="6">★ 強勢收回（回調）</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 直回未測 OB</tspan></text>
 
   <!-- 區塊 1：淡藍亞盤箱 -->
   <rect x="{x0 - 12:.1f}" y="{y_ah:.1f}" width="{x8 - x0 + 24:.1f}" height="{y_al - y_ah:.1f}"
@@ -173,7 +173,7 @@ def build_rev10() -> str:
 
 {draw_candles_list(b, candles, width=13.5, wick_w=1.6, hl={20: PURPLE_PIVOT, 30: GREEN_TXT}, wick_hl={20: PURPLE_PIVOT})}
   <polyline points="{ema_pts}" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="{x0 - 10:.1f}" y="{y_al + 22:.1f}" font-size="{FONT_L3}" font-weight="800"><tspan fill="#38BDF8">5M</tspan><tspan fill="#F23645"> EMA50</tspan></text>
+  <text x="{x0 - 10:.1f}" y="{y_al + 22:.1f}" font-size="{FONT_L3}" font-weight="800"><tspan fill="#38BDF8">5M</tspan><tspan fill="#F23645" dx="4">EMA50</tspan></text>
 
   <!-- 進場三角與標籤 -->
   <polygon points="{x30:.1f},{y_e + 2:.1f} {x30 - 6:.1f},{y_e + 12:.1f} {x30 + 6:.1f},{y_e + 12:.1f}" fill="#34D399"/>
@@ -184,8 +184,8 @@ def build_rev10() -> str:
   <text x="{x16 - 58:.1f}" y="{b.py(91.5) + 5.5:.1f}" fill="#FFFFFF" font-size="{FONT_L2}" font-weight="900" text-anchor="middle">1</text>
   <text x="{x16 - 58:.1f}" y="{b.py(88.7):.1f}" fill="#93C5FD" font-size="{FONT_L2}" font-weight="800" text-anchor="middle">跌破 ASL 假突破掃低</text>
 
-  <!-- ★ 紫星焦點（收回加分過渡，不搶 ② 編號） -->
-  <text x="{x23 - 10:.1f}" y="{b.py(112.0):.1f}" fill="#C4B5FD" font-size="{FONT_L2}" font-weight="800" text-anchor="middle">★ 收回 ASL・質量大幅加分</text>
+  <!-- ★ 紫星焦點（收回／回調加分過渡，不搶 ② 編號） -->
+  <text x="{x23 - 10:.1f}" y="{b.py(112.0):.1f}" fill="#C4B5FD" font-size="{FONT_L2}" font-weight="800" text-anchor="middle">★ 收回（回調）ASL・質量大幅加分</text>
   <text x="{x23 - 10:.1f}" y="{b.py(110.3):.1f}" fill="#94A3B8" font-size="{FONT_L4}" font-weight="600" text-anchor="middle">後續形態勝率拉高（非必要條件）</text>
 
   <!-- ② 綠球（對應底部 2 做）：最理想直回底部未測 OB 掛 Limit -->
@@ -273,6 +273,7 @@ def build_rev14() -> str:
   </defs>
 
   <text x="20" y="29" font-size="{FONT_L4}" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">REV-14</tspan><tspan fill="#475569" dx="4">·</tspan><tspan fill="#38BDF8" font-weight="800" dx="4">5M</tspan></text>
+  <text x="1176" y="29" fill="#94A3B8" font-size="{FONT_L4}" font-weight="600" text-anchor="end">v5 Day 2 15:40 ＋ 29 課 18:20｜5M 舊形態二次升級</text>
 
   <rect x="28" y="46" width="1144" height="572" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
   <text x="50" y="79" font-size="17" font-weight="800"><tspan fill="#93C5FD">①</tspan><tspan fill="#38BDF8" dx="4">5M</tspan><tspan fill="#93C5FD" dx="4">舊形態破頸線</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 回調上方 OB 或頸線 EMA50</tspan></text>
