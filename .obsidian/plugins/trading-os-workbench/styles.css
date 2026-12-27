@@ -12584,20 +12584,22 @@ body.theme-light .tos-wrap .tos-sizer-rstrip-2 .tos-rstrip-item:not(:last-child)
     transition-delay: 35ms;
   }
 
-  /* 點擊展開圖說後（.is-diag-open）：延續雙層發光框、深底與聚光效果（保持 scale(1) 確保內嵌 SVG 圖面絕對銳利不模糊） */
+  /* 點擊展開圖說後（.is-diag-open）：延續放大 1.045x ＋ 上浮 2px ＋ 雙層發光框 ＋ 深底聚光 */
   .tos-tf-group.is-diag-open,
   .tos-rule-card.is-diag-open,
   .tos-spec-item.is-diag-open,
   .tos-sub-card.is-diag-open,
   .tos-tl-card.is-diag-open {
-    z-index: 16;
+    z-index: 18;
     opacity: 1;
     filter: none;
-    background: color-mix(in srgb, var(--background-primary) 92%, #38bdf8 8%);
+    transform: translate3d(0, -2px, 0) scale(1.045);
+    backface-visibility: hidden;
+    background: color-mix(in srgb, var(--background-primary) 90%, #38bdf8 10%);
     box-shadow:
-      0 0 0 1.5px rgba(56, 189, 248, 0.72),
-      0 0 22px rgba(56, 189, 248, 0.18),
-      0 14px 32px rgba(0, 0, 0, 0.48);
+      0 0 0 1.5px rgba(56, 189, 248, 0.76),
+      0 0 22px rgba(56, 189, 248, 0.20),
+      0 16px 36px rgba(0, 0, 0, 0.54);
   }
 
   /* 否決／淘汰／離場紅線卡：懸停或點開皆以警示紅雙層發光框強調 */
@@ -12658,12 +12660,13 @@ body.theme-light .tos-wrap .tos-sizer-rstrip-2 .tos-rstrip-item:not(:last-child)
     z-index: 14;
     opacity: 1;
     filter: none;
-    transform: translate3d(0, -1px, 0) scale(1.04);
+    transform: translate3d(0, -2px, 0) scale(1.055);
+    backface-visibility: hidden;
     background: color-mix(in srgb, var(--background-primary) 88%, #38bdf8 12%);
     box-shadow:
-      0 0 0 1.5px rgba(56, 189, 248, 0.76),
-      0 0 20px rgba(56, 189, 248, 0.20),
-      0 12px 28px rgba(0, 0, 0, 0.46);
+      0 0 0 1.5px rgba(56, 189, 248, 0.78),
+      0 0 22px rgba(56, 189, 248, 0.22),
+      0 14px 30px rgba(0, 0, 0, 0.48);
   }
 
   .tos-stepper-check-item:hover {
