@@ -1,0 +1,579 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   class="tos-diag-svg"
+   viewBox="0 0 1200 675"
+   font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
+   version="1.1"
+   id="svg35"
+   sodipodi:docname="LIQ-02_v7_tf_intra.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     pagecolor="#1a1c26"
+     bordercolor="#333333"
+     borderopacity="0.65"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#1a1c26"
+     id="namedview1"
+     inkscape:showpageshadow="2"
+     inkscape:zoom="1.2014815"
+     inkscape:cx="588.4402"
+     inkscape:cy="333.33847"
+     inkscape:window-width="1920"
+     inkscape:window-height="1046"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg35" />
+  <defs
+     id="defs5">
+    <marker
+       id="liq-arrow-green"
+       style="overflow:visible"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.68)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:#089981;fill-rule:evenodd;stroke:none"
+         id="path1" />
+    </marker>
+    <marker
+       id="liq-arrow-red"
+       style="overflow:visible"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.68)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:#f23645;fill-rule:evenodd;stroke:none"
+         id="path2" />
+    </marker>
+    <linearGradient
+       id="liq-green-zone"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#089981"
+         stop-opacity="0.14"
+         id="stop2" />
+      <stop
+         offset="100%"
+         stop-color="#089981"
+         stop-opacity="0.34"
+         id="stop3" />
+    </linearGradient>
+    <linearGradient
+       id="liq-red-ob"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#f23645"
+         stop-opacity="0.16"
+         id="stop4" />
+      <stop
+         offset="100%"
+         stop-color="#f23645"
+         stop-opacity="0.42"
+         id="stop5" />
+    </linearGradient>
+  </defs>
+  <text
+     x="600"
+     y="54"
+     fill="#ffffff"
+     font-size="32"
+     font-weight="800"
+     text-anchor="middle"
+     id="text7">v7.0 日內等價映射（<tspan
+   fill="#00ffff"
+   id="tspan5">4H</tspan> ＋ <tspan
+   fill="#00ffff"
+   id="tspan6">30M</tspan> ＋ <tspan
+   fill="#00ffff"
+   id="tspan7">5M</tspan>）</text>
+  <line
+     x1="28"
+     y1="84"
+     x2="1172"
+     y2="84"
+     stroke="#333333"
+     stroke-width="2"
+     stroke-opacity="0.65"
+     id="line7" />
+  <line
+     x1="400"
+     y1="84"
+     x2="400"
+     y2="552"
+     stroke="#333333"
+     stroke-width="3"
+     stroke-opacity="0.65"
+     id="line8" />
+  <line
+     x1="800"
+     y1="84"
+     x2="800"
+     y2="552"
+     stroke="#333333"
+     stroke-width="3"
+     stroke-opacity="0.65"
+     id="line9" />
+  <!-- ① 4H -->
+  <text
+     x="200"
+     y="128"
+     fill="#ffffff"
+     font-size="24"
+     font-weight="800"
+     text-anchor="middle"
+     id="text9">① 外部區間：<tspan
+   fill="#00ffff"
+   id="tspan9">4H</tspan></text>
+  <line
+     x1="56"
+     y1="212"
+     x2="344"
+     y2="212"
+     stroke="#089981"
+     stroke-width="2.4"
+     stroke-dasharray="8, 6"
+     id="line10" />
+  <text
+     x="342"
+     y="198"
+     fill="#089981"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text10">BSL 未測流動性池</text>
+  <line
+     x1="110"
+     y1="324"
+     x2="110"
+     y2="410"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line11" />
+  <rect
+     x="100"
+     y="336"
+     width="20"
+     height="58"
+     fill="#089981"
+     id="rect11" />
+  <line
+     x1="162"
+     y1="260"
+     x2="162"
+     y2="352"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line12" />
+  <rect
+     x="152"
+     y="272"
+     width="20"
+     height="64"
+     fill="#089981"
+     id="rect12" />
+  <line
+     x1="214"
+     y1="280"
+     x2="214"
+     y2="380"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line13" />
+  <rect
+     x="204"
+     y="292"
+     width="20"
+     height="72"
+     fill="#f23645"
+     id="rect13" />
+  <line
+     x1="266"
+     y1="234"
+     x2="266"
+     y2="324"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line14" />
+  <rect
+     x="256"
+     y="248"
+     width="20"
+     height="62"
+     fill="#089981"
+     id="rect14" />
+  <line
+     x1="56"
+     y1="422"
+     x2="344"
+     y2="422"
+     stroke="#089981"
+     stroke-width="2.4"
+     stroke-dasharray="8, 6"
+     id="line15" />
+  <text
+     x="342"
+     y="448"
+     fill="#089981"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text15">SSL 未測流動性池</text>
+  <text
+     x="200"
+     y="494"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="middle"
+     id="text16">圈定日內波段流動性邊界</text>
+  <text
+     x="200"
+     y="532"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="middle"
+     id="text17">鎖定上下未測流動性池</text>
+  <!-- ② 30M -->
+  <text
+     x="600"
+     y="128"
+     fill="#ffffff"
+     font-size="24"
+     font-weight="800"
+     text-anchor="middle"
+     id="text18">② 訂單流：<tspan
+   fill="#00ffff"
+   id="tspan17">30M</tspan></text>
+  <line
+     x1="474"
+     y1="354"
+     x2="474"
+     y2="424"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line18" />
+  <rect
+     x="465"
+     y="366"
+     width="18"
+     height="44"
+     fill="#089981"
+     id="rect18" />
+  <line
+     x1="518"
+     y1="304"
+     x2="518"
+     y2="384"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line19" />
+  <rect
+     x="509"
+     y="316"
+     width="18"
+     height="54"
+     fill="#089981"
+     id="rect19" />
+  <line
+     x1="562"
+     y1="320"
+     x2="562"
+     y2="372"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line20" />
+  <rect
+     x="553"
+     y="332"
+     width="18"
+     height="28"
+     fill="#f23645"
+     id="rect20" />
+  <line
+     x1="606"
+     y1="264"
+     x2="606"
+     y2="342"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line21" />
+  <rect
+     x="597"
+     y="276"
+     width="18"
+     height="52"
+     fill="#089981"
+     id="rect21" />
+  <line
+     x1="650"
+     y1="278"
+     x2="650"
+     y2="330"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line22" />
+  <rect
+     x="641"
+     y="290"
+     width="18"
+     height="28"
+     fill="#f23645"
+     id="rect22" />
+  <line
+     x1="694"
+     y1="222"
+     x2="694"
+     y2="296"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line23" />
+  <rect
+     x="685"
+     y="234"
+     width="18"
+     height="48"
+     fill="#089981"
+     id="rect23" />
+  <line
+     x1="464"
+     y1="254"
+     x2="540"
+     y2="214"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-dasharray="6, 4"
+     marker-end="url(#liq-arrow-green)"
+     id="line24" />
+  <text
+     x="580"
+     y="204"
+     fill="#089981"
+     font-size="18px"
+     font-weight="800"
+     id="text24">強推緩回＝牛流</text>
+  <text
+     x="600"
+     y="494"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="middle"
+     id="text25">急殺緩彈＝熊流（單一方向）</text>
+  <text
+     x="600"
+     y="532"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text26">不預猜新聞數據</text>
+  <!-- ③ 5M / 15M -->
+  <text
+     x="1000"
+     y="128"
+     fill="#ffffff"
+     font-size="24"
+     font-weight="800"
+     text-anchor="middle"
+     id="text27">③ 入場：<tspan
+   fill="#00ffff"
+   id="tspan26">5M</tspan>（加倉 <tspan
+   fill="#00ffff"
+   id="tspan27">15M</tspan>）</text>
+  <line
+     x1="854"
+     y1="380"
+     x2="1146"
+     y2="380"
+     stroke="#089981"
+     stroke-width="2.2"
+     stroke-dasharray="8, 6"
+     id="line27" />
+  <text
+     x="1144"
+     y="406"
+     fill="#089981"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text28">外側掃蕩收回進場</text>
+  <line
+     x1="854"
+     y1="438"
+     x2="1068"
+     y2="438"
+     stroke="#f23645"
+     stroke-width="2.4"
+     id="line28" />
+  <text
+     x="1144"
+     y="442"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text29">外側 SL</text>
+  <line
+     x1="890"
+     y1="292"
+     x2="890"
+     y2="376"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line29" />
+  <rect
+     x="881"
+     y="304"
+     width="18"
+     height="58"
+     fill="#f23645"
+     id="rect29" />
+  <line
+     x1="934"
+     y1="316"
+     x2="934"
+     y2="422"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line30" />
+  <rect
+     x="925"
+     y="328"
+     width="18"
+     height="44"
+     fill="#f23645"
+     id="rect30" />
+  <line
+     x1="978"
+     y1="262"
+     x2="978"
+     y2="390"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line31" />
+  <rect
+     x="969"
+     y="274"
+     width="18"
+     height="92"
+     fill="#089981"
+     id="rect31" />
+  <line
+     x1="1038"
+     y1="214"
+     x2="1038"
+     y2="304"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line32" />
+  <rect
+     x="1029"
+     y="228"
+     width="18"
+     height="62"
+     fill="#089981"
+     id="rect32" />
+  <circle
+     cx="978"
+     cy="366"
+     r="6"
+     fill="#ffffff"
+     id="circle32" />
+  <line
+     x1="1054"
+     y1="232"
+     x2="1126"
+     y2="192"
+     stroke="#089981"
+     stroke-width="2.8"
+     stroke-dasharray="6, 4"
+     marker-end="url(#liq-arrow-green)"
+     id="line33" />
+  <text
+     x="1000"
+     y="494"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="middle"
+     id="text33">右側掃蕩收回或真破位</text>
+  <text
+     x="1000"
+     y="532"
+     fill="#089981"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text34">個人穩盈帳加倉首選 <tspan
+   fill="#00ffff"
+   id="tspan33">15M</tspan></text>
+  <!-- 底部提醒 -->
+  <g
+     id="g35"
+     transform="translate(59.462891)">
+    <circle
+       cx="284"
+       cy="612"
+       r="15"
+       fill="#4caf50"
+       id="circle34" />
+    <polyline
+       points="277.10,612.34 282.62,616.97 290.56,607.31"
+       fill="none"
+       stroke="#ffffff"
+       stroke-width="3.6"
+       stroke-linecap="round"
+       stroke-linejoin="round"
+       id="polyline34" />
+    <text
+       x="310"
+       y="619"
+       fill="#089981"
+       font-size="20px"
+       font-weight="800"
+       id="text35">兼職或疲勞期停主力大帳，優先切回 <tspan
+   fill="#00ffff"
+   id="tspan34">15M～1H</tspan> 穩健節奏</text>
+  </g>
+</svg>

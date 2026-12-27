@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Allen 交易倫｜動能回流・SVG REV 圖說對齊版（v10）</title>
+  <style>
+    :root {
+      --bg: #14171f;
+      --panel: #1a1f2b;
+      --panel-2: #222938;
+      --border: #333b4d;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #00ffff;
+      --purple: #ae2eff;
+      --green: #089981;
+      --red: #f23645;
+      --pdh: #cccccc;
+      --pdl: #808080;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      background: var(--bg); color: var(--ink);
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      overflow: hidden;
+    }
+    .app {
+      display: grid;
+      grid-template-rows: 44px 54px 1fr 42px;
+      height: 100vh; width: 100vw;
+      padding: 8px 12px; gap: 8px;
+    }
+    .bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 9px; padding: 0 12px; min-width: 0;
+    }
+    .group {
+      display: flex; align-items: center; gap: 6px;
+      flex-wrap: nowrap; min-width: 0; overflow-x: auto; scrollbar-width: none;
+    }
+    .group::-webkit-scrollbar { display: none; }
+    .pill {
+      appearance: none; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--muted);
+      font-size: 12px; font-weight: 700;
+      padding: 4px 10px; border-radius: 7px;
+      cursor: pointer; white-space: nowrap; flex: 0 0 auto;
+    }
+    .pill.active-pb { background: var(--red); border-color: var(--red); color: #fff; }
+    .pill.active-rev { background: rgba(0, 255, 255, 0.14); border-color: var(--cyan); color: var(--cyan); }
+    .hero-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 9px; padding: 4px 14px; min-width: 0;
+    }
+    .hero-main { min-width: 0; flex: 1 1 auto; }
+    .hero-title {
+      font-size: 15.5px; font-weight: 800; line-height: 1.25;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .hero-title .tf { color: var(--cyan); }
+    .hero-title .red { color: var(--red); }
+    .hero-title .grn { color: var(--green); }
+    .hero-title .pur { color: var(--purple); }
+    .hero-sub {
+      font-size: 11.5px; color: #e6e6e6;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .legend-row {
+      display: flex; align-items: center; gap: 10px; flex: 0 0 auto;
+      font-size: 11px; font-weight: 700; color: #e6e6e6;
+      font-family: ui-monospace, monospace;
+    }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+    .quad {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 8px; min-height: 0; min-width: 0;
+    }
+    .cell {
+      display: grid; grid-template-rows: 28px minmax(0, 1fr);
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden; min-height: 0; min-width: 0;
+    }
+    .cell-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 0 10px; background: var(--panel-2); border-bottom: 1px solid var(--border);
+      font-size: 11.5px; min-width: 0;
+    }
+    .cell-tf { font-weight: 800; color: var(--cyan); font-family: ui-monospace, monospace; }
+    .cell-note { font-size: 10.5px; color: #e6e6e6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+    .btn {
+      appearance: none; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--ink);
+      font-size: 12px; font-weight: 700;
+      padding: 4px 11px; border-radius: 7px; cursor: pointer; white-space: nowrap;
+    }
+    .btn.primary { background: var(--green); border-color: var(--green); color: #fff; }
+    .btn.speed-on { border-color: var(--cyan); color: var(--cyan); background: rgba(0,255,255,0.12); }
+    .foot-rule {
+      font-size: 11px; color: #e6e6e6;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="bar">
+      <div class="group" id="pbGroup">
+        <button class="pill" data-pb="PB1">REV-06 新第一招</button>
+        <button class="pill" data-pb="PB2">REV-07 新第二招</button>
+        <button class="pill" data-pb="PB3">REV-08 新第三招</button>
+      </div>
+      <div class="group" id="revGroup">
+        <button class="pill" data-rev="ALL">REV-01 全覽</button>
+        <button class="pill" data-rev="D1">REV-02 1D</button>
+        <button class="pill" data-rev="H1">REV-03 1H</button>
+        <button class="pill" data-rev="H4">REV-04 4H</button>
+        <button class="pill" data-rev="M5">REV-05/10 5M</button>
+        <button class="pill" data-rev="TL">REV-11~13 管倉</button>
+      </div>
+    </header>
+
+    <section class="hero-bar">
+      <div class="hero-main">
+        <div class="hero-title" id="heroTitle"></div>
+        <div class="hero-sub" id="heroSub"></div>
+      </div>
+      <div class="legend-row">
+        <span><i class="dot" style="background:#00ffff"></i>時框</span>
+        <span><i class="dot" style="background:#ae2eff"></i>月/P</span>
+        <span><i class="dot" style="background:#089981"></i>週/TP</span>
+        <span><i class="dot" style="background:#cccccc"></i>PDH</span>
+        <span><i class="dot" style="background:#808080"></i>PDL</span>
+        <span><i class="dot" style="background:#f23645"></i>EMA50/SL</span>
+      </div>
+    </section>
+
+    <main class="quad">
+      <section class="cell">
+        <div class="cell-head">
+          <span class="cell-tf">1D</span>
+          <span class="cell-note" id="note-1D">上月高低 · 月 Pivot · 前 1/3 開闊</span>
+        </div>
+        <canvas id="c-1D"></canvas>
+      </section>
+      <section class="cell">
+        <div class="cell-head">
+          <span class="cell-tf">4H</span>
+          <span class="cell-note" id="note-4H">上週高低 · 新三大招定調</span>
+        </div>
+        <canvas id="c-4H"></canvas>
+      </section>
+      <section class="cell">
+        <div class="cell-head">
+          <span class="cell-tf">1H</span>
+          <span class="cell-note" id="note-1H">PDH(#ccc) / PDL(#808) · 慢踩紅線</span>
+        </div>
+        <canvas id="c-1H"></canvas>
+      </section>
+      <section class="cell">
+        <div class="cell-head">
+          <span class="cell-tf">5M</span>
+          <span class="cell-note" id="note-5M">BOS · OB/OTE · ≥1:1.2R · 管倉</span>
+        </div>
+        <canvas id="c-5M"></canvas>
+      </section>
+    </main>
+
+    <footer class="bar">
+      <div class="group">
+        <button class="btn primary" id="playBtn">▶ 播放</button>
+        <button class="btn" id="replayBtn">↺ 重播</button>
+        <button class="btn speed-btn" data-speed="0.5">0.5x</button>
+        <button class="btn speed-btn" data-speed="1">1x</button>
+        <button class="btn speed-btn" data-speed="2">2x</button>
+      </div>
+      <div class="foot-rule" id="footRule"></div>
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "allen_svg_rev_quad_v10";
+    const PLAYBOOKS = {
+      PB1: {
+        id: "PB1", name: "REV-06 新第一招",
+        rule: "IF 1H+4H 同步回踩唯一紅 EMA50 · PDH/PDL 未破 · 障礙 ≥1:1.2R · THEN 5M BOS 踩 OB/OTE ≥1:3R · ELSE 跳過",
+        h4Note: "REV-06 同步回踩 EMA50（雙時框共振）", h4Tag: "同步踩線 ✓", tpTag: "TP ≥1:3R",
+        d1: { pmh: 118.5, mpivot: 100.2, ema: [96.5,97.2,98.0,98.9,99.8,100.8,101.8,102.9,104.0,105.1,106.2,107.3], bars: [[97,98.8,96.5,98.5],[98.5,100.4,98.1,100],[100,101.9,99.6,101.5],[101.5,103.8,101.2,103.4],[103.4,105.6,103,105.2],[105.2,107.4,104.8,107],[107,109.5,106.6,109.1],[109.1,111.6,108.8,111.2],[111.2,113.2,110.8,112.9],[112.9,114.8,112.5,114.4],[114.4,116.1,114,115.8],[115.8,117.4,115.5,117.1]] },
+        h4: { pwh: 112.8, ema: [101.2,102,102.8,103.6,104.3,104.9,105.4,105.8,106.1,106.3,106.5,106.7,106.9,107.2], bars: [[102.5,104.4,102.2,104.1],[104.1,106.3,103.8,105.9],[105.9,108.2,105.6,107.9],[107.9,110.1,107.6,109.8],[109.8,111.6,109.4,111.2],[111.2,111.8,110.1,110.4],[110.4,110.7,109,109.3],[109.3,109.6,108,108.3],[108.3,108.6,107.1,107.4],[107.4,107.7,106.4,106.7],[106.7,107.1,105.9,106.6],[106.6,107.8,106.4,107.5],[107.5,109.1,107.2,108.8],[108.8,110.5,108.5,110.2]] },
+        h1: { pdh: 111.5, pdl: 103.5, ema: [102,102.6,103.2,103.7,104.1,104.5,104.8,105,105.1,105.2,105.3,105.4,105.7,106.1,106.6,107.2], bars: [[103.8,105.2,103.6,104.9],[104.9,106.8,104.7,106.5],[106.5,108.4,106.2,108.1],[108.1,109.8,107.8,109.5],[109.5,110.4,109.1,110],[110,110.3,108.9,109.2],[109.2,109.4,108,108.3],[108.3,108.6,107.1,107.4],[107.4,107.7,106.3,106.6],[106.6,106.9,105.5,105.8],[105.8,106.1,104.9,105.2],[105.2,105.6,104.4,105.1],[105.1,106.3,104.9,106],[106,107.2,105.7,106.9],[106.9,108.1,106.6,107.8],[107.8,109.2,107.5,108.9]] },
+        m5: { entry: 105, sl: 100, halfSl: 102.5, tp: 121, obs: 111.2, ob: [104.2,106], bosBar: 5, entryBar: 7, reduceBar: 10, pivotBar: 12, ema: [103.8,103.9,104,104.2,104.5,104.9,105.2,105.6,106.2,107,108.1,109.4,110.8,112.4,114.1,115.8], bars: [[104.2,105.1,103.9,104.4],[104.4,104.8,102.8,103.2],[103.2,104.1,102.6,103.8],[103.8,105.4,103.6,105.1],[105.1,106.9,104.9,106.6],[106.6,108.1,106.3,107.7],[107.7,107.8,105.8,106],[106,106.3,104.8,105.4],[105.4,107.6,105.1,107.3],[107.3,109.8,107,109.4],[109.4,111.4,109,111],[111,113.8,110.6,113.4],[113.4,116.2,112.7,115.8],[115.8,118.4,115.1,117.9],[117.9,120.2,117.3,119.8],[119.8,121.6,119.2,121.1]] }
+      },
+      PB2: {
+        id: "PB2", name: "REV-07 新第二招",
+        rule: "IF 1H 踩紅 EMA50 + 4H 維持同向順勢側未碰線 · PDH/PDL 未破 · THEN 順 1D 延伸 ≥1:3R · ELSE 禁掛單",
+        h4Note: "REV-07 順勢側未碰線（順 1D 延伸）", h4Tag: "順勢側 ✓", tpTag: "TP ≥1:3R",
+        d1: { pmh: 118.5, mpivot: 100.2, ema: [96,96.8,97.6,98.5,99.4,100.4,101.4,102.5,103.6,104.8,106,107.2], bars: [[96.8,98.5,96.4,98.2],[98.2,100.2,97.9,99.9],[99.9,102.1,99.5,101.8],[101.8,104.2,101.5,103.9],[103.9,106.1,103.6,105.8],[105.8,108,105.5,107.6],[107.6,110,107.2,109.7],[109.7,112,109.3,111.7],[111.7,113.8,111.4,113.4],[113.4,115.2,113.1,114.9],[114.9,116.5,114.6,116.2],[116.2,117.8,115.9,117.5]] },
+        h4: { pwh: 113.5, ema: [98.2,98.9,99.6,100.3,101,101.7,102.4,103.1,103.8,104.5,105.1,105.7,106.3,107], bars: [[101,103.2,100.8,102.9],[102.9,105.2,102.6,104.9],[104.9,107.4,104.6,107],[107,109.3,106.7,109],[109,111,108.7,110.7],[110.7,111.8,110.1,110.6],[110.6,110.9,109.5,109.9],[109.9,110.2,108.9,109.2],[109.2,109.6,108.5,108.9],[108.9,109.4,108.4,109.1],[109.1,110.2,108.9,109.9],[109.9,111.3,109.6,111],[111,112.4,110.7,112.1],[112.1,113.2,111.8,112.9]] },
+        h1: { pdh: 111.5, pdl: 103.5, ema: [102.2,102.7,103.2,103.7,104.1,104.4,104.7,104.9,105.1,105.2,105.3,105.5,105.8,106.2,106.7,107.3], bars: [[103.9,105.4,103.7,105.1],[105.1,107,104.8,106.7],[106.7,108.6,106.4,108.3],[108.3,110,108,109.7],[109.7,110.5,109.3,110.1],[110.1,110.4,109,109.3],[109.3,109.5,108.1,108.4],[108.4,108.7,107.2,107.5],[107.5,107.8,106.4,106.7],[106.7,107,105.6,105.9],[105.9,106.2,104.8,105.2],[105.2,105.7,104.5,105.2],[105.2,106.4,105,106.1],[106.1,107.4,105.8,107.1],[107.1,108.4,106.8,108.1],[108.1,109.5,107.8,109.2]] },
+        m5: { entry: 105, sl: 100, halfSl: 102.5, tp: 121, obs: 111.2, ob: [104.3,106], bosBar: 5, entryBar: 7, reduceBar: 10, pivotBar: 12, ema: [103.7,103.8,104,104.2,104.5,104.9,105.3,105.7,106.3,107.1,108.2,109.5,110.9,112.5,114.2,115.9], bars: [[104.1,105,103.8,104.3],[104.3,104.7,102.9,103.3],[103.3,104.2,102.7,103.9],[103.9,105.5,103.7,105.2],[105.2,107,105,106.7],[106.7,108.3,106.4,107.9],[107.9,108,105.9,106.1],[106.1,106.4,104.8,105.3],[105.3,107.8,105,107.4],[107.4,109.9,107.1,109.6],[109.6,111.6,109.2,111.2],[111.2,114,110.8,113.6],[113.6,116.4,112.9,116],[116,118.6,115.3,118.1],[118.1,120.4,117.5,120],[120,121.8,119.4,121.3]] }
+      },
+      PB3: {
+        id: "PB3", name: "REV-08 新第三招",
+        rule: "IF 1H 踩紅 EMA50 + 4H 在反側（偏逆勢）· THEN 保守止盈設於 4H EMA50 或 1D 結構 · ELSE 觸障礙即鎖利",
+        h4Note: "REV-08 反側偏逆勢（保守鎖 4H EMA50）", h4Tag: "反側鎖利", tpTag: "TP 4H EMA50",
+        d1: { pmh: 116, mpivot: 100, ema: [98,98.6,99.2,99.9,100.6,101.4,102.2,103,103.8,104.6,105.4,106.2], bars: [[97.8,99.4,97.4,99.1],[99.1,101,98.8,100.6],[100.6,102.6,100.2,102.2],[102.2,104.4,101.8,104],[104,106,103.6,105.7],[105.7,107.6,105.3,107.3],[107.3,109.1,106.9,108.8],[108.8,110.4,108.4,110],[110,111.4,109.6,111.1],[111.1,112.4,110.7,112],[112,113.2,111.7,112.8],[112.8,113.8,112.4,113.4]] },
+        h4: { pwh: 114.5, ema: [113.8,113.6,113.4,113.3,113.2,113.1,113,113,113,113,113,113,113,113], bars: [[111.8,112.2,110.1,110.4],[110.4,110.8,108.8,109.1],[109.1,109.5,107.5,107.8],[107.8,108.1,106.2,106.5],[106.5,106.9,105,105.3],[105.3,105.8,104.4,104.9],[104.9,105.7,104.6,105.4],[105.4,106.4,105.1,106.1],[106.1,107.4,105.8,107.1],[107.1,108.6,106.8,108.3],[108.3,109.9,108,109.6],[109.6,111.2,109.3,110.9],[110.9,112.2,110.5,111.9],[111.9,113.1,111.6,112.8]] },
+        h1: { pdh: 110.5, pdl: 103.5, ema: [102.5,103,103.5,103.9,104.3,104.6,104.8,105,105.1,105.2,105.3,105.5,105.7,106,106.4,106.8], bars: [[103.8,105.1,103.5,104.8],[104.8,106.5,104.5,106.2],[106.2,108,105.9,107.7],[107.7,109.2,107.4,108.9],[108.9,109.7,108.5,109.3],[109.3,109.6,108.3,108.6],[108.6,108.8,107.6,107.9],[107.9,108.2,106.9,107.2],[107.2,107.5,106.2,106.5],[106.5,106.8,105.4,105.7],[105.7,106,104.7,105.1],[105.1,105.5,104.4,105],[105,106.1,104.8,105.8],[105.8,106.9,105.5,106.6],[106.6,107.8,106.3,107.5],[107.5,108.7,107.2,108.4]] },
+        m5: { entry: 105, sl: 100, halfSl: 102.5, tp: 113, obs: 111.2, ob: [104,105.8], bosBar: 5, entryBar: 7, reduceBar: 10, pivotBar: 12, ema: [104,104.1,104.2,104.4,104.6,105,105.3,105.6,106.1,106.8,107.6,108.5,109.5,110.5,111.4,112.2], bars: [[104.2,105,103.9,104.4],[104.4,104.7,102.8,103.2],[103.2,104.1,102.7,103.8],[103.8,105.2,103.6,104.9],[104.9,106.5,104.7,106.2],[106.2,107.7,105.9,107.4],[107.4,107.5,105.7,105.9],[105.9,106.2,104.8,105.3],[105.3,107.1,105,106.8],[106.8,109.2,106.5,108.9],[108.9,110.6,108.5,110.3],[110.3,111.6,109.9,111.2],[111.2,112.2,110.6,111.8],[111.8,112.7,111.3,112.3],[112.3,113.1,111.9,112.8],[112.8,113.4,112.4,113.1]] }
+      }
+    };
+
+    const REV_META = {
+      ALL: { title: `<span class="tf">REV-01</span> 四分屏 <span class="tf">1D/4H/1H/5M</span> · 唯一紅 <span class="red">EMA50</span>`, sub: "同物一色：月/P 紫、週/TP 綠、PDH 淺灰、PDL 深灰、EMA50/SL 紅" },
+      D1:  { title: `<span class="tf">REV-02</span> <span class="tf">1D</span> 前 1/3 開闊無夾縫 · <span class="pur">月 Pivot</span> 避雷`, sub: "前一根已收盤；剔除釘型／吞噬／包覆／晨星夜星" },
+      H1:  { title: `<span class="tf">REV-03</span> <span class="tf">1H</span> 慢踩紅線 · 嚴禁碰 PDH / PDL`, sub: "0721 必殺過濾：未碰昨高低（週一二跳空無視）" },
+      H4:  { title: `<span class="tf">REV-04/06-08</span> <span class="tf">4H</span> 定新三大招 · 淘汰原第三招`, sub: "核對 4H 與紅 EMA50 相對位置；未見力竭禁掛單" },
+      M5:  { title: `<span class="tf">REV-05/10</span> <span class="tf">5M</span> BOS 踩 OB/OTE · 障礙 <span class="grn">≥1:1.2R</span>`, sub: "不回踩不追高；首障礙空間不足一票否決" },
+      TL:  { title: `<span class="tf">REV-11~13</span> 管倉：0.8-1R 壓損 → Pivot <span class="grn">BE</span> → 時損 8H`, sub: "倉位不變拉近止損；連三次受阻或通道套通道同步防守" }
+    };
+
+    let state = { playbookId: "PB1", rev: "ALL", speed: 1, isPlaying: false };
+    let timer = null;
+    try {
+      const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (s && PLAYBOOKS[s.playbookId]) state.playbookId = s.playbookId;
+      if (s && REV_META[s.rev]) state.rev = s.rev;
+      if (s && [0.5, 1, 2].includes(s.speed)) state.speed = s.speed;
+    } catch (_) {}
+
+    function syncUI() {
+      const pb = PLAYBOOKS[state.playbookId], rm = REV_META[state.rev];
+      document.querySelectorAll("#pbGroup .pill").forEach(b => b.classList.toggle("active-pb", b.dataset.pb === state.playbookId));
+      document.querySelectorAll("#revGroup .pill").forEach(b => b.classList.toggle("active-rev", b.dataset.rev === state.rev));
+      document.querySelectorAll(".speed-btn").forEach(b => b.classList.toggle("speed-on", Number(b.dataset.speed) === state.speed));
+      document.getElementById("heroTitle").innerHTML = `${pb.name} · ${rm.title}`;
+      document.getElementById("heroSub").textContent = rm.sub;
+      document.getElementById("note-4H").textContent = pb.h4Note;
+      document.getElementById("footRule").textContent = pb.rule;
+      document.getElementById("playBtn").textContent = state.isPlaying ? "⏸ 暫停" : "▶ 播放";
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ playbookId: state.playbookId, rev: state.rev, speed: state.speed })); } catch (_) {}
+    }
+
+    const SEQ = ["ALL", "D1", "H1", "H4", "M5", "TL"];
+    function stopPlay() { state.isPlaying = false; if (timer) { clearTimeout(timer); timer = null; } syncUI(); }
+    function stepPlay() {
+      if (!state.isPlaying) return;
+      timer = setTimeout(() => {
+        if (!state.isPlaying) return;
+        const i = SEQ.indexOf(state.rev);
+        if (i < SEQ.length - 1) { state.rev = SEQ[i + 1]; syncUI(); renderAll(); stepPlay(); }
+        else stopPlay();
+      }, 2200 / state.speed);
+    }
+
+    document.querySelectorAll("#pbGroup .pill").forEach(b => b.addEventListener("click", () => { state.playbookId = b.dataset.pb; syncUI(); renderAll(); }));
+    document.querySelectorAll("#revGroup .pill").forEach(b => b.addEventListener("click", () => { stopPlay(); state.rev = b.dataset.rev; syncUI(); renderAll(); }));
+    document.getElementById("playBtn").addEventListener("click", () => {
+      if (state.isPlaying) { stopPlay(); return; }
+      state.isPlaying = true; syncUI(); renderAll(); stepPlay();
+    });
+    document.getElementById("replayBtn").addEventListener("click", () => { stopPlay(); state.rev = "ALL"; state.isPlaying = true; syncUI(); renderAll(); stepPlay(); });
+    document.querySelectorAll(".speed-btn").forEach(b => b.addEventListener("click", () => { state.speed = Number(b.dataset.speed); syncUI(); }));
+
+    function label(ctx, x, y, text, color, alignRight = false) {
+      ctx.save(); ctx.font = "700 10px 'Microsoft JhengHei', ui-monospace, monospace";
+      const w = ctx.measureText(text).width;
+      const lx = alignRight ? x - w : x;
+      ctx.fillStyle = color; ctx.textBaseline = "middle";
+      ctx.fillText(text, lx, y); ctx.restore();
+    }
+
+    function setup(id) {
+      const c = document.getElementById(id), r = c.getBoundingClientRect();
+      if (!r.width || !r.height) return null;
+      const dpr = window.devicePixelRatio || 1;
+      c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
+      const ctx = c.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, r.width, r.height);
+      return { ctx, W: r.width, H: r.height };
+    }
+
+    function drawBase(ctx, W, H, data, extra = [], padR = 54) {
+      const padL = 10, padT = 14, padB = 12, rightEdge = W - padR;
+      const plotW = Math.max(60, rightEdge - padL), plotH = Math.max(50, H - padT - padB);
+      const allP = [...data.ema, ...extra];
+      data.bars.forEach(b => { allP.push(b[1], b[2]); });
+      const minP = Math.min(...allP) - 0.8, maxP = Math.max(...allP) + 0.8;
+      const toY = p => padT + (1 - (p - minP) / (maxP - minP)) * plotH;
+      const n = data.bars.length, stepX = plotW / n, toX = i => padL + (i + 0.5) * stepX;
+
+      ctx.strokeStyle = "rgba(148,163,184,0.14)"; ctx.font = "600 9px ui-monospace, monospace"; ctx.textBaseline = "middle";
+      for (let g = 0; g <= 3; g++) {
+        const p = minP + (g / 3) * (maxP - minP), y = toY(p);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(rightEdge, y); ctx.stroke();
+        ctx.fillStyle = "#94a3b8"; ctx.fillText(p.toFixed(1), rightEdge + 5, y);
+      }
+
+      // 唯一紅 EMA50（SVG 守則 #f23645）
+      ctx.save(); ctx.strokeStyle = "#f23645"; ctx.lineWidth = 2.2; ctx.beginPath();
+      for (let i = 0; i < n; i++) { const x = toX(i), y = toY(data.ema[i]); i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+      ctx.stroke(); ctx.restore();
+
+      // K 線：#089981 陽 / #f23645 陰
+      const bw = Math.max(4, Math.min(10, stepX * 0.58));
+      for (let i = 0; i < n; i++) {
+        const [o, h, l, c] = data.bars[i], x = toX(i), col = c >= o ? "#089981" : "#f23645";
+        ctx.strokeStyle = col; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(x, toY(h)); ctx.lineTo(x, toY(l)); ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(x - bw / 2, toY(Math.max(o, c)), bw, Math.max(2, Math.abs(toY(c) - toY(o))), 1.5);
+        ctx.fillStyle = col; ctx.fill();
+      }
+      return { padL, padT, rightEdge, toX, toY };
+    }
+
+    function dashLine(ctx, x1, x2, y, col, pat = [6, 4]) {
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 1.3; ctx.setLineDash(pat);
+      ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke(); ctx.restore();
+    }
+
+    function renderAll() {
+      const pb = PLAYBOOKS[state.playbookId];
+      // 1D: 月 Pivot #ae2eff
+      { const s = setup("c-1D"); if (s) {
+        const m = drawBase(s.ctx, s.W, s.H, pb.d1, [pb.d1.pmh, pb.d1.mpivot]);
+        dashLine(s.ctx, m.padL, m.rightEdge, m.toY(pb.d1.pmh), "#ae2eff");
+        label(s.ctx, m.padL + 2, m.toY(pb.d1.pmh) - 8, `PMH ${pb.d1.pmh}`, "#ae2eff");
+        label(s.ctx, m.rightEdge - 4, m.padT + 6, "REV-02 前1/3", "#00ffff", true);
+      }}
+      // 4H: PWH #089981
+      { const s = setup("c-4H"); if (s) {
+        const m = drawBase(s.ctx, s.W, s.H, pb.h4, [pb.h4.pwh]);
+        dashLine(s.ctx, m.padL, m.rightEdge, m.toY(pb.h4.pwh), "#089981");
+        label(s.ctx, m.padL + 2, m.toY(pb.h4.pwh) - 8, `PWH ${pb.h4.pwh}`, "#089981");
+        label(s.ctx, m.rightEdge - 4, m.padT + 6, pb.h4Tag, pb.id === "PB3" ? "#f23645" : "#089981", true);
+      }}
+      // 1H: PDH #cccccc / PDL #808080
+      { const s = setup("c-1H"); if (s) {
+        const m = drawBase(s.ctx, s.W, s.H, pb.h1, [pb.h1.pdh, pb.h1.pdl]);
+        dashLine(s.ctx, m.padL, m.rightEdge, m.toY(pb.h1.pdh), "#cccccc");
+        dashLine(s.ctx, m.padL, m.rightEdge, m.toY(pb.h1.pdl), "#808080");
+        label(s.ctx, m.padL + 2, m.toY(pb.h1.pdh) - 8, `PDH ${pb.h1.pdh}`, "#cccccc");
+        label(s.ctx, m.padL + 2, m.toY(pb.h1.pdl) + 9, `PDL ${pb.h1.pdl}`, "#808080");
+      }}
+      // 5M: OB/TP #089981 / SL #f23645 / 障礙量尺 #ae2eff
+      { const s = setup("c-5M"); if (s) {
+        const d = pb.m5, m = drawBase(s.ctx, s.W, s.H, d, [d.sl, d.tp, d.obs], 58);
+        const bx = m.toX(d.entryBar), bw = Math.max(10, m.rightEdge - 2 - bx);
+        s.ctx.fillStyle = "rgba(8,153,129,0.16)"; s.ctx.fillRect(bx, m.toY(d.tp), bw, m.toY(d.entry) - m.toY(d.tp));
+        s.ctx.fillStyle = "rgba(242,54,69,0.16)"; s.ctx.fillRect(bx, m.toY(d.entry), bw, m.toY(d.sl) - m.toY(d.entry));
+        dashLine(s.ctx, m.padL, m.toY(d.tp), "#089981");
+        dashLine(s.ctx, m.padL, m.toY(d.sl), "#f23645");
+        label(s.ctx, m.rightEdge + 4, m.toY(d.tp), `${d.tp} TP`, "#089981");
+        label(s.ctx, m.rightEdge + 4, m.toY(d.entry), `${d.entry} E`, "#ffffff");
+        label(s.ctx, m.rightEdge + 4, m.toY(d.halfSl), "-0.5R", "#ae2eff");
+        label(s.ctx, m.rightEdge + 4, m.toY(d.sl), `${d.sl} SL`, "#f23645");
+        label(s.ctx, m.rightEdge - 4, m.padT + 6, pb.tpTag, "#089981", true);
+      }}
+    }
+
+    window.addEventListener("resize", renderAll);
+    syncUI(); renderAll();
+  </script>
+</body>
+</html>

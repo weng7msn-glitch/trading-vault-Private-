@@ -749,7 +749,7 @@ flowchart TD
 - 專精少數貨幣對（如 EURUSD、GBPUSD、XAUUSD）；
 - 每日落實**早盤分析 → 管理 → 20 分鐘日誌 → 回測**
 	- → 設好**週/月虧損上限、避開紅新聞、獲利上限鎖利**。
-### 3. 技術分形流：W1/D1 定敘事 → 4H 找供需 → 1H 掛單
+### 3. 技術分形流：W1/1D 定敘事 → 4H 找供需 → 1H 掛單
 - 由上而下維持各時框邏輯一致（**趨勢 → 失衡 → 供需區**）；
 - 以 Buy/Sell Limit 機械化掛單
 	- → 目標直指**前波高低點或未平衡區域**。
@@ -766,13 +766,13 @@ flowchart TD
 
 ## 🧭 盤中破局決策流程（六大要素規則化實戰流）
 
-> [!IMPORTANT] **一句口訣**：盤前先過心理與新聞關 → W1/D1 讀懂大敘事 → 4H 標出供需區 → 1H 等確認後掛 1% Limit 單 → 設好目標就放手，不破壞系統就是必勝
+> [!IMPORTANT] **一句口訣**：盤前先過心理與新聞關 → W1/1D 讀懂大敘事 → 4H 標出供需區 → 1H 等確認後掛 1% Limit 單 → 設好目標就放手，不破壞系統就是必勝
 
 ```mermaid
 flowchart TD
     S1["1️⃣ 心理準備度與護欄檢核<br/>今日睡眠／壓力狀態是否適合交易？<br/>是否觸及週/月虧損上限、月獲利上限或紅色新聞？"]
     S1 -->|❌ 任一不適合／觸及護欄| SKIP1["🚫 今日強制空手休息，保護本金與已鎖定利潤"]
-    S1 -->|✅ 狀態良好且無阻礙| S2["2️⃣ 高時框敘事（W1 / D1）<br/>判讀目前多空趨勢方向與大級別供需脈絡"]
+    S1 -->|✅ 狀態良好且無阻礙| S2["2️⃣ 高時框敘事（W1 / 1D）<br/>判讀目前多空趨勢方向與大級別供需脈絡"]
     S2 --> S3["3️⃣ 中低時框定位（4H → 1H 分形過濾）<br/>4H 找出突破結構的失衡供需區<br/>1H 等待同向確認（例如反方向區域失效）並精煉進場K線"]
     S3 -->|❌ 未見清晰 Setup 或結構未確認| WAIT1["⏳ 保持空手等待，絕不提前搶跑"]
     S3 -->|✅ Setup 完整確認| EXEC["4️⃣ 機械化掛單與單一管理模式<br/>固定 1% 風險掛 Buy/Sell Limit，目標設前高/低或失衡區<br/>嚴守單一管理方式（Set & Forget / 分批 / 移損擇一）"]
@@ -787,7 +787,7 @@ flowchart TD
 | :--- | :--- | :--- | :---: |
 | **1. 基礎設定**<br>*(Foundations)* | 精選 **3～5 個資產**（如 EU/GU/XAU）；波段交易重作息，當沖嚴選亞/歐/美對應活躍貨幣 | 同時看 20～30 張圖導致毫無市場節奏；亞盤做 EURUSD 被洗盤 | [01:14](https://www.youtube.com/watch?v=jZN5VE0aJQc&t=74s)<br>[04:35](https://www.youtube.com/watch?v=jZN5VE0aJQc&t=275s) |
 | **2. 風險管理**<br>*(Risk Management)* | **單筆固定 1% 風險** ＋ **1:3 正不對稱風報比**；勝率底線 **≥ 30%**，長期打磨至 50%～60% | 每筆風險隨情緒亂調；過度追求 80% 勝率卻忽視單筆盈虧比 | [08:23](https://www.youtube.com/watch?v=jZN5VE0aJQc&t=503s)<br>[10:34](https://www.youtube.com/watch?v=jZN5VE0aJQc&t=634s) |
-| **3. 技術分析**<br>*(Technical Analysis)* | 分形流程：**W1/D1 定方向 → 4H 標供需 → 1H 精煉掛 Limit 單**（趨勢 → 失衡 → 供需） | 沒有步驟順序，只看單一時框憑感覺市價追單 | [12:18](https://www.youtube.com/watch?v=jZN5VE0aJQc&t=738s)<br>[13:06](https://www.youtube.com/watch?v=jZN5VE0aJQc&t=786s) |
+| **3. 技術分析**<br>*(Technical Analysis)* | 分形流程：**W1/1D 定方向 → 4H 標供需 → 1H 精煉掛 Limit 單**（趨勢 → 失衡 → 供需） | 沒有步驟順序，只看單一時框憑感覺市價追單 | [12:18](https://www.youtube.com/watch?v=jZN5VE0aJQc&t=738s)<br>[13:06](https://www.youtube.com/watch?v=jZN5VE0aJQc&t=786s) |
 | **4. 交易管理**<br>*(Trade Management)* | 分批止盈（Partials）、移動止損（Trailing）或 Set & Forget **三選一固定執行** | 盤中同時混用分批與移損，規則衝突導致該抱的單全提早下車 | [14:22](https://www.youtube.com/watch?v=jZN5VE0aJQc&t=862s)<br>[18:10](https://www.youtube.com/watch?v=jZN5VE0aJQc&t=1090s) |
 | **5. 規則與護欄**<br>*(Rules & Guidelines)* | ① **虧損上限**（週 2 敗／月 4 敗停手）② **避開紅色新聞**（FX Street）③ **月獲利上限鎖利** | 連虧不停手導致崩盤、新聞插針掃損、月賺 5% 後貪心全數吐回 | [18:38](https://www.youtube.com/watch?v=jZN5VE0aJQc&t=1118s)<br>[19:51](https://www.youtube.com/watch?v=jZN5VE0aJQc&t=1191s) |
 | **6. 心理系統化**<br>*(Psychology)* | **盤前準備度檢核** ＋ **每日 5～10 分鐘心理日誌** ＋ **`If-This-Then-That` 清晰規則** | 熬夜壓力大照樣硬交易；反覆因猶豫錯過好單卻從不記錄修正 | [21:24](https://www.youtube.com/watch?v=jZN5VE0aJQc&t=1284s)<br>[22:13](https://www.youtube.com/watch?v=jZN5VE0aJQc&t=1333s) |
@@ -831,7 +831,7 @@ flowchart TD
 #### 【規則化分形技術流（Top-Down Fractal Flow）】[12:18](https://www.youtube.com/watch?v=jZN5VE0aJQc&t=738s)
 - 開盤檢核順序：分析市場 → 確認 Setup → 檢查時段與高衝擊新聞 → 全部符合才進場。
 - **示範系統三級時框分工**：
-	- **W1 / D1（週／日線）**：判讀大方向趨勢與市場敘事（Narrative）
+	- **W1 / 1D（週／日線）**：判讀大方向趨勢與市場敘事（Narrative）
 	- **4H**：標記順應大方向的供需區（Supply & Demand）
 	- **1H**：精煉進場區間並掛 **Buy/Sell Limit**，目標設前波高低點或明顯失衡供需區（全程貫徹「趨勢 → 失衡 → 供需」分形邏輯）。
 
@@ -857,7 +857,7 @@ flowchart TD
 ---
 ### 4️⃣ 實戰回測示範與蒙地卡羅驗證 [24:18](https://www.youtube.com/watch?v=jZN5VE0aJQc&t=1458s)
 #### 【XAUUSD 實戰模擬推演】[24:37](https://www.youtube.com/watch?v=jZN5VE0aJQc&t=1477s)
-- 嚴格執行由上而下推演：W1 多頭趨勢與需求區 → D1 精煉 → 4H 找突破結構的失衡需求區 → 1H 等反向需求/供給失效後掛 1% Limit 單，Set & Forget 放手執行（黃金示範 2 勝 1 敗）。
+- 嚴格執行由上而下推演：W1 多頭趨勢與需求區 → 1D 精煉 → 4H 找突破結構的失衡需求區 → 1H 等反向需求/供給失效後掛 1% Limit 單，Set & Forget 放手執行（黃金示範 2 勝 1 敗）。
 #### 【半年多商品回測數據（$200k 帳戶）】[35:29](https://www.youtube.com/watch?v=jZN5VE0aJQc&t=2129s)
 - 整合 GBPUSD 與 XAUUSD 半年模擬：總獲利 **$38,425**（13 筆：7 勝 5 敗 1 保本），勝率 **58.3%**，平均風報比 **3.03（1:3.03）**，1、2、4、5、6 月皆正報酬，3 月空手平盤。
 #### 【蒙地卡羅（Monte Carlo）100 筆未來模擬】[37:54](https://www.youtube.com/watch?v=jZN5VE0aJQc&t=2274s)
@@ -9681,7 +9681,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    S1["1️⃣ 第一步：脈絡（Context）— W1／D1 定大方向與目標<br/>判讀主趨勢、近期市場性格（尊重供需區或掃內部流動性？）<br/>鎖定未來高機率反轉目標區（如日線上方供給區）"]
+    S1["1️⃣ 第一步：脈絡（Context）— W1／1D 定大方向與目標<br/>判讀主趨勢、近期市場性格（尊重供需區或掃內部流動性？）<br/>鎖定未來高機率反轉目標區（如日線上方供給區）"]
     S1 -->|❌ 價格處於無人區／無明確目標與故事| SKIP1["🚫 徹底觀望！無人區內的漂亮確認型態全數無效"]
     S1 -->|✅ 鎖定目標區| S2["2️⃣ 次級框架與 POI 定位（如 4H）<br/>觀察價格往目標移動的途中，是否出現明確需求區或內部低點"]
     S2 --> S3["3️⃣ 第二步：確認（Confirmation）— 降一級看反應（如 4H → 1H）<br/>價格是否已完成流動性掃蕩，且出現 K 線實體收破轉折高／低點？"]
@@ -9698,7 +9698,7 @@ flowchart TD
 | 核心維度 | 錯誤做法（追逐副產品） | 職業實戰標準（從根源打造） | 秒跳 |
 | :--- | :--- | :--- | :---: |
 | **1. 根源 vs 副產品**<br>*(Root vs Byproduct)* | 一進圖表就先想「怎麼擠出 10R、超窄止損、狙擊手買點」 | **脈絡 → 確認 → 執行**才是根源；高 RR 與狙擊進場只是好流程的自然副產品 | [00:00](https://www.bilibili.com/video/BV1iDsD6qED5?t=0)<br>[21:48](https://www.bilibili.com/video/BV1iDsD6qED5?t=1308) |
-| **2. 脈絡與無人區**<br>*(Context & No Man's Land)* | 只要看到「高點破底反彈」標準型態就無腦進場，不管在哪個位置 | **無人區（Middle of nowhere）裡的確認訊號 100% 無效**；必須依託 W1／D1 敘事與近期市場性格 | [01:33](https://www.bilibili.com/video/BV1iDsD6qED5?t=93)<br>[02:40](https://www.bilibili.com/video/BV1iDsD6qED5?t=160) |
+| **2. 脈絡與無人區**<br>*(Context & No Man's Land)* | 只要看到「高點破底反彈」標準型態就無腦進場，不管在哪個位置 | **無人區（Middle of nowhere）裡的確認訊號 100% 無效**；必須依託 W1／1D 敘事與近期市場性格 | [01:33](https://www.bilibili.com/video/BV1iDsD6qED5?t=93)<br>[02:40](https://www.bilibili.com/video/BV1iDsD6qED5?t=160) |
 | **3. 內部流動性燃料**<br>*(Internal Liquidity)* | 把推動浪中間的小回調跌破誤判成趨勢反轉，跟著散戶去追空 | 沒破主波段起點就仍是同一波推動；跌破**內部低點**只是收割多頭止損（賣單）來幫主力吃貨 | [09:19](https://www.bilibili.com/video/BV1iDsD6qED5?t=559)<br>[10:31](https://www.bilibili.com/video/BV1iDsD6qED5?t=631) |
 | **4. 確認取代盲掛**<br>*(Confirmation Entry)* | 在 4H 需求區與內部低點同時各掛一張 Buy Limit，市場直穿直接連輸兩筆 | 僅降一級（4H → 1H）維持週期連貫，等掃蕩完成並出現 **K 線實體收破前高**才進場 | [13:26](https://www.bilibili.com/video/BV1iDsD6qED5?t=806)<br>[15:25](https://www.bilibili.com/video/BV1iDsD6qED5?t=925) |
 | **5. 止損與無效化**<br>*(Invalidation Stop Loss)* | 為了把 RR 從 1.9R 墊高到 5R，硬把止損縮進結構區半路中 | 止損必須放在**一旦觸及就證明分析完全錯誤**的結構點之外，絕不被正常影線震出贏單 | [18:31](https://www.bilibili.com/video/BV1iDsD6qED5?t=1111)<br>[19:35](https://www.bilibili.com/video/BV1iDsD6qED5?t=1175) |
@@ -9710,7 +9710,7 @@ flowchart TD
 
 | ✅ 職業交易員必做 | ❌ 虧損交易者必死禁區 |
 | :--- | :--- |
-| **先花時間建立 W1／D1 大脈絡與近期性格**，只在明確 POI 與流動性掃蕩處尋找進場 | 不看大背景位置，看到教科書反轉型態就直接在圖表無人區（No Man's Land）開倉 |
+| **先花時間建立 W1／1D 大脈絡與近期性格**，只在明確 POI 與流動性掃蕩處尋找進場 | 不看大背景位置，看到教科書反轉型態就直接在圖表無人區（No Man's Land）開倉 |
 | **當圖表存在多個潛在反應區（需求區＋內部低點）時，降一級等實體收破確認** | 在每個疑似位置都盲掛 Limit 接刀，導致趨勢延續時一錯再錯、雙倍虧損 |
 | **按結構無效點設止損、按大脈絡預設目標，再檢驗是否 ≥ 3R** | 為了追求 5R～10R 截圖爽感而強行內縮止損，害自己被小影線洗掉後看行情直奔止盈 |
 

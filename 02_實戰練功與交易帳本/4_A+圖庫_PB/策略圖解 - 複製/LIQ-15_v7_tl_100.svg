@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   class="tos-diag-svg"
+   viewBox="0 0 1200 675"
+   font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
+   version="1.1"
+   id="svg25"
+   sodipodi:docname="LIQ-15_v7_tl_100.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     pagecolor="#1a1c26"
+     bordercolor="#333333"
+     borderopacity="0.65"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#1a1c26"
+     id="namedview1"
+     inkscape:showpageshadow="2"
+     showguides="true"
+     inkscape:current-layer="svg25">
+    <sodipodi:guide
+       position="-46.609125,115"
+       orientation="0,1"
+       id="guide25"
+       inkscape:locked="false"
+       inkscape:label=""
+       inkscape:color="rgb(0,134,229)" />
+  </sodipodi:namedview>
+  <defs
+     id="defs5">
+    <marker
+       id="liq-arrow-green"
+       style="overflow:visible"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.68)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:#089981;fill-rule:evenodd;stroke:none"
+         id="path1" />
+    </marker>
+    <marker
+       id="liq-arrow-red"
+       style="overflow:visible"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.68)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:#f23645;fill-rule:evenodd;stroke:none"
+         id="path2" />
+    </marker>
+    <linearGradient
+       id="liq-green-zone"
+       x1="268.14939"
+       y1="885.28635"
+       x2="357.63682"
+       y2="885.28635"
+       gradientTransform="matrix(3.1959796,0,0,0.31289311,0,16)"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0%"
+         stop-color="#089981"
+         stop-opacity="0.14"
+         id="stop2" />
+      <stop
+         offset="100%"
+         stop-color="#089981"
+         stop-opacity="0.34"
+         id="stop3" />
+    </linearGradient>
+    <linearGradient
+       id="liq-red-ob"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#f23645"
+         stop-opacity="0.16"
+         id="stop4" />
+      <stop
+         offset="100%"
+         stop-color="#f23645"
+         stop-opacity="0.42"
+         id="stop5" />
+    </linearGradient>
+  </defs>
+  <text
+     x="600"
+     y="54"
+     fill="#ffffff"
+     font-size="32"
+     font-weight="800"
+     text-anchor="middle"
+     id="text5">單一系統 <tspan
+   fill="#089981"
+   id="tspan5">100 筆</tspan>小真倉試煉（建立機率思維）</text>
+  <line
+     x1="28"
+     y1="84"
+     x2="1172"
+     y2="84"
+     stroke="#333333"
+     stroke-width="2"
+     stroke-opacity="0.65"
+     id="line5" />
+  <line
+     x1="400"
+     y1="84"
+     x2="400"
+     y2="552"
+     stroke="#333333"
+     stroke-width="3"
+     stroke-opacity="0.65"
+     id="line6" />
+  <line
+     x1="800"
+     y1="84"
+     x2="800"
+     y2="552"
+     stroke="#333333"
+     stroke-width="3"
+     stroke-opacity="0.65"
+     id="line7" />
+  <!-- ① 固定風險・小真倉 -->
+  <text
+     x="200"
+     y="128"
+     fill="#ffffff"
+     font-size="24"
+     font-weight="800"
+     text-anchor="middle"
+     id="text7">① 固定風險・小真倉</text>
+  <line
+     x1="56"
+     y1="246"
+     x2="344"
+     y2="246"
+     stroke="#089981"
+     stroke-width="2.4"
+     stroke-dasharray="6, 5"
+     id="line8" />
+  <text
+     x="342"
+     y="232"
+     fill="#089981"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="end"
+     id="text8">每單固定風險 1%</text>
+  <rect
+     x="86"
+     y="296"
+     width="44"
+     height="128"
+     fill="#089981"
+     id="rect8" />
+  <rect
+     x="150"
+     y="360"
+     width="44"
+     height="64"
+     fill="#f23645"
+     id="rect9" />
+  <rect
+     x="214"
+     y="296"
+     width="44"
+     height="128"
+     fill="#089981"
+     id="rect10" />
+  <rect
+     x="278"
+     y="392"
+     width="44"
+     height="32"
+     fill="#f23645"
+     fill-opacity="0.8"
+     id="rect11" />
+  <line
+     x1="56"
+     y1="424"
+     x2="344"
+     y2="424"
+     stroke="#ffffff"
+     stroke-opacity="0.45"
+     stroke-width="2"
+     id="line11" />
+  <text
+     x="200"
+     y="474"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="middle"
+     id="text11">單筆盈虧隨機獨立</text>
+  <text
+     x="200"
+     y="516"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text12">連虧 10 單風險減半</text>
+  <text
+     x="200"
+     y="558"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="middle"
+     id="text13">大帳鎖緊・小帳試煉</text>
+  <!-- ② 過程零違規＝A 級 -->
+  <text
+     x="600"
+     y="128"
+     fill="#ffffff"
+     font-size="24"
+     font-weight="800"
+     text-anchor="middle"
+     id="text14">② 過程零違規＝A 級</text>
+  <polyline
+     points="456,384 520,342 584,300 648,258 726,204"
+     fill="none"
+     stroke="#089981"
+     stroke-width="3.6"
+     marker-end="url(#liq-arrow-green)"
+     id="polyline14"
+     transform="translate(0,40)" />
+  <line
+     x1="456"
+     y1="424"
+     x2="744"
+     y2="424"
+     stroke="#ffffff"
+     stroke-opacity="0.45"
+     stroke-width="2"
+     stroke-dasharray="6, 4"
+     id="line14" />
+  <text
+     x="580"
+     y="238"
+     fill="#089981"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text15">1:2 僅需 33% 勝率打平</text>
+  <text
+     x="600"
+     y="474"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="middle"
+     id="text16">分析・管理・記錄一致</text>
+  <text
+     x="600"
+     y="516"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="middle"
+     id="text17">瑕疵單存圖庫解踏空</text>
+  <text
+     x="600"
+     y="558"
+     fill="#089981"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text18">零情緒波動執行</text>
+  <!-- ③ 滿百筆才 EV 分級 -->
+  <text
+     x="1000"
+     y="128"
+     fill="#ffffff"
+     font-size="24"
+     font-weight="800"
+     text-anchor="middle"
+     id="text19">③ 滿百筆才 EV 分級</text>
+  <text
+     x="1000"
+     y="270"
+     fill="#089981"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text20">0 ─── 50 ─── 100 筆樣本完成</text>
+  <rect
+     x="854"
+     y="290"
+     width="292"
+     height="34"
+     rx="17"
+     fill="none"
+     stroke="#333333"
+     stroke-width="2.5"
+     id="rect20" />
+  <rect
+     x="857"
+     y="293"
+     width="286"
+     height="28"
+     rx="14"
+     fill="url(#liq-green-zone)"
+     id="rect21"
+     style="fill:url(#liq-green-zone)" />
+  <line
+     x1="1000"
+     y1="290"
+     x2="1000"
+     y2="324"
+     stroke="#ffffff"
+     stroke-opacity="0.35"
+     stroke-width="2"
+     stroke-dasharray="4, 3"
+     id="line21" />
+  <text
+     x="1000"
+     y="394"
+     fill="#089981"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text21">+EV 王牌形態篩選啟動</text>
+  <line
+     x1="856"
+     y1="424"
+     x2="1144"
+     y2="424"
+     stroke="#ffffff"
+     stroke-opacity="0.45"
+     stroke-width="2"
+     stroke-dasharray="6, 4"
+     id="line22" />
+  <text
+     x="1000"
+     y="474"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="middle"
+     id="text22">滿 100 筆統計正期望值</text>
+  <text
+     x="1000"
+     y="516"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="middle"
+     id="text23">篩出王牌形態再做加碼</text>
+  <text
+     x="1000"
+     y="558"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text24">中途換策略須歸零重算</text>
+  <!-- 底部禁令 -->
+  <circle
+     cx="284"
+     cy="612"
+     r="15"
+     fill="#f23645"
+     id="circle24" />
+  <line
+     x1="277.70"
+     y1="605.70"
+     x2="290.30"
+     y2="618.30"
+     stroke="#ffffff"
+     stroke-width="3.60"
+     stroke-linecap="round"
+     id="line24" />
+  <line
+     x1="290.30"
+     y1="605.70"
+     x2="277.70"
+     y2="618.30"
+     stroke="#ffffff"
+     stroke-width="3.60"
+     stroke-linecap="round"
+     id="line25" />
+  <text
+     x="310"
+     y="619"
+     fill="#f23645"
+     font-size="20"
+     font-weight="800"
+     id="text25">嚴禁模擬倉／重播刷單充數；只看真倉零違規執行率</text>
+</svg>

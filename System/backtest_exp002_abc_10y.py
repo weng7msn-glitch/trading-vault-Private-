@@ -2,7 +2,7 @@
 """
 EXP-002：多品種 10 年跨市況驗證 & 模型 A / B / C 同台對決引擎（0-Token・100% 零前視偏差）
 模型清單：
-  - 模型 A（純血 Allen 29 課冠軍 Setup 1）：D1 順勢 + 4H/1H 雙 EMA50 共振 + 0721 昨日禁碰 + 月 Pivot/D1 障礙 + 15M BOS
+  - 模型 A（純血 Allen 29 課冠軍 Setup 1）：1D 順勢 + 4H/1H 雙 EMA50 共振 + 0721 昨日禁碰 + 月 Pivot/1D 障礙 + 15M BOS
   - 模型 B（GitHub 武器 2 LiqSweep + iFVG）：真實 NY 時區(含 DST)三盤流動性池首次掃蕩 + 15M iFVG 實體收穿反轉
   - 模型 C（雙強合體 Setup 1 × LiqSweep）：
       * C1（核彈加分版）：Setup 1 完整前提 + 當日同向三盤流動性掃蕩 + 15M BOS
@@ -522,7 +522,7 @@ def precompute_setup1_context(data: dict, use_0721: bool = True, use_obstacle: b
             if lo_trap <= ci <= hi_trap and (not math.isnan(da)) and (hi_trap - lo_trap) <= da * 2.5:
                 continue
 
-        # D1 順勢
+        # 1D 順勢
         dc, do = d1_c[pd], d1_o[pd]
         d1_bull = (dc > de) and (dc > do * 0.998)
         d1_bear = (dc < de) and (dc < do * 1.002)

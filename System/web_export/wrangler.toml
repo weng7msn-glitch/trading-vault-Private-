@@ -1,0 +1,8 @@
+name = "allen-trading-os"
+account_id = "228842ef2dbd64bfde32ba331acec1e4"
+main = "worker.js"
+compatibility_date = "2024-12-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"

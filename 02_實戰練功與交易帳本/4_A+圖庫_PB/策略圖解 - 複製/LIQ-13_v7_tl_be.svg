@@ -1,0 +1,59 @@
+<svg class="tos-diag-svg" viewBox="0 0 1200 675" font-family='"Microsoft JhengHei", "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     pagecolor="#1a1c26"
+     bordercolor="#333333"
+     borderopacity="0.65"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#1a1c26"/>
+  <defs>
+    <marker id="liq-arrow-green" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1" preserveAspectRatio="xMidYMid">
+      <path transform="scale(0.68)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#089981;fill-rule:evenodd;stroke:none"/>
+    </marker>
+    <marker id="liq-arrow-red" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1" preserveAspectRatio="xMidYMid">
+      <path transform="scale(0.68)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#f23645;fill-rule:evenodd;stroke:none"/>
+    </marker>
+    <linearGradient id="liq-green-zone" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#089981" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#089981" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="liq-red-ob" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f23645" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f23645" stop-opacity="0.42"/>
+    </linearGradient>
+  </defs>
+<line x1="600" y1="24" x2="600" y2="651" stroke="#333333" stroke-width="3" stroke-opacity="0.65"/>
+  <line x1="66" y1="182" x2="546" y2="182" stroke="#f23645" stroke-width="2.2" stroke-dasharray="8 6"/>
+  <line x1="66" y1="484" x2="546" y2="484" stroke="#089981" stroke-width="2.4" stroke-dasharray="8 5"/>
+  <line x1="66" y1="556" x2="360" y2="556" stroke="#f23645" stroke-width="2.4"/>
+  <line x1="111" y1="410" x2="111" y2="494" stroke="#089981" stroke-width="3" stroke-linecap="round"/><rect x="100" y="424" width="22" height="58" fill="#089981"/>
+  <line x1="159" y1="346" x2="159" y2="436" stroke="#089981" stroke-width="3" stroke-linecap="round"/><rect x="148" y="360" width="22" height="64" fill="#089981"/>
+  <line x1="207" y1="280" x2="207" y2="372" stroke="#089981" stroke-width="3" stroke-linecap="round"/><rect x="196" y="294" width="22" height="66" fill="#089981"/>
+  <line x1="255" y1="194" x2="255" y2="306" stroke="#089981" stroke-width="3" stroke-linecap="round"/><rect x="244" y="226" width="22" height="68" fill="#089981"/>
+  <line x1="303" y1="186" x2="303" y2="270" stroke="#f23645" stroke-width="3" stroke-linecap="round"/><rect x="292" y="210" width="22" height="46" fill="#f23645"/>
+  <line x1="255" y1="186" x2="255" y2="480" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="112" y1="550" x2="112" y2="498" stroke="#089981" stroke-width="3.6" marker-end="url(#liq-arrow-green)"/>
+
+  <line x1="656" y1="210" x2="1136" y2="210" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="656" y1="484" x2="1136" y2="484" stroke="#089981" stroke-width="2.2" stroke-dasharray="8 5"/>
+  <line x1="701" y1="376" x2="701" y2="496" stroke="#089981" stroke-width="3" stroke-linecap="round"/><rect x="690" y="390" width="22" height="92" fill="#089981"/>
+  <line x1="751" y1="282" x2="751" y2="404" stroke="#089981" stroke-width="3" stroke-linecap="round"/><rect x="740" y="296" width="22" height="94" fill="#089981"/>
+  <line x1="801" y1="196" x2="801" y2="310" stroke="#089981" stroke-width="3" stroke-linecap="round"/><rect x="790" y="212" width="22" height="84" fill="#089981"/>
+  <line x1="851" y1="206" x2="851" y2="290" stroke="#f23645" stroke-width="3" stroke-linecap="round"/><rect x="840" y="226" width="22" height="48" fill="#f23645"/>
+  <line x1="901" y1="222" x2="901" y2="308" stroke="#089981" stroke-width="3" stroke-linecap="round"/><rect x="890" y="250" width="22" height="44" fill="#089981"/>
+  <line x1="951" y1="264" x2="951" y2="368" stroke="#f23645" stroke-width="3" stroke-linecap="round"/><rect x="940" y="278" width="22" height="74" fill="#f23645"/>
+  <circle cx="951" cy="316" r="6" fill="#ffffff"/>
+  <line x1="951" y1="316" x2="1010" y2="366" stroke="#ffffff" stroke-width="2"/>
+
+  <text x="275" y="64" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">飛離／遇阻推 BE</text>
+  <circle cx="454" cy="54" r="16" fill="#4caf50"/><polyline points="446.64,54.36 452.53,59.30 461.00,49.00" fill="none" stroke="#ffffff" stroke-width="3.84" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="542" y="168" fill="#f23645" font-size="18" font-weight="800" text-anchor="end">PMH / PML 關鍵阻礙</text>
+  <text x="542" y="470" fill="#089981" font-size="19" font-weight="800" text-anchor="end">推 BE 保本（或先減半倉）</text>
+  <text x="360" y="584" fill="#f23645" font-size="18" font-weight="700" text-anchor="end">原 SL</text>
+
+  <text x="875" y="64" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">不創新高分批落袋</text>
+  <circle cx="1062" cy="54" r="16" fill="#4caf50"/><polyline points="1054.64,54.36 1060.53,59.30 1069.00,49.00" fill="none" stroke="#ffffff" stroke-width="3.84" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1132" y="196" fill="#e6e6e6" font-size="18" font-weight="700" text-anchor="end">前高 3R（反側掃蕩未破）</text>
+  <text x="1016" y="374" fill="#089981" font-size="20" font-weight="800">回撤 2.2R 落袋</text>
+  <text x="900" y="564" fill="#e6e6e6" font-size="19" font-weight="700" text-anchor="middle">遇阻果斷落袋・保護既得大 R 利潤</text>
+</svg>

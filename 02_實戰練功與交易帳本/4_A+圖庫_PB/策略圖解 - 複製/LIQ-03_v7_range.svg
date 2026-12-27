@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   class="tos-diag-svg"
+   viewBox="0 0 1200 675"
+   font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
+   version="1.1"
+   id="svg29"
+   sodipodi:docname="LIQ-03_v7_range.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     pagecolor="#1a1c26"
+     bordercolor="#333333"
+     borderopacity="0.65"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#1a1c26"
+     id="namedview1"
+     inkscape:showpageshadow="2"
+     inkscape:current-layer="svg29" />
+  <defs
+     id="defs5">
+    <marker
+       id="liq-arrow-green"
+       style="overflow:visible"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.68)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:#089981;fill-rule:evenodd;stroke:none"
+         id="path1" />
+    </marker>
+    <marker
+       id="liq-arrow-red"
+       style="overflow:visible"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.68)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:#f23645;fill-rule:evenodd;stroke:none"
+         id="path2" />
+    </marker>
+    <linearGradient
+       id="liq-green-zone"
+       x1="32.608792"
+       y1="1173.9165"
+       x2="228.26155"
+       y2="1173.9165"
+       gradientTransform="matrix(3.4839271,0,0,0.29644357,-3.6066584,0)"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0%"
+         stop-color="#089981"
+         stop-opacity="0.14"
+         id="stop2" />
+      <stop
+         offset="100%"
+         stop-color="#089981"
+         stop-opacity="0.34"
+         id="stop3" />
+    </linearGradient>
+    <linearGradient
+       id="liq-red-ob"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#f23645"
+         stop-opacity="0.16"
+         id="stop4" />
+      <stop
+         offset="100%"
+         stop-color="#f23645"
+         stop-opacity="0.42"
+         id="stop5" />
+    </linearGradient>
+  </defs>
+  <line
+     x1="68"
+     y1="146"
+     x2="1132"
+     y2="146"
+     stroke="#cccccc"
+     stroke-width="2.4"
+     stroke-dasharray="9 6"
+     id="line5" />
+  <line
+     x1="68"
+     y1="546"
+     x2="1132"
+     y2="546"
+     stroke="#808080"
+     stroke-width="2.4"
+     stroke-dasharray="9 6"
+     id="line6" />
+  <rect
+     x="110"
+     y="348"
+     width="681.63995"
+     height="58"
+     fill="url(#liq-green-zone)"
+     id="rect6"
+     style="fill:url(#liq-green-zone);stroke-width:1.01626" />
+  <line
+     x1="121"
+     y1="452"
+     x2="121"
+     y2="542"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line7" />
+  <rect
+     x="110"
+     y="466"
+     width="22"
+     height="66"
+     fill="#089981"
+     id="rect7" />
+  <line
+     x1="167"
+     y1="382"
+     x2="167"
+     y2="480"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line8" />
+  <rect
+     x="156"
+     y="396"
+     width="22"
+     height="72"
+     fill="#089981"
+     id="rect8" />
+  <line
+     x1="212"
+     y1="390"
+     x2="212"
+     y2="456"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line9" />
+  <rect
+     x="202"
+     y="404"
+     width="20"
+     height="38"
+     fill="#f23645"
+     id="rect9" />
+  <line
+     x1="259"
+     y1="332"
+     x2="259"
+     y2="420"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line10" />
+  <rect
+     x="248"
+     y="346"
+     width="22"
+     height="62"
+     fill="#089981"
+     id="rect10" />
+  <line
+     x1="304"
+     y1="346"
+     x2="304"
+     y2="414"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line11" />
+  <rect
+     x="294"
+     y="360"
+     width="20"
+     height="42"
+     fill="#f23645"
+     id="rect11" />
+  <line
+     x1="351"
+     y1="280"
+     x2="351"
+     y2="376"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line12" />
+  <rect
+     x="340"
+     y="294"
+     width="22"
+     height="68"
+     fill="#089981"
+     id="rect12" />
+  <line
+     x1="396"
+     y1="292"
+     x2="396"
+     y2="358"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line13" />
+  <rect
+     x="386"
+     y="306"
+     width="20"
+     height="38"
+     fill="#f23645"
+     id="rect13" />
+  <line
+     x1="443"
+     y1="230"
+     x2="443"
+     y2="320"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line14" />
+  <rect
+     x="432"
+     y="244"
+     width="22"
+     height="64"
+     fill="#089981"
+     id="rect14" />
+  <line
+     x1="488"
+     y1="242"
+     x2="488"
+     y2="308"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line15" />
+  <rect
+     x="478"
+     y="256"
+     width="20"
+     height="38"
+     fill="#f23645"
+     id="rect15" />
+  <line
+     x1="535"
+     y1="184"
+     x2="535"
+     y2="270"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line16" />
+  <rect
+     x="524"
+     y="198"
+     width="22"
+     height="60"
+     fill="#089981"
+     id="rect16" />
+  <line
+     x1="580"
+     y1="196"
+     x2="580"
+     y2="264"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line17" />
+  <rect
+     x="570"
+     y="210"
+     width="20"
+     height="42"
+     fill="#f23645"
+     id="rect17" />
+  <line
+     x1="627"
+     y1="144"
+     x2="627"
+     y2="226"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line18" />
+  <rect
+     x="616"
+     y="158"
+     width="22"
+     height="56"
+     fill="#089981"
+     id="rect18" />
+  <circle
+     cx="212"
+     cy="456"
+     r="5"
+     fill="#ffffff"
+     id="circle18" />
+  <circle
+     cx="396"
+     cy="358"
+     r="5"
+     fill="#ffffff"
+     id="circle19" />
+  <circle
+     cx="580"
+     cy="264"
+     r="5"
+     fill="#ffffff"
+     id="circle20" />
+  <line
+     x1="654"
+     y1="184"
+     x2="788"
+     y2="158"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-dasharray="7 4"
+     marker-end="url(#liq-arrow-green)"
+     id="line20" />
+  <text
+     x="600"
+     y="52"
+     fill="#ffffff"
+     font-size="32"
+     font-weight="800"
+     text-anchor="middle"
+     id="text21"><tspan
+   fill="#00ffff"
+   id="tspan20">D1</tspan> 外部區間 ＋ <tspan
+   fill="#00ffff"
+   id="tspan21">1H</tspan> Order Flow（空間測距）</text>
+  <text
+     x="1128"
+     y="132"
+     fill="#cccccc"
+     font-size="19"
+     font-weight="800"
+     text-anchor="end"
+     id="text22"><tspan
+   fill="#00ffff"
+   id="tspan22">D1</tspan> 上方轉折 / PMH / PDH（目標燃料池）</text>
+  <text
+     x="1128"
+     y="574"
+     fill="#808080"
+     font-size="19"
+     font-weight="800"
+     text-anchor="end"
+     id="text23"><tspan
+   fill="#00ffff"
+   id="tspan23">D1</tspan> 下方轉折 / PML / PDL</text>
+  <text
+     x="804"
+     y="402"
+     fill="#089981"
+     font-size="19px"
+     font-weight="800"
+     id="text24">內部容錯區塊（畫 Zone 非單線）</text>
+  <text
+     x="808"
+     y="238"
+     fill="#e6e6e6"
+     font-size="20"
+     font-weight="800"
+     id="text25"><tspan
+   fill="#00ffff"
+   id="tspan24">1H</tspan> 單一 Order Flow</text>
+  <circle
+     cx="1018"
+     cy="231"
+     r="14"
+     fill="#4caf50"
+     id="circle25" />
+  <polyline
+     points="1011.56,231.32 1016.71,235.64 1024.12,226.62"
+     fill="none"
+     stroke="#ffffff"
+     stroke-width="3.36"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="polyline25" />
+  <text
+     x="808"
+     y="278"
+     fill="#e6e6e6"
+     font-size="18"
+     font-weight="700"
+     id="text26">強推緩回＝牛流（Plan A/B/C 設警報）</text>
+  <text
+     x="808"
+     y="316"
+     fill="#e6e6e6"
+     font-size="18"
+     font-weight="700"
+     id="text27">階梯低點下方＝散戶止損燃料池</text>
+  <circle
+     cx="280"
+     cy="622"
+     r="14"
+     fill="#f23645"
+     id="circle27" />
+  <line
+     x1="274.12"
+     y1="616.12"
+     x2="285.88"
+     y2="627.88"
+     stroke="#ffffff"
+     stroke-width="3.36"
+     stroke-linecap="round"
+     id="line27" />
+  <line
+     x1="285.88"
+     y1="616.12"
+     x2="274.12"
+     y2="627.88"
+     stroke="#ffffff"
+     stroke-width="3.36"
+     stroke-linecap="round"
+     id="line28" />
+  <text
+     x="304"
+     y="629"
+     fill="#f23645"
+     font-size="19"
+     font-weight="800"
+     id="text29"><tspan
+   fill="#00ffff"
+   id="tspan28">1H</tspan> 混亂或積累期跳過・禁 <tspan
+   fill="#00ffff"
+   id="tspan29">5M</tspan> 雙刷・禁單看 PDH 或週線定偏向</text>
+</svg>

@@ -1,0 +1,525 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   class="tos-diag-svg"
+   viewBox="0 0 1200 675"
+   font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
+   version="1.1"
+   id="svg35"
+   sodipodi:docname="REV-01_rev_tf_4.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs35" />
+  <sodipodi:namedview
+     id="namedview35"
+     pagecolor="#1a1c26"
+     bordercolor="#5f5f5f"
+     borderopacity="0.25490196"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#1a1c26"
+     inkscape:zoom="1.2014815"
+     inkscape:cx="600.09248"
+     inkscape:cy="337.5"
+     inkscape:window-width="1920"
+     inkscape:window-height="1046"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg35"
+     showguides="true" />
+  <line
+     x1="600"
+     y1="88"
+     x2="600"
+     y2="594"
+     stroke="#ffffff"
+     stroke-width="3"
+     stroke-opacity="0.75"
+     id="line1"
+     style="fill:none;stroke:#333333;stroke-opacity:0.65000004" />
+  <line
+     x1="28"
+     y1="340"
+     x2="1172"
+     y2="340"
+     stroke="#ffffff"
+     stroke-width="3"
+     stroke-opacity="0.75"
+     id="line2"
+     style="fill:none;stroke:#333333;stroke-opacity:0.65000004" />
+  <line
+     x1="28"
+     y1="88"
+     x2="1172"
+     y2="88"
+     stroke="#ffffff"
+     stroke-width="2"
+     stroke-opacity="0.45"
+     id="line3"
+     style="fill:none;stroke:#333333;stroke-opacity:0.65000004" />
+  <path
+     d="M 56,310 Q 300,280 560,236"
+     fill="none"
+     stroke="#f23645"
+     stroke-width="4"
+     id="path3" />
+  <line
+     x1="121"
+     y1="212"
+     x2="121"
+     y2="288"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line4" />
+  <rect
+     x="110"
+     y="228"
+     width="22"
+     height="46"
+     fill="#089981"
+     id="rect4" />
+  <line
+     x1="159"
+     y1="176"
+     x2="159"
+     y2="244"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line5" />
+  <rect
+     x="148"
+     y="190"
+     width="22"
+     height="40"
+     fill="#089981"
+     id="rect5" />
+  <line
+     x1="197"
+     y1="180"
+     x2="197"
+     y2="240"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line6" />
+  <rect
+     x="186"
+     y="194"
+     width="22"
+     height="32"
+     fill="#f23645"
+     id="rect6" />
+  <line
+     x1="235"
+     y1="148"
+     x2="235"
+     y2="228"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line7" />
+  <rect
+     x="224"
+     y="162"
+     width="22"
+     height="54"
+     fill="#089981"
+     id="rect7" />
+  <path
+     d="m 642,310 q 248,-30 502,-74"
+     fill="none"
+     stroke="#f23645"
+     stroke-width="4"
+     id="path7" />
+  <line
+     x1="709"
+     y1="212"
+     x2="709"
+     y2="284"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line8" />
+  <rect
+     x="698"
+     y="226"
+     width="22"
+     height="44"
+     fill="#089981"
+     id="rect8" />
+  <line
+     x1="747"
+     y1="176"
+     x2="747"
+     y2="242"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line9" />
+  <rect
+     x="736"
+     y="190"
+     width="22"
+     height="38"
+     fill="#089981"
+     id="rect9" />
+  <line
+     x1="785"
+     y1="184"
+     x2="785"
+     y2="260"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line10" />
+  <rect
+     x="774"
+     y="198"
+     width="22"
+     height="46"
+     fill="#f23645"
+     id="rect10" />
+  <line
+     x1="823"
+     y1="154"
+     x2="823"
+     y2="234"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line11" />
+  <rect
+     x="812"
+     y="168"
+     width="22"
+     height="52"
+     fill="#089981"
+     id="rect11" />
+  <path
+     d="M 56,560 Q 300,532 560,488"
+     fill="none"
+     stroke="#f23645"
+     stroke-width="4"
+     id="path11" />
+  <line
+     x1="121"
+     y1="464"
+     x2="121"
+     y2="538"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line12" />
+  <rect
+     x="110"
+     y="478"
+     width="22"
+     height="46"
+     fill="#089981"
+     id="rect12" />
+  <line
+     x1="159"
+     y1="426"
+     x2="159"
+     y2="494"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line13" />
+  <rect
+     x="148"
+     y="440"
+     width="22"
+     height="40"
+     fill="#089981"
+     id="rect13" />
+  <line
+     x1="197"
+     y1="436"
+     x2="197"
+     y2="512"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line14" />
+  <rect
+     x="186"
+     y="450"
+     width="22"
+     height="48"
+     fill="#f23645"
+     id="rect14" />
+  <line
+     x1="235"
+     y1="404"
+     x2="235"
+     y2="486"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line15" />
+  <rect
+     x="224"
+     y="418"
+     width="22"
+     height="54"
+     fill="#089981"
+     id="rect15" />
+  <rect
+     x="642"
+     y="404"
+     width="128"
+     height="196"
+     fill="rgba(255,255,255,0.04)"
+     id="rect16"
+     style="opacity:0.04;fill:#efff00;fill-opacity:1" />
+  <rect
+     x="820"
+     y="394"
+     width="140"
+     height="196"
+     fill="rgba(8,153,129,0.08)"
+     id="rect17"
+     style="opacity:0.04;fill:#00ff47;fill-opacity:1" />
+  <line
+     x1="642"
+     y1="434"
+     x2="1144"
+     y2="434"
+     stroke="#089981"
+     stroke-width="2"
+     stroke-dasharray="8, 6"
+     id="line17" />
+  <path
+     d="m 642,560 q 248,-28 502,-72"
+     fill="none"
+     stroke="#f23645"
+     stroke-width="4"
+     id="path17" />
+  <line
+     x1="714"
+     y1="464"
+     x2="714"
+     y2="536"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line18" />
+  <rect
+     x="704"
+     y="478"
+     width="20"
+     height="44"
+     fill="#089981"
+     id="rect18" />
+  <line
+     x1="748"
+     y1="442"
+     x2="748"
+     y2="508"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line19" />
+  <rect
+     x="738"
+     y="456"
+     width="20"
+     height="36"
+     fill="#f23645"
+     id="rect19" />
+  <line
+     x1="858"
+     y1="468"
+     x2="858"
+     y2="542"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line20" />
+  <rect
+     x="848"
+     y="484"
+     width="20"
+     height="42"
+     fill="#089981"
+     id="rect20" />
+  <line
+     x1="892"
+     y1="428"
+     x2="892"
+     y2="506"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line21" />
+  <rect
+     x="882"
+     y="444"
+     width="20"
+     height="48"
+     fill="#089981"
+     id="rect21" />
+  <text
+     x="600"
+     y="54"
+     fill="#ffffff"
+     font-size="32px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text21"
+     style="fill:#f23645;fill-opacity:1"><tspan
+   style="fill:#ffffff;fill-opacity:1"
+   id="tspan44">標準四分屏・紐約時區・唯一紅</tspan> EMA50</text>
+  <text
+     x="56"
+     y="132"
+     fill="#ffffff"
+     font-size="26px"
+     font-weight="800"
+     id="text22"><tspan
+   style="fill:#00ffff"
+   id="tspan35">1D</tspan>（兼看 W1 / MN）</text>
+  <text
+     x="363.12085"
+     y="167.16769"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="600"
+     id="text23"
+     style="fill:#ae2eff;fill-opacity:1"><tspan
+   style="fill:#e6e6e6"
+   id="tspan41">FX365：</tspan>上月 / 去年高低</text>
+  <text
+     x="560"
+     y="272"
+     fill="#f23645"
+     font-size="19px"
+     font-weight="700"
+     text-anchor="end"
+     id="text24">EMA50</text>
+  <text
+     x="642"
+     y="132"
+     fill="#ffffff"
+     font-size="26px"
+     font-weight="800"
+     id="text25"><tspan
+       style="fill:#00ffff"
+       id="tspan36">4H</tspan></text>
+  <text
+     x="1000.7238"
+     y="168"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="600"
+     id="text26"
+     style="fill:#089981;fill-opacity:1"><tspan
+   style="fill:#e6e6e6"
+   id="tspan42">FX365：</tspan>上週高低</text>
+  <text
+     x="1144"
+     y="272"
+     fill="#f23645"
+     font-size="19px"
+     font-weight="700"
+     text-anchor="end"
+     id="text27">EMA50</text>
+  <text
+     x="56"
+     y="384"
+     fill="#ffffff"
+     font-size="26px"
+     font-weight="800"
+     id="text28"><tspan
+       style="fill:#00ffff"
+       id="tspan37">1H</tspan></text>
+  <text
+     x="320.67325"
+     y="419.16769"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="600"
+     id="text29">FX365：<tspan
+   style="fill:#b3b3b3"
+   id="tspan43">昨日高低（PDH/PDL）</tspan></text>
+  <text
+     x="560"
+     y="524"
+     fill="#f23645"
+     font-size="19px"
+     font-weight="700"
+     text-anchor="end"
+     id="text30">EMA50</text>
+  <text
+     x="642"
+     y="384"
+     fill="#ffffff"
+     font-size="26px"
+     font-weight="800"
+     id="text31"><tspan
+   style="fill:#00ffff"
+   id="tspan45">5M</tspan> 執行圖</text>
+  <text
+     x="1148"
+     y="420"
+     fill="#089981"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text32">日/週/月 Pivot（僅 P 線，關 S/R）</text>
+  <text
+     x="1144"
+     y="524"
+     fill="#f23645"
+     font-size="19px"
+     font-weight="700"
+     text-anchor="end"
+     id="text33">EMA50</text>
+  <text
+     x="960"
+     y="582"
+     fill="#e6e6e6"
+     font-size="17px"
+     font-weight="700"
+     text-anchor="middle"
+     id="text34">Killzones 時段 ＋ Weekly Open</text>
+  <circle
+     cx="352"
+     cy="632"
+     r="16"
+     fill="#f23645"
+     id="circle34" />
+  <line
+     x1="345.28"
+     y1="625.28"
+     x2="358.72"
+     y2="638.72"
+     stroke="#ffffff"
+     stroke-width="3.84"
+     stroke-linecap="round"
+     id="line34" />
+  <line
+     x1="358.72"
+     y1="625.28"
+     x2="345.28"
+     y2="638.72"
+     stroke="#ffffff"
+     stroke-width="3.84"
+     stroke-linecap="round"
+     id="line35" />
+  <text
+     x="378"
+     y="640"
+     fill="#f23645"
+     font-size="22"
+     font-weight="800"
+     id="text35">嚴禁掛 EMA20 或 200 干擾視覺判斷（OANDA 源）</text>
+</svg>

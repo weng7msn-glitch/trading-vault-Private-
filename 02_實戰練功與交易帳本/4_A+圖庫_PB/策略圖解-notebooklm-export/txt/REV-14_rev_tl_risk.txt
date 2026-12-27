@@ -1,0 +1,79 @@
+<svg
+   class="tos-diag-svg"
+   viewBox="0 0 1200 675"
+   font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
+   version="1.1"
+   id="svg-rev-14-risk"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview_std"
+     pagecolor="#262626"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#262626"
+     showguides="true" />
+  <text id="guard-id" x="34" y="38" fill="#333333" font-size="15" font-weight="700" font-family="ui-monospace,monospace">REV-14</text>
+
+  <defs>
+    <marker id="rev14-arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#089981" />
+    </marker>
+  </defs>
+
+  <!-- 中央垂直分隔線 -->
+  <line x1="600" y1="68" x2="600" y2="622" stroke="#333333" stroke-width="1.8" stroke-opacity="1" id="sep-mid" />
+
+  <!-- 左欄：資金規模化 -->
+  <text x="300" y="96" fill="#989898" font-size="26.67" font-weight="800" text-anchor="middle" id="col1-title">① 資金規模化：<tspan fill="#00ffff">10% 起步・15R 入金</tspan></text>
+
+  <text x="300" y="184" fill="#00ffff" font-size="22" font-weight="800" text-anchor="middle">10% 種子帳戶起步</text>
+  <text x="300" y="218" fill="#e6e6e6" font-size="18" font-weight="700" text-anchor="middle">90% 留後備金，不一次全壓市場</text>
+
+  <line x1="300" y1="242" x2="300" y2="286" stroke="#089981" stroke-width="3" marker-end="url(#rev14-arrow-green)" />
+
+  <text x="300" y="330" fill="#089981" font-size="22" font-weight="800" text-anchor="middle">每賺 15R → 追加 20% 本金</text>
+  <text x="300" y="364" fill="#e6e6e6" font-size="18" font-weight="700" text-anchor="middle">週目標 2R（月 8R）・虧損期禁補倉</text>
+
+  <line x1="300" y1="388" x2="300" y2="432" stroke="#089981" stroke-width="3" marker-end="url(#rev14-arrow-green)" />
+
+  <text x="300" y="476" fill="#ffffff" font-size="22" font-weight="800" text-anchor="middle">帳戶翻倍 100% 才調高 1% 基數</text>
+  <text x="300" y="510" fill="#cccccc" font-size="18" font-weight="700" text-anchor="middle">未翻倍維持原基準算手數，穩住心態</text>
+
+  <text x="300" y="582" fill="#089981" font-size="20" font-weight="800" text-anchor="middle">實體帳戶達 10 萬美金才談全職</text>
+
+  <!-- 右欄：風險階梯 -->
+  <text x="900" y="96" fill="#989898" font-size="26.67" font-weight="800" text-anchor="middle" id="col2-title">② 風險階梯：<tspan fill="#089981">1% → 5%</tspan> 擴張</text>
+
+  <text x="900" y="160" fill="#e6e6e6" font-size="19" font-weight="800" text-anchor="middle">每賺 15R → 單筆風險 +1%（5% 上限封頂）</text>
+
+  <!-- 1% -> 5% 無圓角階梯柱狀圖 -->
+  <rect x="692" y="308" width="68" height="44" fill="#2f3545" />
+  <text x="726" y="337" fill="#ffffff" font-size="19" font-weight="800" text-anchor="middle">1%</text>
+
+  <rect x="779" y="286" width="68" height="66" fill="#274d5a" />
+  <text x="813" y="325" fill="#ffffff" font-size="19" font-weight="800" text-anchor="middle">2%</text>
+
+  <rect x="866" y="262" width="68" height="90" fill="#1e6668" />
+  <text x="900" y="313" fill="#ffffff" font-size="19" font-weight="800" text-anchor="middle">3%</text>
+
+  <rect x="953" y="236" width="68" height="116" fill="#138075" />
+  <text x="987" y="300" fill="#ffffff" font-size="19" font-weight="800" text-anchor="middle">4%</text>
+
+  <rect x="1040" y="206" width="68" height="146" fill="#089981" />
+  <text x="1074" y="268" fill="#ffffff" font-size="22" font-weight="800" text-anchor="middle">5%</text>
+  <text x="1074" y="298" fill="#e6e6e6" font-size="18" font-weight="700" text-anchor="middle">封頂</text>
+
+  <line x1="670" y1="354" x2="1130" y2="354" stroke="#333333" stroke-width="1.8" />
+
+  <text x="900" y="418" fill="#00ffff" font-size="21" font-weight="800" text-anchor="middle">安全前提：平均實際虧損 &lt; 0.5R</text>
+  <text x="900" y="458" fill="#f23645" font-size="19" font-weight="800" text-anchor="middle">平均虧 ≥ 0.5R 禁加風險・單筆嚴禁 &gt; 5%</text>
+
+  <text x="900" y="518" fill="#cccccc" font-size="18" font-weight="700" text-anchor="middle">一年出金一次・目標打敗標普 500（~17%）</text>
+  <text x="900" y="582" fill="#089981" font-size="20" font-weight="800" text-anchor="middle">5% 風險 × 20R ＝ 100% 翻倍</text>
+</svg>

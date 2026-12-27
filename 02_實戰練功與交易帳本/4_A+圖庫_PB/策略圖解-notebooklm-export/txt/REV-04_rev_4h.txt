@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   class="tos-diag-svg"
+   viewBox="0 0 1200 675"
+   font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif"
+   version="1.1"
+   id="svg26"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview_std"
+     pagecolor="#262626"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#262626"
+     showguides="true" />
+  <text id="guard-id" x="34" y="38" fill="#333333" font-size="15" font-weight="700" font-family="ui-monospace,monospace">REV-04</text>
+
+  <defs id="defs3">
+    <linearGradient id="rev04-ob-grad" x1="725" y1="0" x2="1148" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#089981" stop-opacity="0.16" />
+      <stop offset="35%" stop-color="#089981" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#089981" stop-opacity="0.34" />
+    </linearGradient>
+  </defs>
+
+  <!-- 頂部雙欄副標題 ＋ 中央同步綠勾 -->
+  <text x="290" y="76" fill="#989898" font-size="26.67" font-weight="800" text-anchor="middle"><tspan fill="#00ffff">4H</tspan> 力竭（1～2 根）</text>
+  <text x="910" y="76" fill="#989898" font-size="26.67" font-weight="800" text-anchor="middle"><tspan fill="#00ffff">1H</tspan> 共識 ＋ <tspan fill="#089981">未測 OB</tspan></text>
+
+  <g id="sync-badge">
+    <circle cx="600" cy="70" r="18" fill="#089981" />
+    <polyline points="591,70 597,76 610,63" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="600" y="114" fill="#ffffff" font-size="22" font-weight="800" text-anchor="middle">同步</text>
+  </g>
+
+  <!-- 中央垂直分隔線 -->
+  <line x1="600" y1="134" x2="600" y2="635" stroke="#333333" stroke-width="1.8" stroke-opacity="1" id="sep-mid" />
+
+  <!-- ==================== 左欄：4H 力竭表態（1～2 根） ==================== -->
+  <path d="M 46,492 Q 290,472 548,420" fill="none" stroke="#f23645" stroke-width="4.5" id="path3" />
+  <text x="546" y="462" fill="#f23645" font-size="18" font-weight="700" text-anchor="end" id="text4"><tspan fill="#00ffff">4H</tspan> EMA50</text>
+
+  <!-- 左欄 K 線 -->
+  <line x1="121" y1="204" x2="121" y2="320" stroke="#f23645" stroke-width="3" stroke-linecap="round" />
+  <rect x="108" y="224" width="26" height="72" fill="#f23645" />
+  <line x1="163" y1="278" x2="163" y2="389" stroke="#f23645" stroke-width="3" stroke-linecap="round" />
+  <rect x="150" y="296" width="26" height="68" fill="#f23645" />
+  <line x1="205" y1="346" x2="205" y2="502" stroke="#f23645" stroke-width="3" stroke-linecap="round" />
+  <rect x="192" y="364" width="26" height="48" fill="#f23645" />
+  <line x1="247" y1="389" x2="247" y2="520" stroke="#f23645" stroke-width="3" stroke-linecap="round" />
+  <rect x="234" y="412" width="26" height="36" fill="#f23645" />
+  <line x1="289" y1="256" x2="289" y2="458" stroke="#089981" stroke-width="3" stroke-linecap="round" />
+  <rect x="276" y="279" width="26" height="169" fill="#089981" />
+  <line x1="331" y1="172" x2="331" y2="294" stroke="#089981" stroke-width="3" stroke-linecap="round" />
+  <rect x="318" y="194" width="26" height="85" fill="#089981" />
+
+  <!-- 左欄標註 -->
+  <circle cx="247" cy="514" r="6" fill="#ffffff" />
+  <line x1="247" y1="514" x2="356" y2="556" stroke="#ffffff" stroke-width="2" />
+  <text x="364" y="563" fill="#e6e6e6" font-size="20" font-weight="700">① 1～2 根長影線</text>
+
+  <circle cx="302" cy="348" r="6" fill="#ffffff" />
+  <line x1="302" y1="348" x2="376" y2="332" stroke="#ffffff" stroke-width="2" />
+  <text x="384" y="339" fill="#e6e6e6" font-size="20" font-weight="700">② 強吞噬確認</text>
+
+  <!-- ==================== 右欄：1H 踩線 ＋ 未測 OB（加分） ==================== -->
+  <!-- 未測 OB 多方漸層區 -->
+  <rect x="725" y="394" width="423" height="72" fill="url(#rev04-ob-grad)" id="ob-zone" />
+  <text x="1146" y="494" fill="#089981" font-size="18" font-weight="700" text-anchor="end">未測 OB（加分）</text>
+
+  <!-- 1H EMA50 紅線 -->
+  <path d="M 645,492 Q 900,472 1150,418" fill="none" stroke="#f23645" stroke-width="4.5" id="path13" />
+  <text x="1146" y="454" fill="#f23645" font-size="18" font-weight="700" text-anchor="end" id="text14"><tspan fill="#00ffff">1H</tspan> EMA50</text>
+
+  <!-- 右欄 K 線：創造未測 OB → 回踩 1H EMA50＋OB 出現長影線煞車 → 強陽吞噬反轉 -->
+  <!-- K1 陰線 -->
+  <line x1="681" y1="320" x2="681" y2="412" stroke="#f23645" stroke-width="3" stroke-linecap="round" />
+  <rect x="669" y="338" width="24" height="60" fill="#f23645" />
+  <!-- K2 OB 來源陰線（未破 1H EMA50） -->
+  <line x1="725" y1="380" x2="725" y2="462" stroke="#f23645" stroke-width="3" stroke-linecap="round" />
+  <rect x="713" y="394" width="24" height="54" fill="#f23645" />
+  <!-- K3 強陽起飛 -->
+  <line x1="769" y1="264" x2="769" y2="438" stroke="#089981" stroke-width="3" stroke-linecap="round" />
+  <rect x="757" y="282" width="24" height="142" fill="#089981" />
+  <!-- K4 陽線續推 -->
+  <line x1="813" y1="186" x2="813" y2="298" stroke="#089981" stroke-width="3" stroke-linecap="round" />
+  <rect x="801" y="206" width="24" height="76" fill="#089981" />
+  <!-- K5 回調陰線 1 -->
+  <line x1="857" y1="208" x2="857" y2="312" stroke="#f23645" stroke-width="3" stroke-linecap="round" />
+  <rect x="845" y="224" width="24" height="70" fill="#f23645" />
+  <!-- K6 回調陰線 2 -->
+  <line x1="901" y1="280" x2="901" y2="396" stroke="#f23645" stroke-width="3" stroke-linecap="round" />
+  <rect x="889" y="296" width="24" height="82" fill="#f23645" />
+  <!-- K7 1H 煞車長影線（精準踩住 1H EMA50 y≈455 ＋ 未測 OB） -->
+  <line x1="945" y1="358" x2="945" y2="456" stroke="#f23645" stroke-width="3" stroke-linecap="round" />
+  <rect x="933" y="372" width="24" height="42" fill="#f23645" />
+  <!-- K8 強陽吞噬確認 -->
+  <line x1="989" y1="278" x2="989" y2="428" stroke="#089981" stroke-width="3" stroke-linecap="round" />
+  <rect x="977" y="298" width="24" height="114" fill="#089981" />
+  <!-- K9 延伸陽線 -->
+  <line x1="1033" y1="204" x2="1033" y2="316" stroke="#089981" stroke-width="3" stroke-linecap="round" />
+  <rect x="1021" y="222" width="24" height="78" fill="#089981" />
+
+  <!-- 右欄標註（皆位於 OB 框外側乾淨空白處） -->
+  <circle cx="945" cy="456" r="6" fill="#ffffff" />
+  <line x1="945" y1="456" x2="885" y2="538" stroke="#ffffff" stroke-width="2" />
+  <text x="876" y="546" fill="#e6e6e6" font-size="19" font-weight="700" text-anchor="end">① 踩線＋未測 OB 長影</text>
+
+  <circle cx="1001" cy="348" r="6" fill="#ffffff" />
+  <line x1="1001" y1="348" x2="1052" y2="348" stroke="#ffffff" stroke-width="2" />
+  <text x="1060" y="355" fill="#089981" font-size="19" font-weight="800">② 高質量反轉</text>
+</svg>

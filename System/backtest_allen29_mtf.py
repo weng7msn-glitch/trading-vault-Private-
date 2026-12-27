@@ -266,7 +266,7 @@ def run_allen29(bars_15m, precomp, cfg):
         if pos is not None or p1 < 55 or p4 < 55 or pd < 55:
             continue
 
-        # 3. 讀取已完全收盤之 D1 / 4H / 1H 與月 Pivot 狀態
+        # 3. 讀取已完全收盤之 1D / 4H / 1H 與月 Pivot 狀態
         bar_d1 = d1[pd]
         bar_4h = h4[p4]
         bar_1h = h1[p1]
@@ -279,11 +279,11 @@ def run_allen29(bars_15m, precomp, cfg):
             continue
         m_piv, pmh, pml = m_info["m_pivot"], m_info["pmh"], m_info["pml"]
 
-        # Step A：D1 宏觀偏向（順勢日線＋避開 D1 EMA50 與月 Pivot 尷尬卡位）
+        # Step A：1D 宏觀偏向（順勢日線＋避開 1D EMA50 與月 Pivot 尷尬卡位）
         d1_bull = bar_d1["c"] > bar_d1["ema50"] and bar_d1["c"] > bar_d1["o"] * 0.998
         d1_bear = bar_d1["c"] < bar_d1["ema50"] and bar_d1["c"] < bar_d1["o"] * 1.002
 
-        # 0918 尷尬卡位檢查：價格夾在 D1 EMA50 與月 Pivot 之間
+        # 0918 尷尬卡位檢查：價格夾在 1D EMA50 與月 Pivot 之間
         lo_trap = min(bar_d1["ema50"], m_piv)
         hi_trap = max(bar_d1["ema50"], m_piv)
         in_awkward_zone = use_obstacle and (lo_trap <= c <= hi_trap) and ((hi_trap - lo_trap) <= bar_d1["atr"] * 2.5 if bar_d1["atr"] else False)

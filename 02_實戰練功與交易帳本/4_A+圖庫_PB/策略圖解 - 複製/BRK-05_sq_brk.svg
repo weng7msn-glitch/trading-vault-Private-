@@ -1,0 +1,498 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   class="tos-diag-svg"
+   viewBox="0 0 1200 675"
+   font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
+   version="1.1"
+   id="svg26"
+   sodipodi:docname="BRK-05_sq_brk.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     pagecolor="#1a1c26"
+     bordercolor="#333333"
+     borderopacity="0.65"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#1a1c26"
+     id="namedview1"
+     inkscape:showpageshadow="2"
+     inkscape:zoom="1.2014815"
+     inkscape:cx="565.55178"
+     inkscape:cy="312.53082"
+     inkscape:window-width="1920"
+     inkscape:window-height="1046"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg26"
+     showguides="true">
+    <sodipodi:guide
+       position="13.316893,115"
+       orientation="0,1"
+       id="guide1"
+       inkscape:locked="false"
+       inkscape:label=""
+       inkscape:color="rgb(0,134,229)" />
+  </sodipodi:namedview>
+  <defs
+     id="defs5">
+    <marker
+       id="brk-arrow-green"
+       style="overflow:visible"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.68)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:#089981;fill-rule:evenodd;stroke:none"
+         id="path1" />
+    </marker>
+    <marker
+       id="brk-arrow-red"
+       style="overflow:visible"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.68)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:#f23645;fill-rule:evenodd;stroke:none"
+         id="path2" />
+    </marker>
+    <linearGradient
+       id="brk-ob-red"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#f23645"
+         stop-opacity="0.16"
+         id="stop2" />
+      <stop
+         offset="100%"
+         stop-color="#f23645"
+         stop-opacity="0.42"
+         id="stop3" />
+    </linearGradient>
+    <linearGradient
+       id="brk-ob-green"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#089981"
+         stop-opacity="0.16"
+         id="stop4" />
+      <stop
+         offset="100%"
+         stop-color="#089981"
+         stop-opacity="0.42"
+         id="stop5" />
+    </linearGradient>
+  </defs>
+  <line
+     x1="600"
+     y1="24"
+     x2="600"
+     y2="651"
+     stroke="#333333"
+     stroke-width="3"
+     stroke-opacity="0.65"
+     id="line5" />
+  <!-- 左欄：收盤結構掛 Limit ✅ -->
+  <text
+     x="275"
+     y="56"
+     fill="#ffffff"
+     font-size="30"
+     font-weight="800"
+     text-anchor="middle"
+     id="text5">收盤結構掛 Limit</text>
+  <circle
+     cx="452"
+     cy="46"
+     r="16"
+     fill="#4caf50"
+     id="circle5" />
+  <polyline
+     points="444.64,46.37 450.53,51.30 458.99,41.00"
+     fill="none"
+     stroke="#ffffff"
+     stroke-width="3.84"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="polyline5" />
+  <line
+     x1="70"
+     y1="316"
+     x2="540"
+     y2="316"
+     stroke="#f23645"
+     stroke-width="2.4"
+     stroke-dasharray="8, 6"
+     id="line6"
+     style="stroke-dasharray:6, 5;stroke-dashoffset:0;stroke:#f23645;stroke-width:2;stroke-opacity:0.6" />
+  <text
+     x="217.06535"
+     y="300"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="end"
+     id="text6">區間最長影線邊界</text>
+  <line
+     x1="115"
+     y1="316"
+     x2="115"
+     y2="430"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line7" />
+  <rect
+     x="104"
+     y="360"
+     width="22"
+     height="56"
+     fill="#089981"
+     id="rect7" />
+  <line
+     x1="165"
+     y1="336"
+     x2="165"
+     y2="438"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line8" />
+  <rect
+     x="154"
+     y="370"
+     width="22"
+     height="54"
+     fill="#f23645"
+     id="rect8" />
+  <line
+     x1="215"
+     y1="332"
+     x2="215"
+     y2="428"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line9" />
+  <rect
+     x="204"
+     y="362"
+     width="22"
+     height="52"
+     fill="#089981"
+     id="rect9" />
+  <line
+     x1="277"
+     y1="184"
+     x2="277"
+     y2="374"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line10" />
+  <rect
+     x="264"
+     y="198"
+     width="26"
+     height="162"
+     fill="#089981"
+     id="rect10" />
+  <line
+     x1="335"
+     y1="232"
+     x2="335"
+     y2="326"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line11" />
+  <rect
+     x="324"
+     y="246"
+     width="22"
+     height="70"
+     fill="#f23645"
+     id="rect11" />
+  <line
+     x1="386"
+     y1="152"
+     x2="386"
+     y2="264"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line12" />
+  <rect
+     x="374"
+     y="166"
+     width="24"
+     height="84"
+     fill="#089981"
+     id="rect12" />
+  <!-- 限價進場點與外側 SL -->
+  <line
+     x1="82"
+     y1="454"
+     x2="368"
+     y2="454"
+     stroke="#f23645"
+     stroke-width="2.8"
+     id="line13" />
+  <text
+     x="82"
+     y="482"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="700"
+     id="text13">外側 SL</text>
+  <circle
+     cx="335"
+     cy="316"
+     r="6"
+     fill="#ffffff"
+     id="circle13" />
+  <line
+     x1="335"
+     y1="316"
+     x2="376"
+     y2="416"
+     stroke="#ffffff"
+     stroke-width="2"
+     id="line14" />
+  <text
+     x="382"
+     y="424"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="700"
+     id="text14"
+     style="fill:#e6e6e6">掛回調結構 Limit</text>
+  <line
+     x1="390"
+     y1="224"
+     x2="480"
+     y2="140"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-dasharray="8, 5"
+     marker-end="url(#brk-arrow-green)"
+     id="line15" />
+  <text
+     x="296"
+     y="559.22607"
+     fill="#089981"
+     font-size="18px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text15"
+     style="font-size:20px">15M+ 有 79% 不回調・踏空禁追單</text>
+  <!-- 右欄：反轉收 Pinbar 秒平 ❌ -->
+  <text
+     x="875"
+     y="56"
+     fill="#ffffff"
+     font-size="30"
+     font-weight="800"
+     text-anchor="middle"
+     id="text16">反轉收 Pinbar 秒平</text>
+  <circle
+     cx="1062"
+     cy="46"
+     r="16"
+     fill="#f23645"
+     id="circle16" />
+  <line
+     x1="1055.28"
+     y1="39.28"
+     x2="1068.72"
+     y2="52.72"
+     stroke="#ffffff"
+     stroke-width="3.84"
+     stroke-linecap="round"
+     id="line16" />
+  <line
+     x1="1068.72"
+     y1="39.28"
+     x2="1055.28"
+     y2="52.72"
+     stroke="#ffffff"
+     stroke-width="3.84"
+     stroke-linecap="round"
+     id="line17" />
+  <line
+     x1="666"
+     y1="316"
+     x2="1126"
+     y2="316"
+     stroke="#f23645"
+     stroke-width="2.4"
+     stroke-dasharray="8 6"
+     id="line18"
+     style="stroke:#f23645;stroke-width:2;stroke-dasharray:6, 5;stroke-dashoffset:0;stroke-opacity:0.6" />
+  <text
+     x="740.29468"
+     y="302"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text18">突破邊界</text>
+  <line
+     x1="717.0"
+     y1="316"
+     x2="717.0"
+     y2="430"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line19" />
+  <rect
+     x="706"
+     y="360"
+     width="22"
+     height="56"
+     fill="#089981"
+     id="rect19" />
+  <line
+     x1="767.0"
+     y1="336"
+     x2="767.0"
+     y2="438"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line20" />
+  <rect
+     x="756"
+     y="370"
+     width="22"
+     height="54"
+     fill="#f23645"
+     id="rect20" />
+  <line
+     x1="817.0"
+     y1="332"
+     x2="817.0"
+     y2="428"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line21" />
+  <rect
+     x="806"
+     y="362"
+     width="22"
+     height="52"
+     fill="#089981"
+     id="rect21" />
+  <line
+     x1="885.0"
+     y1="186"
+     x2="885.0"
+     y2="372"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line22" />
+  <rect
+     x="872"
+     y="316"
+     width="26"
+     height="42"
+     fill="#f23645"
+     id="rect22" />
+  <line
+     x1="936.0"
+     y1="348"
+     x2="936.0"
+     y2="450"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line23" />
+  <rect
+     x="924"
+     y="362"
+     width="24"
+     height="74"
+     fill="#f23645"
+     id="rect23" />
+  <circle
+     cx="885"
+     cy="216"
+     r="6"
+     fill="#ffffff"
+     id="circle23" />
+  <line
+     x1="885"
+     y1="216"
+     x2="942"
+     y2="174"
+     stroke="#ffffff"
+     stroke-width="2"
+     id="line24" />
+  <text
+     x="950"
+     y="181"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="700"
+     id="text24">長上影拒絕（Pinbar）</text>
+  <circle
+     cx="1052"
+     cy="416"
+     r="30"
+     fill="#f23645"
+     id="circle24"
+     style="stroke-width:1.15385" />
+  <line
+     x1="1039.3999"
+     y1="403.39999"
+     x2="1064.6001"
+     y2="428.60001"
+     stroke="#ffffff"
+     stroke-width="7.2"
+     stroke-linecap="round"
+     id="line25" />
+  <line
+     x1="1064.6001"
+     y1="403.39999"
+     x2="1039.3999"
+     y2="428.60001"
+     stroke="#ffffff"
+     stroke-width="7.2"
+     stroke-linecap="round"
+     id="line26" />
+  <text
+     x="900"
+     y="558"
+     fill="#f23645"
+     font-size="20px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text26">市價進場若收拒絕長影線 → 零情緒秒平</text>
+</svg>

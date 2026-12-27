@@ -24,6 +24,10 @@
 
 # 臨時腳本、索引庫與大型影音圖片
 _run_*.py
+__pycache__/
+*.pyc
+.vscode/
+System/media-lib/
 *.log
 *.tmp
 Thumbs.db

@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   class="tos-diag-svg"
+   viewBox="0 0 1200 675"
+   font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
+   version="1.1"
+   id="svg23"
+   sodipodi:docname="REV-11_rev_tl_be.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     pagecolor="#1a1c26"
+     bordercolor="#333333"
+     borderopacity="0.65"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#1a1c26"
+     id="namedview1"
+     inkscape:showpageshadow="2"
+     inkscape:zoom="1.6991514"
+     inkscape:cx="484.35943"
+     inkscape:cy="398.72845"
+     inkscape:window-width="1920"
+     inkscape:window-height="1046"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg23" />
+  <defs
+     id="defs3">
+    <linearGradient
+       id="linearGradient39"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#f23645;stop-opacity:1;"
+         offset="0"
+         id="stop38" />
+      <stop
+         style="stop-color:#089981;stop-opacity:1;"
+         offset="1"
+         id="stop39" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient34"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#089981;stop-opacity:1;"
+         offset="0.20095694"
+         id="stop34" />
+      <stop
+         style="stop-color:#f23645;stop-opacity:1;"
+         offset="1"
+         id="stop35" />
+    </linearGradient>
+    <marker
+       id="rev11-arrow-red"
+       style="overflow:visible"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.65)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:#f23645;fill-rule:evenodd;stroke:none"
+         id="path1" />
+    </marker>
+    <marker
+       id="rev11-arrow-white"
+       style="overflow:visible"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.65)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:#ffffff;fill-rule:evenodd;stroke:none"
+         id="path2" />
+    </marker>
+    <marker
+       id="rev11-arrow-green"
+       style="overflow:visible"
+       refX="0"
+       refY="0"
+       orient="auto"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         d="M -1.5,-3 6.75,0 -1.5,3 C 0,1.2525 0,-1.245 -1.5,-3 Z"
+         style="fill:#089981;fill-rule:evenodd;stroke:none;stroke-width:0.75"
+         id="path3" />
+    </marker>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient39"
+       id="linearGradient25"
+       x1="666.50616"
+       y1="236.28946"
+       x2="675.17078"
+       y2="327.84311"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1.0808405,0,0,0.54009586,-61.514574,165.32409)" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient34"
+       id="linearGradient35"
+       x1="450"
+       y1="474.7153"
+       x2="450"
+       y2="512.19159"
+       gradientUnits="userSpaceOnUse" />
+    <marker
+       id="rev11-arrow-green-4"
+       style="overflow:visible"
+       refX="0"
+       refY="0"
+       orient="auto"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       preserveAspectRatio="xMidYMid">
+      <path
+         d="M -1.5,-3 6.75,0 -1.5,3 C 0,1.2525 0,-1.245 -1.5,-3 Z"
+         style="fill:#089981;fill-rule:evenodd;stroke:none;stroke-width:0.75"
+         id="path3-8" />
+    </marker>
+  </defs>
+  <!-- 頂部大標題 -->
+  <text
+     x="600"
+     y="56"
+     fill="#ffffff"
+     font-size="32"
+     font-weight="800"
+     text-anchor="middle"
+     id="text3">風險砍半至 <tspan
+   fill="#089981"
+   id="tspan3">-0.5R</tspan>（倉位不變・拉近止損）</text>
+  <!-- ① 達 0.8～1.0R 目標區（TV 綠長虛線） -->
+  <line
+     x1="60"
+     y1="196"
+     x2="1140"
+     y2="196"
+     stroke="#089981"
+     stroke-opacity="0.85"
+     stroke-width="2.4"
+     stroke-dasharray="8 6"
+     id="line3" />
+  <text
+     x="1140"
+     y="182"
+     fill="#089981"
+     font-size="20"
+     font-weight="800"
+     text-anchor="end"
+     id="text4">① 達 0.8～1.0R 目標區</text>
+  <!-- 進場 Entry（純白實線） -->
+  <line
+     x1="60"
+     y1="342"
+     x2="1140"
+     y2="342"
+     id="line4"
+     style="stroke-dasharray:none"
+     stroke="#ffffff"
+     stroke-opacity="0.75"
+     stroke-width="2.4" />
+  <text
+     x="162.873"
+     y="330.48459"
+     fill="#e6e6e6"
+     font-size="20px"
+     font-weight="700"
+     text-anchor="end"
+     id="text5">進場 Entry</text>
+  <!-- 新止損 -0.5R（TV 綠實線，風險砍半保護位） -->
+  <line
+     x1="372"
+     y1="428"
+     x2="1117.8384"
+     y2="428"
+     stroke="#089981"
+     stroke-width="3.2"
+     id="line5"
+     style="fill:none;stroke:url(#linearGradient25);stroke-width:4.19474;stroke-miterlimit:20;stroke-dasharray:25.1684, 16.7789;stroke-dashoffset:0;fill-opacity:1;stroke-linecap:square;stroke-linejoin:miter;marker-end:;paint-order:fill markers stroke" />
+  <text
+     x="1123.0679"
+     y="461.52014"
+     fill="#089981"
+     font-size="20px"
+     font-weight="800"
+     text-anchor="end"
+     id="text6"
+     style="fill:#ececec;fill-opacity:1">③ 新止損 -0.5R（風險砍半）</text>
+  <g
+     id="g24"
+     transform="matrix(2,0,0,2,-1283.5419,-331.74171)">
+    <circle
+       cx="1134"
+       cy="421"
+       r="15"
+       fill="#4caf50"
+       id="circle6" />
+    <polyline
+       points="1127.1,421.345 1132.62,425.968 1140.555,416.308"
+       fill="none"
+       stroke="#ffffff"
+       stroke-width="3.6"
+       stroke-linecap="round"
+       stroke-linejoin="round"
+       id="polyline6" />
+  </g>
+  <!-- 原止損 SL -1R（TV 紅實線） -->
+  <line
+     x1="60"
+     y1="546"
+     x2="520"
+     y2="546"
+     stroke="#f23645"
+     stroke-width="3"
+     id="line6" />
+  <text
+     x="60"
+     y="576"
+     fill="#f23645"
+     font-size="20"
+     font-weight="700"
+     id="text7">原止損 SL（-1R）</text>
+  <!-- K 線波段：上攻 → 通道內連三次受阻 -->
+  <line
+     x1="201.42293"
+     y1="326"
+     x2="201.42293"
+     y2="424"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line7" />
+  <rect
+     x="186.42293"
+     y="340"
+     width="30"
+     height="68"
+     fill="#089981"
+     id="rect7" />
+  <line
+     x1="247.42293"
+     y1="252"
+     x2="247.42293"
+     y2="354"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line8" />
+  <rect
+     x="232.42293"
+     y="268"
+     width="30"
+     height="72"
+     fill="#089981"
+     id="rect8" />
+  <line
+     x1="293.42294"
+     y1="218"
+     x2="293.42294"
+     y2="288"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line9" />
+  <rect
+     x="278.42294"
+     y="232"
+     width="30"
+     height="44"
+     fill="#089981"
+     id="rect9" />
+  <line
+     x1="338.42294"
+     y1="220"
+     x2="338.42294"
+     y2="294"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line10" />
+  <rect
+     x="324.42294"
+     y="234"
+     width="28"
+     height="42"
+     fill="#f23645"
+     id="rect10" />
+  <line
+     x1="382.42294"
+     y1="220"
+     x2="382.42294"
+     y2="306"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line11" />
+  <rect
+     x="368.42294"
+     y="248"
+     width="28"
+     height="42"
+     fill="#089981"
+     id="rect11" />
+  <line
+     x1="426.42294"
+     y1="234"
+     x2="426.42294"
+     y2="310"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line12" />
+  <rect
+     x="412.42294"
+     y="252"
+     width="28"
+     height="40"
+     fill="#f23645"
+     id="rect12" />
+  <line
+     x1="470.42294"
+     y1="220"
+     x2="470.42294"
+     y2="310"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line13" />
+  <rect
+     x="456.42294"
+     y="250"
+     width="28"
+     height="44"
+     fill="#089981"
+     id="rect13" />
+  <line
+     x1="514.42297"
+     y1="234"
+     x2="514.42297"
+     y2="308"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line14" />
+  <rect
+     x="500.42294"
+     y="254"
+     width="28"
+     height="38"
+     fill="#f23645"
+     id="rect14" />
+  <line
+     x1="558.42291"
+     y1="220"
+     x2="558.42291"
+     y2="308"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line15" />
+  <rect
+     x="544.42291"
+     y="252"
+     width="28"
+     height="42"
+     fill="#089981"
+     id="rect15" />
+  <!-- 小通道上下邊界（與目標線拉開 24px 距離） -->
+  <line
+     x1="314.42294"
+     y1="220"
+     x2="586.42291"
+     y2="220"
+     stroke="#f23645"
+     stroke-opacity="0.65"
+     stroke-width="2"
+     stroke-dasharray="4, 4"
+     id="line16" />
+  <line
+     x1="314.42294"
+     y1="308"
+     x2="586.42291"
+     y2="308"
+     stroke="#f23645"
+     stroke-opacity="0.65"
+     stroke-width="2"
+     stroke-dasharray="4, 4"
+     id="line17" />
+  <!-- 連三次受阻紅箭頭 -->
+  <line
+     x1="382.42294"
+     y1="154"
+     x2="382.42294"
+     y2="206"
+     stroke="#f23645"
+     stroke-width="3"
+     marker-end="url(#rev11-arrow-red)"
+     id="line18" />
+  <line
+     x1="470.42294"
+     y1="154"
+     x2="470.42294"
+     y2="206"
+     stroke="#f23645"
+     stroke-width="3"
+     marker-end="url(#rev11-arrow-red)"
+     id="line19" />
+  <line
+     x1="558.42291"
+     y1="154"
+     x2="558.42291"
+     y2="206"
+     stroke="#f23645"
+     stroke-width="3"
+     marker-end="url(#rev11-arrow-red)"
+     id="line20" />
+  <text
+     x="470.42294"
+     y="136"
+     fill="#f23645"
+     font-size="20px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text20">連三次受阻 ／ 退化為通道內小通道</text>
+  <!-- 滿足任一條件 ➔ 立刻上移止損（白虛線引導箭頭） -->
+  <text
+     x="749.87671"
+     y="245.73859"
+     fill="#e6e6e6"
+     font-size="20px"
+     font-weight="700"
+     id="text21"
+     style="fill:#f23645;fill-opacity:1">② 滿足任一條件 ➔ 立刻上移止損</text>
+  <!-- 原止損上推至 -0.5R 綠箭頭 -->
+  <line
+     x1="450"
+     y1="547.02417"
+     x2="450"
+     y2="465.65643"
+     stroke="#089981"
+     stroke-width="4.5"
+     marker-end="url(#rev11-arrow-green)"
+     id="line21"
+     style="fill:#a8a8a8;fill-opacity:1;stroke:url(#linearGradient35);stroke-width:4;stroke-dasharray:24, 16;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#rev11-arrow-green)" />
+  <!-- 底部紅禁令 -->
+  <circle
+     cx="348"
+     cy="622"
+     r="15"
+     fill="#f23645"
+     id="circle21" />
+  <line
+     x1="341.7"
+     y1="615.7"
+     x2="354.3"
+     y2="628.3"
+     stroke="#ffffff"
+     stroke-width="3.6"
+     stroke-linecap="round"
+     id="line22" />
+  <line
+     x1="354.3"
+     y1="615.7"
+     x2="341.7"
+     y2="628.3"
+     stroke="#ffffff"
+     stroke-width="3.6"
+     stroke-linecap="round"
+     id="line23" />
+  <text
+     x="374"
+     y="629"
+     fill="#f23645"
+     font-size="20"
+     font-weight="800"
+     id="text23">動能回流嚴禁過早部分平倉（避免稀釋大 R 倍數）</text>
+  <path
+     style="fill:none;fill-opacity:1;stroke:url(#linearGradient25);stroke-width:4.195;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:20;stroke-dasharray:25.1699609,16.77994087;stroke-dashoffset:0;marker-end:url(#rev11-arrow-green);paint-order:fill markers stroke"
+     d="M 621.27408,235.00043 H 724.72692 V 390.53605"
+     id="path24" />
+</svg>

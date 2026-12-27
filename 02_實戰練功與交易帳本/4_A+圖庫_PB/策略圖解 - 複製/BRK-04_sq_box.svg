@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   class="tos-diag-svg"
+   viewBox="0 0 1200 675"
+   font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
+   version="1.1"
+   id="svg23"
+   sodipodi:docname="BRK-04_sq_box.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs23" />
+  <sodipodi:namedview
+     pagecolor="#1a1c26"
+     bordercolor="#333333"
+     borderopacity="0.65"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#1a1c26"
+     id="namedview1"
+     inkscape:showpageshadow="2"
+     inkscape:zoom="1.2014815"
+     inkscape:cx="678.32921"
+     inkscape:cy="329.17694"
+     inkscape:window-width="1920"
+     inkscape:window-height="1046"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg23"
+     showguides="true">
+    <sodipodi:guide
+       position="49.106041,115"
+       orientation="0,1"
+       id="guide1"
+       inkscape:locked="false"
+       inkscape:label=""
+       inkscape:color="rgb(0,134,229)" />
+  </sodipodi:namedview>
+  <line
+     x1="600"
+     y1="24"
+     x2="600"
+     y2="651"
+     stroke="#333333"
+     stroke-width="3"
+     stroke-opacity="0.65"
+     id="line1" />
+  <!-- 左欄：15～100K ＋ 8/21 順排 ✅ -->
+  <text
+     x="275"
+     y="56"
+     fill="#ffffff"
+     font-size="30px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text1"
+     style="fill:#2962ff;fill-opacity:1"><tspan
+   style="fill:#ffffff"
+   id="tspan34">15～100K ＋</tspan><tspan
+   style="fill:#ffffff"
+   id="tspan36">8/</tspan>21 <tspan
+   style="fill:#ffffff"
+   id="tspan35">順排</tspan></text>
+  <circle
+     cx="472"
+     cy="46"
+     r="16"
+     fill="#4caf50"
+     id="circle1" />
+  <polyline
+     points="464.64,46.37 470.53,51.30 478.99,41.00"
+     fill="none"
+     stroke="#ffffff"
+     stroke-width="3.84"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="polyline1" />
+  <rect
+     x="116.67078"
+     y="206.52159"
+     width="380"
+     height="92"
+     fill="none"
+     stroke="#089981"
+     stroke-width="2"
+     stroke-dasharray="6, 4"
+     id="rect1" />
+  <path
+     d="m 80,410.75709 q 210,-55 450,-140"
+     fill="none"
+     stroke="#ffffff"
+     stroke-width="3.2"
+     id="path1" />
+  <path
+     d="m 84.993835,474.23551 q 209.999995,-54 449.999995,-138"
+     fill="none"
+     stroke="#f23645"
+     stroke-width="3.2"
+     id="path2"
+     style="stroke:#2962ff;stroke-opacity:1" />
+  <line
+     x1="147.67078"
+     y1="208.52159"
+     x2="147.67078"
+     y2="290.52158"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line2" />
+  <rect
+     x="136.67078"
+     y="226.52161"
+     width="22"
+     height="54"
+     fill="#089981"
+     id="rect2" />
+  <line
+     x1="195.67078"
+     y1="218.52159"
+     x2="195.67078"
+     y2="292.52158"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line3" />
+  <rect
+     x="184.67078"
+     y="236.52161"
+     width="22"
+     height="48"
+     fill="#f23645"
+     id="rect3" />
+  <line
+     x1="243.67078"
+     y1="208.52159"
+     x2="243.67078"
+     y2="290.52158"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line4" />
+  <rect
+     x="232.67078"
+     y="228.52161"
+     width="22"
+     height="52"
+     fill="#089981"
+     id="rect4" />
+  <line
+     x1="291.67078"
+     y1="220.52161"
+     x2="291.67078"
+     y2="292.52158"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line5" />
+  <rect
+     x="280.67078"
+     y="238.52161"
+     width="22"
+     height="46"
+     fill="#f23645"
+     id="rect5" />
+  <line
+     x1="339.67078"
+     y1="208.52159"
+     x2="339.67078"
+     y2="290.52158"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line6" />
+  <rect
+     x="328.67078"
+     y="226.52161"
+     width="22"
+     height="54"
+     fill="#089981"
+     id="rect6" />
+  <line
+     x1="387.67078"
+     y1="218.52159"
+     x2="387.67078"
+     y2="290.52158"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line7" />
+  <rect
+     x="376.67078"
+     y="236.52161"
+     width="22"
+     height="46"
+     fill="#f23645"
+     id="rect7" />
+  <line
+     x1="435.67078"
+     y1="208.52159"
+     x2="435.67078"
+     y2="288.52158"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line8" />
+  <rect
+     x="424.67078"
+     y="228.52161"
+     width="22"
+     height="52"
+     fill="#089981"
+     id="rect8" />
+  <circle
+     cx="147.67078"
+     cy="208.52159"
+     r="5.5"
+     fill="#ffffff"
+     id="circle8" />
+  <circle
+     cx="339.67078"
+     cy="208.52159"
+     r="5.5"
+     fill="#ffffff"
+     id="circle9" />
+  <circle
+     cx="435.67078"
+     cy="208.52159"
+     r="5.5"
+     fill="#ffffff"
+     id="circle10" />
+  <text
+     x="306.67078"
+     y="182.52159"
+     fill="#089981"
+     font-size="20px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text10"
+     style="fill:#089981;fill-opacity:1"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'Microsoft JhengHei';-inkscape-font-specification:'Microsoft JhengHei Bold'"
+       id="tspan31">影線對影線</tspan><tspan
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'Microsoft JhengHei';-inkscape-font-specification:'Microsoft JhengHei Bold';fill:#089981;fill-opacity:1"
+       id="tspan23">≥</tspan><tspan
+       id="tspan29"
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'Microsoft JhengHei';-inkscape-font-specification:'Microsoft JhengHei Bold'">3 次點</tspan><tspan
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'Microsoft JhengHei';-inkscape-font-specification:'Microsoft JhengHei Bold'"
+       id="tspan32">觸</tspan></text>
+  <text
+     x="405.08832"
+     y="456.7453"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text11"
+     transform="rotate(-19.17787)"
+     style="fill:#e6e6e6">8EMA 緊貼</text>
+  <text
+     x="398.34299"
+     y="518.15729"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="700"
+     text-anchor="end"
+     id="text12"
+     style="fill:#2962ff;fill-opacity:1"
+     transform="rotate(-18.146121)">21EMA 順排無交叉</text>
+  <!-- 右欄：寬幅 / 交叉 / 遠離 8EMA ❌ -->
+  <text
+     x="875"
+     y="56"
+     fill="#ffffff"
+     font-size="30px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text13"
+     style="fill:#2962ff;fill-opacity:1"><tspan
+   style="fill:#ffffff"
+   id="tspan33">寬幅 / 交叉 / 遠離</tspan> 8EMA</text>
+  <circle
+     cx="1082"
+     cy="46"
+     r="16"
+     fill="#f23645"
+     id="circle13" />
+  <line
+     x1="1075.28"
+     y1="39.28"
+     x2="1088.72"
+     y2="52.72"
+     stroke="#ffffff"
+     stroke-width="3.84"
+     stroke-linecap="round"
+     id="line13" />
+  <line
+     x1="1088.72"
+     y1="39.28"
+     x2="1075.28"
+     y2="52.72"
+     stroke="#ffffff"
+     stroke-width="3.84"
+     stroke-linecap="round"
+     id="line14" />
+  <path
+     d="M 670.21744,411.88997 Q 840.02779,333.95946 1059.7824,391.56028"
+     fill="none"
+     stroke="#ffffff"
+     stroke-width="4.16277"
+     id="path14"
+     style="stroke-width:3.2;stroke-dasharray:none" />
+  <path
+     d="m 670,386.67827 q 170,28 390,-18"
+     fill="none"
+     stroke="#f23645"
+     stroke-width="3.2"
+     id="path15"
+     style="stroke:#2962ff;stroke-opacity:1" />
+  <text
+     x="1066"
+     y="374.67825"
+     fill="#f23645"
+     font-size="18px"
+     font-weight="700"
+     id="text15"
+     style="fill:#2962ff;fill-opacity:1">21EMA</text>
+  <text
+     x="1066"
+     y="410.67825"
+     fill="#e6e6e6"
+     font-size="18px"
+     font-weight="700"
+     id="text16"
+     style="fill:#e6e6e6">8EMA 交叉</text>
+  <line
+     x1="701.5885"
+     y1="235.8853"
+     x2="701.5885"
+     y2="361.88528"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line16" />
+  <rect
+     x="690.5885"
+     y="251.8853"
+     width="22"
+     height="96"
+     fill="#089981"
+     id="rect16" />
+  <line
+     x1="757.5885"
+     y1="265.88528"
+     x2="757.5885"
+     y2="405.88528"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line17" />
+  <rect
+     x="746.5885"
+     y="281.88528"
+     width="22"
+     height="108"
+     fill="#f23645"
+     id="rect17" />
+  <line
+     x1="813.5885"
+     y1="219.8853"
+     x2="813.5885"
+     y2="353.88528"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line18" />
+  <rect
+     x="802.5885"
+     y="233.8853"
+     width="22"
+     height="106"
+     fill="#089981"
+     id="rect18" />
+  <line
+     x1="869.5885"
+     y1="245.48148"
+     x2="869.5885"
+     y2="387.48148"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line19" />
+  <rect
+     x="858.5885"
+     y="259.48148"
+     width="22"
+     height="114"
+     fill="#f23645"
+     id="rect19" />
+  <line
+     x1="925.5885"
+     y1="227.8853"
+     x2="925.5885"
+     y2="353.88528"
+     stroke="#089981"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line20" />
+  <rect
+     x="914.5885"
+     y="243.8853"
+     width="22"
+     height="94"
+     fill="#089981"
+     id="rect20" />
+  <line
+     x1="981.5885"
+     y1="263.88528"
+     x2="981.5885"
+     y2="397.88528"
+     stroke="#f23645"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="line21" />
+  <rect
+     x="970.5885"
+     y="277.88528"
+     width="22"
+     height="106"
+     fill="#f23645"
+     id="rect21" />
+  <circle
+     cx="1078"
+     cy="236.67827"
+     r="26"
+     fill="#f23645"
+     id="circle21" />
+  <line
+     x1="1067.08"
+     y1="225.75826"
+     x2="1088.92"
+     y2="247.59828"
+     stroke="#ffffff"
+     stroke-width="6.24"
+     stroke-linecap="round"
+     id="line22" />
+  <line
+     x1="1088.92"
+     y1="225.75826"
+     x2="1067.08"
+     y2="247.59828"
+     stroke="#ffffff"
+     stroke-width="6.24"
+     stroke-linecap="round"
+     id="line23" />
+  <text
+     x="900"
+     y="559.21216"
+     fill="#f23645"
+     font-size="20px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text23">&lt;15K、&gt;100K 寬幅或 8/21 交叉 → 跳過</text>
+  <text
+     x="300.59622"
+     y="558.7005"
+     fill="#f23645"
+     font-size="20px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text23-4"
+     style="fill:#089981;fill-opacity:1">水平窄箱續力 → 貼均線待破</text>
+  <text
+     xml:space="preserve"
+     style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:18.6667px;font-family:Arial;-inkscape-font-specification:'Arial Bold';writing-mode:lr-tb;direction:ltr;fill:#089981;fill-opacity:1;stroke:#2962ff;stroke-width:3;stroke-linecap:square;stroke-miterlimit:20;stroke-dasharray:15.2, 15.2;stroke-opacity:1;paint-order:fill markers stroke"
+     x="329.1897"
+     y="189.5641"
+     id="text30"><tspan
+       sodipodi:role="line"
+       id="tspan30"
+       x="329.1897"
+       y="189.5641"> </tspan></text>
+</svg>

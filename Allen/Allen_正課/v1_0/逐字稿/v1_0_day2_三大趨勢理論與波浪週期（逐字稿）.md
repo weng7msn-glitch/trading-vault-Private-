@@ -6,7 +6,7 @@ lecturer: Allen
 episode: "2"
 title: v1_0_day2_三大趨勢理論與波浪週期（逐字稿）
 source: Local (G:) + Google Drive
-url: file:///G:/我的雲端硬碟/交易倫_課程影音備份/05_v1_0_交易核心思維與基礎趨勢/Day_2.mp4
+url: file:///G:/我的雲端硬碟/交易倫_課程影音備份/05_v1.0_交易核心思維與基礎趨勢/Day_2.mp4
 date: 2026-08-20
 status: organized
 watched: false
