@@ -12775,20 +12775,20 @@ body.tos-chart-theme-rg svg.tos-diag-svg line[stroke="#64748B" i] {
   stroke: #f23645 !important;
 }
 
-/* 模式 3 & 4 共用：護眼冷中灰淺底（降亮不刺眼）＋ 全文字與標註高對比深色適配 */
+/* 模式 3 & 4 共用：護眼冷中灰淺底（WCAG 高對比寶石色階，字只改 fill、線只改 stroke 絕不糊字） */
 body.tos-chart-theme-light svg.tos-diag-svg {
-  background: #b8c0cc !important;
+  background: #bdc5d1 !important;
   border-radius: 10px;
 }
 body.tos-chart-theme-light svg.tos-diag-svg rect[fill="#19202D" i],
 body.tos-chart-theme-light svg.tos-diag-svg rect[fill="#18202E" i] {
-  fill: #c6cdd7 !important;
+  fill: #cad1dc !important;
   fill-opacity: 1 !important;
   stroke: #94a0b2 !important;
   stroke-opacity: 0.9 !important;
 }
 body.tos-chart-theme-light svg.tos-diag-svg rect[fill="#23161D" i] {
-  fill: #d6c2c7 !important;
+  fill: #d8c6cb !important;
   fill-opacity: 1 !important;
   stroke: #be123c !important;
   stroke-opacity: 0.78 !important;
@@ -12809,7 +12809,7 @@ body.tos-chart-theme-light svg.tos-diag-svg [fill="#60A5FA" i] {
 }
 body.tos-chart-theme-light svg.tos-diag-svg [fill="#34D399" i],
 body.tos-chart-theme-light svg.tos-diag-svg [fill="#10B981" i] {
-  fill: #047857 !important;
+  fill: #065f46 !important;
 }
 body.tos-chart-theme-light svg.tos-diag-svg [fill="#FBBF24" i],
 body.tos-chart-theme-light svg.tos-diag-svg [fill="#F59E0B" i] {
@@ -12817,21 +12817,40 @@ body.tos-chart-theme-light svg.tos-diag-svg [fill="#F59E0B" i] {
 }
 body.tos-chart-theme-light svg.tos-diag-svg [fill="#C4B5FD" i],
 body.tos-chart-theme-light svg.tos-diag-svg [fill="#C084FC" i] {
-  fill: #6d28d9 !important;
+  fill: #5b21b6 !important;
 }
 body.tos-chart-theme-light svg.tos-diag-svg [fill="#FCA5A5" i],
 body.tos-chart-theme-light svg.tos-diag-svg [fill="#FB7185" i],
 body.tos-chart-theme-light svg.tos-diag-svg [fill="#F87171" i] {
   fill: #b91c1c !important;
 }
-body.tos-chart-theme-light svg.tos-diag-svg line[stroke="#CCCCCC" i],
-body.tos-chart-theme-light svg.tos-diag-svg [fill="#CCCCCC" i] {
+/* 鐵律：PDH 虛線只改 stroke、PDH 文字只改 fill，嚴禁文字誤套 stroke 導致變粗糊字 */
+body.tos-chart-theme-light svg.tos-diag-svg line[stroke="#CCCCCC" i] {
   stroke: #475569 !important;
-  fill: #475569 !important;
+}
+body.tos-chart-theme-light svg.tos-diag-svg text[fill="#CCCCCC" i],
+body.tos-chart-theme-light svg.tos-diag-svg tspan[fill="#CCCCCC" i] {
+  fill: #334155 !important;
 }
 body.tos-chart-theme-light svg.tos-diag-svg line[stroke="#334155" i],
 body.tos-chart-theme-light svg.tos-diag-svg line[stroke="#3B455B" i] {
   stroke: #7c899c !important;
+}
+
+/* 模式 4（淺底紅綠）專屬 K 棒微調：改用更沉穩高對比的紅綠，與淺灰底拉開立體度 */
+body.tos-chart-theme-light.tos-chart-theme-rg svg.tos-diag-svg rect[fill="#8B9BB4" i] {
+  fill: #059669 !important;
+}
+body.tos-chart-theme-light.tos-chart-theme-rg svg.tos-diag-svg rect[fill="#8B9BB4" i]:not([stroke="#38BDF8" i]):not([stroke="#C084FC" i]):not([stroke="#F23645" i]):not([stroke="#34D399" i]),
+body.tos-chart-theme-light.tos-chart-theme-rg svg.tos-diag-svg line[stroke="#CBD5E1" i] {
+  stroke: #059669 !important;
+}
+body.tos-chart-theme-light.tos-chart-theme-rg svg.tos-diag-svg rect[fill="#161A23" i] {
+  fill: #dc2626 !important;
+}
+body.tos-chart-theme-light.tos-chart-theme-rg svg.tos-diag-svg rect[fill="#161A23" i]:not([stroke="#38BDF8" i]):not([stroke="#C084FC" i]):not([stroke="#34D399" i]):not([stroke="#10B981" i]),
+body.tos-chart-theme-light.tos-chart-theme-rg svg.tos-diag-svg line[stroke="#64748B" i] {
+  stroke: #dc2626 !important;
 }
 
 /* 模式 3 專屬：黑白淺底（空心白牛 K ＋ 實心黑熊 K） */
