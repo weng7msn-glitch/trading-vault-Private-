@@ -12717,3 +12717,140 @@ body.theme-light .tos-wrap .tos-sizer-rstrip-2 .tos-rstrip-item:not(:last-child)
     transform: none;
   }
 }
+
+/* ==========================================================================
+ * 策略圖解 K 線三模式即時切換（預設深灰 ↔ 熊紅牛綠 ↔ 黑白淺底）
+ * 零改原檔、全站同步（策略聖經內嵌圖 ＋ Lightbox ＋ 實戰拆解 Stepper）
+ * ========================================================================== */
+.modal.tos-diag-zoom-shell .tos-diag-theme-btn {
+  position: absolute;
+  left: 14px;
+  top: 5px !important;
+  z-index: 20;
+  height: 22px !important;
+  min-height: 22px !important;
+  padding: 0 9px !important;
+  font-size: 11.5px !important;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: 6px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: rgba(148, 163, 184, 0.82) !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+.modal.tos-diag-zoom-shell .tos-diag-theme-btn:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+  color: var(--text-normal) !important;
+}
+.modal.tos-diag-zoom-shell .tos-diag-theme-btn.is-active {
+  background: rgba(56, 189, 248, 0.14) !important;
+  border-color: rgba(56, 189, 248, 0.38) !important;
+  color: #38bdf8 !important;
+}
+
+/* 模式 2：熊紅牛綠（深底經典 TV 風） */
+body.tos-chart-theme-rg svg.tos-diag-svg rect[fill="#8B9BB4" i] {
+  fill: #089981 !important;
+}
+body.tos-chart-theme-rg svg.tos-diag-svg rect[fill="#8B9BB4" i][stroke="#CBD5E1" i] {
+  stroke: #26a69a !important;
+}
+body.tos-chart-theme-rg svg.tos-diag-svg line[stroke="#CBD5E1" i] {
+  stroke: #26a69a !important;
+}
+body.tos-chart-theme-rg svg.tos-diag-svg rect[fill="#161A23" i] {
+  fill: #f23645 !important;
+}
+body.tos-chart-theme-rg svg.tos-diag-svg rect[fill="#161A23" i][stroke="#64748B" i] {
+  stroke: #fb7185 !important;
+}
+body.tos-chart-theme-rg svg.tos-diag-svg line[stroke="#64748B" i] {
+  stroke: #fb7185 !important;
+}
+
+/* 模式 3：黑白淺底（Allen 實盤護眼淺冷灰底 ＋ 空心白牛 K ＋ 實心黑熊 K） */
+body.tos-chart-theme-bw svg.tos-diag-svg {
+  background: #dce0e6 !important;
+  border-radius: 10px;
+}
+body.tos-chart-theme-bw svg.tos-diag-svg rect[fill="#19202D" i],
+body.tos-chart-theme-bw svg.tos-diag-svg rect[fill="#18202E" i] {
+  fill: #e7ebf0 !important;
+  fill-opacity: 1 !important;
+  stroke: #b6c0cf !important;
+  stroke-opacity: 0.9 !important;
+}
+body.tos-chart-theme-bw svg.tos-diag-svg rect[fill="#23161D" i] {
+  fill: #f4e6e9 !important;
+  fill-opacity: 1 !important;
+  stroke: #e11d48 !important;
+  stroke-opacity: 0.72 !important;
+}
+/* 牛 K：空心純白實體 ＋ 深黑邊框與影線 */
+body.tos-chart-theme-bw svg.tos-diag-svg rect[fill="#8B9BB4" i] {
+  fill: #ffffff !important;
+}
+body.tos-chart-theme-bw svg.tos-diag-svg rect[fill="#8B9BB4" i][stroke="#CBD5E1" i] {
+  stroke: #1e293b !important;
+}
+body.tos-chart-theme-bw svg.tos-diag-svg line[stroke="#CBD5E1" i] {
+  stroke: #1e293b !important;
+}
+/* 熊 K：實心深黑實體 ＋ 深黑邊框與影線 */
+body.tos-chart-theme-bw svg.tos-diag-svg rect[fill="#161A23" i] {
+  fill: #111827 !important;
+}
+body.tos-chart-theme-bw svg.tos-diag-svg rect[fill="#161A23" i][stroke="#64748B" i] {
+  stroke: #111827 !important;
+}
+body.tos-chart-theme-bw svg.tos-diag-svg line[stroke="#64748B" i] {
+  stroke: #111827 !important;
+}
+/* 淺底高對比文字與標註自動深色化（保留圓球白字不動） */
+body.tos-chart-theme-bw svg.tos-diag-svg [fill="#E2E8F0" i],
+body.tos-chart-theme-bw svg.tos-diag-svg [fill="#CBD5E1" i] {
+  fill: #0f172a !important;
+}
+body.tos-chart-theme-bw svg.tos-diag-svg [fill="#94A3B8" i],
+body.tos-chart-theme-bw svg.tos-diag-svg [fill="#64748B" i] {
+  fill: #334155 !important;
+}
+body.tos-chart-theme-bw svg.tos-diag-svg [fill="#38BDF8" i],
+body.tos-chart-theme-bw svg.tos-diag-svg [fill="#7DD3FC" i],
+body.tos-chart-theme-bw svg.tos-diag-svg [fill="#93C5FD" i],
+body.tos-chart-theme-bw svg.tos-diag-svg [fill="#60A5FA" i] {
+  fill: #0369a1 !important;
+}
+body.tos-chart-theme-bw svg.tos-diag-svg [fill="#34D399" i],
+body.tos-chart-theme-bw svg.tos-diag-svg [fill="#10B981" i] {
+  fill: #047857 !important;
+}
+body.tos-chart-theme-bw svg.tos-diag-svg [fill="#FBBF24" i],
+body.tos-chart-theme-bw svg.tos-diag-svg [fill="#F59E0B" i] {
+  fill: #b45309 !important;
+}
+body.tos-chart-theme-bw svg.tos-diag-svg [fill="#C4B5FD" i],
+body.tos-chart-theme-bw svg.tos-diag-svg [fill="#C084FC" i] {
+  fill: #6d28d9 !important;
+}
+body.tos-chart-theme-bw svg.tos-diag-svg [fill="#FCA5A5" i],
+body.tos-chart-theme-bw svg.tos-diag-svg [fill="#FB7185" i],
+body.tos-chart-theme-bw svg.tos-diag-svg [fill="#F87171" i] {
+  fill: #dc2626 !important;
+}
+body.tos-chart-theme-bw svg.tos-diag-svg line[stroke="#CCCCCC" i],
+body.tos-chart-theme-bw svg.tos-diag-svg [fill="#CCCCCC" i] {
+  stroke: #475569 !important;
+  fill: #475569 !important;
+}
+body.tos-chart-theme-bw svg.tos-diag-svg line[stroke="#334155" i],
+body.tos-chart-theme-bw svg.tos-diag-svg line[stroke="#3B455B" i] {
+  stroke: #94a3b8 !important;
+}

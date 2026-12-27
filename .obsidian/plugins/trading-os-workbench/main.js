@@ -3573,6 +3573,50 @@ function syncHideWinBtns(modalEl, open) {
   }
 }
 
+var TOS_CHART_THEME_KEY = "tos_chart_theme_mode";
+var TOS_CHART_THEMES = [
+  { id: "dark", label: "\u{1F3A8} \u6DF1\u7070", title: "K \u7DDA\u6A21\u5F0F\uFF1A\u9810\u8A2D\u6DF1\u7070\uFF08\u9EDE\u64CA\u5207\u63DB\u718A\u7D05\u725B\u7DA0\uFF09" },
+  { id: "rg", label: "\u{1F7E2} \u718A\u7D05\u725B\u7DA0", title: "K \u7DDA\u6A21\u5F0F\uFF1A\u718A\u7D05\u725B\u7DA0\uFF08\u9EDE\u64CA\u5207\u63DB\u9ED1\u767D\u6DFA\u5E95\uFF09" },
+  { id: "bw", label: "\u2B1C \u9ED1\u767D\u6DFA\u5E95", title: "K \u7DDA\u6A21\u5F0F\uFF1A\u9ED1\u767D\u6DFA\u5E95\uFF08\u9EDE\u64CA\u5207\u56DE\u9810\u8A2D\u6DF1\u7070\uFF09" }
+];
+function getChartThemeMode() {
+  try {
+    const v = window.localStorage?.getItem(TOS_CHART_THEME_KEY);
+    if (v === "rg" || v === "bw" || v === "dark") return v;
+  } catch {
+  }
+  return "dark";
+}
+function applyChartThemeMode(mode, persist = true) {
+  const m = mode === "rg" || mode === "bw" ? mode : "dark";
+  if (typeof document !== "undefined" && document.body) {
+    document.body.classList.toggle("tos-chart-theme-rg", m === "rg");
+    document.body.classList.toggle("tos-chart-theme-bw", m === "bw");
+    const meta = TOS_CHART_THEMES.find((t) => t.id === m) || TOS_CHART_THEMES[0];
+    document.querySelectorAll(".tos-chart-theme-btn").forEach((btn) => {
+      btn.textContent = meta.label;
+      btn.setAttribute("title", meta.title);
+      btn.classList.toggle("is-active", m !== "dark");
+    });
+  }
+  if (persist) {
+    try {
+      window.localStorage?.setItem(TOS_CHART_THEME_KEY, m);
+    } catch {
+    }
+  }
+  return m;
+}
+function cycleChartThemeMode() {
+  const cur = getChartThemeMode();
+  const idx = TOS_CHART_THEMES.findIndex((t) => t.id === cur);
+  const next = TOS_CHART_THEMES[(idx + 1) % TOS_CHART_THEMES.length];
+  return applyChartThemeMode(next.id, true);
+}
+if (typeof document !== "undefined" && document.body) {
+  applyChartThemeMode(getChartThemeMode(), false);
+}
+
 var DiagramZoomModal = class extends import_obsidian3.Modal {
   constructor(app, title, spec, imgSrc = "", openNotePath, displayCaption, series, initialIdx = 0) {
     super(app);
@@ -3616,6 +3660,13 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
       this.isFullscreen = false;
     }
     this.showV2Caption = false;
+    const themeBtn = this.modalEl.createEl("button", { cls: "tos-diag-theme-btn tos-chart-theme-btn" });
+    themeBtn.type = "button";
+    themeBtn.onclick = (ev) => {
+      ev.stopPropagation();
+      cycleChartThemeMode();
+    };
+    applyChartThemeMode(getChartThemeMode(), false);
     const capBtn = this.modalEl.createEl("button", { cls: "tos-diag-cap-btn", text: "\u{1F4DD} \u5716\u8AAA" });
     capBtn.type = "button";
     capBtn.title = "\u5C55\u958B / \u6536\u5408\u4E0B\u65B9\u5224/\u505A/\u7981\u5716\u8AAA\uFF08C\uFF09";
@@ -5612,6 +5663,10 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
       btn.onclick = () => this.switchPlaybook(item.id);
     }
     const editGrp = topBar.createDiv({ cls: "tos-stepper-edit-grp" });
+    const stepperThemeBtn = editGrp.createEl("button", { cls: "tos-stepper-edit-btn tos-chart-theme-btn" });
+    stepperThemeBtn.type = "button";
+    stepperThemeBtn.onclick = () => cycleChartThemeMode();
+    applyChartThemeMode(getChartThemeMode(), false);
     if (this.editMode) {
       const expBtn = editGrp.createEl("button", {
         cls: "tos-stepper-edit-btn",
