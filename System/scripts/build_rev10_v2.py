@@ -149,13 +149,15 @@ def build_rev10() -> str:
   <text x="{x3 + 10:.1f}" y="{y_ah - 10:.1f}" fill="#F472B6" font-size="12" font-weight="800" text-anchor="end">ASH</text>
   <text x="{x3 + 10:.1f}" y="{y_al + 18:.1f}" fill="#C084FC" font-size="12" font-weight="800" text-anchor="end">ASL</text>
 
-  <!-- ASH 上方鏡像示意（對應圖 1：趨勢向上衝破 ASH 假突破 → 跌回內側後續圖形做空） -->
-  <line x1="{x0 - 14:.1f}" y1="{y_ah:.1f}" x2="{x7 + 18:.1f}" y2="{y_ah:.1f}" stroke="#F472B6" stroke-width="1.2" stroke-dasharray="5,4" stroke-opacity="0.55"/>
+  <!-- ASH 上方鏡像示意（100% 忠於 29 課 13:53 Allen 紅筆：貼 ASH 築形 → 尖頂衝破 ASH 假突破圈 → 直接砸破頸線） -->
+  <line x1="{x0 - 14:.1f}" y1="{y_ah:.1f}" x2="{x7 + 18:.1f}" y2="{y_ah:.1f}" stroke="#F472B6" stroke-width="1.2" stroke-dasharray="5,4" stroke-opacity="0.58"/>
   <rect x="{x4 - 16:.1f}" y="{b.py(118.8):.1f}" width="{x7 - x4 + 34:.1f}" height="{y_ah - b.py(118.8):.1f}" rx="10"
         fill="#F472B6" fill-opacity="0.045" stroke="#F472B6" stroke-width="1.1" stroke-dasharray="5,4" stroke-opacity="0.48"/>
-  <polyline points="{x4:.1f},{y_ah - 4:.1f} {x4 + 26:.1f},{b.py(116.2):.1f} {x4 + 50:.1f},{b.py(114.2):.1f} {x4 + 78:.1f},{b.py(117.6):.1f} {x4 + 104:.1f},{b.py(115.0):.1f} {x4 + 132:.1f},{b.py(118.2):.1f} {x8 - 10:.1f},{b.py(109.2):.1f}"
-            fill="none" stroke="#F472B6" stroke-width="1.6" stroke-dasharray="4,3" stroke-opacity="0.68" marker-end="url(#arrPk)"/>
-  <text x="{(x4 + x7)/2:.1f}" y="{b.py(119.3):.1f}" fill="#F472B6" font-size="11.5" font-weight="700" text-anchor="middle" opacity="0.88">鏡像做空：衝破 ASH 假突破 → 跌回內側形成後續空方圖形</text>
+  <polyline points="{x4 - 6:.1f},{b.py(110.2):.1f} {x4 + 24:.1f},{b.py(112.8):.1f} {x4 + 48:.1f},{b.py(111.0):.1f} {x4 + 74:.1f},{b.py(112.9):.1f} {x4 + 94:.1f},{b.py(111.6):.1f} {x4 + 124:.1f},{b.py(117.6):.1f} {x8 - 10:.1f},{b.py(108.8):.1f}"
+            fill="none" stroke="#F472B6" stroke-width="1.7" stroke-dasharray="4,3" stroke-opacity="0.78" marker-end="url(#arrPk)"/>
+  <circle cx="{x4 + 124:.1f}" cy="{b.py(117.6):.1f}" r="9" fill="#F472B6" fill-opacity="0.16" stroke="#F472B6" stroke-width="1.4"/>
+  <line x1="{x4 + 16:.1f}" y1="{b.py(110.8):.1f}" x2="{x8 + 4:.1f}" y2="{b.py(110.8):.1f}" stroke="#F472B6" stroke-width="1.0" stroke-dasharray="3,3" stroke-opacity="0.45"/>
+  <text x="{(x4 + x7)/2:.1f}" y="{b.py(119.3):.1f}" fill="#F472B6" font-size="11.5" font-weight="700" text-anchor="middle" opacity="0.9">鏡像做空：貼 ASH 築形 → 衝破 ASH 假突破（圈）→ 砸破頸線</text>
 
   <!-- ① 下方亞盤外側假突破區（對應主人黃圈：趨勢向下跌破 ASL 掃低築底） -->
   <rect x="{x4 - 18:.1f}" y="{y_al + 6:.1f}" width="{x7 - x4 + 36:.1f}" height="{b.py(90.6) - (y_al + 6):.1f}" rx="12"
