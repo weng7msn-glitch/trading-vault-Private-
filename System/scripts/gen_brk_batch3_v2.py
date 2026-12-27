@@ -135,50 +135,74 @@ def gen_brk_12() -> str:
 
 
 # ==============================================================================
-# BRK-13：+1.2R 零風險點（先平 25% 鎖 +0.3R ＋ 止損拉至破位前高低附近）
+# BRK-13：+1.2R 零風險點（26 根細膩多浪 ＋ 真算四均線 ＋ 壓縮破位回踩進場 ＋ 平 25% 鎖 +0.3R ＋ 移損）
 # ==============================================================================
 def gen_brk_13() -> str:
     closes = [
-        98.2, 99.0, 98.6, 99.2, 98.8,    # 0-4: 壓縮箱體（前低 98.2）
-        101.6, 100.4,                     # 5-6: 突破後回踩 100.0 進場（SL=98.0, 1R=2.0）
-        101.4, 102.6,                     # 7-8: Bar 8 觸及 +1.2R (102.4)！
-        101.8, 103.6, 105.4, 106.8,       # 9-12: 零風險後安心持倉奔跑
+        96.4, 97.2, 98.2, 97.8, 98.8,           # 0-4: 順勢上推至箱體前緣
+        99.4, 98.6, 99.5, 98.8, 99.4,           # 5-9: 窄箱壓縮蓄力（前低支撐 ~98.3）
+        101.6,                                   # 10: 大實體強勢破位
+        100.8, 100.2,                            # 11-12: 回踩突破結構進場（Entry=100.0, SL=98.0, 1R=2.0）
+        100.9, 101.6, 101.2, 102.6,              # 13-16: 細膩推進，Bar 16 觸及 +1.2R (102.4)！
+        102.0, 101.2, 101.8, 103.2, 104.4,       # 17-21: 零風險回測新止損上方後再次啟動
+        103.8, 105.2, 106.4, 107.2,              # 22-25: 剩餘 75% 順 8/21 EMA 安心奔跑至 +3.6R
     ]
     overrides = {
-        5: (98.8, 101.8, 98.6, 101.6),
-        6: (101.6, 101.8, 99.8, 100.4),
-        8: (101.4, 102.8, 101.2, 102.6),  # 觸及 +1.2R (102.4)
+        5:  (98.8, 99.7, 98.5, 99.4),
+        9:  (98.8, 99.7, 98.4, 99.4),
+        10: (99.4, 102.0, 99.2, 101.6),          # 突破 K
+        12: (100.8, 101.0, 99.8, 100.2),         # 回踩進場
+        16: (101.2, 102.8, 101.0, 102.6),        # ① 觸及 +1.2R (102.4)
+        18: (102.0, 102.2, 100.4, 101.2),        # 零風險回踩測試（守住新止損上方）
+        25: (106.4, 107.6, 106.2, 107.2),
     }
-    candles = build_continuous_candles(closes, open0=97.8, overrides=overrides)
+    candles = build_continuous_candles(closes, open0=95.8, overrides=overrides)
     entry_p, sl_old, r12_p, sl_new = 100.0, 98.0, 102.4, 99.4
-    b = auto_bounds(54, 1146, 100, 594, candles, extra_prices=[96.8, 108.2], n_bars=15, pad_x=20, pad_top_ratio=0.06, pad_bot_ratio=0.06)
+    assert abs((r12_p - entry_p) / (entry_p - sl_old) - 1.2) < 1e-6
+    assert candles[16][1] >= r12_p and candles[18][2] > sl_new
+
+    b = auto_bounds(
+        52, 1148, 104, 594, candles,
+        extra_prices=[94.6, 108.8], n_bars=28, pad_x=18, pad_top_ratio=0.06, pad_bot_ratio=0.06,
+    )
     y_e, y_old, y_12, y_new = b.py(entry_p), b.py(sl_old), b.py(r12_p), b.py(sl_new)
-    x8 = b.bx(8)
+    x10, x12, x16 = b.bx(10), b.bx(12), b.bx(16)
+
+    w8 = [95.2 + 0.08 * i for i in range(15)]
+    w21 = [94.4 + 0.06 * i for i in range(30)]
+    w50 = [93.4 + 0.04 * i for i in range(60)]
+    w200 = [92.2 + 0.01 * i for i in range(210)]
 
     body = f'''  <rect x="28" y="46" width="1144" height="572" rx="6" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="50" y="78" font-size="17" font-weight="800"><tspan fill="#93C5FD">① 觸及 +1.2R 零風險點</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 先平 25%（鎖 +0.3R）＋ 止損拉至破位前低附近</tspan></text>
+  <text x="50" y="76" font-size="16.5" font-weight="800"><tspan fill="#93C5FD">① 觸及 +1.2R 零風險點</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 先平 25%（鎖 +0.3R）＋ 止損拉至破位前低附近</tspan></text>
+  <text x="1146" y="76" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="end">三目標：1.移風險 → 2.最大化 → 3.鎖利潤</text>
+
+  <!-- 壓縮箱體（破位前低支撐區） -->
+  <rect x="{b.bx(5) - 8:.1f}" y="{b.py(99.8):.1f}" width="{b.bx(9) - b.bx(5) + 16:.1f}" height="{b.py(98.3) - b.py(99.8):.1f}" fill="url(#obGrad)" stroke="{COLOR_OB}" stroke-width="1" stroke-opacity="0.36"/>
+  <text x="{b.bx(7):.1f}" y="{b.py(99.8) - 10:.1f}" fill="#FBBF24" font-size="13.5" font-weight="800" text-anchor="middle">壓縮箱體前低</text>
 
   <!-- +1.2R 觸發線 -->
-  <line x1="54" y1="{y_12:.1f}" x2="1146" y2="{y_12:.1f}" stroke="#34D399" stroke-width="1.8" stroke-dasharray="7,4"/>
-  <text x="1138" y="{y_12 - 10:.1f}" fill="#34D399" font-size="{FONT_L2}" font-weight="800" text-anchor="end">+1.2R 零風險點（先平 25% 落袋 +0.3R）</text>
+  <line x1="{x12 - 12:.1f}" y1="{y_12:.1f}" x2="{b.bx(25):.1f}" y2="{y_12:.1f}" stroke="#34D399" stroke-width="1.7" stroke-dasharray="7,4"/>
+  <text x="{x16 - 20:.1f}" y="{y_12 - 10:.1f}" fill="#34D399" font-size="{FONT_L3}" font-weight="800" text-anchor="end">+1.2R 零風險點（1 手平 0.25，落袋鎖 +0.3R）</text>
 
   <!-- 進場價參考線 -->
-  <line x1="54" y1="{y_e:.1f}" x2="1146" y2="{y_e:.1f}" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4" stroke-opacity="0.6"/>
-  <text x="58" y="{y_e - 8:.1f}" fill="#94A3B8" font-size="13.5" font-weight="700">進場價 Entry（未達 +1.2R 前不減險）</text>
+  <line x1="{x12 - 12:.1f}" y1="{y_e:.1f}" x2="{x16 + 24:.1f}" y2="{y_e:.1f}" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4" stroke-opacity="0.65"/>
+  <text x="56" y="{y_e - 8:.1f}" fill="#94A3B8" font-size="13.5" font-weight="700">未達 +1.2R 前不減險（正常承擔 -1R）</text>
 
   <!-- 原止損 SL (-1R) → 拉近至破位前低附近 -->
-  <line x1="54" y1="{y_old:.1f}" x2="{x8 + 30:.1f}" y2="{y_old:.1f}" stroke="#F23645" stroke-width="2.2"/>
-  <text x="58" y="{y_old - 8:.1f}" fill="{RED_TXT}" font-size="{FONT_L3}" font-weight="800">原止損 SL（-1.0R）</text>
+  <line x1="54" y1="{y_old:.1f}" x2="{x16 + 18:.1f}" y2="{y_old:.1f}" stroke="#F23645" stroke-width="2.0"/>
+  <text x="{b.bx(6):.1f}" y="{y_old + 20:.1f}" fill="{RED_TXT}" font-size="{FONT_L3}" font-weight="800">原止損 SL（-1.0R）</text>
 
-  <line x1="{x8:.1f}" y1="{y_new:.1f}" x2="1146" y2="{y_new:.1f}" stroke="#34D399" stroke-width="2.4" stroke-dasharray="8,4"/>
-  <text x="1138" y="{y_new + 22:.1f}" fill="#34D399" font-size="{FONT_L2}" font-weight="800" text-anchor="end">新止損：拉至破位前低／支撐附近（剩餘 75% 零風險奔跑）</text>
+  <line x1="{x16:.1f}" y1="{y_new:.1f}" x2="{b.bx(25):.1f}" y2="{y_new:.1f}" stroke="#34D399" stroke-width="2.3" stroke-dasharray="8,4"/>
+  <text x="{b.bx(25) - 6:.1f}" y="{y_new + 22:.1f}" fill="#34D399" font-size="{FONT_L3}" font-weight="800" text-anchor="end">新止損：破位前低附近（剩餘 75% 零風險奔跑）</text>
 
   <!-- 止損上移大箭頭 -->
-  <line x1="{x8:.1f}" y1="{y_old - 4:.1f}" x2="{x8:.1f}" y2="{y_new + 10:.1f}" stroke="#34D399" stroke-width="3.2" marker-end="url(#arrG)"/>
+  <line x1="{x16:.1f}" y1="{y_old - 4:.1f}" x2="{x16:.1f}" y2="{y_new + 9:.1f}" stroke="#34D399" stroke-width="3.0" marker-end="url(#arrG)"/>
 
-{draw_candles(b, candles, width=18.0, wick_w=1.8, hl={6: CYAN_BOS, 8: GREEN_TXT})}
-{badge(x8, b.py(102.8) - 26, "1", "judge")}
-{badge(x8 + 46, y_new - 18, "2", "act")}
+{draw_4ma(b, candles, w8, w21, w50, w200, show_labels=True, label_x=b.bx(25) + 12)}
+{draw_candles(b, candles, width=13.5, wick_w=1.5, hl={10: CYAN_BOS, 12: CYAN_BOS, 16: GREEN_TXT})}
+{badge(x16, b.py(102.8) - 24, "1", "judge")}
+{badge(x16 + 34, y_new - 18, "2", "act")}
 '''
     return svg_shell(
         "BRK-13", "5M / 15M",
