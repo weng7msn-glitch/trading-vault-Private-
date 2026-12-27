@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg class="tos-diag-svg" data-tos-v2="1" data-v2-titles='{"judge": "判｜亞盤高低假突破 / 頭肩海龜湯", "act": "做｜等回調 OB 或 EMA50 入場（極速推 BE）", "ban": "禁｜告別太早進場與不回調硬追"}' viewBox="0 0 1200 640"
+<svg class="tos-diag-svg" data-tos-v2="1" data-v2-titles='{"judge": "判｜亞盤高低假突破 / 頭肩海龜湯", "act": "做｜等回調 OB 或 EMA50 入場（加分）", "ban": "禁｜告別太早進場與不回調硬追"}' viewBox="0 0 1200 640"
      font-family="'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif"
      xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -13,41 +13,41 @@
     <marker id="arrP" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
       <polygon points="0,1 7,4 0,7" fill="#C084FC"/>
     </marker>
-    <marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <polygon points="0,1 7,4 0,7" fill="#F23645"/>
-    </marker>
   </defs>
 
   <text x="20" y="28" fill="#64748B" font-size="12.5" font-weight="700" font-family="ui-monospace,monospace" opacity="0.72">REV-10</text>
   <text x="1176" y="28" fill="#64748B" font-size="12.5" font-weight="600" text-anchor="end">29 課 12:59–16:59｜核彈加分 ＋ 舊形態升級</text>
 
-  <!-- ==================== 左半：亞盤低位 AL 假突破跌回底部 OB ==================== -->
+  <!-- ==================== 左半：① 亞盤高低點假突破 → 跌回底部 OB ==================== -->
   <rect x="28" y="46" width="560" height="572" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
   <text x="48" y="76" fill="#E2E8F0" font-size="16.5" font-weight="800">① 亞盤高低點假突破 → 跌回底部 OB（核彈加分）</text>
 
-  <!-- 淡藍亞盤箱 ＋ 淡綠倫敦盤 -->
+  <!-- 淡藍亞盤箱（清晰標註 ASH / ASL） -->
   <rect x="48.0" y="168.9" width="130.3" height="153.8"
         fill="#3B82F6" fill-opacity="0.09" stroke="#60A5FA" stroke-width="1.0" stroke-dasharray="4,3" stroke-opacity="0.55"/>
-  <text x="113.1" y="160.9" fill="#93C5FD" font-size="11.5" font-weight="800" text-anchor="middle">亞盤區間 (Asia)</text>
+  <text x="50.0" y="160.9" fill="#93C5FD" font-size="11.5" font-weight="800">亞盤 (Asia)</text>
+  <text x="176.3" y="160.9" fill="#C084FC" font-size="11.5" font-weight="800" text-anchor="end">ASH</text>
+  <text x="176.3" y="338.6" fill="#C084FC" font-size="11.5" font-weight="800" text-anchor="end">ASL</text>
 
+  <!-- 淡綠倫敦盤（標籤置於右上清淨處） -->
   <rect x="191.7" y="278.6" width="305.4" height="272.9"
         fill="#10B981" fill-opacity="0.045" stroke="#10B981" stroke-width="0.9" stroke-opacity="0.22"/>
-  <text x="203.7" y="272.6" fill="#34D399" font-size="11" font-weight="700" opacity="0.85">倫敦盤 (London)</text>
+  <text x="493.1" y="294.6" fill="#34D399" font-size="11.5" font-weight="700" text-anchor="end" opacity="0.88">倫敦盤 (London)</text>
 
-  <!-- AL 亞盤低位紫虛線 -->
+  <!-- ASL 亞盤低位紫虛線 ＋ 底部小結構白虛線 -->
   <line x1="48.0" y1="322.6" x2="404.9" y2="322.6" stroke="#C084FC" stroke-width="1.5" stroke-dasharray="6,4" stroke-opacity="0.88"/>
-  <text x="52.0" y="338.6" fill="#C084FC" font-size="11.5" font-weight="800">AL / ASH 亞盤極值</text>
+  <line x1="229.1" y1="397.8" x2="336.0" y2="397.8" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,4" stroke-opacity="0.7"/>
 
-  <!-- 假突破 AL 後跌回底部 OB -->
+  <!-- 假突破 ASH/ASL 回調弧線 -->
   <circle cx="343.4" cy="274.8" r="5" fill="#C084FC" fill-opacity="0.32" stroke="#C084FC" stroke-width="1.5"/>
-  <text x="347.4" y="261.8" fill="#C084FC" font-size="12" font-weight="800" text-anchor="middle">★ 假突破 AL 跌回 OB</text>
+  <text x="343.4" y="261.8" fill="#C084FC" font-size="12" font-weight="800" text-anchor="middle">★ 假突破 ASH/ASL 回調</text>
   <path d="M 388.9,339.7 Q 467.1,377.3 473.1,421.7"
         fill="none" stroke="#C084FC" stroke-width="1.6" stroke-dasharray="4,3" stroke-opacity="0.85" marker-end="url(#arrP)"/>
 
   <!-- 底部琥珀金未測 OB -->
   <rect x="263.6" y="455.9" width="230.6" height="54.7"
         fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1.2" stroke-opacity="0.75"/>
-  <text x="378.9" y="504.6" fill="#FBBF24" font-size="11.5" font-weight="800" text-anchor="middle">底部未測 OB (可切 3M)</text>
+  <text x="390.9" y="504.6" fill="#FBBF24" font-size="11.5" font-weight="800" text-anchor="middle">底部未測 OB (可切 3M)</text>
 
   <!-- 進場線 / SL 紅線 / 預期起飛箭頭 -->
   <line x1="475.1" y1="473.0" x2="574" y2="473.0" stroke="#34D399" stroke-width="1.4" stroke-dasharray="4,3"/>
@@ -71,7 +71,7 @@
   <line x1="272.6" y1="442.2" x2="272.6" y2="534.5" stroke="#64748B" stroke-width="1.8"/>
   <rect x="265.1" y="452.5" width="15.0" height="64.9" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
   <line x1="308.0" y1="367.1" x2="308.0" y2="524.2" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="300.5" y="377.3" width="15.0" height="140.1" fill="#8B9BB4" stroke="#38BDF8" stroke-width="2.1"/>
+  <rect x="300.5" y="377.3" width="15.0" height="140.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
   <line x1="343.4" y1="274.8" x2="343.4" y2="387.6" stroke="#C084FC" stroke-width="1.8"/>
   <rect x="335.9" y="291.9" width="15.0" height="85.4" fill="#8B9BB4" stroke="#C084FC" stroke-width="2.1"/>
   <line x1="378.9" y1="285.1" x2="378.9" y2="353.4" stroke="#64748B" stroke-width="1.8"/>
@@ -82,37 +82,31 @@
   <rect x="442.2" y="397.8" width="15.0" height="41.0" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
   <line x1="485.1" y1="432.0" x2="485.1" y2="490.1" stroke="#64748B" stroke-width="1.8"/>
   <rect x="477.6" y="438.8" width="15.0" height="27.3" fill="#161A23" stroke="#34D399" stroke-width="2.1"/>
-  <polyline points="60.0,247.5 95.4,237.2 130.9,227.0 166.3,240.6 201.7,288.5 237.1,339.7 272.6,387.6 308.0,404.7 343.4,401.2 378.9,397.8 414.3,401.2 449.7,408.1 485.1,413.2" fill="none" stroke="#F23645" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="60.0,250.9 95.4,238.9 130.9,230.4 166.3,244.1 201.7,295.3 237.1,353.4 272.6,397.8 308.0,418.3 343.4,416.6 378.9,414.9 414.3,420.0 449.7,428.6 485.1,438.8" fill="none" stroke="#F23645" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="52.0" y="354.6" fill="#F23645" font-size="11.5" font-weight="800">5M EMA50</text>
   <polygon points="485.1,475.0 479.6,484.0 490.6,484.0" fill="#34D399"/>
   <text x="497.1" y="484.0" fill="#34D399" font-size="11.5" font-weight="800">Limit 加分進場</text>
   <circle cx="343.4" cy="232.8" r="13" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.5"/>
   <text x="343.4" y="237.8" fill="#FFFFFF" font-size="15" font-weight="900" text-anchor="middle">1</text>
 
-  <!-- ==================== 右半：頭肩頂破頸線 → 回調「上方 OB」或「頸線 EMA50」（OR 二選一） ==================== -->
+  <!-- ==================== 右半：② 頭肩／雙頂底／海龜湯 → 回調 OB「或」EMA50（極簡美學） ==================== -->
   <rect x="612" y="46" width="560" height="572" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
   <text x="632" y="76" fill="#E2E8F0" font-size="16.5" font-weight="800">② 頭肩／雙頂底／海龜湯 → 回調 OB「或」EMA50（加分）</text>
 
-  <!-- 頭肩頂標記（左肩 / 頭 / 右肩） -->
   <text x="679.4" y="206.7" fill="#94A3B8" font-size="11.5" font-weight="700" text-anchor="middle">左肩</text>
   <text x="785.7" y="128.1" fill="#C084FC" font-size="12" font-weight="800" text-anchor="middle">頭（假突破）</text>
   <text x="856.6" y="217.0" fill="#FBBF24" font-size="11.5" font-weight="800" text-anchor="middle">右肩</text>
 
-  <!-- 上方較深回調區：右肩空方 Order Block（清晰分層於頸線上方！） -->
+  <!-- 上方右肩 OB（極簡標示 OB，留白乾淨） -->
   <rect x="847.6" y="227.0" width="308.4" height="47.8"
         fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1.2" stroke-opacity="0.75"/>
-  <text x="1150" y="254.9" fill="#FBBF24" font-size="12" font-weight="800" text-anchor="end">選項 A：較深回調 OB</text>
+  <text x="1146" y="254.9" fill="#FBBF24" font-size="12.5" font-weight="800" text-anchor="end">OB</text>
 
-  <!-- 頸線水平線（貫穿至回踩處） -->
+  <!-- 頸線水平虛線 -->
   <line x1="700.9" y1="343.1" x2="1156" y2="343.1" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="6,4" stroke-opacity="0.78"/>
   <text x="696.9" y="347.1" fill="#94A3B8" font-size="11.5" font-weight="700" text-anchor="end">頸線</text>
 
-  <!-- 下方較淺回調區高亮圓圈（頸線 ＋ 紅 5M EMA50 實盤回踩處！） -->
-  <ellipse cx="1033.7" cy="346.6" rx="28" ry="18" fill="#F23645" fill-opacity="0.12" stroke="#F23645" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <text x="1061.7" y="340.6" fill="#34D399" font-size="11.5" font-weight="800">選項 B：淺回調 EMA50</text>
-  <text x="1061.7" y="357.6" fill="#94A3B8" font-size="10.5" font-weight="700">（不一定要深回上方 OB）</text>
-
-  <!-- 空單預期下殺虛線箭頭（不畫未來實心 K 棒） -->
+  <!-- 空單預期下殺虛線箭頭 -->
   <path d="M 1045.7,368.6 Q 1077.7,442.2 1136,558.4"
         fill="none" stroke="#34D399" stroke-width="2.0" stroke-dasharray="6,5" stroke-opacity="0.82" marker-end="url(#arrG)"/>
 
@@ -131,7 +125,7 @@
   <line x1="856.6" y1="227.0" x2="856.6" y2="329.5" stroke="#CBD5E1" stroke-width="1.8"/>
   <rect x="849.1" y="244.1" width="15.0" height="78.6" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
   <line x1="892.0" y1="237.2" x2="892.0" y2="435.4" stroke="#64748B" stroke-width="1.8"/>
-  <rect x="884.5" y="244.1" width="15.0" height="177.7" fill="#161A23" stroke="#38BDF8" stroke-width="2.1"/>
+  <rect x="884.5" y="244.1" width="15.0" height="177.7" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
   <line x1="927.4" y1="404.7" x2="927.4" y2="466.2" stroke="#64748B" stroke-width="1.8"/>
   <rect x="919.9" y="421.7" width="15.0" height="23.9" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
   <line x1="962.9" y1="384.1" x2="962.9" y2="452.5" stroke="#CBD5E1" stroke-width="1.8"/>
