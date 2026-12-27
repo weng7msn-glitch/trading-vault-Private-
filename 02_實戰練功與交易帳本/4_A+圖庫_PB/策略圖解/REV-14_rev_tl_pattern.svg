@@ -26,7 +26,7 @@
     </marker>
   </defs>
 
-  <text x="20" y="29" fill="#64748B" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace" opacity="0.78">REV-14</text>
+  <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">REV-14</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">5M</tspan></text>
   <text x="1176" y="29" fill="#94A3B8" font-size="13.5" font-weight="600" text-anchor="end">v5 Day 2 15:40 ＋ 29 課 18:20｜5M 舊形態二次升級</text>
 
   <rect x="28" y="46" width="1144" height="572" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
@@ -81,7 +81,7 @@
   <line x1="795.2" y1="282.7" x2="795.2" y2="322.0" stroke="#64748B" stroke-width="2.0"/>
   <rect x="785.2" y="306.3" width="20.0" height="10.5" fill="#161A23" stroke="#34D399" stroke-width="2.1"/>
   <polyline points="72.0,305.2 137.8,301.4 203.5,300.4 269.2,295.5 335.0,291.5 400.8,289.6 466.5,286.7 532.2,289.3 598.0,292.4 663.8,293.9 729.5,294.4 795.2,295.3" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="60.0" y="345.2" fill="#F23645" font-size="14.5" font-weight="800">5M EMA50</text>
+  <text x="60.0" y="345.2" font-size="14.5" font-weight="800"><tspan fill="#38BDF8">5M</tspan><tspan fill="#F23645"> EMA50</tspan></text>
 
   <polygon points="795.2,288.6 789.2,278.6 801.2,278.6" fill="#34D399"/>
   <text x="809.2" y="312.6" fill="#34D399" font-size="16.0" font-weight="800">選項 B：淺回調頸線 ＋ 5M EMA50</text>

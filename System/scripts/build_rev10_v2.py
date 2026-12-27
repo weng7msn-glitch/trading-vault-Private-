@@ -131,7 +131,7 @@ def build_rev10() -> str:
     </marker>
   </defs>
 
-  <text x="20" y="29" fill="#64748B" font-size="{FONT_L4}" font-weight="700" font-family="ui-monospace,monospace" opacity="0.78">REV-10</text>
+  <text x="20" y="29" font-size="{FONT_L4}" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">REV-10</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">5M</tspan></text>
   <text x="1176" y="29" fill="#94A3B8" font-size="{FONT_L4}" font-weight="600" text-anchor="end">29 課 13:32–15:52｜做空＝衝破 ASH 鏡像同理</text>
 
   <rect x="28" y="46" width="1144" height="572" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
@@ -174,7 +174,7 @@ def build_rev10() -> str:
 
 {draw_candles_list(b, candles, width=13.5, wick_w=1.6, hl={20: PURPLE_PIVOT, 30: GREEN_TXT}, wick_hl={20: PURPLE_PIVOT})}
   <polyline points="{ema_pts}" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="{x0 - 10:.1f}" y="{y_al + 22:.1f}" fill="#F23645" font-size="{FONT_L3}" font-weight="800">5M EMA50</text>
+  <text x="{x0 - 10:.1f}" y="{y_al + 22:.1f}" font-size="{FONT_L3}" font-weight="800"><tspan fill="#38BDF8">5M</tspan><tspan fill="#F23645"> EMA50</tspan></text>
 
   <!-- 進場三角與標籤 -->
   <polygon points="{x30:.1f},{y_e + 2:.1f} {x30 - 6:.1f},{y_e + 12:.1f} {x30 + 6:.1f},{y_e + 12:.1f}" fill="#34D399"/>
@@ -274,7 +274,7 @@ def build_rev14() -> str:
     </marker>
   </defs>
 
-  <text x="20" y="29" fill="#64748B" font-size="{FONT_L4}" font-weight="700" font-family="ui-monospace,monospace" opacity="0.78">REV-14</text>
+  <text x="20" y="29" font-size="{FONT_L4}" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">REV-14</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">5M</tspan></text>
   <text x="1176" y="29" fill="#94A3B8" font-size="{FONT_L4}" font-weight="600" text-anchor="end">v5 Day 2 15:40 ＋ 29 課 18:20｜5M 舊形態二次升級</text>
 
   <rect x="28" y="46" width="1144" height="572" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
@@ -306,7 +306,7 @@ def build_rev14() -> str:
 
 {draw_candles_list(b, candles, width=20.0, wick_w=2.0, hl={11: GREEN_TXT})}
   <polyline points="{ema_pts}" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="{b.bx(0) - 12:.1f}" y="{b.py(ema50[0]) + 40:.1f}" fill="#F23645" font-size="{FONT_L3}" font-weight="800">5M EMA50</text>
+  <text x="{b.bx(0) - 12:.1f}" y="{b.py(ema50[0]) + 40:.1f}" font-size="{FONT_L3}" font-weight="800"><tspan fill="#38BDF8">5M</tspan><tspan fill="#F23645"> EMA50</tspan></text>
 
   <polygon points="{x11:.1f},{y_e - 2:.1f} {x11 - 6:.1f},{y_e - 12:.1f} {x11 + 6:.1f},{y_e - 12:.1f}" fill="#34D399"/>
   <text x="{x11 + 14:.1f}" y="{y_e + 22:.1f}" fill="#34D399" font-size="{FONT_L2}" font-weight="800">選項 B：淺回調頸線 ＋ 5M EMA50</text>

@@ -184,6 +184,7 @@ COLOR_ASIA = "#60A5FA"    # 亞盤區間 / ASH・ASL（冰藍，不與月紫撞�
 COLOR_OB = "#F59E0B"      # 未測 OB 訂單塊（琥珀金，字 #FBBF24）
 COLOR_TP = "#10B981"      # 目標 TP / 合法推進（翡翠綠，字 #34D399）
 COLOR_EMA50 = "#F23645"   # 唯一紅 EMA50 / 止損 SL / 禁令（TV 紅）
+COLOR_TF = "#38BDF8"      # 時框代號專屬護眼亮青（1D / 4H / 1H / 5M / 3M）
 
 EMA8_LIGHT = "#E2E8F0"    # BRK 8EMA（深底護眼亮白）
 EMA21_BLUE = "#3B82F6"    # BRK 21EMA
