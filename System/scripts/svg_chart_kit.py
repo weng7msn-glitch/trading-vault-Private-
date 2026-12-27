@@ -172,3 +172,73 @@ class SvgChartBuilder:
 {body}
 </svg>
 '''
+
+
+# ==================== 真實數據引擎 v2（EMA / SMA / 連續 5M K 棒） ====================
+EMA8_LIGHT = "#E2E8F0"    # 深底護眼版 8EMA（取代純黑以確保深背景可視性）
+EMA21_BLUE = "#3B82F6"    # 21EMA
+SMA200_CYAN = "#22D3EE"   # 200SMA
+
+
+def calc_ema(closes: List[float], period: int, warmup_closes: Optional[List[float]] = None) -> List[float]:
+    """真實指數移動平均 EMA 遞推計算（支援隱藏預熱序列，消除起始端生硬折角）。"""
+    assert period >= 1 and len(closes) > 0
+    alpha = 2.0 / (period + 1.0)
+    full = (list(warmup_closes) if warmup_closes else []) + list(closes)
+    ema_val = full[0]
+    out_all = [ema_val]
+    for c in full[1:]:
+        ema_val = alpha * c + (1.0 - alpha) * ema_val
+        out_all.append(ema_val)
+    return out_all[len(full) - len(closes):]
+
+
+def calc_sma(closes: List[float], period: int, warmup_closes: Optional[List[float]] = None) -> List[float]:
+    """真實簡單移動平均 SMA 計算（供 200SMA 等長均線使用）。"""
+    assert period >= 1 and len(closes) > 0
+    full = (list(warmup_closes) if warmup_closes else []) + list(closes)
+    out_all = []
+    acc = 0.0
+    for i, c in enumerate(full):
+        acc += c
+        if i >= period:
+            acc -= full[i - period]
+        denom = min(i + 1, period)
+        out_all.append(acc / denom)
+    return out_all[len(full) - len(closes):]
+
+
+def build_continuous_candles(
+    closes: List[float],
+    open0: float,
+    wick_ups: Optional[List[float]] = None,
+    wick_dns: Optional[List[float]] = None,
+    overrides: Optional[Dict[int, Tuple[float, float, float, float]]] = None,
+) -> List[Tuple[float, float, float, float]]:
+    """
+    由真實連續收盤序列建構 (o, h, l, c) 列表：
+      - 每根 K 棒開盤價嚴格承接前一根收盤價（無人工跳空斷裂）
+      - 上下影線由實體比例與自然微幅波動組成，並保證 l <= min(o, c) <= max(o, c) <= h
+      - overrides 可鎖定關鍵結構 K 棒（如完整 OB 棒、精準進場觸及棒）
+    """
+    n = len(closes)
+    overrides = overrides or {}
+    out: List[Tuple[float, float, float, float]] = []
+    prev_c = open0
+    for i, c in enumerate(closes):
+        if i in overrides:
+            o, h, l, cc = overrides[i]
+            assert l <= min(o, cc) and max(o, cc) <= h, f"Invalid OHLC override at bar {i}"
+            out.append((o, h, l, cc))
+            prev_c = cc
+            continue
+        o = prev_c
+        body = abs(c - o)
+        wu = wick_ups[i] if (wick_ups and i < len(wick_ups)) else max(0.35, body * 0.28)
+        wd = wick_dns[i] if (wick_dns and i < len(wick_dns)) else max(0.35, body * 0.28)
+        h = max(o, c) + wu
+        l = min(o, c) - wd
+        out.append((o, h, l, c))
+        prev_c = c
+    return out
+
