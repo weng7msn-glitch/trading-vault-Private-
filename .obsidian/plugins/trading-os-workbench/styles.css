@@ -12719,6 +12719,34 @@ body.theme-light .tos-wrap .tos-sizer-rstrip-2 .tos-rstrip-item:not(:last-child)
 }
 
 /* ==========================================================================
+ * 策略圖解全域畫質憲法：思源黑體 VF 抗鋸齒 ＋ OB 琥珀細框比照 TP 綠框
+ * ========================================================================== */
+svg.tos-diag-svg {
+  font-family: 'Noto Sans TC', 'PingFang TC', 'Segoe UI', sans-serif !important;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+}
+svg.tos-diag-svg text,
+svg.tos-diag-svg tspan {
+  font-family: 'Noto Sans TC', 'PingFang TC', 'Segoe UI', sans-serif;
+}
+svg.tos-diag-svg text[font-family*="monospace" i],
+svg.tos-diag-svg tspan[font-family*="monospace" i] {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+/* OB 琥珀黃框統一收細，比照 TP 綠框（1px / opacity 0.36）消除粗硬感 */
+svg.tos-diag-svg rect[stroke="#F59E0B" i] {
+  stroke-width: 1 !important;
+  stroke-opacity: 0.36 !important;
+}
+/* 淺底模式收斂極粗字重為原生 700，筆畫勻稱零鋸齒 */
+body.tos-chart-theme-light svg.tos-diag-svg text[font-weight="800"],
+body.tos-chart-theme-light svg.tos-diag-svg tspan[font-weight="800"] {
+  font-weight: 700 !important;
+}
+
+/* ==========================================================================
  * 策略圖解 K 線三模式即時切換（預設深灰 ↔ 熊紅牛綠 ↔ 黑白淺底）
  * 零改原檔、全站同步（策略聖經內嵌圖 ＋ Lightbox ＋ 實戰拆解 Stepper）
  * ========================================================================== */
