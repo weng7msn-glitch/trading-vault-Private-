@@ -135,7 +135,7 @@ def build_rev10() -> str:
   <text x="1176" y="29" fill="#94A3B8" font-size="{FONT_L4}" font-weight="600" text-anchor="end">29 課 13:32–15:52｜做空＝衝破 ASH 鏡像同理</text>
 
   <rect x="28" y="46" width="1144" height="572" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="50" y="80" fill="#E2E8F0" font-size="{FONT_L1}" font-weight="800">① 跌破 ASL 掃低 → ★ 強勢收回加分 → ② 直回未測 OB 掛單</text>
+  <text x="50" y="79" font-size="17" font-weight="800"><tspan fill="#93C5FD">① 跌破 ASL 掃低</tspan><tspan fill="#475569">  →  </tspan><tspan fill="#C4B5FD">★ 強勢收回</tspan><tspan fill="#475569">  →  </tspan><tspan fill="#34D399">② 直回未測 OB</tspan></text>
 
   <!-- 區塊 1：淡藍亞盤箱 -->
   <rect x="{x0 - 12:.1f}" y="{y_ah:.1f}" width="{x8 - x0 + 24:.1f}" height="{y_al - y_ah:.1f}"
@@ -278,7 +278,7 @@ def build_rev14() -> str:
   <text x="1176" y="29" fill="#94A3B8" font-size="{FONT_L4}" font-weight="600" text-anchor="end">v5 Day 2 15:40 ＋ 29 課 18:20｜5M 舊形態二次升級</text>
 
   <rect x="28" y="46" width="1144" height="572" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="50" y="80" fill="#E2E8F0" font-size="{FONT_L1}" font-weight="800">① 5M 舊形態破頸線 → ② 回調上方完整 OB「或」頸線 EMA50</text>
+  <text x="50" y="79" font-size="17" font-weight="800"><tspan fill="#93C5FD">① 5M 舊形態破頸線</tspan><tspan fill="#475569">  →  </tspan><tspan fill="#34D399">② 回調上方 OB 或頸線 EMA50</tspan></text>
 
   <text x="{x1:.1f}" y="{b.py(111.2) - 12:.1f}" fill="#94A3B8" font-size="{FONT_L3}" font-weight="700" text-anchor="middle">左肩</text>
   <text x="{x4:.1f}" y="{b.py(116.0) - 12:.1f}" fill="#E2E8F0" font-size="{FONT_L3}" font-weight="800" text-anchor="middle">頭</text>

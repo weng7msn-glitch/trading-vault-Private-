@@ -33,7 +33,7 @@
   <text x="1176" y="29" fill="#94A3B8" font-size="13.5" font-weight="600" text-anchor="end">29 課 13:32–15:52｜做空＝衝破 ASH 鏡像同理</text>
 
   <rect x="28" y="46" width="1144" height="572" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="50" y="80" fill="#E2E8F0" font-size="20.0" font-weight="800">① 跌破 ASL 掃低 → ★ 強勢收回加分 → ② 直回未測 OB 掛單</text>
+  <text x="50" y="79" font-size="17" font-weight="800"><tspan fill="#93C5FD">① 跌破 ASL 掃低</tspan><tspan fill="#475569">  →  </tspan><tspan fill="#C4B5FD">★ 強勢收回</tspan><tspan fill="#475569">  →  </tspan><tspan fill="#34D399">② 直回未測 OB</tspan></text>
 
   <!-- 區塊 1：淡藍亞盤箱 -->
   <rect x="54.0" y="174.2" width="241.8" height="136.5"

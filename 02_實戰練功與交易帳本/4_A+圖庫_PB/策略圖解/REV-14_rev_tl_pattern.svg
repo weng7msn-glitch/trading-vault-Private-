@@ -30,7 +30,7 @@
   <text x="1176" y="29" fill="#94A3B8" font-size="13.5" font-weight="600" text-anchor="end">v5 Day 2 15:40 ＋ 29 課 18:20｜5M 舊形態二次升級</text>
 
   <rect x="28" y="46" width="1144" height="572" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="50" y="80" fill="#E2E8F0" font-size="20.0" font-weight="800">① 5M 舊形態破頸線 → ② 回調上方完整 OB「或」頸線 EMA50</text>
+  <text x="50" y="79" font-size="17" font-weight="800"><tspan fill="#93C5FD">① 5M 舊形態破頸線</tspan><tspan fill="#475569">  →  </tspan><tspan fill="#34D399">② 回調上方 OB 或頸線 EMA50</tspan></text>
 
   <text x="137.8" y="184.2" fill="#94A3B8" font-size="14.5" font-weight="700" text-anchor="middle">左肩</text>
   <text x="335.0" y="121.3" fill="#E2E8F0" font-size="14.5" font-weight="800" text-anchor="middle">頭</text>
