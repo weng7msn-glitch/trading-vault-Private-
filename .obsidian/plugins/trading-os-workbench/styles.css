@@ -12522,3 +12522,101 @@ body.theme-light .tos-wrap .tos-sizer-rstrip-2 .tos-rstrip-item:not(:last-child)
   grid-column: 1 / -1;
   margin-top: 6px;
 }
+
+/* ==========================================================================
+ * 策略聖經五大區塊｜A+B 混合「黃金聚光抽卡」聚焦效果（純 CSS・零抖動・零 JS 負擔）
+ * 覆蓋：1. 時框階梯  2. 盤前硬標準  3. 指標規格  4. 子招式實績  5. 持倉時間軸
+ * ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .tos-strat-block,
+  .tos-tf-ladder,
+  .tos-rule-card-list,
+  .tos-spec-list,
+  .tos-sub-list,
+  .tos-tl-cards {
+    overflow: visible;
+  }
+
+  .tos-tf-group,
+  .tos-rule-card,
+  .tos-spec-item,
+  .tos-sub-card,
+  .tos-tl-card {
+    position: relative;
+    z-index: 1;
+    border-radius: 8px;
+    transform: translateZ(0) scale(1);
+    transform-origin: center center;
+    transition:
+      transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) 0ms,
+      opacity 0.16s ease 0ms,
+      background-color 0.16s ease 0ms,
+      box-shadow 0.16s ease 0ms,
+      border-color 0.16s ease 0ms;
+  }
+
+  /* 同一區塊內有未展開卡片被懸停時，其餘未懸停卡片柔和降噪（聚光燈效應） */
+  .tos-tf-ladder:not(:has(> .is-diag-open)):has(> .tos-tf-group:hover) > .tos-tf-group:not(:hover),
+  .tos-rule-card-list:not(:has(> .is-diag-open)):has(> .tos-rule-card:hover) > .tos-rule-card:not(:hover),
+  .tos-spec-list:not(:has(> .is-diag-open)):has(> .tos-spec-item:hover) > .tos-spec-item:not(:hover),
+  .tos-sub-list:not(:has(> .is-diag-open)):has(> .tos-sub-card:hover) > .tos-sub-card:not(:hover),
+  .tos-tl-cards:not(:has(> .is-diag-open)):has(> .tos-tl-card:hover) > .tos-tl-card:not(:hover) {
+    opacity: 0.55;
+    transition-delay: 50ms;
+  }
+
+  /* 懸停目標卡（未展開圖說時）：50ms 防誤觸延遲 → 絲滑托起放大 1.03x ＋ 不透明深底 ＋ 亮青細框 ＋ 柔和陰影 */
+  .tos-tf-group:not(.is-diag-open):hover,
+  .tos-rule-card:not(.is-diag-open):hover,
+  .tos-spec-item:not(.is-diag-open):hover,
+  .tos-sub-card:not(.is-diag-open):hover,
+  .tos-tl-card:not(.is-diag-open):hover {
+    z-index: 12;
+    opacity: 1;
+    transform: translateZ(0) scale(1.03);
+    background: color-mix(in srgb, var(--background-primary) 94%, #38bdf8 6%);
+    box-shadow:
+      0 0 0 1px rgba(56, 189, 248, 0.45),
+      0 10px 26px rgba(0, 0, 0, 0.36);
+    transition-delay: 50ms;
+  }
+
+  /* 否決／淘汰／離場紅線卡：聚焦時以警示紅細框強調 */
+  .tos-rule-card.is-veto:not(.is-diag-open):hover,
+  .tos-sub-card.is-ban:not(.is-diag-open):hover,
+  .tos-tl-card.exit:not(.is-diag-open):hover {
+    background: color-mix(in srgb, var(--background-primary) 93%, #f23645 7%);
+    box-shadow:
+      0 0 0 1px rgba(242, 54, 69, 0.55),
+      0 10px 26px rgba(0, 0, 0, 0.38);
+  }
+
+  /* 風控守衛卡：聚焦時以琥珀金細框強調 */
+  .tos-tl-card.guard:not(.is-diag-open):hover {
+    background: color-mix(in srgb, var(--background-primary) 93%, #f59e0b 7%);
+    box-shadow:
+      0 0 0 1px rgba(245, 158, 11, 0.50),
+      0 10px 26px rgba(0, 0, 0, 0.38);
+  }
+
+  /* 亮色主題陰影降輕保持清爽 */
+  body.theme-light .tos-tf-group:not(.is-diag-open):hover,
+  body.theme-light .tos-rule-card:not(.is-diag-open):hover,
+  body.theme-light .tos-spec-item:not(.is-diag-open):hover,
+  body.theme-light .tos-sub-card:not(.is-diag-open):hover,
+  body.theme-light .tos-tl-card:not(.is-diag-open):hover {
+    box-shadow:
+      0 0 0 1px rgba(2, 132, 199, 0.4),
+      0 8px 20px rgba(15, 23, 42, 0.14);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tos-tf-group:not(.is-diag-open):hover,
+  .tos-rule-card:not(.is-diag-open):hover,
+  .tos-spec-item:not(.is-diag-open):hover,
+  .tos-sub-card:not(.is-diag-open):hover,
+  .tos-tl-card:not(.is-diag-open):hover {
+    transform: none;
+  }
+}
