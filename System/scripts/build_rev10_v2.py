@@ -188,7 +188,7 @@ def build_rev10() -> str:
 
   <!-- ==================== 右半：頭肩頂破頸線 → 回調「上方 OB」或「頸線 EMA50」（OR 二選一） ==================== -->
   <rect x="612" y="46" width="560" height="572" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="632" y="76" fill="#E2E8F0" font-size="16.5" font-weight="800">② 頭肩／雙頂底／海龜湯 → 回調 OB「或」EMA50（快推 BE）</text>
+  <text x="632" y="76" fill="#E2E8F0" font-size="16.5" font-weight="800">② 頭肩／雙頂底／海龜湯 → 回調 OB「或」EMA50（加分）</text>
 
   <!-- 頭肩頂標記（左肩 / 頭 / 右肩） -->
   <text x="{rx1:.1f}" y="{br.py(110.2) - 10:.1f}" fill="#94A3B8" font-size="11.5" font-weight="700" text-anchor="middle">左肩</text>
@@ -206,12 +206,8 @@ def build_rev10() -> str:
 
   <!-- 下方較淺回調區高亮圓圈（頸線 ＋ 紅 5M EMA50 實盤回踩處！） -->
   <ellipse cx="{rx11:.1f}" cy="{ry_e:.1f}" rx="28" ry="18" fill="#F23645" fill-opacity="0.12" stroke="#F23645" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <text x="{rx11 + 34:.1f}" y="{ry_e - 6:.1f}" fill="#34D399" font-size="12" font-weight="800">選項 B：淺回調 EMA50</text>
-  <text x="{rx11 + 34:.1f}" y="{ry_e + 11:.1f}" fill="#94A3B8" font-size="11" font-weight="700">（不一定要深回上方 OB）</text>
-
-  <!-- 快速推 BE 目標線 -->
-  <line x1="{rx11:.1f}" y1="{ry_be:.1f}" x2="1156" y2="{ry_be:.1f}" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="5,4"/>
-  <text x="1150" y="{ry_be - 7:.1f}" fill="#38BDF8" font-size="11.5" font-weight="800" text-anchor="end">啟動快 → 迅速推 BE</text>
+  <text x="{rx11 + 28:.1f}" y="{ry_e - 6:.1f}" fill="#34D399" font-size="11.5" font-weight="800">選項 B：淺回調 EMA50</text>
+  <text x="{rx11 + 28:.1f}" y="{ry_e + 11:.1f}" fill="#94A3B8" font-size="10.5" font-weight="700">（不一定要深回上方 OB）</text>
 
   <!-- 空單預期下殺虛線箭頭（不畫未來實心 K 棒） -->
   <path d="M {rx11 + 12:.1f},{ry_e + 22:.1f} Q {rx11 + 44:.1f},{br.py(97.0):.1f} 1136,{br.py(90.2):.1f}"
