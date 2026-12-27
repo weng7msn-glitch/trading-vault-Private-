@@ -27,7 +27,6 @@
   </defs>
   <line x1="796" y1="22" x2="796" y2="618" stroke="#3B455B" stroke-width="1.2" stroke-opacity="0.42"/>
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">REV-05</tspan><tspan fill="#475569" dx="4">·</tspan><tspan fill="#38BDF8" font-weight="800" dx="4">5M / 3M</tspan></text>
-  <text x="772" y="29" fill="#94A3B8" font-size="13.5" font-weight="600" text-anchor="end">唯一均線：紅 5M EMA50</text>
   <text x="46" y="72" font-size="17" font-weight="800"><tspan fill="#93C5FD">①</tspan><tspan fill="#38BDF8" dx="4">5M</tspan><tspan fill="#93C5FD" dx="4">強動能破 BOS</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 慢回調 OB / OTE 掛 Limit</tspan></text>
 
   <!-- Fib 100% -> 0% 極淡對角錨點 -->
@@ -117,32 +116,37 @@
   <circle cx="593.1" cy="385.9" r="14.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
   <text x="593.1" y="391.4" fill="#FFFFFF" font-size="16.0" font-weight="900" text-anchor="middle">2</text>
 
-  <!-- 上卡：起飛盲目追高（滿寬 358x288） -->
+  <!-- 上卡：起飛盲目追高（滿寬 358x288，清楚呈現破 BOS 不回調下方 OB 直接半空追高） -->
   <rect x="816.0" y="24.0" width="358.0" height="288.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
   <text x="830.0" y="52.0" fill="#FB7185" font-size="16.5" font-weight="800">❌ 起飛盲目追高</text>
   <text x="1160.0" y="51.0" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">不回調直接放過不追</text>
   <line x1="828.0" y1="63.0" x2="1162.0" y2="63.0" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>
-  <line x1="846.0" y1="267.1" x2="846.0" y2="281.7" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="838.8" y="270.5" width="14.5" height="7.8" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="879.1" y1="253.0" x2="879.1" y2="274.3" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="871.9" y="256.9" width="14.5" height="13.7" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="912.2" y1="226.9" x2="912.2" y2="263.4" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="905.0" y="233.4" width="14.5" height="23.4" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="945.3" y1="196.0" x2="945.3" y2="241.6" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="938.1" y="204.2" width="14.5" height="29.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="978.4" y1="161.7" x2="978.4" y2="213.5" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="971.2" y="171.0" width="14.5" height="33.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="1011.6" y1="126.0" x2="1011.6" y2="180.8" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="1004.3" y="135.9" width="14.5" height="35.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="1044.7" y1="103.4" x2="1044.7" y2="143.0" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="1037.4" y="110.5" width="14.5" height="25.4" fill="#8B9BB4" stroke="#F23645" stroke-width="2.2"/>
-  <line x1="1077.8" y1="105.6" x2="1077.8" y2="133.0" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="1070.5" y="110.5" width="14.5" height="17.6" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="1110.9" y1="119.3" x2="1110.9" y2="168.0" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="1103.6" y="128.1" width="14.5" height="31.2" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="1144.0" y1="153.3" x2="1144.0" y2="186.8" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="1136.8" y="159.3" width="14.5" height="21.5" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <circle cx="1044.7" cy="103.4" r="5" fill="#F23645"/>
+  <line x1="832" y1="233.6" x2="1040" y2="233.6" stroke="#E2E8F0" stroke-width="1.3" stroke-dasharray="5,4" stroke-opacity="0.72"/>
+  <text x="1046" y="237.6" fill="#CBD5E1" font-size="12.5" font-weight="700">BOS</text>
+  <rect x="937.3" y="257.3" width="216.7" height="23.7" fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1.1" stroke-opacity="0.75"/>
+  <text x="1150" y="275.9" fill="#FBBF24" font-size="12.5" font-weight="700" text-anchor="end">未回踩 OB</text>
+  <line x1="846.0" y1="249.2" x2="846.0" y2="265.3" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="839.0" y="252.9" width="14.0" height="8.6" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="879.1" y1="233.6" x2="879.1" y2="257.3" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="872.1" y="240.0" width="14.0" height="12.9" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="912.2" y1="234.6" x2="912.2" y2="264.8" stroke="#64748B" stroke-width="1.5"/>
+  <rect x="905.2" y="240.0" width="14.0" height="19.4" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
+  <line x1="945.3" y1="257.3" x2="945.3" y2="280.9" stroke="#64748B" stroke-width="1.5"/>
+  <rect x="938.3" y="259.4" width="14.0" height="12.9" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
+  <line x1="978.4" y1="228.2" x2="978.4" y2="282.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="971.4" y="237.9" width="14.0" height="34.4" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="1011.6" y1="185.5" x2="1011.6" y2="249.3" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="1004.6" y="197.0" width="14.0" height="40.9" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="1044.7" y1="141.9" x2="1044.7" y2="209.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="1037.7" y="153.9" width="14.0" height="43.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="1077.8" y1="106.6" x2="1077.8" y2="158.2" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="1070.8" y="115.2" width="14.0" height="38.8" fill="#8B9BB4" stroke="#F23645" stroke-width="2.2"/>
+  <line x1="1110.9" y1="110.3" x2="1110.9" y2="137.2" stroke="#64748B" stroke-width="1.5"/>
+  <rect x="1103.9" y="115.2" width="14.0" height="17.2" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
+  <line x1="1144.0" y1="120.9" x2="1144.0" y2="184.7" stroke="#64748B" stroke-width="1.5"/>
+  <rect x="1137.0" y="132.4" width="14.0" height="40.9" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
+  <circle cx="1077.8" cy="106.6" r="4.5" fill="#F23645"/>
+  <text x="1067.8" y="100.6" fill="#FB7185" font-size="13" font-weight="800" text-anchor="end">半空追高</text>
 
   <!-- 下卡：硬縮止損湊數（滿寬 358x288，清楚畫出空間不足＋硬縮 SL 遭影線掃出） -->
   <rect x="816.0" y="328.0" width="358.0" height="288.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>

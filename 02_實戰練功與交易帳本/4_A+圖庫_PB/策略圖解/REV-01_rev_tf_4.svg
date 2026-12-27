@@ -26,7 +26,6 @@
     </marker>
   </defs>
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">REV-01</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">1D / 4H / 1H / 5M</tspan></text>
-  <text x="1176" y="29" fill="#94A3B8" font-size="13.5" font-weight="600" text-anchor="end">全域同步：商品 ＋ 十字準線 ＋ 紐約時區</text>
   <rect x="28" y="46" width="560" height="276" fill="#19202D" fill-opacity="0.52" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
   <text x="44" y="74" font-size="16.0" font-weight="800"><tspan fill="#38BDF8">1D</tspan><tspan fill="#E2E8F0"> 日線｜大局空間</tspan></text>
   <text x="572" y="73" fill="#94A3B8" font-size="13.5" font-weight="600" text-anchor="end">上月高低 ＋ 紅 EMA50</text>

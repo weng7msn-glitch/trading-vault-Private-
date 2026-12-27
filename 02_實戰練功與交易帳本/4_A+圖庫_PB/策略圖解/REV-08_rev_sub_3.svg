@@ -26,11 +26,10 @@
     </marker>
   </defs>
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">REV-08</tspan><tspan fill="#475569" dx="4">·</tspan><tspan fill="#38BDF8" font-weight="800" dx="4">4H / 1H</tspan></text>
-  <text x="1176" y="29" fill="#94A3B8" font-size="13.5" font-weight="600" text-anchor="end">唯一均線：紅 4H / 1H EMA50</text>
   <rect x="30" y="48" width="558" height="568" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="48" y="78" font-size="16.5" font-weight="800"><tspan fill="#38BDF8">4H</tspan><tspan fill="#93C5FD" dx="4">仍在 EMA50 反側</tspan><tspan fill="#475569"> ｜ </tspan><tspan fill="#FBBF24">偏逆勢・上方即強阻</tspan></text>
+  <text x="48" y="78" font-size="16.5" font-weight="800"><tspan fill="#38BDF8">4H</tspan><tspan fill="#93C5FD" dx="4">仍在</tspan><tspan fill="#F23645" dx="4">EMA50</tspan><tspan fill="#93C5FD" dx="4">反側</tspan><tspan fill="#475569"> ｜ </tspan><tspan fill="#FBBF24">偏逆勢・上方即強阻</tspan></text>
   <rect x="402.6" y="257.7" width="167.4" height="111.0" fill="url(#tpGrad)" stroke="#10B981" stroke-width="1" stroke-opacity="0.34"/>
-  <text x="564" y="235.7" font-size="14.5" font-weight="800" text-anchor="end"><tspan fill="#FBBF24">▲ 保守止盈：</tspan><tspan fill="#38BDF8">4H</tspan><tspan fill="#F23645" dx="3">EMA50</tspan><tspan fill="#FBBF24" dx="3">/ 1D 結構</tspan></text>
+  <text x="564" y="235.7" font-size="14.5" font-weight="800" text-anchor="end"><tspan fill="#FBBF24">▲ 保守止盈：</tspan><tspan fill="#38BDF8">4H</tspan><tspan fill="#F23645" dx="3">EMA50</tspan><tspan fill="#94A3B8" dx="3">/</tspan><tspan fill="#38BDF8" dx="3">1D</tspan><tspan fill="#FBBF24" dx="3">結構</tspan></text>
   <line x1="62.0" y1="184.9" x2="62.0" y2="235.1" stroke="#64748B" stroke-width="1.7"/>
   <rect x="54.2" y="194.1" width="15.5" height="31.7" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
   <line x1="99.8" y1="209.6" x2="99.8" y2="300.3" stroke="#64748B" stroke-width="1.7"/>
@@ -65,9 +64,9 @@
   <text x="554.0" y="334.8" fill="#FFFFFF" font-size="16.0" font-weight="900" text-anchor="middle">1</text>
 
   <rect x="612" y="48" width="558" height="568" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="630" y="78" font-size="16.5" font-weight="800"><tspan fill="#38BDF8">1H</tspan><tspan fill="#34D399" dx="4">慢回調 EMA50</tspan><tspan fill="#475569"> ｜ </tspan><tspan fill="#E2E8F0">止盈鎖</tspan><tspan fill="#38BDF8" dx="3">4H</tspan><tspan fill="#F23645" dx="3">EMA50</tspan><tspan fill="#E2E8F0" dx="3">/ 1D結構</tspan></text>
+  <text x="630" y="78" font-size="16.5" font-weight="800"><tspan fill="#38BDF8">1H</tspan><tspan fill="#34D399" dx="4">慢回調</tspan><tspan fill="#F23645" dx="4">EMA50</tspan><tspan fill="#475569"> ｜ </tspan><tspan fill="#E2E8F0">止盈鎖</tspan><tspan fill="#38BDF8" dx="3">4H</tspan><tspan fill="#F23645" dx="3">EMA50</tspan><tspan fill="#94A3B8" dx="3">/</tspan><tspan fill="#38BDF8" dx="3">1D</tspan><tspan fill="#E2E8F0" dx="3">結構</tspan></text>
   <line x1="628" y1="148.9" x2="1152" y2="148.9" stroke="#F23645" stroke-width="1.6" stroke-dasharray="6,4" stroke-opacity="0.82"/>
-  <text x="1146" y="139.9" font-size="14.5" font-weight="800" text-anchor="end"><tspan fill="#38BDF8">4H</tspan><tspan fill="#F23645" dx="3">EMA50 / 1D 結構止盈</tspan></text>
+  <text x="1146" y="139.9" font-size="14.5" font-weight="800" text-anchor="end"><tspan fill="#38BDF8">4H</tspan><tspan fill="#F23645" dx="3">EMA50</tspan><tspan fill="#94A3B8" dx="3">/</tspan><tspan fill="#38BDF8" dx="3">1D</tspan><tspan fill="#E2E8F0" dx="3">結構止盈</tspan></text>
   <path d="M 1059.8,321.6 L 1119.8,160.1" fill="none" stroke="#34D399" stroke-width="2.2" stroke-dasharray="6,5" marker-end="url(#arrG)"/>
   <line x1="642.0" y1="518.0" x2="642.0" y2="559.8" stroke="#CBD5E1" stroke-width="1.6"/>
   <rect x="634.8" y="527.8" width="14.5" height="22.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>

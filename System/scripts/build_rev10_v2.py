@@ -131,8 +131,7 @@ def build_rev10() -> str:
     </marker>
   </defs>
 
-  <text x="20" y="29" font-size="{FONT_L4}" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">REV-10</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">5M</tspan></text>
-  <text x="1176" y="29" fill="#94A3B8" font-size="{FONT_L4}" font-weight="600" text-anchor="end">29 課 13:32–15:52｜做空＝衝破 ASH 鏡像同理</text>
+  <text x="20" y="29" font-size="{FONT_L4}" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">REV-10</tspan><tspan fill="#475569" dx="4">·</tspan><tspan fill="#38BDF8" font-weight="800" dx="4">5M</tspan></text>
 
   <rect x="28" y="46" width="1144" height="572" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
   <text x="50" y="79" font-size="17" font-weight="800"><tspan fill="#93C5FD">① 跌破 ASL 掃低</tspan><tspan fill="#475569">  →  </tspan><tspan fill="#C4B5FD">★ 強勢收回</tspan><tspan fill="#475569">  →  </tspan><tspan fill="#34D399">② 直回未測 OB</tspan></text>
@@ -274,7 +273,6 @@ def build_rev14() -> str:
   </defs>
 
   <text x="20" y="29" font-size="{FONT_L4}" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">REV-14</tspan><tspan fill="#475569" dx="4">·</tspan><tspan fill="#38BDF8" font-weight="800" dx="4">5M</tspan></text>
-  <text x="1176" y="29" fill="#94A3B8" font-size="{FONT_L4}" font-weight="600" text-anchor="end">v5 Day 2 15:40 ＋ 29 課 18:20｜5M 舊形態二次升級</text>
 
   <rect x="28" y="46" width="1144" height="572" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
   <text x="50" y="79" font-size="17" font-weight="800"><tspan fill="#93C5FD">①</tspan><tspan fill="#38BDF8" dx="4">5M</tspan><tspan fill="#93C5FD" dx="4">舊形態破頸線</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 回調上方 OB 或頸線 EMA50</tspan></text>

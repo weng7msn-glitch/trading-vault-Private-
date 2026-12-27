@@ -57,7 +57,6 @@ def svg_shell(code: str, tf_badge: str, titles: dict, body: str, right_note: str
     </marker>
   </defs>
 {div_line}  <text x="20" y="29" font-size="{FONT_L4}" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">{code}</tspan><tspan fill="#475569"> · </tspan><tspan fill="{COLOR_TF}" font-weight="800">{tf_badge}</tspan></text>
-  <text x="{note_x}" y="29" fill="#94A3B8" font-size="{FONT_L4}" font-weight="600" text-anchor="end">{right_note}</text>
 {body}
 </svg>
 '''

@@ -18,7 +18,6 @@
     </marker>
   </defs>
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">REV-12</tspan><tspan fill="#475569" dx="4">·</tspan><tspan fill="#38BDF8" font-weight="800" dx="4">1H</tspan></text>
-  <text x="1176" y="29" fill="#94A3B8" font-size="13.5" font-weight="600" text-anchor="end">v5 Day 2 22:01 / 1:35:30｜1H EMA50 後方移損 ＋ 緊追結構前低</text>
   <rect x="28" y="46" width="1144" height="572" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
   <text x="50" y="79" font-size="17" font-weight="800"><tspan fill="#93C5FD">① 觸 Pivot 推 BE</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 沿</tspan><tspan fill="#38BDF8" dx="4">1H</tspan><tspan fill="#34D399" dx="4">EMA50 後方移損・大浮盈兩階緊追前低</tspan></text>
 
