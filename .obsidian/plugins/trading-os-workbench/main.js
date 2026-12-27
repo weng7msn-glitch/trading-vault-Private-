@@ -5719,8 +5719,9 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
           cls: `tos-stepper-check-item ${idx === safeIdx ? "is-active" : ""}`
         });
         btn.type = "button";
-        btn.createSpan({ cls: "tos-stepper-check-code", text: chipCode(ref) });
-        const shortTitle = String(spec?.title || ref.label || ref.id).trim();
+        const shortTitle = String(spec?.title || ref.label || ref.id)
+          .replace(/^(?:REV|BRK|LIQ)-\d+\s*/i, "")
+          .trim();
         btn.createSpan({ cls: "tos-stepper-check-title", text: shortTitle });
         btn.onclick = () => {
           this.activeDiagramIdx = idx;
