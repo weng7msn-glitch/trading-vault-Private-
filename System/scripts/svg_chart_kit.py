@@ -174,16 +174,48 @@ class SvgChartBuilder:
 '''
 
 
-# ==================== 真實數據引擎 v2（EMA / SMA / 連續 5M K 棒 / 字級憲法） ====================
-EMA8_LIGHT = "#E2E8F0"    # 深底護眼版 8EMA（取代純黑以確保深背景可視性）
-EMA21_BLUE = "#3B82F6"    # 21EMA
-SMA200_CYAN = "#22D3EE"   # 200SMA
+# ==================== 真實數據引擎 v2（單一色彩常數 / 字級憲法 / Auto-Fit 滿版 / 真均線） ====================
+# 全庫單一色彩標準（同物一色到底，嚴禁跨物撞色）
+COLOR_PDH = "#CCCCCC"     # 昨日高點 PDH（淺灰，守則定案）
+COLOR_PDL = "#808080"     # 昨日低點 PDL（深灰，守則定案）
+COLOR_MONTH = "#C084FC"   # 月級別：上月高低 / 月樞軸線 P（護眼亮紫）
+COLOR_WEEK = "#34D399"    # 週級別：上週高低（翡翠綠）
+COLOR_ASIA = "#60A5FA"    # 亞盤區間 / ASH・ASL（冰藍，不與月紫撞色）
+COLOR_OB = "#F59E0B"      # 未測 OB 訂單塊（琥珀金，字 #FBBF24）
+COLOR_TP = "#10B981"      # 目標 TP / 合法推進（翡翠綠，字 #34D399）
+COLOR_EMA50 = "#F23645"   # 唯一紅 EMA50 / 止損 SL / 禁令（TV 紅）
 
-# 全介面實測黃金四階字級憲法（viewBox 1200x640，75~80% 縮放下與底部 SSOT 完美齊平，硬下限 13.5px）
+EMA8_LIGHT = "#E2E8F0"    # BRK 8EMA（深底護眼亮白）
+EMA21_BLUE = "#3B82F6"    # BRK 21EMA
+SMA200_CYAN = "#22D3EE"   # BRK 200SMA
+
+# 全介面實測黃金四階字級憲法（viewBox 1200x640，硬下限 13.5px）
 FONT_L1 = 20.0   # 圖內頂部短導讀主標（柔霧白 #E2E8F0）
 FONT_L2 = 16.0   # 決策重點（TP / Limit / 步驟主標；步驟球 r=14.5, 數字 16px）
-FONT_L3 = 14.5   # 結構標籤（亞盤 / OB / SL / EMA50 / ASH-ASL / 破位跟進）
+FONT_L3 = 14.5   # 結構標籤（亞盤 / OB / SL / EMA50 / PDH-PDL / 破位跟進）
 FONT_L4 = 13.5   # 輔助／防呆碼／右上課源（全庫硬下限，嚴禁 < 13.5px）
+
+
+def auto_bounds(
+    x0: float, x1: float, y0: float, y1: float,
+    candles: List[Tuple[float, float, float, float]],
+    extra_prices: Optional[List[float]] = None,
+    n_bars: Optional[int] = None,
+    pad_x: float = 20.0,
+    pad_top_ratio: float = 0.08,
+    pad_bot_ratio: float = 0.08,
+) -> ChartBounds:
+    """依真實 K 棒與參考價位自動計算 Y 軸極值，撐滿黃金視覺區並保留精準呼吸邊距（消滅死黑空洞）。"""
+    all_p = [p for c in candles for p in (c[1], c[2])] + (list(extra_prices) if extra_prices else [])
+    lo, hi = min(all_p), max(all_p)
+    span = max(1e-3, hi - lo)
+    return ChartBounds(
+        x0=x0, x1=x1, y0=y0, y1=y1,
+        p_min=lo - span * pad_bot_ratio,
+        p_max=hi + span * pad_top_ratio,
+        n_bars=n_bars if n_bars is not None else len(candles),
+        pad_x=pad_x,
+    )
 
 
 def calc_ema(closes: List[float], period: int, warmup_closes: Optional[List[float]] = None) -> List[float]:

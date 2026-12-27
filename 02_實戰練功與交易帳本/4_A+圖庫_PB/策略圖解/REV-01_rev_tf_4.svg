@@ -64,8 +64,8 @@
   <rect x="612" y="46" width="560" height="276" fill="#19202D" fill-opacity="0.52" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
   <text x="628" y="74" fill="#E2E8F0" font-size="16.0" font-weight="800">4H 四小時｜秒定新三招</text>
   <text x="1156" y="73" fill="#94A3B8" font-size="13.5" font-weight="600" text-anchor="end">上週高低 ＋ 紅 4H EMA50</text>
-  <line x1="624" y1="125.5" x2="1158" y2="125.5" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="6,4" stroke-opacity="0.68"/>
-  <text x="1152" y="118.5" fill="#38BDF8" font-size="13.5" font-weight="700" text-anchor="end">上週高</text>
+  <line x1="624" y1="125.5" x2="1158" y2="125.5" stroke="#34D399" stroke-width="1.5" stroke-dasharray="6,4" stroke-opacity="0.72"/>
+  <text x="1152" y="118.5" fill="#34D399" font-size="13.5" font-weight="700" text-anchor="end">上週高</text>
   <line x1="644.0" y1="253.7" x2="644.0" y2="268.6" stroke="#CBD5E1" stroke-width="1.5"/>
   <rect x="637.0" y="256.7" width="14.0" height="8.8" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
   <line x1="682.2" y1="238.8" x2="682.2" y2="260.7" stroke="#CBD5E1" stroke-width="1.5"/>
@@ -98,8 +98,8 @@
   <rect x="28" y="340" width="560" height="278" fill="#19202D" fill-opacity="0.52" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
   <text x="44" y="368" fill="#E2E8F0" font-size="16.0" font-weight="800">1H 一小時｜慢回調不碰昨高低</text>
   <text x="572" y="367" fill="#94A3B8" font-size="13.5" font-weight="600" text-anchor="end">昨日高低 ＋ 紅 1H EMA50</text>
-  <line x1="40" y1="421.6" x2="576" y2="421.6" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="6,4" stroke-opacity="0.78"/>
-  <text x="570" y="414.6" fill="#FBBF24" font-size="13.5" font-weight="700" text-anchor="end">PDH 昨日高（回調前禁碰）</text>
+  <line x1="40" y1="421.6" x2="576" y2="421.6" stroke="#CCCCCC" stroke-width="1.5" stroke-dasharray="6,4" stroke-opacity="0.82"/>
+  <text x="570" y="414.6" fill="#CCCCCC" font-size="13.5" font-weight="700" text-anchor="end">PDH 昨日高（回調前禁碰）</text>
   <line x1="60.0" y1="554.5" x2="60.0" y2="569.5" stroke="#CBD5E1" stroke-width="1.5"/>
   <rect x="53.0" y="557.6" width="14.0" height="8.8" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
   <line x1="98.2" y1="537.2" x2="98.2" y2="562.1" stroke="#CBD5E1" stroke-width="1.5"/>

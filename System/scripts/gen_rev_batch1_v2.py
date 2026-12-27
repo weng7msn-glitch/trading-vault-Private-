@@ -15,9 +15,10 @@ from pathlib import Path
 from svg_chart_kit import (
     BEAR_FILL, BEAR_STROKE, BEAR_WICK,
     BULL_FILL, BULL_STROKE, BULL_WICK,
+    COLOR_ASIA, COLOR_MONTH, COLOR_OB, COLOR_PDH, COLOR_WEEK,
     CYAN_BOS, EMA50_RED, FONT_L2, FONT_L3, FONT_L4,
     GREEN_OB, GREEN_TXT, PURPLE_PIVOT, RED_TXT,
-    ChartBounds, build_continuous_candles, calc_ema,
+    ChartBounds, auto_bounds, build_continuous_candles, calc_ema,
 )
 
 VAULT = Path(r"C:\Trading Vault")
@@ -144,25 +145,25 @@ def gen_rev_01() -> str:
         ),
     )
 
-    # 4H：秒定新三招
+    # 4H：秒定新三招（上週高嚴格使用週級別翡翠綠 COLOR_WEEK）
     p2 = make_pane(
         612, 46, 560, 276, "4H 四小時｜秒定新三招", "上週高低 ＋ 紅 4H EMA50",
         [97.4, 99.0, 100.8, 102.6, 104.2, 105.4, 104.0, 102.6, 101.4, 100.6, 101.8, 103.6, 105.8, 107.6],
         96.4, [95.0 + 0.09 * i for i in range(45)], 92.0, 116.0,
         lambda b, c, e: (
-            f'  <line x1="624" y1="{b.py(112.4):.1f}" x2="1158" y2="{b.py(112.4):.1f}" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="6,4" stroke-opacity="0.68"/>\n'
-            f'  <text x="1152" y="{b.py(112.4) - 7:.1f}" fill="#38BDF8" font-size="{FONT_L4}" font-weight="700" text-anchor="end">上週高</text>'
+            f'  <line x1="624" y1="{b.py(112.4):.1f}" x2="1158" y2="{b.py(112.4):.1f}" stroke="{COLOR_WEEK}" stroke-width="1.5" stroke-dasharray="6,4" stroke-opacity="0.72"/>\n'
+            f'  <text x="1152" y="{b.py(112.4) - 7:.1f}" fill="{COLOR_WEEK}" font-size="{FONT_L4}" font-weight="700" text-anchor="end">上週高</text>'
         ),
     )
 
-    # 1H：慢回調不碰昨日高低
+    # 1H：慢回調不碰昨日高低（PDH 嚴格使用守則定案淺灰 COLOR_PDH #CCCCCC）
     p3 = make_pane(
         28, 340, 560, 278, "1H 一小時｜慢回調不碰昨高低", "昨日高低 ＋ 紅 1H EMA50",
         [96.8, 98.6, 101.4, 104.8, 107.6, 108.8, 107.8, 106.4, 105.0, 103.6, 102.4, 101.6, 102.6, 104.2],
         95.8, [94.8 + 0.11 * i for i in range(45)], 92.0, 116.0,
         lambda b, c, e: (
-            f'  <line x1="40" y1="{b.py(112.2):.1f}" x2="576" y2="{b.py(112.2):.1f}" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="6,4" stroke-opacity="0.78"/>\n'
-            f'  <text x="570" y="{b.py(112.2) - 7:.1f}" fill="#FBBF24" font-size="{FONT_L4}" font-weight="700" text-anchor="end">PDH 昨日高（回調前禁碰）</text>'
+            f'  <line x1="40" y1="{b.py(112.2):.1f}" x2="576" y2="{b.py(112.2):.1f}" stroke="{COLOR_PDH}" stroke-width="1.5" stroke-dasharray="6,4" stroke-opacity="0.82"/>\n'
+            f'  <text x="570" y="{b.py(112.2) - 7:.1f}" fill="{COLOR_PDH}" font-size="{FONT_L4}" font-weight="700" text-anchor="end">PDH 昨日高（回調前禁碰）</text>'
         ),
     )
 
@@ -263,57 +264,86 @@ def gen_rev_02() -> str:
 
 
 # ==============================================================================
-# REV-03：0721 新規｜1H 回調不碰昨日高低位（真數據引擎 ＋ 強制不碰 PDH 斷言）
+# REV-03：0721 新規｜1H 回調不碰昨日高低位（滿版 Auto-Fit ＋ 真實陰陽回調 ＋ 右側真 K 棒反例）
 # ==============================================================================
 def gen_rev_03() -> str:
-    b = ChartBounds(46, 756, 86, 586, 90.0, 118.5, 22, pad_x=20)
+    # 18 根真實連續 1H K 棒：推升停於 PDH 下方 → 陰陽交替、實體漸縮的真實低動能慢回調踩穩 1H EMA50
     closes = [
-        95.2, 96.0, 95.6, 97.4, 99.8, 102.6, 105.6, 108.2, 109.6,   # 0-8: 強勢推升但嚴守 PDH 下方
-        108.6, 107.8, 106.8, 105.8, 104.8, 103.8, 102.8, 101.8,     # 9-16: 低動能慢回調踩穩 1H EMA50
+        95.4, 96.4, 95.8, 97.6, 100.4, 103.2, 106.2, 108.4, 109.6,        # 0-8: 強勢推升但嚴守 PDH 下方
+        108.3, 109.0, 107.4, 108.0, 106.2, 106.7, 104.8, 103.4, 102.4,    # 9-17: 真實陰陽交替慢回調（絕非小黑樓梯）
     ]
     overrides = {
-        8: (108.2, 110.2, 107.8, 109.6),
-        16: (102.8, 103.2, 100.8, 101.8),
+        8: (108.4, 110.2, 107.9, 109.6),
+        17: (103.4, 103.8, 101.2, 102.4),  # 精準回踩真算 1H EMA50 並收下影護盤
     }
     candles = build_continuous_candles(closes, open0=94.6, overrides=overrides)
-    ema = calc_ema([c[3] for c in candles], period=50, warmup_closes=[94.0 + 0.14 * i for i in range(45)])
+    ema = calc_ema([c[3] for c in candles], period=50, warmup_closes=[94.2 + 0.14 * i for i in range(45)])
 
-    pdh = 113.2
+    pdh = 113.0
     assert max(c[1] for c in candles) < pdh - 2.0  # 強制斷言：全程未觸碰 PDH！
 
+    # Auto-Fit 滿版平衡：依 K 棒、EMA 與 PDH 極值撐滿 y=104..602（消滅上下死黑空洞）
+    b = auto_bounds(
+        46, 760, 104, 602, candles,
+        extra_prices=[pdh + 0.8, min(ema) - 0.6],
+        n_bars=22, pad_x=20, pad_top_ratio=0.04, pad_bot_ratio=0.05,
+    )
     y_pdh = b.py(pdh)
-    cx8, cx16 = b.bx(8), b.bx(16)
+    cx8, cx17 = b.bx(8), b.bx(17)
+
+    # 右側上反例（真 K 棒微縮：刺穿淺灰 PDH 留長上影假突破反殺）
+    c_v1 = build_continuous_candles(
+        [98.0, 101.4, 105.2, 108.8, 107.2, 102.6, 98.4, 95.8],
+        open0=96.0,
+        overrides={3: (105.2, 112.4, 104.8, 107.2), 4: (107.2, 107.6, 102.2, 102.6)},
+    )
+    bv1 = auto_bounds(814, 976, 114, 286, c_v1, extra_prices=[109.4], pad_x=10, pad_top_ratio=0.10, pad_bot_ratio=0.08)
+    y_v1_pdh = bv1.py(109.4)
+
+    # 右側下反例（真 K 棒微縮：衝高後連續大陰 V 型急砸實體穿破紅 1H EMA50）
+    c_v2 = build_continuous_candles(
+        [99.6, 103.6, 108.2, 106.4, 101.2, 95.6, 96.4, 94.8],
+        open0=98.0,
+        overrides={4: (106.4, 106.8, 100.8, 101.2), 5: (101.2, 101.6, 95.0, 95.6)},
+    )
+    e_v2 = calc_ema([c[3] for c in c_v2], period=20, warmup_closes=[98.8] * 25)
+    bv2 = auto_bounds(814, 976, 366, 548, c_v2, extra_prices=e_v2, pad_x=10, pad_top_ratio=0.08, pad_bot_ratio=0.08)
+    e_v2_pts = " ".join(f"{bv2.bx(i):.1f},{bv2.py(v):.1f}" for i, v in enumerate(e_v2))
 
     body = f'''  <text x="46" y="72" font-size="17" font-weight="800"><tspan fill="#93C5FD">① 1H 慢回調全程未碰 PDH</tspan><tspan fill="#475569">  →  </tspan><tspan fill="#34D399">② 踩穩 1H EMA50 續攻</tspan></text>
 
-  <line x1="46" y1="{y_pdh:.1f}" x2="756" y2="{y_pdh:.1f}" stroke="#C084FC" stroke-width="1.8" stroke-dasharray="7,5"/>
-  <text x="752" y="{y_pdh - 9:.1f}" fill="#C084FC" font-size="{FONT_L3}" font-weight="800" text-anchor="end">PDH 昨日高點（回調前嚴禁觸碰）</text>
+  <!-- PDH 昨日高點（嚴格遵守守則淺灰 #CCCCCC） -->
+  <line x1="46" y1="{y_pdh:.1f}" x2="760" y2="{y_pdh:.1f}" stroke="{COLOR_PDH}" stroke-width="1.8" stroke-dasharray="7,5" stroke-opacity="0.88"/>
+  <text x="756" y="{y_pdh - 10:.1f}" fill="{COLOR_PDH}" font-size="{FONT_L3}" font-weight="800" text-anchor="end">PDH 昨日高點（回調前嚴禁觸碰）</text>
 
+  <!-- 未碰 PDH 安全間距標註 -->
   <line x1="{cx8:.1f}" y1="{y_pdh + 4:.1f}" x2="{cx8:.1f}" y2="{b.py(110.2) - 4:.1f}" stroke="#34D399" stroke-width="1.6" stroke-dasharray="3,3"/>
-  <text x="{cx8 + 18:.1f}" y="{(y_pdh + b.py(110.2))/2 + 5:.1f}" fill="#34D399" font-size="{FONT_L3}" font-weight="800">全程留在 PDH 內 ✓</text>
+  <text x="{cx8 + 20:.1f}" y="{(y_pdh + b.py(110.2))/2 + 5:.1f}" fill="#34D399" font-size="{FONT_L3}" font-weight="800">全程留在 PDH 內 ✓</text>
 
-  <path d="M {cx8 + 18:.1f},{b.py(109.4):.1f} L {cx16 - 10:.1f},{b.py(104.2):.1f}" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="5,4" stroke-opacity="0.75"/>
-  <text x="{(cx8 + cx16)/2 + 34:.1f}" y="{(b.py(109.4) + b.py(104.2))/2 - 14:.1f}" fill="#38BDF8" font-size="{FONT_L3}" font-weight="700">低動能慢回調</text>
+  <!-- 低動能慢回調斜線與預期起飛箭頭 -->
+  <path d="M {cx8 + 20:.1f},{b.py(109.6):.1f} L {cx17 - 8:.1f},{b.py(105.0):.1f}" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="5,4" stroke-opacity="0.72"/>
+  <text x="{(cx8 + cx17)/2 + 36:.1f}" y="{(b.py(109.6) + b.py(105.0))/2 - 14:.1f}" fill="#38BDF8" font-size="{FONT_L3}" font-weight="700">低動能慢回調（陰陽漸縮）</text>
+  <path d="M {cx17 + 16:.1f},{b.py(102.6):.1f} Q {cx17 + 68:.1f},{b.py(107.6):.1f} {cx17 + 112:.1f},{y_pdh + 18:.1f}" fill="none" stroke="#34D399" stroke-width="2.2" stroke-dasharray="6,5" marker-end="url(#arrG)"/>
 
-  <path d="M {cx16 + 18:.1f},{b.py(102.0):.1f} Q {cx16 + 76:.1f},{b.py(107.4):.1f} {cx16 + 130:.1f},{y_pdh + 16:.1f}" fill="none" stroke="#34D399" stroke-width="2.1" stroke-dasharray="6,5" marker-end="url(#arrG)"/>
-
-{draw_candles(b, candles, width=15.0, wick_w=1.6, hl={16: GREEN_TXT})}
+{draw_candles(b, candles, width=15.5, wick_w=1.7, hl={17: GREEN_TXT})}
 {draw_ema(b, ema, label="1H EMA50", label_pos="right")}
-{badge(cx8, b.py(110.2) - 26, "1", "judge")}
-{badge(cx16, b.py(103.2) - 26, "2", "act")}
+{badge(cx8, b.py(110.2) - 24, "1", "judge")}
+{badge(cx17, b.py(103.8) - 26, "2", "act")}
 
 {right_veto_header()}
-  <line x1="826" y1="158" x2="972" y2="158" stroke="#C084FC" stroke-width="1.8" stroke-dasharray="6,4"/>
-  <text x="970" y="148" fill="#C084FC" font-size="{FONT_L4}" font-weight="700" text-anchor="end">PDH</text>
-  <polyline points="836,244 876,142 916,214 960,256" fill="none" stroke="#F23645" stroke-width="2.4" marker-end="url(#arrR)"/>
-  <circle cx="876" cy="142" r="5" fill="#F23645"/>
-  <text x="1084" y="180" fill="#FB7185" font-size="18.5" font-weight="800" text-anchor="middle">❌ 先碰/破 PDH</text>
-  <text x="1084" y="210" fill="#CBD5E1" font-size="{FONT_L3}" font-weight="600" text-anchor="middle">易成假突破反轉跳過</text>
+  <!-- 右上真 K 棒反例 1：先碰/破 PDH 假突破反殺 -->
+  <line x1="812" y1="{y_v1_pdh:.1f}" x2="978" y2="{y_v1_pdh:.1f}" stroke="{COLOR_PDH}" stroke-width="1.6" stroke-dasharray="5,4" stroke-opacity="0.88"/>
+  <text x="976" y="{y_v1_pdh - 7:.1f}" fill="{COLOR_PDH}" font-size="{FONT_L4}" font-weight="700" text-anchor="end">PDH</text>
+{draw_candles(bv1, c_v1, width=11.0, wick_w=1.5, hl={3: EMA50_RED, 4: EMA50_RED})}
+  <circle cx="{bv1.bx(3):.1f}" cy="{bv1.py(112.4):.1f}" r="4.5" fill="#F23645"/>
+  <text x="1088" y="182" fill="#FB7185" font-size="18.5" font-weight="800" text-anchor="middle">❌ 先碰/破 PDH</text>
+  <text x="1088" y="212" fill="#CBD5E1" font-size="{FONT_L3}" font-weight="600" text-anchor="middle">易成假突破反轉跳過</text>
 {veto_divider()}
-  <polyline points="836,488 872,404 902,488 944,472" fill="none" stroke="#94A3B8" stroke-width="2.2"/>
-  <line x1="828" y1="482" x2="972" y2="482" stroke="#F23645" stroke-width="1.8"/>
-  <text x="1084" y="436" fill="#FB7185" font-size="18.5" font-weight="800" text-anchor="middle">❌ V型急砸／橫盤</text>
-  <text x="1084" y="466" fill="#CBD5E1" font-size="{FONT_L3}" font-weight="600" text-anchor="middle">動能消耗過度不進</text>
+  <!-- 右下真 K 棒反例 2：V 型急砸實體穿破 1H EMA50 -->
+{draw_candles(bv2, c_v2, width=11.0, wick_w=1.5, hl={4: EMA50_RED, 5: EMA50_RED})}
+  <polyline points="{e_v2_pts}" fill="none" stroke="{EMA50_RED}" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="1088" y="438" fill="#FB7185" font-size="18.5" font-weight="800" text-anchor="middle">❌ V型急砸穿均線</text>
+  <text x="1088" y="468" fill="#CBD5E1" font-size="{FONT_L3}" font-weight="600" text-anchor="middle">動能消耗過度直接棄單</text>
 '''
     return svg_shell(
         "REV-03",

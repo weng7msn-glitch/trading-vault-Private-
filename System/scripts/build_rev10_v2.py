@@ -141,11 +141,11 @@ def build_rev10() -> str:
   <rect x="{x0 - 12:.1f}" y="{y_ah:.1f}" width="{x8 - x0 + 24:.1f}" height="{y_al - y_ah:.1f}"
         fill="#3B82F6" fill-opacity="0.09" stroke="#60A5FA" stroke-width="1.1" stroke-dasharray="5,3" stroke-opacity="0.58"/>
   <text x="{x0 - 8:.1f}" y="{y_ah - 10:.1f}" fill="#93C5FD" font-size="{FONT_L3}" font-weight="800">亞盤區間 (Asia)</text>
-  <text x="{x8 + 8:.1f}" y="{y_ah - 10:.1f}" fill="#94A3B8" font-size="{FONT_L3}" font-weight="800" text-anchor="end">ASH</text>
-  <text x="{x8 + 8:.1f}" y="{y_al + 20:.1f}" fill="#C084FC" font-size="{FONT_L3}" font-weight="800" text-anchor="end">ASL</text>
+  <text x="{x8 + 8:.1f}" y="{y_ah - 10:.1f}" fill="#93C5FD" font-size="{FONT_L3}" font-weight="800" text-anchor="end">ASH</text>
+  <text x="{x8 + 8:.1f}" y="{y_al + 20:.1f}" fill="#60A5FA" font-size="{FONT_L3}" font-weight="800" text-anchor="end">ASL</text>
 
-  <!-- ASL 亞盤低點紫虛線 -->
-  <line x1="{x0 - 12:.1f}" y1="{y_al:.1f}" x2="{x25 + 42:.1f}" y2="{y_al:.1f}" stroke="#C084FC" stroke-width="1.6" stroke-dasharray="6,4" stroke-opacity="0.88"/>
+  <!-- ASL 亞盤低點冰藍虛線（對齊單一色彩標準 COLOR_ASIA #60A5FA，不與月 Pivot 紫撞色） -->
+  <line x1="{x0 - 12:.1f}" y1="{y_al:.1f}" x2="{x25 + 42:.1f}" y2="{y_al:.1f}" stroke="#60A5FA" stroke-width="1.6" stroke-dasharray="6,4" stroke-opacity="0.88"/>
 
   <!-- 區塊 2：底部琥珀金未測 OB -->
   <rect x="{x16 - 9:.1f}" y="{y_ob_t:.1f}" width="{x30 + 12 - (x16 - 9):.1f}" height="{y_ob_b - y_ob_t:.1f}"
