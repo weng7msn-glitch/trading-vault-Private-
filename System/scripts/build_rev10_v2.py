@@ -216,7 +216,7 @@ def build_rev10() -> str:
 
 {draw_candles_list(br, c_right, width=15.0, hl={4: PURPLE_PIVOT, 7: CYAN_BOS, 11: GREEN_TXT}, wick_hl={4: PURPLE_PIVOT})}
   <polyline points="{ema_r_pts}" fill="none" stroke="#F23645" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="{br.bx(0) - 6:.1f}" y="{br.py(e_right[0]) + 18:.1f}" fill="#F23645" font-size="11.5" font-weight="800">5M EMA50</text>
+  <text x="{br.bx(0) - 8:.1f}" y="{br.py(100.6) + 22:.1f}" fill="#F23645" font-size="11.5" font-weight="800">5M EMA50</text>
   <polygon points="{rx11:.1f},{ry_e - 2:.1f} {rx11 - 5.5:.1f},{ry_e - 11:.1f} {rx11 + 5.5:.1f},{ry_e - 11:.1f}" fill="#34D399"/>
   <text x="{rx11 + 12:.1f}" y="{ry_e - 5:.1f}" fill="#34D399" font-size="11.5" font-weight="800">回調入場</text>
   <circle cx="{rx11:.1f}" cy="{br.py(105.4) - 42:.1f}" r="13" fill="#059669" stroke="#D1FAE5" stroke-width="1.5"/>

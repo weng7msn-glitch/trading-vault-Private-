@@ -143,7 +143,7 @@
   <line x1="1033.7" y1="298.7" x2="1033.7" y2="360.2" stroke="#64748B" stroke-width="1.8"/>
   <rect x="1026.2" y="346.6" width="15.0" height="3.4" fill="#161A23" stroke="#34D399" stroke-width="2.1"/>
   <polyline points="644.0,343.1 679.4,312.4 714.9,302.1 750.3,288.5 785.7,274.8 821.1,278.2 856.6,285.1 892.0,295.3 927.4,305.6 962.9,312.4 998.3,315.8 1033.7,319.2" fill="none" stroke="#F23645" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="638.0" y="361.1" fill="#F23645" font-size="11.5" font-weight="800">5M EMA50</text>
+  <text x="636.0" y="402.7" fill="#F23645" font-size="11.5" font-weight="800">5M EMA50</text>
   <polygon points="1033.7,317.2 1028.2,308.2 1039.2,308.2" fill="#34D399"/>
   <text x="1045.7" y="314.2" fill="#34D399" font-size="11.5" font-weight="800">回調入場</text>
   <circle cx="1033.7" cy="256.7" r="13" fill="#059669" stroke="#D1FAE5" stroke-width="1.5"/>
