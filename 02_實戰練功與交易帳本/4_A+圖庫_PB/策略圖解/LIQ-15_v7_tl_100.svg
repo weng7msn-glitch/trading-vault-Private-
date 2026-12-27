@@ -1,359 +1,64 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg data-tos-v2="1" data-v2-titles='{"judge": "判｜百筆小真倉統計與機率重塑", "act": "做｜固定風險跑滿 100 筆再做 EV 分級", "ban": "禁｜否決紅線"}'
-   class="tos-diag-svg"
-   viewBox="0 0 1200 675"
-   font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
-   version="1.1"
-   id="svg25"
-   sodipodi:docname="LIQ-15_v7_tl_100.svg"
-   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg">
-  <sodipodi:namedview
-     id="namedview_std"
-     pagecolor="#333333"
-     bordercolor="#000000"
-     borderopacity="0.25"
-     inkscape:showpageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#333333"
-     showguides="true" />
-  <text id="guard-id" x="34" y="38" fill="#333333" font-size="15" font-weight="700" font-family="ui-monospace,monospace">LIQ-15</text>
-  <defs
-     id="defs5">
-    <marker
-       id="liq-arrow-green"
-       style="overflow:visible"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.68)"
-         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
-         style="fill:#089981;fill-rule:evenodd;stroke:none"
-         id="path1" />
-    </marker>
-    <marker
-       id="liq-arrow-red"
-       style="overflow:visible"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.68)"
-         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
-         style="fill:#f23645;fill-rule:evenodd;stroke:none"
-         id="path2" />
-    </marker>
-    <linearGradient
-       id="liq-green-zone"
-       x1="268.14939"
-       y1="885.28635"
-       x2="357.63682"
-       y2="885.28635"
-       gradientTransform="matrix(3.1959796,0,0,0.31289311,0,16)"
-       gradientUnits="userSpaceOnUse">
-      <stop
-         offset="0%"
-         stop-color="#089981"
-         stop-opacity="0.14"
-         id="stop2" />
-      <stop
-         offset="100%"
-         stop-color="#089981"
-         stop-opacity="0.34"
-         id="stop3" />
+<svg class="tos-diag-svg" data-tos-v2="1" data-v2-titles='{"judge": "判｜固定 1% 小真倉計滿 100 筆", "act": "做｜連虧 10 單減半・滿百筆算 EV", "ban": "禁｜模擬充數或中途換策略歸零"}' viewBox="0 0 1200 640"
+     font-family="'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif"
+     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+     xmlns="http://www.w3.org/2000/svg">
+  <sodipodi:namedview pagecolor="#333333" inkscape:deskcolor="#333333" inkscape:pageopacity="0.0" bordercolor="#000000" borderopacity="0.25" inkscape:pagecheckerboard="0" />
+  <defs>
+    <linearGradient id="obGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.08"/>
     </linearGradient>
-    <linearGradient
-       id="liq-red-ob"
-       x1="0%"
-       y1="0%"
-       x2="100%"
-       y2="0%">
-      <stop
-         offset="0%"
-         stop-color="#f23645"
-         stop-opacity="0.16"
-         id="stop4" />
-      <stop
-         offset="100%"
-         stop-color="#f23645"
-         stop-opacity="0.42"
-         id="stop5" />
+    <linearGradient id="tpGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.15"/>
     </linearGradient>
+    <linearGradient id="slGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F23645" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#F23645" stop-opacity="0.05"/>
+    </linearGradient>
+    <marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#F23645"/>
+    </marker>
+    <marker id="arrG" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#34D399"/>
+    </marker>
   </defs>
-  <line
-     x1="28"
-     y1="84"
-     x2="1172"
-     y2="84"
-     stroke="#333333"
-     stroke-width="1.8"
-     stroke-opacity="1"
-     id="line5" />
-  <line
-     x1="400"
-     y1="84"
-     x2="400"
-     y2="552"
-     stroke="#333333"
-     stroke-width="1.8"
-     stroke-opacity="1"
-     id="line6" />
-  <line
-     x1="800"
-     y1="84"
-     x2="800"
-     y2="552"
-     stroke="#333333"
-     stroke-width="1.8"
-     stroke-opacity="1"
-     id="line7" />
-  <!-- ① 固定風險・小真倉 -->
-  <text
-     x="200"
-     y="128"
-     fill="#ffffff"
-     font-size="24"
-     font-weight="800"
-     text-anchor="middle"
-     id="text7">① 固定風險・小真倉</text>
-  <line
-     x1="56"
-     y1="246"
-     x2="344"
-     y2="246"
-     stroke="#089981"
-     stroke-width="2.4"
-     stroke-dasharray="6, 5"
-     id="line8" />
-  <text
-     x="342"
-     y="232"
-     fill="#089981"
-     font-size="18px"
-     font-weight="800"
-     text-anchor="end"
-     id="text8">每單固定風險 1%</text>
-  <rect
-     x="86"
-     y="296"
-     width="44"
-     height="128"
-     fill="#089981"
-     id="rect8" />
-  <rect
-     x="150"
-     y="360"
-     width="44"
-     height="64"
-     fill="#f23645"
-     id="rect9" />
-  <rect
-     x="214"
-     y="296"
-     width="44"
-     height="128"
-     fill="#089981"
-     id="rect10" />
-  <rect
-     x="278"
-     y="392"
-     width="44"
-     height="32"
-     fill="#f23645"
-     fill-opacity="0.8"
-     id="rect11" />
-  <line
-     x1="56"
-     y1="424"
-     x2="344"
-     y2="424"
-     stroke="#ffffff"
-     stroke-opacity="0.45"
-     stroke-width="2"
-     id="line11" />
-  <text
-     x="200"
-     y="474"
-     fill="#e6e6e6"
-     font-size="18px"
-     font-weight="700"
-     text-anchor="middle"
-     id="text11">單筆盈虧隨機獨立</text>
-  <text
-     x="200"
-     y="516"
-     fill="#f23645"
-     font-size="18px"
-     font-weight="800"
-     text-anchor="middle"
-     id="text12">連虧 10 單風險減半</text>
-  <text
-     x="200"
-     y="558"
-     fill="#e6e6e6"
-     font-size="18px"
-     font-weight="700"
-     text-anchor="middle"
-     id="text13">大帳鎖緊・小帳試煉</text>
-  <!-- ② 過程零違規＝A 級 -->
-  <text
-     x="600"
-     y="128"
-     fill="#ffffff"
-     font-size="24"
-     font-weight="800"
-     text-anchor="middle"
-     id="text14">② 過程零違規＝A 級</text>
-  <polyline
-     points="456,384 520,342 584,300 648,258 726,204"
-     fill="none"
-     stroke="#089981"
-     stroke-width="3.6"
-     marker-end="url(#liq-arrow-green)"
-     id="polyline14"
-     transform="translate(0,40)" />
-  <line
-     x1="456"
-     y1="424"
-     x2="744"
-     y2="424"
-     stroke="#ffffff"
-     stroke-opacity="0.45"
-     stroke-width="2"
-     stroke-dasharray="6, 4"
-     id="line14" />
-  <text
-     x="580"
-     y="238"
-     fill="#089981"
-     font-size="18px"
-     font-weight="800"
-     text-anchor="middle"
-     id="text15">1:2 僅需 33% 勝率打平</text>
-  <text
-     x="600"
-     y="474"
-     fill="#e6e6e6"
-     font-size="18px"
-     font-weight="700"
-     text-anchor="middle"
-     id="text16">分析・管理・記錄一致</text>
-  <text
-     x="600"
-     y="516"
-     fill="#e6e6e6"
-     font-size="18px"
-     font-weight="700"
-     text-anchor="middle"
-     id="text17">瑕疵單存圖庫解踏空</text>
-  <text
-     x="600"
-     y="558"
-     fill="#089981"
-     font-size="18px"
-     font-weight="800"
-     text-anchor="middle"
-     id="text18">零情緒波動執行</text>
-  <!-- ③ 滿百筆才 EV 分級 -->
-  <text
-     x="1000"
-     y="128"
-     fill="#ffffff"
-     font-size="24"
-     font-weight="800"
-     text-anchor="middle"
-     id="text19">③ 滿百筆才 EV 分級</text>
-  <text
-     x="1000"
-     y="270"
-     fill="#089981"
-     font-size="18px"
-     font-weight="800"
-     text-anchor="middle"
-     id="text20">0 ─── 50 ─── 100 筆樣本完成</text>
-  <rect
-     x="854"
-     y="290"
-     width="292"
-     height="34"
-     rx="17"
-     fill="none"
-     stroke="#333333"
-     stroke-width="2.5"
-     id="rect20" />
-  <rect
-     x="857"
-     y="293"
-     width="286"
-     height="28"
-     rx="14"
-     fill="url(#liq-green-zone)"
-     id="rect21"
-     style="fill:url(#liq-green-zone)" />
-  <line
-     x1="1000"
-     y1="290"
-     x2="1000"
-     y2="324"
-     stroke="#ffffff"
-     stroke-opacity="0.35"
-     stroke-width="2"
-     stroke-dasharray="4, 3"
-     id="line21" />
-  <text
-     x="1000"
-     y="394"
-     fill="#089981"
-     font-size="18px"
-     font-weight="800"
-     text-anchor="middle"
-     id="text21">+EV 王牌形態篩選啟動</text>
-  <line
-     x1="856"
-     y1="424"
-     x2="1144"
-     y2="424"
-     stroke="#ffffff"
-     stroke-opacity="0.45"
-     stroke-width="2"
-     stroke-dasharray="6, 4"
-     id="line22" />
-  <text
-     x="1000"
-     y="474"
-     fill="#e6e6e6"
-     font-size="18px"
-     font-weight="700"
-     text-anchor="middle"
-     id="text22">滿 100 筆統計正期望值</text>
-  <text
-     x="1000"
-     y="516"
-     fill="#e6e6e6"
-     font-size="18px"
-     font-weight="700"
-     text-anchor="middle"
-     id="text23">篩出王牌形態再做加碼</text>
-  <text
-     x="1000"
-     y="558"
-     fill="#f23645"
-     font-size="18px"
-     font-weight="800"
-     text-anchor="middle"
-     id="text24">中途換策略須歸零重算</text>
-  <!-- 底部禁令 -->
+  <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">LIQ-15</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">100 TRADES</tspan></text>
+  <!-- 左區：百筆小真倉機率權益曲線 -->
+  <rect x="28" y="46" width="558" height="572" rx="6" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
+  <text x="46" y="76" font-size="16.5" font-weight="800"><tspan fill="#93C5FD">① 小真倉固定風險（1%）打滿 100 筆</tspan></text>
+  <text x="46" y="100" fill="#94A3B8" font-size="13.5" font-weight="700">重塑機率大腦・滿百筆再做 EV 期望值分級</text>
+
+  <line x1="56" y1="501" x2="560" y2="501" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <text x="556" y="494" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="end">起始淨值 0R</text>
+  <polyline points="60.0,501.0 83.2,482.0 106.4,491.5 129.6,463.0 152.8,472.5 176.0,482.0 199.2,491.5 222.4,453.5 245.6,425.0 268.8,434.5 292.0,396.5 315.2,406.0 338.4,415.5 361.6,425.0 384.8,377.5 408.0,349.0 431.2,358.5 454.4,311.0 477.6,273.0 500.8,282.5 524.0,225.5 547.2,178.0" fill="none" stroke="#34D399" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="60.0" cy="501.0" r="5" fill="#38BDF8"/>
+  <circle cx="547.2" cy="178.0" r="6" fill="#34D399"/>
+  <text x="539.2" y="164.0" fill="#34D399" font-size="15" font-weight="800" text-anchor="end">滿 100 筆 → 統計 EV 分級</text>
+
+  <rect x="46" y="544" width="522" height="54" rx="6" fill="#18202E" fill-opacity="0.82" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.45"/>
+  <text x="307" y="576" fill="#7DD3FC" font-size="14.5" font-weight="800" text-anchor="middle">單筆輸贏隨機・百筆大數法則才見真功夫</text>
+
+  <!-- 右區：三大鐵血紀律紅線 -->
+  <rect x="614" y="46" width="558" height="572" rx="6" fill="#23161D" fill-opacity="0.52" stroke="#F23645" stroke-width="1.2" stroke-opacity="0.58"/>
+  <text x="634" y="78" font-size="16.5" font-weight="800"><tspan fill="#FB7185">② 百筆試煉三大鐵血紅線</tspan></text>
+  <text x="634" y="102" fill="#94A3B8" font-size="13.5" font-weight="700">嚴守一致性・絕不偷工減料</text>
+
+  <rect x="634" y="132" width="518" height="134" rx="8" fill="#18202E" fill-opacity="0.82" stroke="#F23645" stroke-width="1.2" stroke-opacity="0.6"/>
+  <text x="654" y="168" fill="#FB7185" font-size="17" font-weight="800">✕ 嚴禁模擬盤／重播充數</text>
+  <text x="654" y="204" fill="#E2E8F0" font-size="14.5" font-weight="700">必須用「小真倉」承受真實滑點與情緒波動</text>
+  <text x="654" y="236" fill="#94A3B8" font-size="13.5" font-weight="700">無真實金錢壓力無法練出機率思維</text>
+
+  <rect x="634" y="290" width="518" height="134" rx="8" fill="#18202E" fill-opacity="0.82" stroke="#F59E0B" stroke-width="1.2" stroke-opacity="0.6"/>
+  <text x="654" y="326" fill="#FBBF24" font-size="17" font-weight="800">⚡ 連虧 10 單 → 風險減半（0.5%）</text>
+  <text x="654" y="362" fill="#E2E8F0" font-size="14.5" font-weight="700">保護本金與心態，度過不利波動週期</text>
+  <text x="654" y="394" fill="#94A3B8" font-size="13.5" font-weight="700">穩住執行後再逐步恢復原 1% 風險</text>
+
+  <rect x="634" y="448" width="518" height="146" rx="8" fill="#18202E" fill-opacity="0.82" stroke="#F23645" stroke-width="1.4" stroke-opacity="0.72"/>
+  <text x="654" y="484" fill="#FB7185" font-size="17" font-weight="800">✕ 中途換策略 → 計數歸零重算</text>
+  <text x="654" y="520" fill="#E2E8F0" font-size="14.5" font-weight="700">100 筆內嚴禁亂改規則或跳槽別的系統</text>
+  <text x="654" y="556" fill="#34D399" font-size="13.5" font-weight="800">✓ 完整打滿 100 筆 → 再用真實 EV 數據做升級</text>
+
 </svg>
