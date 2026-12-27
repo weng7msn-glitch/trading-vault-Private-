@@ -12555,13 +12555,13 @@ body.theme-light .tos-wrap .tos-sizer-rstrip-2 .tos-rstrip-item:not(:last-child)
       border-color 0.16s ease 0ms;
   }
 
-  /* 同一區塊內有未展開卡片被懸停時，其餘未懸停卡片強力降噪（深聚光燈效應） */
-  .tos-tf-ladder:not(:has(> .is-diag-open)):has(> .tos-tf-group:hover) > .tos-tf-group:not(:hover),
-  .tos-rule-card-list:not(:has(> .is-diag-open)):has(> .tos-rule-card:hover) > .tos-rule-card:not(:hover),
-  .tos-spec-list:not(:has(> .is-diag-open)):has(> .tos-spec-item:hover) > .tos-spec-item:not(:hover),
-  .tos-sub-list:not(:has(> .is-diag-open)):has(> .tos-sub-card:hover) > .tos-sub-card:not(:hover),
-  .tos-tl-cards:not(:has(> .is-diag-open)):has(> .tos-tl-card:hover) > .tos-tl-card:not(:hover) {
-    opacity: 0.35;
+  /* 同一區塊內有卡片被懸停，或有卡片已點擊展開（.is-diag-open）時，其餘項目強力降噪（深聚光燈效應） */
+  .tos-tf-ladder:has(> .tos-tf-group:hover, > .tos-tf-group.is-diag-open) > .tos-tf-group:not(:hover):not(.is-diag-open),
+  .tos-rule-card-list:has(> .tos-rule-card:hover, > .tos-rule-card.is-diag-open) > .tos-rule-card:not(:hover):not(.is-diag-open),
+  .tos-spec-list:has(> .tos-spec-item:hover, > .tos-spec-item.is-diag-open) > .tos-spec-item:not(:hover):not(.is-diag-open),
+  .tos-sub-list:has(> .tos-sub-card:hover, > .tos-sub-card.is-diag-open) > .tos-sub-card:not(:hover):not(.is-diag-open),
+  .tos-tl-cards:has(> .tos-tl-card:hover, > .tos-tl-card.is-diag-open) > .tos-tl-card:not(:hover):not(.is-diag-open) {
+    opacity: 0.36;
     filter: saturate(0.7);
     transition-delay: 35ms;
   }
@@ -12584,10 +12584,29 @@ body.theme-light .tos-wrap .tos-sizer-rstrip-2 .tos-rstrip-item:not(:last-child)
     transition-delay: 35ms;
   }
 
-  /* 否決／淘汰／離場紅線卡：聚焦時以警示紅雙層發光框強調 */
+  /* 點擊展開圖說後（.is-diag-open）：延續雙層發光框、深底與聚光效果（保持 scale(1) 確保內嵌 SVG 圖面絕對銳利不模糊） */
+  .tos-tf-group.is-diag-open,
+  .tos-rule-card.is-diag-open,
+  .tos-spec-item.is-diag-open,
+  .tos-sub-card.is-diag-open,
+  .tos-tl-card.is-diag-open {
+    z-index: 16;
+    opacity: 1;
+    filter: none;
+    background: color-mix(in srgb, var(--background-primary) 92%, #38bdf8 8%);
+    box-shadow:
+      0 0 0 1.5px rgba(56, 189, 248, 0.72),
+      0 0 22px rgba(56, 189, 248, 0.18),
+      0 14px 32px rgba(0, 0, 0, 0.48);
+  }
+
+  /* 否決／淘汰／離場紅線卡：懸停或點開皆以警示紅雙層發光框強調 */
   .tos-rule-card.is-veto:not(.is-diag-open):hover,
   .tos-sub-card.is-ban:not(.is-diag-open):hover,
-  .tos-tl-card.exit:not(.is-diag-open):hover {
+  .tos-tl-card.exit:not(.is-diag-open):hover,
+  .tos-rule-card.is-veto.is-diag-open,
+  .tos-sub-card.is-ban.is-diag-open,
+  .tos-tl-card.exit.is-diag-open {
     background: color-mix(in srgb, var(--background-primary) 89%, #f23645 11%);
     box-shadow:
       0 0 0 1.5px rgba(242, 54, 69, 0.78),
@@ -12595,13 +12614,91 @@ body.theme-light .tos-wrap .tos-sizer-rstrip-2 .tos-rstrip-item:not(:last-child)
       0 16px 36px rgba(0, 0, 0, 0.56);
   }
 
-  /* 風控守衛卡：聚焦時以琥珀金雙層發光框強調 */
-  .tos-tl-card.guard:not(.is-diag-open):hover {
+  /* 風控守衛卡：懸停或點開皆以琥珀金雙層發光框強調 */
+  .tos-tl-card.guard:not(.is-diag-open):hover,
+  .tos-tl-card.guard.is-diag-open {
     background: color-mix(in srgb, var(--background-primary) 89%, #f59e0b 11%);
     box-shadow:
       0 0 0 1.5px rgba(245, 158, 11, 0.74),
       0 0 22px rgba(245, 158, 11, 0.20),
       0 16px 36px rgba(0, 0, 0, 0.56);
+  }
+
+  /* ==========================================================================
+   * 實戰拆解（Stepper）同步套用黃金聚光抽卡 ＋ 點擊選中延續聚焦
+   * ========================================================================== */
+  .tos-stepper-checklist,
+  .tos-stepper-tri-bar {
+    overflow: visible;
+  }
+
+  .tos-stepper-check-item,
+  .tos-stepper-tri-bar > .tos-diag-cap-pair,
+  .tos-stepper-card {
+    position: relative;
+    z-index: 1;
+    transform: translateZ(0) scale(1);
+    transform-origin: center center;
+    transition:
+      transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) 0ms,
+      opacity 0.16s ease 0ms,
+      background-color 0.16s ease 0ms,
+      box-shadow 0.16s ease 0ms,
+      border-color 0.16s ease 0ms;
+  }
+
+  /* 左側檢核清單：點擊選中（.is-active）延續放大與發光聚焦；其餘未選中項柔暗 */
+  .tos-stepper-checklist:has(> .tos-stepper-check-item.is-active, > .tos-stepper-check-item:hover)
+    > .tos-stepper-check-item:not(.is-active):not(:hover) {
+    opacity: 0.42;
+    filter: saturate(0.75);
+  }
+
+  .tos-stepper-check-item.is-active {
+    z-index: 14;
+    opacity: 1;
+    filter: none;
+    transform: translate3d(0, -1px, 0) scale(1.04);
+    background: color-mix(in srgb, var(--background-primary) 88%, #38bdf8 12%);
+    box-shadow:
+      0 0 0 1.5px rgba(56, 189, 248, 0.76),
+      0 0 20px rgba(56, 189, 248, 0.20),
+      0 12px 28px rgba(0, 0, 0, 0.46);
+  }
+
+  .tos-stepper-check-item:hover {
+    z-index: 20;
+    opacity: 1;
+    filter: none;
+    transform: translate3d(0, -2px, 0) scale(1.06);
+    background: color-mix(in srgb, var(--background-primary) 88%, #38bdf8 12%);
+    box-shadow:
+      0 0 0 1.5px rgba(56, 189, 248, 0.80),
+      0 0 22px rgba(56, 189, 248, 0.22),
+      0 14px 32px rgba(0, 0, 0, 0.52);
+    transition-delay: 25ms;
+  }
+
+  /* 下方三欄（判／做／禁）與文字卡片：懸停托起放大 1.045x ＋ 同列其餘兩欄降噪 */
+  .tos-stepper-tri-bar:has(> .tos-diag-cap-pair:hover) > .tos-diag-cap-pair:not(:hover) {
+    opacity: 0.38;
+    filter: saturate(0.72);
+    transition-delay: 30ms;
+  }
+
+  .tos-stepper-tri-bar > .tos-diag-cap-pair:hover,
+  .tos-stepper-card:hover {
+    z-index: 20;
+    opacity: 1;
+    filter: none;
+    transform: translate3d(0, -2px, 0) scale(1.045);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--background-primary) 90%, #38bdf8 10%);
+    box-shadow:
+      0 0 0 1.5px rgba(56, 189, 248, 0.68),
+      0 0 20px rgba(56, 189, 248, 0.16),
+      0 14px 30px rgba(0, 0, 0, 0.50);
+    transition-delay: 30ms;
   }
 
   /* 亮色主題陰影降輕保持清爽 */
