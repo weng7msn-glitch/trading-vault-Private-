@@ -174,10 +174,16 @@ class SvgChartBuilder:
 '''
 
 
-# ==================== 真實數據引擎 v2（EMA / SMA / 連續 5M K 棒） ====================
+# ==================== 真實數據引擎 v2（EMA / SMA / 連續 5M K 棒 / 字級憲法） ====================
 EMA8_LIGHT = "#E2E8F0"    # 深底護眼版 8EMA（取代純黑以確保深背景可視性）
 EMA21_BLUE = "#3B82F6"    # 21EMA
 SMA200_CYAN = "#22D3EE"   # 200SMA
+
+# 全介面實測黃金四階字級憲法（viewBox 1200x640，75~80% 縮放下與底部 SSOT 完美齊平，硬下限 13.5px）
+FONT_L1 = 20.0   # 圖內頂部短導讀主標（柔霧白 #E2E8F0）
+FONT_L2 = 16.0   # 決策重點（TP / Limit / 步驟主標；步驟球 r=14.5, 數字 16px）
+FONT_L3 = 14.5   # 結構標籤（亞盤 / OB / SL / EMA50 / ASH-ASL / 破位跟進）
+FONT_L4 = 13.5   # 輔助／防呆碼／右上課源（全庫硬下限，嚴禁 < 13.5px）
 
 
 def calc_ema(closes: List[float], period: int, warmup_closes: Optional[List[float]] = None) -> List[float]:
