@@ -2410,7 +2410,8 @@ function resolveAutoSvgContent(app, item, spec) {
       if (fs.existsSync(fullPath)) {
         const txt = String(fs.readFileSync(fullPath, "utf8") || "");
         if (txt.includes("<svg")) {
-          return txt.replace(/<rect\b[^>]*data-export-bg=["']1["'][^>]*\/?>/gi, "");
+          const cleaned = txt.replace(/<rect\b[^>]*data-export-bg=["']1["'][^>]*\/?>/gi, "");
+          return moveEmaBelowCandles(cleaned);
         }
       }
     }
@@ -3575,23 +3576,69 @@ function syncHideWinBtns(modalEl, open) {
 
 var TOS_CHART_THEME_KEY = "tos_chart_theme_mode";
 var TOS_CHART_THEMES = [
-  { id: "dark", label: "\u{1F3A8} \u6DF1\u7070", title: "K \u7DDA\u6A21\u5F0F\uFF1A\u9810\u8A2D\u6DF1\u7070\uFF08\u9EDE\u64CA\u5207\u63DB\u718A\u7D05\u725B\u7DA0\uFF09" },
-  { id: "rg", label: "\u{1F7E2} \u718A\u7D05\u725B\u7DA0", title: "K \u7DDA\u6A21\u5F0F\uFF1A\u718A\u7D05\u725B\u7DA0\uFF08\u9EDE\u64CA\u5207\u63DB\u9ED1\u767D\u6DFA\u5E95\uFF09" },
-  { id: "bw", label: "\u2B1C \u9ED1\u767D\u6DFA\u5E95", title: "K \u7DDA\u6A21\u5F0F\uFF1A\u9ED1\u767D\u6DFA\u5E95\uFF08\u9EDE\u64CA\u5207\u56DE\u9810\u8A2D\u6DF1\u7070\uFF09" }
+  { id: "dark", label: "\u{1F3A8} \u6DF1\u7070", title: "K \u7DDA\u6A21\u5F0F\uFF1A\u9810\u8A2D\u6DF1\u7070\uFF08\u9EDE\u64CA\u5207\u63DB\u6DF1\u5E95\u7D05\u7DA0\uFF09" },
+  { id: "rg", label: "\u{1F7E2} \u6DF1\u5E95\u7D05\u7DA0", title: "K \u7DDA\u6A21\u5F0F\uFF1A\u6DF1\u5E95\u718A\u7D05\u725B\u7DA0\uFF08\u9EDE\u64CA\u5207\u63DB\u6DFA\u5E95\u9ED1\u767D\uFF09" },
+  { id: "bw", label: "\u2B1C \u6DFA\u5E95\u9ED1\u767D", title: "K \u7DDA\u6A21\u5F0F\uFF1A\u6DFA\u5E95\u9ED1\u767D\uFF08\u9EDE\u64CA\u5207\u63DB\u6DFA\u5E95\u7D05\u7DA0\uFF09" },
+  { id: "lrg", label: "\u{1F324}\uFE0F \u6DFA\u5E95\u7D05\u7DA0", title: "K \u7DDA\u6A21\u5F0F\uFF1A\u6DFA\u5E95\u718A\u7D05\u725B\u7DA0\uFF08\u9EDE\u64CA\u5207\u56DE\u9810\u8A2D\u6DF1\u7070\uFF09" }
 ];
+function moveEmaBelowCandles(svgTxt) {
+  if (typeof DOMParser === "undefined" || typeof XMLSerializer === "undefined") return svgTxt;
+  try {
+    const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml");
+    const svg = doc.documentElement;
+    if (!svg || svg.nodeName.toLowerCase() !== "svg") return svgTxt;
+    const isCandleRect = (el) => {
+      if (!el || el.nodeName.toLowerCase() !== "rect") return false;
+      const f = String(el.getAttribute("fill") || "").trim().toUpperCase();
+      return f === "#8B9BB4" || f === "#161A23";
+    };
+    const isEmaPath = (el) => {
+      const tag = el.nodeName.toLowerCase();
+      if (tag !== "polyline" && tag !== "path") return false;
+      const s = String(el.getAttribute("stroke") || "").trim().toUpperCase();
+      const f = String(el.getAttribute("fill") || "none").trim().toLowerCase();
+      if (s !== "#F23645" || (f !== "none" && f !== "")) return false;
+      if (tag === "polyline") return true;
+      const d = String(el.getAttribute("d") || "");
+      return /[QCST]/i.test(d) || (d.match(/[LM]/gi) || []).length >= 3;
+    };
+    const containers = [svg, ...Array.from(svg.querySelectorAll("g"))];
+    for (const parent of containers) {
+      const kids = Array.from(parent.children);
+      let firstAnchor = null;
+      for (let i = 0; i < kids.length; i++) {
+        if (isCandleRect(kids[i])) {
+          const prev = kids[i - 1];
+          firstAnchor = prev && prev.nodeName.toLowerCase() === "line" ? prev : kids[i];
+          break;
+        }
+      }
+      if (!firstAnchor) continue;
+      for (const el of kids) {
+        if (isEmaPath(el)) {
+          parent.insertBefore(el, firstAnchor);
+        }
+      }
+    }
+    return new XMLSerializer().serializeToString(svg);
+  } catch {
+    return svgTxt;
+  }
+}
 function getChartThemeMode() {
   try {
     const v = window.localStorage?.getItem(TOS_CHART_THEME_KEY);
-    if (v === "rg" || v === "bw" || v === "dark") return v;
+    if (v === "rg" || v === "bw" || v === "lrg" || v === "dark") return v;
   } catch {
   }
   return "dark";
 }
 function applyChartThemeMode(mode, persist = true) {
-  const m = mode === "rg" || mode === "bw" ? mode : "dark";
+  const m = mode === "rg" || mode === "bw" || mode === "lrg" ? mode : "dark";
   if (typeof document !== "undefined" && document.body) {
-    document.body.classList.toggle("tos-chart-theme-rg", m === "rg");
+    document.body.classList.toggle("tos-chart-theme-rg", m === "rg" || m === "lrg");
     document.body.classList.toggle("tos-chart-theme-bw", m === "bw");
+    document.body.classList.toggle("tos-chart-theme-light", m === "bw" || m === "lrg");
     const meta = TOS_CHART_THEMES.find((t) => t.id === m) || TOS_CHART_THEMES[0];
     document.querySelectorAll(".tos-chart-theme-btn").forEach((btn) => {
       btn.textContent = meta.label;
