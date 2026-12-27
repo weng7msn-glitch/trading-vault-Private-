@@ -12555,48 +12555,53 @@ body.theme-light .tos-wrap .tos-sizer-rstrip-2 .tos-rstrip-item:not(:last-child)
       border-color 0.16s ease 0ms;
   }
 
-  /* 同一區塊內有未展開卡片被懸停時，其餘未懸停卡片柔和降噪（聚光燈效應） */
+  /* 同一區塊內有未展開卡片被懸停時，其餘未懸停卡片強力降噪（深聚光燈效應） */
   .tos-tf-ladder:not(:has(> .is-diag-open)):has(> .tos-tf-group:hover) > .tos-tf-group:not(:hover),
   .tos-rule-card-list:not(:has(> .is-diag-open)):has(> .tos-rule-card:hover) > .tos-rule-card:not(:hover),
   .tos-spec-list:not(:has(> .is-diag-open)):has(> .tos-spec-item:hover) > .tos-spec-item:not(:hover),
   .tos-sub-list:not(:has(> .is-diag-open)):has(> .tos-sub-card:hover) > .tos-sub-card:not(:hover),
   .tos-tl-cards:not(:has(> .is-diag-open)):has(> .tos-tl-card:hover) > .tos-tl-card:not(:hover) {
-    opacity: 0.55;
-    transition-delay: 50ms;
+    opacity: 0.35;
+    filter: saturate(0.7);
+    transition-delay: 35ms;
   }
 
-  /* 懸停目標卡（未展開圖說時）：50ms 防誤觸延遲 → 絲滑托起放大 1.03x ＋ 不透明深底 ＋ 亮青細框 ＋ 柔和陰影 */
+  /* 懸停目標卡（未展開圖說時）：35ms 防誤觸 → 強托起放大 1.065x ＋ 上浮 2px ＋ 雙層發光框 ＋ 深投影 */
   .tos-tf-group:not(.is-diag-open):hover,
   .tos-rule-card:not(.is-diag-open):hover,
   .tos-spec-item:not(.is-diag-open):hover,
   .tos-sub-card:not(.is-diag-open):hover,
   .tos-tl-card:not(.is-diag-open):hover {
-    z-index: 12;
+    z-index: 20;
     opacity: 1;
-    transform: translateZ(0) scale(1.03);
-    background: color-mix(in srgb, var(--background-primary) 94%, #38bdf8 6%);
+    filter: none;
+    transform: translate3d(0, -2px, 0) scale(1.065);
+    background: color-mix(in srgb, var(--background-primary) 90%, #38bdf8 10%);
     box-shadow:
-      0 0 0 1px rgba(56, 189, 248, 0.45),
-      0 10px 26px rgba(0, 0, 0, 0.36);
-    transition-delay: 50ms;
+      0 0 0 1.5px rgba(56, 189, 248, 0.72),
+      0 0 22px rgba(56, 189, 248, 0.18),
+      0 16px 36px rgba(0, 0, 0, 0.54);
+    transition-delay: 35ms;
   }
 
-  /* 否決／淘汰／離場紅線卡：聚焦時以警示紅細框強調 */
+  /* 否決／淘汰／離場紅線卡：聚焦時以警示紅雙層發光框強調 */
   .tos-rule-card.is-veto:not(.is-diag-open):hover,
   .tos-sub-card.is-ban:not(.is-diag-open):hover,
   .tos-tl-card.exit:not(.is-diag-open):hover {
-    background: color-mix(in srgb, var(--background-primary) 93%, #f23645 7%);
+    background: color-mix(in srgb, var(--background-primary) 89%, #f23645 11%);
     box-shadow:
-      0 0 0 1px rgba(242, 54, 69, 0.55),
-      0 10px 26px rgba(0, 0, 0, 0.38);
+      0 0 0 1.5px rgba(242, 54, 69, 0.78),
+      0 0 22px rgba(242, 54, 69, 0.22),
+      0 16px 36px rgba(0, 0, 0, 0.56);
   }
 
-  /* 風控守衛卡：聚焦時以琥珀金細框強調 */
+  /* 風控守衛卡：聚焦時以琥珀金雙層發光框強調 */
   .tos-tl-card.guard:not(.is-diag-open):hover {
-    background: color-mix(in srgb, var(--background-primary) 93%, #f59e0b 7%);
+    background: color-mix(in srgb, var(--background-primary) 89%, #f59e0b 11%);
     box-shadow:
-      0 0 0 1px rgba(245, 158, 11, 0.50),
-      0 10px 26px rgba(0, 0, 0, 0.38);
+      0 0 0 1.5px rgba(245, 158, 11, 0.74),
+      0 0 22px rgba(245, 158, 11, 0.20),
+      0 16px 36px rgba(0, 0, 0, 0.56);
   }
 
   /* 亮色主題陰影降輕保持清爽 */
