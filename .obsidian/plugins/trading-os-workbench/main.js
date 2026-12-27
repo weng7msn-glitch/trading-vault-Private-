@@ -5227,8 +5227,133 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
     __publicField(this, "overrides", {});
     __publicField(this, "configBroken", false);
     __publicField(this, "saveTimer", null);
+    __publicField(this, "checkMap", {});
+    __publicField(this, "calcState", { entry: "", sl: "" });
     this.options = options;
     this.state = loadSavedState();
+    this.checkMap = this.loadManualChecks();
+    this.calcState = this.loadCalcPrices();
+  }
+  loadManualChecks() {
+    try {
+      const raw = localStorage.getItem("tos_stepper_checks_v1");
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && typeof p === "object" && !Array.isArray(p)) return p;
+      }
+    } catch {
+    }
+    return {};
+  }
+  saveManualChecks() {
+    try {
+      localStorage.setItem("tos_stepper_checks_v1", JSON.stringify(this.checkMap));
+    } catch {
+    }
+  }
+  getAvoidCount() {
+    try {
+      return Math.max(0, Number(localStorage.getItem("tos_stepper_avoid_v1") || 0) || 0);
+    } catch {
+      return 0;
+    }
+  }
+  incAvoidCount() {
+    const next = this.getAvoidCount() + 1;
+    try {
+      localStorage.setItem("tos_stepper_avoid_v1", String(next));
+    } catch {
+    }
+    return next;
+  }
+  loadCalcPrices() {
+    try {
+      const raw = localStorage.getItem("tos_stepper_calc_v1");
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && typeof p === "object") return { entry: String(p.entry || ""), sl: String(p.sl || "") };
+      }
+    } catch {
+    }
+    return { entry: "", sl: "" };
+  }
+  saveCalcPrices() {
+    try {
+      localStorage.setItem("tos_stepper_calc_v1", JSON.stringify(this.calcState));
+    } catch {
+    }
+  }
+  checkKey(pb, stage, ref) {
+    return `${pb.id}::${stage.id}::${ref.id}`;
+  }
+  getItemStatus(pb, stage, ref) {
+    return this.checkMap[this.checkKey(pb, stage, ref)] || "";
+  }
+  setItemStatus(pb, stage, ref, st) {
+    const k = this.checkKey(pb, stage, ref);
+    if (!st) delete this.checkMap[k];
+    else this.checkMap[k] = st;
+    this.saveManualChecks();
+  }
+  resetPlaybookChecks(pb) {
+    const prefix = `${pb.id}::`;
+    for (const k of Object.keys(this.checkMap)) {
+      if (k.startsWith(prefix)) delete this.checkMap[k];
+    }
+    this.saveManualChecks();
+    this.activeDiagramIdx = 0;
+    this.state.activeStage = 0;
+    saveState(this.state);
+  }
+  getStageStats(pb, stage) {
+    const eff = this.getEffectiveStage(pb, stage);
+    const refs = eff.diagrams || [];
+    let pass = 0, veto = 0;
+    for (const r of refs) {
+      const st = this.getItemStatus(pb, eff, r);
+      if (st === "pass") pass++;
+      else if (st === "veto") veto++;
+    }
+    return { pass, veto, total: refs.length };
+  }
+  getPlaybookGate(pb) {
+    let reqTotal = 0, reqPass = 0, anyVeto = false;
+    pb.stages.forEach((st, idx) => {
+      const s = this.getStageStats(pb, st);
+      if (s.veto > 0) anyVeto = true;
+      if (idx <= 1) {
+        reqTotal += s.total;
+        reqPass += s.pass;
+      }
+    });
+    return { reqTotal, reqPass, anyVeto, approved: !anyVeto && reqTotal > 0 && reqPass >= reqTotal };
+  }
+  markCurrentAndAdvance(status) {
+    const pb = this.getPlaybook();
+    const stage = this.getEffectiveStage(pb, this.getRawStage());
+    const refs = stage.diagrams || [];
+    if (!refs.length) return;
+    const safeIdx = Math.max(0, Math.min(refs.length - 1, this.activeDiagramIdx));
+    const curRef = refs[safeIdx];
+    const curSt = this.getItemStatus(pb, stage, curRef);
+    const nextSt = curSt === status ? "" : status;
+    this.setItemStatus(pb, stage, curRef, nextSt);
+    if (nextSt === "pass") {
+      if (safeIdx < refs.length - 1) {
+        this.activeDiagramIdx = safeIdx + 1;
+      } else if (this.state.activeStage < pb.stages.length - 1) {
+        this.state.activeStage += 1;
+        this.activeDiagramIdx = 0;
+        saveState(this.state);
+      }
+    }
+    this.render();
+  }
+  isTypingInInput() {
+    const ae = document.activeElement;
+    if (!ae) return false;
+    const tag = String(ae.tagName || "").toUpperCase();
+    return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || ae.isContentEditable;
   }
   // ---------------------------------------------------------------- 設定檔 I/O
   async loadConfigFile() {
@@ -5340,15 +5465,84 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
   onOpen() {
     this.modalEl.addClass("tos-replay-modal", "tos-stepper-modal");
     syncHideWinBtns(this.modalEl, true);
+    const guardKey = () => this.editMode || this.isTypingInInput();
     this.scope.register([], "ArrowLeft", () => {
-      if (this.editMode) return true;
+      if (guardKey()) return true;
       this.switchStage(this.state.activeStage - 1);
       return false;
     });
     this.scope.register([], "ArrowRight", () => {
-      if (this.editMode) return true;
+      if (guardKey()) return true;
       this.switchStage(this.state.activeStage + 1);
       return false;
+    });
+    this.scope.register([], "ArrowUp", () => {
+      if (guardKey()) return true;
+      const stage = this.getEffectiveStage(this.getPlaybook(), this.getRawStage());
+      const n = (stage.diagrams || []).length;
+      if (n > 1) {
+        this.activeDiagramIdx = (this.activeDiagramIdx - 1 + n) % n;
+        this.render();
+      }
+      return false;
+    });
+    this.scope.register([], "ArrowDown", () => {
+      if (guardKey()) return true;
+      const stage = this.getEffectiveStage(this.getPlaybook(), this.getRawStage());
+      const n = (stage.diagrams || []).length;
+      if (n > 1) {
+        this.activeDiagramIdx = (this.activeDiagramIdx + 1) % n;
+        this.render();
+      }
+      return false;
+    });
+    this.scope.register([], " ", () => {
+      if (guardKey()) return true;
+      this.markCurrentAndAdvance("pass");
+      return false;
+    });
+    this.scope.register([], "Enter", () => {
+      if (guardKey()) return true;
+      this.markCurrentAndAdvance("pass");
+      return false;
+    });
+    for (const k of ["x", "X"]) {
+      this.scope.register([], k, () => {
+        if (guardKey()) return true;
+        this.markCurrentAndAdvance("veto");
+        return false;
+      });
+    }
+    for (const k of ["t", "T"]) {
+      this.scope.register([], k, () => {
+        if (guardKey()) return true;
+        cycleChartThemeMode();
+        return false;
+      });
+    }
+    for (const k of ["z", "Z"]) {
+      this.scope.register([], k, () => {
+        if (guardKey()) return true;
+        const vis = this.contentEl.querySelector(".tos-stepper-vis-body");
+        if (vis) vis.click();
+        return false;
+      });
+    }
+    for (const k of ["r", "R"]) {
+      this.scope.register([], k, () => {
+        if (guardKey()) return true;
+        this.resetPlaybookChecks(this.getPlaybook());
+        new import_obsidian4.Notice("\u5DF2\u91CD\u7F6E\u672C\u8F2A\u6AA2\u6838\u9032\u5EA6");
+        this.render();
+        return false;
+      });
+    }
+    ["1", "2", "3", "4"].forEach((k, idx) => {
+      this.scope.register([], k, () => {
+        if (guardKey()) return true;
+        this.switchStage(idx);
+        return false;
+      });
     });
     void this.loadConfigFile().then(() => this.render());
   }
@@ -5747,11 +5941,20 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
     const steps = navBar.createDiv({ cls: "tos-stepper-steps" });
     pb.stages.forEach((st, idx) => {
       const eff = this.getEffectiveStage(pb, st);
+      const stats = this.getStageStats(pb, st);
+      const isAllPass = stats.total > 0 && stats.pass === stats.total && stats.veto === 0;
+      const isVeto = stats.veto > 0;
       const stepBtn = steps.createEl("button", {
-        cls: `tos-stepper-step ${idx === this.state.activeStage ? "is-active" : ""}`
+        cls: `tos-stepper-step ${idx === this.state.activeStage ? "is-active" : ""}${isAllPass ? " is-done" : ""}${isVeto ? " is-veto" : ""}`
       });
-      stepBtn.createSpan({ cls: "tos-stepper-step-num", text: String(idx + 1) });
+      stepBtn.createSpan({ cls: "tos-stepper-step-num", text: isVeto ? "\u2715" : isAllPass ? "\u2713" : String(idx + 1) });
       stepBtn.createSpan({ text: eff.pill });
+      if (stats.total > 0) {
+        stepBtn.createSpan({
+          cls: "tos-stepper-step-prog",
+          text: isVeto ? "\u7D05\u7DDA" : `${stats.pass}/${stats.total}`
+        });
+      }
       stepBtn.onclick = () => this.switchStage(idx);
     });
     if (stage.diagrams && stage.diagrams.length > 0) {
@@ -5817,10 +6020,22 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
       const safeIdx = Math.max(0, Math.min(stage.diagrams.length - 1, this.activeDiagramIdx));
       stage.diagrams.forEach((ref, idx) => {
         const { spec } = this.resolveRef(ref.id);
+        const st = this.getItemStatus(pb, stage, ref);
         const btn = list.createEl("button", {
-          cls: `tos-stepper-check-item ${idx === safeIdx ? "is-active" : ""}`
+          cls: `tos-stepper-check-item ${idx === safeIdx ? "is-active" : ""}${st === "pass" ? " is-pass" : ""}${st === "veto" ? " is-veto" : ""}`
         });
         btn.type = "button";
+        const dot = btn.createSpan({
+          cls: `tos-stepper-check-state${st ? " is-" + st : ""}`,
+          text: st === "pass" ? "\u2713" : st === "veto" ? "\u2715" : "\u25CB",
+          title: "\u9EDE\u64CA\u5207\u63DB\u901A\u904E / \u672A\u9A57"
+        });
+        dot.onclick = (ev) => {
+          ev.stopPropagation();
+          this.activeDiagramIdx = idx;
+          this.setItemStatus(pb, stage, ref, st === "pass" ? "" : "pass");
+          this.render();
+        };
         const shortTitle = String(spec?.title || ref.label || ref.id)
           .replace(/^(?:REV|BRK|LIQ)-\d+\s*/i, "")
           .trim();
@@ -5830,9 +6045,101 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
           this.render();
         };
       });
+      // 快速核對雙鍵（Space 通過 / X 犯規 / R 重置）
+      const actBar = leftCol.createDiv({ cls: "tos-stepper-act-bar" });
+      const passBtn = actBar.createEl("button", { cls: "tos-stepper-act-btn is-pass", text: "\u2713 \u901A\u904E (Space)" });
+      passBtn.type = "button";
+      passBtn.onclick = () => this.markCurrentAndAdvance("pass");
+      const vetoBtn = actBar.createEl("button", { cls: "tos-stepper-act-btn is-veto", text: "\u2715 \u72AF\u898F (X)" });
+      vetoBtn.type = "button";
+      vetoBtn.onclick = () => this.markCurrentAndAdvance("veto");
+      const rstBtn = actBar.createEl("button", { cls: "tos-stepper-act-btn is-reset", text: "\u21BA", title: "\u91CD\u7F6E\u672C\u8F2A\u6AA2\u6838 (R)" });
+      rstBtn.type = "button";
+      rstBtn.onclick = () => {
+        this.resetPlaybookChecks(pb);
+        this.render();
+      };
+      // P1：階段 2（本式進場）與階段 3（持倉管理）內嵌極簡 R 倍數價位計算條
+      if (this.state.activeStage === 1 || this.state.activeStage === 2) {
+        const calcBox = leftCol.createDiv({ cls: "tos-stepper-calc" });
+        calcBox.createDiv({ cls: "tos-stepper-calc-hdr", text: "\u26A1 \u901F\u7B97\u95DC\u9375 R \u50F9\u4F4D" });
+        const inpRow = calcBox.createDiv({ cls: "tos-stepper-calc-inputs" });
+        const eInp = inpRow.createEl("input", { cls: "tos-stepper-calc-inp", type: "number", attr: { step: "any", placeholder: "\u9032\u5834\u50F9" } });
+        eInp.value = this.calcState.entry;
+        const sInp = inpRow.createEl("input", { cls: "tos-stepper-calc-inp", type: "number", attr: { step: "any", placeholder: "\u6B62\u640D\u50F9" } });
+        sInp.value = this.calcState.sl;
+        const outRow = calcBox.createDiv({ cls: "tos-stepper-calc-out" });
+        const renderCalcOut = () => {
+          outRow.empty();
+          const ev = parseFloat(eInp.value);
+          const sv = parseFloat(sInp.value);
+          if (!Number.isFinite(ev) || !Number.isFinite(sv) || ev === sv) {
+            outRow.createSpan({ cls: "tos-stepper-calc-hint", text: "\u8F38\u5165\u9032\u5834 / SL \u79D2\u7B97\u79FB\u640D\u8207\u6B62\u76C8\u50F9" });
+            return;
+          }
+          const risk = ev - sv;
+          const dec = Math.max(
+            (String(eInp.value).split(".")[1] || "").length,
+            (String(sInp.value).split(".")[1] || "").length,
+            Math.abs(ev) < 10 ? 4 : 2
+          );
+          const fmt = (r) => (ev + risk * r).toFixed(Math.min(5, dec));
+          const isBrk = String(pb.id || "").includes("sq") || String(pb.id || "").includes("brk");
+          const isLiq = String(pb.id || "").includes("v7") || String(pb.id || "").includes("liq");
+          const pills = isBrk
+            ? [["+1.2R(\u5E7325%)", fmt(1.2), "is-green"], ["+3R", fmt(3), "is-cyan"], ["4R\u93960.6", fmt(2.4), "is-amber"], ["4R\u93960.75", fmt(3.0), "is-green"]]
+            : isLiq
+              ? [["1:1.3R\u5B89\u5168", fmt(1.3), "is-amber"], ["1:2R\u76EE\u6A19", fmt(2.0), "is-green"], ["1:3R", fmt(3.0), "is-cyan"]]
+              : [["-0.5R\u780D\u534A", fmt(-0.5), "is-amber"], ["+1.0R", fmt(1.0), "is-cyan"], ["+3.0R\u76EE\u6A19", fmt(3.0), "is-green"]];
+          for (const [lbl, val, cls] of pills) {
+            const p = outRow.createSpan({ cls: `tos-stepper-calc-pill ${cls}` });
+            p.createSpan({ text: `${lbl} ` });
+            p.createEl("strong", { text: val });
+          }
+        };
+        const onCalcInput = () => {
+          this.calcState = { entry: eInp.value, sl: sInp.value };
+          this.saveCalcPrices();
+          renderCalcOut();
+        };
+        eInp.oninput = onCalcInput;
+        sInp.oninput = onCalcInput;
+        renderCalcOut();
+      }
     }
     const rightCol = main.createDiv({ cls: "tos-stepper-right" });
     this.renderDiagramBox(rightCol, stage);
+    // 底部 Hard Gate 狀態機列
+    if (!this.editMode) {
+      const gate = this.getPlaybookGate(pb);
+      const saves = this.getAvoidCount();
+      const foot = shell.createDiv({
+        cls: `tos-stepper-footer${gate.anyVeto ? " is-veto" : gate.approved ? " is-approved" : ""}`
+      });
+      const leftMsg = foot.createDiv({ cls: "tos-stepper-foot-msg" });
+      if (gate.anyVeto) {
+        leftMsg.createSpan({ text: "\u{1F6E1}\uFE0F \u89F8\u72AF\u5426\u6C7A\u7D05\u7DDA\u30FB\u56B4\u7981\u958B\u55AE\uFF01\uFF08\u7D2F\u8A08\u6210\u529F\u6514\u622A " + saves + " \u7B46\u721B\u55AE\uFF09" });
+        const saveBtn = foot.createEl("button", { cls: "tos-stepper-foot-btn is-veto", text: "\u{1F6E1}\uFE0F \u78BA\u8A8D\u653E\u68C4\uFF08\u8A18\u9304\u907F\u5751 +1R\uFF09" });
+        saveBtn.type = "button";
+        saveBtn.onclick = () => {
+          const n = this.incAvoidCount();
+          this.resetPlaybookChecks(pb);
+          new import_obsidian4.Notice(`\u{1F6E1}\uFE0F \u5DF2\u6210\u529F\u6514\u622A 1 \u7B46\u975E A+ \u55AE\uFF01\u7D2F\u8A08\u907F\u5751\uFF1A${n} \u7B46`, 4e3);
+          this.render();
+        };
+      } else if (gate.approved) {
+        leftMsg.createSpan({ text: `\u2705 A+ \u6AA2\u6838\u5168\u7DA0\u901A\u904E\uFF08${gate.reqPass}/${gate.reqTotal}\uFF09\u30FB\u6388\u6B0A\u57F7\u884C\uFF01` });
+        const okBtn = foot.createEl("button", { cls: "tos-stepper-foot-btn is-approved", text: "\u2705 \u9032\u5165\u6301\u5009\u7BA1\u7406 \u2192" });
+        okBtn.type = "button";
+        okBtn.onclick = () => this.switchStage(2);
+      } else {
+        const rem = Math.max(0, gate.reqTotal - gate.reqPass);
+        leftMsg.createSpan({ text: `\u23F3 \u5C1A\u9918 ${rem} \u9805\u5FC5\u9A57\uFF08Space \u901A\u904E \xB7 X \u72AF\u898F \xB7 \u2191\u2193 \u5207\u5716 \xB7 1-4 \u968E\u6BB5 \xB7 T \u914D\u8272 \xB7 Z \u653E\u5927\uFF09` });
+        if (saves > 0) {
+          foot.createSpan({ cls: "tos-stepper-foot-saves", text: `\u{1F6E1}\uFE0F \u5DF2\u907F\u5751 ${saves} \u55AE` });
+        }
+      }
+    }
   }
 };
 
@@ -13547,6 +13854,17 @@ ${isFull ? "\u5DF2\u901A\u95DC" : gb.need}
       };
     }
     const tabsRight = tabsBar.createDiv({ cls: "tos-tabs-right" });
+    const manualQuickBtn = tabsRight.createEl("button", {
+      cls: "tos-top-manual-btn",
+      text: "\u{1F4D6} \u5BE6\u6230\u624B\u518A",
+      title: "\u96A8\u6642 1 \u79D2\u76F4\u958B\u4E09\u8ECC\u5BE6\u6230\u62C6\u89E3\u64CD\u4F5C\u624B\u518A\uFF08\u542B\u6253\u52FE\u9580\u7981\u3001\u9375\u76E4\u6D41\u8207\u901F\u7B97 R \u50F9\u4F4D\uFF09"
+    });
+    manualQuickBtn.type = "button";
+    manualQuickBtn.onclick = () => {
+      new StrategyReplayModal(this.app, {
+        onOpenNote: (p, hints) => this.openNotePath(p, hints)
+      }).open();
+    };
     const openTrades = Array.isArray(stats?.openTrades) ? stats.openTrades : [];
     if (openTrades.length > 0) {
       const tipsByStrat = {

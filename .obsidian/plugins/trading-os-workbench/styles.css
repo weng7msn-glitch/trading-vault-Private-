@@ -12875,6 +12875,11 @@ body.tos-chart-theme-light svg.tos-diag-svg line[stroke="#334155" i],
 body.tos-chart-theme-light svg.tos-diag-svg line[stroke="#3B455B" i] {
   stroke: #7c899c !important;
 }
+/* 實盤同步補齊：淺底模式下 BRK 8EMA 轉為實盤原色純黑 #111827 */
+body.tos-chart-theme-light svg.tos-diag-svg polyline[stroke="#94A3B8" i] {
+  stroke: #111827 !important;
+  stroke-opacity: 0.92 !important;
+}
 
 /* 模式 4（淺底紅綠）專屬 K 棒微調：改用更沉穩高對比的紅綠，與淺灰底拉開立體度 */
 body.tos-chart-theme-light.tos-chart-theme-rg svg.tos-diag-svg rect[fill="#8B9BB4" i] {
@@ -12910,4 +12915,234 @@ body.tos-chart-theme-bw svg.tos-diag-svg rect[fill="#161A23" i]:not([stroke="#38
 }
 body.tos-chart-theme-bw svg.tos-diag-svg line[stroke="#64748B" i] {
   stroke: #111827 !important;
+}
+
+/* ==========================================================================
+ * 實戰拆解（操作手冊 P0+P1）：航空式檢核狀態、雙快捷動作列、極簡 R 價位條、Hard Gate 底欄與頂部常駐鈕
+ * ========================================================================== */
+.tos-top-manual-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+.tos-top-manual-btn:hover {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(56, 189, 248, 0.72);
+  transform: translateY(-1px);
+}
+body.theme-light .tos-top-manual-btn {
+  color: #0369a1;
+  border-color: rgba(3, 105, 161, 0.4);
+}
+
+.tos-stepper-step-prog {
+  margin-left: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  opacity: 0.78;
+  font-family: ui-monospace, monospace;
+}
+.tos-stepper-step.is-done {
+  border-color: rgba(16, 185, 129, 0.55) !important;
+  color: #34d399 !important;
+}
+.tos-stepper-step.is-done .tos-stepper-step-num {
+  background: #059669 !important;
+  color: #ffffff !important;
+}
+.tos-stepper-step.is-veto {
+  border-color: rgba(242, 54, 69, 0.65) !important;
+  color: #fb7185 !important;
+}
+.tos-stepper-step.is-veto .tos-stepper-step-num {
+  background: #e11d48 !important;
+  color: #ffffff !important;
+}
+
+.tos-stepper-check-state {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--text-muted);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: transparent;
+  transition: all 130ms ease;
+}
+.tos-stepper-check-state.is-pass {
+  background: #059669;
+  border-color: #34d399;
+  color: #ffffff;
+}
+.tos-stepper-check-state.is-veto {
+  background: #e11d48;
+  border-color: #fb7185;
+  color: #ffffff;
+}
+.tos-stepper-check-item.is-pass {
+  border-color: rgba(16, 185, 129, 0.42);
+}
+.tos-stepper-check-item.is-veto {
+  border-color: rgba(242, 54, 69, 0.55);
+  background: color-mix(in srgb, var(--background-primary) 90%, #f23645 10%);
+}
+
+.tos-stepper-act-bar {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.tos-stepper-act-btn {
+  flex: 1 1 auto;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  transition: all 130ms ease;
+}
+.tos-stepper-act-btn.is-pass {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+}
+.tos-stepper-act-btn.is-pass:hover {
+  background: rgba(16, 185, 129, 0.26);
+  border-color: #34d399;
+}
+.tos-stepper-act-btn.is-veto {
+  border-color: rgba(242, 54, 69, 0.45);
+  background: rgba(242, 54, 69, 0.14);
+  color: #fb7185;
+}
+.tos-stepper-act-btn.is-veto:hover {
+  background: rgba(242, 54, 69, 0.26);
+  border-color: #fb7185;
+}
+.tos-stepper-act-btn.is-reset {
+  flex: 0 0 32px;
+  padding: 0;
+  color: var(--text-muted);
+}
+
+.tos-stepper-calc {
+  margin-top: 8px;
+  padding: 8px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  background: color-mix(in srgb, var(--background-secondary) 88%, #38bdf8 4%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tos-stepper-calc-hdr {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #38bdf8;
+}
+.tos-stepper-calc-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.tos-stepper-calc-inp {
+  width: 100%;
+  min-width: 0;
+  height: 26px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: ui-monospace, monospace;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  color: var(--text-normal);
+}
+.tos-stepper-calc-out {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.tos-stepper-calc-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.tos-stepper-calc-pill {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-family: ui-monospace, monospace;
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--text-normal);
+}
+.tos-stepper-calc-pill.is-green { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+.tos-stepper-calc-pill.is-amber { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+.tos-stepper-calc-pill.is-cyan  { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+
+.tos-stepper-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--background-modifier-border);
+  background: color-mix(in srgb, var(--background-secondary) 85%, transparent);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.tos-stepper-footer.is-veto {
+  border-color: rgba(242, 54, 69, 0.62);
+  background: rgba(242, 54, 69, 0.14);
+  color: #fca5a5;
+  font-weight: 700;
+}
+.tos-stepper-footer.is-approved {
+  border-color: rgba(16, 185, 129, 0.62);
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  font-weight: 700;
+}
+.tos-stepper-foot-btn {
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  flex-shrink: 0;
+}
+.tos-stepper-foot-btn.is-veto {
+  background: #e11d48;
+  color: #ffffff;
+}
+.tos-stepper-foot-btn.is-approved {
+  background: #059669;
+  color: #ffffff;
+}
+.tos-stepper-foot-saves {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #34d399;
+  white-space: nowrap;
 }
