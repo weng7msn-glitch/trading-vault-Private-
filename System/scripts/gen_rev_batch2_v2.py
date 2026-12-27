@@ -19,7 +19,7 @@ from svg_chart_kit import (
     COLOR_MONTH, COLOR_OB, COLOR_PDH, COLOR_TF, COLOR_TP,
     CYAN_BOS, EMA50_RED, FONT_L2, FONT_L3, FONT_L4,
     GREEN_TXT, RED_TXT,
-    ChartBounds, auto_bounds, build_continuous_candles, calc_ema,
+    ChartBounds, auto_bounds, build_continuous_candles, calc_ema, veto_card_shell,
 )
 
 VAULT = Path(r"C:\Trading Vault")
@@ -169,13 +169,13 @@ def gen_rev_05() -> str:
     y_60, y_79 = b.py(ote_60), b.py(ote_79)
     y_e, y_sl, y_tp = b.py(entry_p), b.py(sl_p), b.py(tp_p)
 
-    # 右側上反例（真 K 棒：不回調直接起飛盲目追高）
-    c_v1 = build_continuous_candles([95.0, 96.4, 99.2, 102.8, 106.6, 109.8, 108.2, 105.0], open0=94.2)
-    bv1 = auto_bounds(814, 976, 114, 286, c_v1, pad_x=10, pad_top_ratio=0.10, pad_bot_ratio=0.08)
+    # 右側上卡（滿寬 358x288）：不回調直接起飛盲目追高
+    c_v1 = build_continuous_candles([95.0, 96.4, 98.8, 101.8, 105.2, 108.8, 111.4, 109.6, 106.4, 104.2], open0=94.2)
+    bv1 = auto_bounds(832, 1158, 82, 296, c_v1, pad_x=14, pad_top_ratio=0.12, pad_bot_ratio=0.08)
 
-    # 右側下反例（真 K 棒：前方阻力太近硬縮止損掃出）
-    c_v2 = build_continuous_candles([98.4, 99.8, 98.2, 96.8, 98.6, 100.4, 97.6, 95.8], open0=97.6)
-    bv2 = auto_bounds(814, 976, 366, 548, c_v2, extra_prices=[101.2], pad_x=10, pad_top_ratio=0.10, pad_bot_ratio=0.08)
+    # 右側下卡（滿寬 358x288）：前方障礙近硬縮止損被掃出
+    c_v2 = build_continuous_candles([98.2, 99.6, 98.4, 97.2, 98.8, 100.4, 99.8, 97.6, 95.8, 96.6], open0=97.6)
+    bv2 = auto_bounds(832, 1158, 386, 598, c_v2, extra_prices=[101.2], pad_x=14, pad_top_ratio=0.14, pad_bot_ratio=0.08)
 
     body = f'''  <text x="46" y="72" font-size="17" font-weight="800"><tspan fill="#93C5FD">① </tspan><tspan fill="{COLOR_TF}" dx="2">5M</tspan><tspan fill="#93C5FD" dx="4">強動能破 BOS</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 慢回調 OB / OTE 掛 Limit</tspan></text>
 
@@ -214,19 +214,16 @@ def gen_rev_05() -> str:
 {badge(x7, b.py(candles[7][1]) - 26, "1", "judge")}
 {badge(x14, b.py(candles[14][1]) - 26, "2", "act")}
 
-{right_veto_header()}
-  <!-- 右上真 K 棒反例 1：不回調直接起飛盲目追高 -->
-{draw_candles(bv1, c_v1, width=11.0, wick_w=1.5, hl={5: EMA50_RED})}
-  <circle cx="{bv1.bx(5):.1f}" cy="{bv1.py(c_v1[5][1]):.1f}" r="4.5" fill="#F23645"/>
-  <text x="1088" y="182" fill="#FB7185" font-size="18.5" font-weight="800" text-anchor="middle">❌ 起飛盲目追高</text>
-  <text x="1088" y="212" fill="#CBD5E1" font-size="{FONT_L3}" font-weight="600" text-anchor="middle">不回調直接放過不追</text>
-{veto_divider()}
-  <!-- 右下真 K 棒反例 2：前方障礙近硬縮止損湊 1:3R -->
-  <line x1="812" y1="{bv2.py(101.2):.1f}" x2="978" y2="{bv2.py(101.2):.1f}" stroke="{COLOR_MONTH}" stroke-width="1.6" stroke-dasharray="5,4"/>
-  <text x="976" y="{bv2.py(101.2) - 6:.1f}" fill="{COLOR_MONTH}" font-size="{FONT_L4}" font-weight="700" text-anchor="end">強阻</text>
-{draw_candles(bv2, c_v2, width=11.0, wick_w=1.5, hl={7: EMA50_RED})}
-  <text x="1088" y="438" fill="#FB7185" font-size="18.5" font-weight="800" text-anchor="middle">❌ 硬縮止損湊數</text>
-  <text x="1088" y="468" fill="#CBD5E1" font-size="{FONT_L3}" font-weight="600" text-anchor="middle">空間不足 1:1.2R 跳過</text>
+  <!-- 上卡：起飛盲目追高（滿寬 358x288） -->
+{veto_card_shell(24, 288, "❌ 起飛盲目追高", "不回調直接放過不追")}
+{draw_candles(bv1, c_v1, width=14.5, wick_w=1.6, hl={6: EMA50_RED})}
+  <circle cx="{bv1.bx(6):.1f}" cy="{bv1.py(c_v1[6][1]):.1f}" r="5" fill="#F23645"/>
+
+  <!-- 下卡：硬縮止損湊數（滿寬 358x288） -->
+{veto_card_shell(328, 288, "❌ 硬縮止損湊數", "空間不足 1:1.2R 跳過")}
+  <line x1="832" y1="{bv2.py(101.2):.1f}" x2="1158" y2="{bv2.py(101.2):.1f}" stroke="{COLOR_MONTH}" stroke-width="1.7" stroke-dasharray="5,4"/>
+  <text x="1154" y="{bv2.py(101.2) - 7:.1f}" fill="{COLOR_MONTH}" font-size="{FONT_L4}" font-weight="700" text-anchor="end">前方強阻</text>
+{draw_candles(bv2, c_v2, width=14.5, wick_w=1.6, hl={8: EMA50_RED})}
 '''
     return svg_shell(
         "REV-05", "5M / 3M",
@@ -239,7 +236,7 @@ def gen_rev_05() -> str:
 # ==============================================================================
 # 共用左右雙區雙時框（REV-06 新第一招 / REV-07 新第二招）
 # ==============================================================================
-def gen_dual_tf_sub(code, titles, top_tf, top_rest, bot_tf, bot_rest, c_top, e_top, hl_top, c_bot, e_bot, hl_bot, b1_idx, b2_idx, v1_svg, v1_t1, v1_t2, v2_svg, v2_t1, v2_t2):
+def gen_dual_tf_sub(code, titles, top_tf, top_rest, bot_tf, bot_rest, c_top, e_top, hl_top, c_bot, e_bot, hl_bot, b1_idx, b2_idx, v1_card, v2_card):
     bt = auto_bounds(44, 758, 90, 306, c_top, extra_prices=e_top, pad_x=16, pad_top_ratio=0.14, pad_bot_ratio=0.10)
     bb = auto_bounds(44, 758, 372, 594, c_bot, extra_prices=e_bot, pad_x=16, pad_top_ratio=0.14, pad_bot_ratio=0.10)
     body = f'''  <rect x="30" y="48" width="742" height="272" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
@@ -256,14 +253,8 @@ def gen_dual_tf_sub(code, titles, top_tf, top_rest, bot_tf, bot_rest, c_top, e_t
   <text x="{bb.bx(6):.1f}" y="{bb.py(e_bot[6]) + 22:.1f}" font-size="{FONT_L3}" font-weight="800" text-anchor="middle"><tspan fill="{COLOR_TF}">{bot_tf}</tspan><tspan fill="{EMA50_RED}" dx="4">EMA50</tspan></text>
 {badge(bb.bx(b2_idx), bb.py(c_bot[b2_idx][1]) - 24, "2", "act")}
 
-{right_veto_header()}
-{v1_svg}
-  <text x="1088" y="182" fill="#FB7185" font-size="18.5" font-weight="800" text-anchor="middle">{v1_t1}</text>
-  <text x="1088" y="212" fill="#CBD5E1" font-size="{FONT_L3}" font-weight="600" text-anchor="middle">{v1_t2}</text>
-{veto_divider()}
-{v2_svg}
-  <text x="1088" y="438" fill="#FB7185" font-size="18.5" font-weight="800" text-anchor="middle">{v2_t1}</text>
-  <text x="1088" y="468" fill="#CBD5E1" font-size="{FONT_L3}" font-weight="600" text-anchor="middle">{v2_t2}</text>
+{v1_card}
+{v2_card}
 '''
     return svg_shell(code, "4H / 1H", titles, body, "唯一均線：紅 4H / 1H EMA50")
 
@@ -281,28 +272,33 @@ def gen_rev_06() -> str:
     )
     e_bot = calc_ema([c[3] for c in c_bot], period=50, warmup_closes=[94.4 + 0.14 * i for i in range(45)])
 
-    # 右上真 K 棒反例：回調前先碰淺灰 PDH
-    cv1 = build_continuous_candles([98.0, 101.6, 105.6, 108.4, 106.4, 101.8, 98.2], open0=96.4, overrides={3: (105.6, 112.0, 105.0, 106.4)})
-    bv1 = auto_bounds(814, 976, 114, 286, cv1, extra_prices=[109.2], pad_x=10, pad_top_ratio=0.10, pad_bot_ratio=0.08)
-    v1 = (
-        f'  <line x1="812" y1="{bv1.py(109.2):.1f}" x2="978" y2="{bv1.py(109.2):.1f}" stroke="{COLOR_PDH}" stroke-width="1.6" stroke-dasharray="5,4"/>\n'
-        f'  <text x="976" y="{bv1.py(109.2) - 6:.1f}" fill="{COLOR_PDH}" font-size="{FONT_L4}" font-weight="700" text-anchor="end">PDH</text>\n'
-        + draw_candles(bv1, cv1, width=11.5, wick_w=1.5, hl={3: EMA50_RED})
-        + f'\n  <circle cx="{bv1.bx(3):.1f}" cy="{bv1.py(112.0):.1f}" r="4.5" fill="#F23645"/>'
+    # 上卡（滿寬 358x288）：回調前先碰淺灰 PDH
+    cv1 = build_continuous_candles([97.2, 99.8, 102.8, 106.0, 108.4, 106.4, 102.2, 98.8, 96.6], open0=96.0, overrides={4: (106.0, 112.2, 105.4, 106.4)})
+    bv1 = auto_bounds(832, 1158, 82, 296, cv1, extra_prices=[109.2], pad_x=14, pad_top_ratio=0.10, pad_bot_ratio=0.08)
+    v1_card = (
+        veto_card_shell(24, 288, "❌ 回調前已碰 PDH", "違反 0721 直接跳過") + "\n"
+        f'  <line x1="832" y1="{bv1.py(109.2):.1f}" x2="1158" y2="{bv1.py(109.2):.1f}" stroke="{COLOR_PDH}" stroke-width="1.7" stroke-dasharray="5,4"/>\n'
+        f'  <text x="1154" y="{bv1.py(109.2) - 7:.1f}" fill="{COLOR_PDH}" font-size="{FONT_L4}" font-weight="700" text-anchor="end">PDH 昨日高</text>\n'
+        + draw_candles(bv1, cv1, width=15.0, wick_w=1.6, hl={4: EMA50_RED})
+        + f'\n  <circle cx="{bv1.bx(4):.1f}" cy="{bv1.py(112.2):.1f}" r="5" fill="#F23645"/>'
     )
 
-    # 右下真 K 棒反例：1H 實體重重砸破 1H EMA50
-    cv2 = build_continuous_candles([103.0, 104.6, 103.4, 101.8, 97.0, 94.6, 95.4], open0=102.0)
-    ev2 = calc_ema([c[3] for c in cv2], period=20, warmup_closes=[101.2] * 25)
-    bv2 = auto_bounds(814, 976, 366, 548, cv2, extra_prices=ev2, pad_x=10, pad_top_ratio=0.08, pad_bot_ratio=0.08)
+    # 下卡（滿寬 358x288）：1H 實體重重砸破 1H EMA50
+    cv2 = build_continuous_candles([102.8, 104.2, 105.0, 103.6, 102.0, 97.0, 94.6, 95.6, 93.8], open0=102.0)
+    ev2 = calc_ema([c[3] for c in cv2], period=20, warmup_closes=[101.4] * 25)
+    bv2 = auto_bounds(832, 1158, 386, 598, cv2, extra_prices=ev2, pad_x=14, pad_top_ratio=0.08, pad_bot_ratio=0.08)
     ev2_pts = " ".join(f"{bv2.bx(i):.1f},{bv2.py(v):.1f}" for i, v in enumerate(ev2))
-    v2 = draw_candles(bv2, cv2, width=11.5, wick_w=1.5, hl={4: EMA50_RED, 5: EMA50_RED}) + f'\n  <polyline points="{ev2_pts}" fill="none" stroke="{EMA50_RED}" stroke-width="1.8"/>'
+    v2_card = (
+        veto_card_shell(328, 288, "❌ 1H 實體破 EMA50", "動能結構失效不做") + "\n"
+        + draw_candles(bv2, cv2, width=15.0, wick_w=1.6, hl={5: EMA50_RED, 6: EMA50_RED})
+        + f'\n  <polyline points="{ev2_pts}" fill="none" stroke="{EMA50_RED}" stroke-width="2.0"/>\n'
+        + f'  <text x="1154" y="{bv2.py(ev2[-1]) - 10:.1f}" font-size="{FONT_L4}" font-weight="800" text-anchor="end"><tspan fill="{COLOR_TF}">1H</tspan><tspan fill="{EMA50_RED}" dx="4">EMA50</tspan></text>'
+    )
 
     return gen_dual_tf_sub(
         "REV-06", {"judge": "判｜4H＋1H 雙時框同步踩 50", "act": "做｜切 5M 等 BOS 確認進場", "ban": "禁｜先碰 PDH 或破均線跳過"},
         "4H", "同步回調踩穩 EMA50（雙時框共振）", "1H", "同步慢回調踩穩 EMA50 → 切 5M 等 BOS",
-        c_top, e_top, {14: CYAN_BOS}, c_bot, e_bot, {15: GREEN_TXT}, 14, 15,
-        v1, "❌ 回調前已碰 PDH", "違反 0721 直接跳過", v2, "❌ 1H 實體破 EMA50", "動能結構失效不做",
+        c_top, e_top, {14: CYAN_BOS}, c_bot, e_bot, {15: GREEN_TXT}, 14, 15, v1_card, v2_card,
     )
 
 
@@ -319,31 +315,34 @@ def gen_rev_07() -> str:
     )
     e_bot = calc_ema([c[3] for c in c_bot], period=50, warmup_closes=[94.4 + 0.14 * i for i in range(45)])
 
-    # 右上真 K 棒反例：1D 卡雙障礙間
-    cv1 = build_continuous_candles([100.2, 101.4, 100.0, 101.2, 99.8, 101.0], open0=99.6)
-    bv1 = auto_bounds(814, 976, 134, 266, cv1, extra_prices=[102.4, 98.6], pad_x=14, pad_top_ratio=0.14, pad_bot_ratio=0.14)
-    v1 = (
-        f'  <line x1="812" y1="{bv1.py(102.4):.1f}" x2="978" y2="{bv1.py(102.4):.1f}" stroke="{COLOR_MONTH}" stroke-width="1.8" stroke-dasharray="6,4"/>\n'
-        f'  <text x="895" y="{bv1.py(102.4) - 8:.1f}" fill="{COLOR_MONTH}" font-size="{FONT_L4}" font-weight="800" text-anchor="middle">月 Pivot</text>\n'
-        f'  <rect x="820" y="{bv1.py(102.4):.1f}" width="150" height="{bv1.py(98.6) - bv1.py(102.4):.1f}" fill="#F23645" fill-opacity="0.12"/>\n'
-        + draw_candles(bv1, cv1, width=11.5, wick_w=1.5)
-        + f'\n  <line x1="812" y1="{bv1.py(98.6):.1f}" x2="978" y2="{bv1.py(98.6):.1f}" stroke="{EMA50_RED}" stroke-width="2.0"/>\n'
-        + f'  <text x="895" y="{bv1.py(98.6) + 18:.1f}" font-size="{FONT_L4}" font-weight="800" text-anchor="middle"><tspan fill="{COLOR_TF}">1D</tspan><tspan fill="{EMA50_RED}" dx="3">EMA50</tspan></text>'
+    # 上卡（滿寬 358x288）：1D 卡雙障礙間
+    cv1 = build_continuous_candles([100.4, 101.8, 100.2, 101.6, 99.8, 101.4, 100.0, 101.5, 100.4], open0=99.8)
+    bv1 = auto_bounds(832, 1158, 86, 290, cv1, extra_prices=[103.0, 98.4], pad_x=14, pad_top_ratio=0.14, pad_bot_ratio=0.16)
+    v1_card = (
+        veto_card_shell(24, 288, "❌ 1D 卡雙障礙間", "夾在 EMA50／月 Pivot") + "\n"
+        f'  <rect x="832" y="{bv1.py(103.0):.1f}" width="326" height="{bv1.py(98.4) - bv1.py(103.0):.1f}" fill="#F23645" fill-opacity="0.10"/>\n'
+        f'  <line x1="832" y1="{bv1.py(103.0):.1f}" x2="1158" y2="{bv1.py(103.0):.1f}" stroke="{COLOR_MONTH}" stroke-width="1.8" stroke-dasharray="6,4"/>\n'
+        f'  <text x="1154" y="{bv1.py(103.0) - 7:.1f}" fill="{COLOR_MONTH}" font-size="{FONT_L4}" font-weight="800" text-anchor="end">月 Pivot</text>\n'
+        + draw_candles(bv1, cv1, width=15.0, wick_w=1.6)
+        + f'\n  <line x1="832" y1="{bv1.py(98.4):.1f}" x2="1158" y2="{bv1.py(98.4):.1f}" stroke="{EMA50_RED}" stroke-width="2.0"/>\n'
+        + f'  <text x="1154" y="{bv1.py(98.4) + 19:.1f}" font-size="{FONT_L4}" font-weight="800" text-anchor="end"><tspan fill="{COLOR_TF}">1D</tspan><tspan fill="{EMA50_RED}" dx="4">EMA50</tspan></text>'
     )
 
-    # 右下反例：空間 < 1:1.2R 比例對照盒
-    v2 = (
-        f'  <rect x="838" y="394" width="118" height="46" fill="#10B981" fill-opacity="0.15" stroke="#10B981" stroke-width="1"/>\n'
-        f'  <text x="897" y="423" fill="#34D399" font-size="{FONT_L3}" font-weight="800" text-anchor="middle">空間 0.8R</text>\n'
-        f'  <rect x="838" y="440" width="118" height="62" fill="#F23645" fill-opacity="0.18" stroke="#F23645" stroke-width="1"/>\n'
-        f'  <text x="897" y="476" fill="#FB7185" font-size="{FONT_L3}" font-weight="800" text-anchor="middle">SL 1.0R</text>'
+    # 下卡（滿寬 358x288）：空間 < 1:1.2R 滿寬比例視覺化
+    v2_card = (
+        veto_card_shell(328, 288, "❌ 空間 &lt; 1:1.2R", "無保本空間直接跳過") + "\n"
+        f'  <line x1="836" y1="418" x2="1154" y2="418" stroke="{COLOR_MONTH}" stroke-width="1.8" stroke-dasharray="6,4"/>\n'
+        f'  <text x="1150" y="410" fill="{COLOR_MONTH}" font-size="{FONT_L4}" font-weight="800" text-anchor="end">前方強阻力</text>\n'
+        f'  <rect x="860" y="418" width="270" height="68" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-width="1.1"/>\n'
+        f'  <text x="995" y="458" fill="#34D399" font-size="{FONT_L2}" font-weight="800" text-anchor="middle">可用空間僅 0.8R（不足推 BE）</text>\n'
+        f'  <rect x="860" y="486" width="270" height="96" fill="#F23645" fill-opacity="0.16" stroke="#F23645" stroke-width="1.1"/>\n'
+        f'  <text x="995" y="540" fill="#FB7185" font-size="{FONT_L2}" font-weight="800" text-anchor="middle">止損風險 SL = 1.0R</text>'
     )
 
     return gen_dual_tf_sub(
         "REV-07", {"judge": "判｜4H 順勢側＋1H 回調 EMA50", "act": "做｜順 1D 趨勢延伸大空間", "ban": "禁｜卡障礙或空間不足跳過"},
         "4H", "維持在 EMA50 順勢側（節奏放慢・未碰 50）", "1H", "慢回調踩穩 EMA50 → 順 1D 看大空間",
-        c_top, e_top, {13: CYAN_BOS}, c_bot, e_bot, {14: GREEN_TXT}, 13, 14,
-        v1, "❌ 1D 卡雙障礙", "夾在 EMA50／月 Pivot", v2, "❌ 空間 &lt; 1:1.2R", "無保本空間直接跳過",
+        c_top, e_top, {13: CYAN_BOS}, c_bot, e_bot, {14: GREEN_TXT}, 13, 14, v1_card, v2_card,
     )
 
 

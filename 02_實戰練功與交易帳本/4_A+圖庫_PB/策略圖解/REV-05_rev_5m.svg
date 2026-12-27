@@ -97,51 +97,59 @@
   <circle cx="566.5" cy="365.7" r="14.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
   <text x="566.5" y="371.2" fill="#FFFFFF" font-size="16.0" font-weight="900" text-anchor="middle">2</text>
 
-  <circle cx="836" cy="40" r="10.5" fill="#F23645"/>
-  <line x1="831" y1="35" x2="841" y2="45" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-  <line x1="841" y1="35" x2="831" y2="45" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-  <text x="858" y="48" fill="#FDA4AF" font-size="19" font-weight="800">兩大否決禁區（觸犯跳過）</text>
-  <!-- 右上真 K 棒反例 1：不回調直接起飛盲目追高 -->
-  <line x1="824.0" y1="261.4" x2="824.0" y2="274.3" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="818.5" y="264.4" width="11.0" height="6.9" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="844.3" y1="248.9" x2="844.3" y2="267.8" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="838.8" y="252.3" width="11.0" height="12.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="864.6" y1="221.3" x2="864.6" y2="259.1" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="859.1" y="228.0" width="11.0" height="24.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="884.9" y1="188.2" x2="884.9" y2="236.8" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="879.4" y="196.9" width="11.0" height="31.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="905.1" y1="154.8" x2="905.1" y2="206.1" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="899.6" y="164.0" width="11.0" height="32.9" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="925.4" y1="128.6" x2="925.4" y2="171.8" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="919.9" y="136.3" width="11.0" height="27.7" fill="#8B9BB4" stroke="#F23645" stroke-width="2.2"/>
-  <line x1="945.7" y1="132.5" x2="945.7" y2="154.0" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="940.2" y="136.3" width="11.0" height="13.8" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="966.0" y1="142.4" x2="966.0" y2="185.6" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="960.5" y="150.2" width="11.0" height="27.7" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <circle cx="925.4" cy="128.6" r="4.5" fill="#F23645"/>
-  <text x="1088" y="182" fill="#FB7185" font-size="18.5" font-weight="800" text-anchor="middle">❌ 起飛盲目追高</text>
-  <text x="1088" y="212" fill="#CBD5E1" font-size="14.5" font-weight="600" text-anchor="middle">不回調直接放過不追</text>
-  <line x1="824" y1="322" x2="1172" y2="322" stroke="#3B455B" stroke-width="1.1" stroke-dasharray="5,5" stroke-opacity="0.55"/>
-  <!-- 右下真 K 棒反例 2：前方障礙近硬縮止損湊 1:3R -->
-  <line x1="812" y1="381.4" x2="978" y2="381.4" stroke="#C084FC" stroke-width="1.6" stroke-dasharray="5,4"/>
-  <text x="976" y="375.4" fill="#C084FC" font-size="13.5" font-weight="700" text-anchor="end">強阻</text>
-  <line x1="824.0" y1="445.4" x2="824.0" y2="484.6" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="818.5" y="454.6" width="11.0" height="20.9" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="844.3" y1="407.8" x2="844.3" y2="464.8" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="838.8" y="418.0" width="11.0" height="36.6" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="864.6" y1="406.3" x2="864.6" y2="471.5" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="859.1" y="418.0" width="11.0" height="41.8" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="884.9" y1="449.6" x2="884.9" y2="506.6" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="879.4" y="459.8" width="11.0" height="36.6" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="905.1" y1="436.2" x2="905.1" y2="509.5" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="899.6" y="449.3" width="11.0" height="47.0" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="925.4" y1="389.2" x2="925.4" y2="462.5" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="919.9" y="402.3" width="11.0" height="47.0" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="945.7" y1="381.8" x2="945.7" y2="496.0" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="940.2" y="402.3" width="11.0" height="73.1" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="966.0" y1="462.3" x2="966.0" y2="535.7" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="960.5" y="475.5" width="11.0" height="47.0" fill="#161A23" stroke="#F23645" stroke-width="2.2"/>
-  <text x="1088" y="438" fill="#FB7185" font-size="18.5" font-weight="800" text-anchor="middle">❌ 硬縮止損湊數</text>
-  <text x="1088" y="468" fill="#CBD5E1" font-size="14.5" font-weight="600" text-anchor="middle">空間不足 1:1.2R 跳過</text>
+  <!-- 上卡：起飛盲目追高（滿寬 358x288） -->
+  <rect x="816.0" y="24.0" width="358.0" height="288.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
+  <text x="830.0" y="52.0" fill="#FB7185" font-size="16.5" font-weight="800">❌ 起飛盲目追高</text>
+  <text x="1160.0" y="51.0" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">不回調直接放過不追</text>
+  <line x1="828.0" y1="63.0" x2="1162.0" y2="63.0" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>
+  <line x1="846.0" y1="267.1" x2="846.0" y2="281.7" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="838.8" y="270.5" width="14.5" height="7.8" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="879.1" y1="253.0" x2="879.1" y2="274.3" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="871.9" y="256.9" width="14.5" height="13.7" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="912.2" y1="226.9" x2="912.2" y2="263.4" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="905.0" y="233.4" width="14.5" height="23.4" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="945.3" y1="196.0" x2="945.3" y2="241.6" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="938.1" y="204.2" width="14.5" height="29.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="978.4" y1="161.7" x2="978.4" y2="213.5" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="971.2" y="171.0" width="14.5" height="33.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="1011.6" y1="126.0" x2="1011.6" y2="180.8" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="1004.3" y="135.9" width="14.5" height="35.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="1044.7" y1="103.4" x2="1044.7" y2="143.0" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="1037.4" y="110.5" width="14.5" height="25.4" fill="#8B9BB4" stroke="#F23645" stroke-width="2.2"/>
+  <line x1="1077.8" y1="105.6" x2="1077.8" y2="133.0" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="1070.5" y="110.5" width="14.5" height="17.6" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
+  <line x1="1110.9" y1="119.3" x2="1110.9" y2="168.0" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="1103.6" y="128.1" width="14.5" height="31.2" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
+  <line x1="1144.0" y1="153.3" x2="1144.0" y2="186.8" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="1136.8" y="159.3" width="14.5" height="21.5" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
+  <circle cx="1044.7" cy="103.4" r="5" fill="#F23645"/>
+
+  <!-- 下卡：硬縮止損湊數（滿寬 358x288） -->
+  <rect x="816.0" y="328.0" width="358.0" height="288.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
+  <text x="830.0" y="356.0" fill="#FB7185" font-size="16.5" font-weight="800">❌ 硬縮止損湊數</text>
+  <text x="1160.0" y="355.0" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">空間不足 1:1.2R 跳過</text>
+  <line x1="828.0" y1="367.0" x2="1162.0" y2="367.0" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>
+  <line x1="832" y1="410.3" x2="1158" y2="410.3" stroke="#C084FC" stroke-width="1.7" stroke-dasharray="5,4"/>
+  <text x="1154" y="403.3" fill="#C084FC" font-size="13.5" font-weight="700" text-anchor="end">前方強阻</text>
+  <line x1="846.0" y1="488.3" x2="846.0" y2="526.6" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="838.8" y="498.6" width="14.5" height="17.7" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="879.1" y1="445.9" x2="879.1" y2="510.2" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="871.9" y="457.4" width="14.5" height="41.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="912.2" y1="447.1" x2="912.2" y2="503.0" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="905.0" y="457.4" width="14.5" height="35.3" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
+  <line x1="945.3" y1="482.4" x2="945.3" y2="538.4" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="938.1" y="492.7" width="14.5" height="35.3" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
+  <line x1="978.4" y1="467.8" x2="978.4" y2="541.2" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="971.2" y="481.0" width="14.5" height="47.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="1011.6" y1="420.7" x2="1011.6" y2="494.2" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="1004.3" y="433.9" width="14.5" height="47.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="1044.7" y1="423.6" x2="1044.7" y2="461.8" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="1037.4" y="433.9" width="14.5" height="17.7" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
+  <line x1="1077.8" y1="433.4" x2="1077.8" y2="534.4" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="1070.5" y="451.5" width="14.5" height="64.8" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
+  <line x1="1110.9" y1="501.5" x2="1110.9" y2="584.1" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="1103.6" y="516.3" width="14.5" height="53.0" fill="#161A23" stroke="#F23645" stroke-width="2.2"/>
+  <line x1="1144.0" y1="535.4" x2="1144.0" y2="579.6" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="1136.8" y="545.7" width="14.5" height="23.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
 
 </svg>

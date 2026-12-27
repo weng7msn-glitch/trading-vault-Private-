@@ -104,46 +104,54 @@
   <circle cx="742.0" cy="443.9" r="14.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
   <text x="742.0" y="449.4" fill="#FFFFFF" font-size="16.0" font-weight="900" text-anchor="middle">2</text>
 
-  <circle cx="836" cy="40" r="10.5" fill="#F23645"/>
-  <line x1="831" y1="35" x2="841" y2="45" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-  <line x1="841" y1="35" x2="831" y2="45" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-  <text x="858" y="48" fill="#FDA4AF" font-size="19" font-weight="800">兩大否決禁區（觸犯跳過）</text>
-  <line x1="812" y1="154.0" x2="978" y2="154.0" stroke="#CCCCCC" stroke-width="1.6" stroke-dasharray="5,4"/>
-  <text x="976" y="148.0" fill="#CCCCCC" font-size="13.5" font-weight="700" text-anchor="end">PDH</text>
-  <line x1="824.0" y1="251.7" x2="824.0" y2="274.3" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="818.2" y="255.7" width="11.5" height="14.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="847.7" y1="213.9" x2="847.7" y2="264.9" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="841.9" y="223.0" width="11.5" height="32.7" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="871.3" y1="176.5" x2="871.3" y2="233.2" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="865.6" y="186.7" width="11.5" height="36.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="895.0" y1="128.6" x2="895.0" y2="192.2" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="889.2" y="179.4" width="11.5" height="7.3" fill="#8B9BB4" stroke="#F23645" stroke-width="2.2"/>
-  <line x1="918.7" y1="176.3" x2="918.7" y2="182.6" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="912.9" y="179.4" width="11.5" height="2.0" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="942.3" y1="167.7" x2="942.3" y2="232.9" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="936.6" y="179.4" width="11.5" height="41.8" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="966.0" y1="212.1" x2="966.0" y2="263.1" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="960.2" y="221.2" width="11.5" height="32.7" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <circle cx="895.0" cy="128.6" r="4.5" fill="#F23645"/>
-  <text x="1088" y="182" fill="#FB7185" font-size="18.5" font-weight="800" text-anchor="middle">❌ 回調前已碰 PDH</text>
-  <text x="1088" y="212" fill="#CBD5E1" font-size="14.5" font-weight="600" text-anchor="middle">違反 0721 直接跳過</text>
-  <line x1="824" y1="322" x2="1172" y2="322" stroke="#3B455B" stroke-width="1.1" stroke-dasharray="5,5" stroke-opacity="0.55"/>
-  <line x1="824.0" y1="402.5" x2="824.0" y2="426.5" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="818.2" y="407.4" width="11.5" height="14.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="847.7" y1="378.6" x2="847.7" y2="413.8" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="841.9" y="384.9" width="11.5" height="22.6" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="871.3" y1="379.9" x2="871.3" y2="406.7" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="865.6" y="384.9" width="11.5" height="16.9" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="895.0" y1="395.5" x2="895.0" y2="430.7" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="889.2" y="401.8" width="11.5" height="22.6" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="918.7" y1="405.4" x2="918.7" y2="511.1" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="912.9" y="424.4" width="11.5" height="67.7" fill="#161A23" stroke="#F23645" stroke-width="2.2"/>
-  <line x1="942.3" y1="482.6" x2="942.3" y2="535.4" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="936.6" y="492.1" width="11.5" height="33.9" fill="#161A23" stroke="#F23645" stroke-width="2.2"/>
-  <line x1="966.0" y1="509.7" x2="966.0" y2="530.9" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="960.2" y="514.7" width="11.5" height="11.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <polyline points="824.0,430.4 847.7,426.1 871.3,423.8 895.0,423.8 918.7,430.3 942.3,439.4 966.0,446.6" fill="none" stroke="#F23645" stroke-width="1.8"/>
-  <text x="1088" y="438" fill="#FB7185" font-size="18.5" font-weight="800" text-anchor="middle">❌ 1H 實體破 EMA50</text>
-  <text x="1088" y="468" fill="#CBD5E1" font-size="14.5" font-weight="600" text-anchor="middle">動能結構失效不做</text>
+  <rect x="816.0" y="24.0" width="358.0" height="288.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
+  <text x="830.0" y="52.0" fill="#FB7185" font-size="16.5" font-weight="800">❌ 回調前已碰 PDH</text>
+  <text x="1160.0" y="51.0" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">違反 0721 直接跳過</text>
+  <line x1="828.0" y1="63.0" x2="1162.0" y2="63.0" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>
+  <line x1="832" y1="133.0" x2="1158" y2="133.0" stroke="#CCCCCC" stroke-width="1.7" stroke-dasharray="5,4"/>
+  <text x="1154" y="126.0" fill="#CCCCCC" font-size="13.5" font-weight="700" text-anchor="end">PDH 昨日高</text>
+  <line x1="846.0" y1="260.7" x2="846.0" y2="281.5" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="838.5" y="264.5" width="15.0" height="13.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="883.2" y1="228.0" x2="883.2" y2="272.5" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="875.8" y="236.0" width="15.0" height="28.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="920.5" y1="193.9" x2="920.5" y2="245.2" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="913.0" y="203.1" width="15.0" height="32.9" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="957.8" y1="158.3" x2="957.8" y2="213.0" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="950.2" y="168.1" width="15.0" height="35.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="995.0" y1="100.1" x2="995.0" y2="174.7" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="987.5" y="163.7" width="15.0" height="4.4" fill="#8B9BB4" stroke="#F23645" stroke-width="2.2"/>
+  <line x1="1032.2" y1="159.9" x2="1032.2" y2="167.5" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="1024.8" y="163.7" width="15.0" height="2.0" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="1069.5" y1="150.8" x2="1069.5" y2="222.6" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="1062.0" y="163.7" width="15.0" height="46.0" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
+  <line x1="1106.8" y1="199.3" x2="1106.8" y2="257.4" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="1099.2" y="209.7" width="15.0" height="37.3" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
+  <line x1="1144.0" y1="240.2" x2="1144.0" y2="277.8" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="1136.5" y="247.0" width="15.0" height="24.1" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
+  <circle cx="995.0" cy="100.1" r="5" fill="#F23645"/>
+  <rect x="816.0" y="328.0" width="358.0" height="288.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
+  <text x="830.0" y="356.0" fill="#FB7185" font-size="16.5" font-weight="800">❌ 1H 實體破 EMA50</text>
+  <text x="1160.0" y="355.0" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">動能結構失效不做</text>
+  <line x1="828.0" y1="367.0" x2="1162.0" y2="367.0" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>
+  <line x1="846.0" y1="434.5" x2="846.0" y2="457.2" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="838.5" y="439.8" width="15.0" height="12.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="883.2" y1="412.7" x2="883.2" y2="445.7" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="875.8" y="418.6" width="15.0" height="21.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="920.5" y1="401.3" x2="920.5" y2="423.9" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="913.0" y="406.5" width="15.0" height="12.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="957.8" y1="400.6" x2="957.8" y2="433.6" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="950.2" y="406.5" width="15.0" height="21.2" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
+  <line x1="995.0" y1="420.9" x2="995.0" y2="458.6" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="987.5" y="427.7" width="15.0" height="24.2" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
+  <line x1="1032.2" y1="430.7" x2="1032.2" y2="548.6" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="1024.8" y="451.9" width="15.0" height="75.5" fill="#161A23" stroke="#F23645" stroke-width="2.2"/>
+  <line x1="1069.5" y1="517.3" x2="1069.5" y2="573.8" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="1062.0" y="527.4" width="15.0" height="36.3" fill="#161A23" stroke="#F23645" stroke-width="2.2"/>
+  <line x1="1106.8" y1="543.3" x2="1106.8" y2="569.0" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="1099.2" y="548.6" width="15.0" height="15.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="1144.0" y1="541.0" x2="1144.0" y2="583.4" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="1136.5" y="548.6" width="15.0" height="27.2" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
+  <polyline points="846.0,458.9 883.2,455.1 920.5,450.5 957.8,448.3 995.0,448.6 1032.2,456.1 1069.5,466.4 1106.8,474.2 1144.0,483.9" fill="none" stroke="#F23645" stroke-width="2.0"/>
+  <text x="1154" y="473.9" font-size="13.5" font-weight="800" text-anchor="end"><tspan fill="#38BDF8">1H</tspan><tspan fill="#F23645" dx="4">EMA50</tspan></text>
 
 </svg>
