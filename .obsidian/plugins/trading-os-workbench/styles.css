@@ -1,3 +1,6 @@
+@import url("https://cdn.jsdelivr.net/npm/misans@latest/lib/TC/MiSansTC-Medium.min.css");
+@import url("https://cdn.jsdelivr.net/npm/misans@latest/lib/TC/MiSansTC-Bold.min.css");
+
 /* ==========================================================================
    Trading OS Workbench — 統一視覺系統（以「策略聖經」為標準）
    ========================================================================== */
@@ -12722,14 +12725,14 @@ body.theme-light .tos-wrap .tos-sizer-rstrip-2 .tos-rstrip-item:not(:last-child)
  * 策略圖解全域畫質憲法：思源黑體 VF 抗鋸齒 ＋ OB 琥珀細框比照 TP 綠框
  * ========================================================================== */
 svg.tos-diag-svg {
-  font-family: 'Noto Sans TC', 'PingFang TC', 'Segoe UI', sans-serif !important;
+  font-family: 'MiSansTC', 'Noto Sans TC', 'PingFang TC', 'Segoe UI', sans-serif !important;
   text-rendering: geometricPrecision;
   -webkit-font-smoothing: antialiased;
   font-optical-sizing: auto;
 }
 svg.tos-diag-svg text,
 svg.tos-diag-svg tspan {
-  font-family: 'Noto Sans TC', 'PingFang TC', 'Segoe UI', sans-serif;
+  font-family: 'MiSansTC', 'Noto Sans TC', 'PingFang TC', 'Segoe UI', sans-serif;
 }
 svg.tos-diag-svg text[font-family*="monospace" i],
 svg.tos-diag-svg tspan[font-family*="monospace" i] {
