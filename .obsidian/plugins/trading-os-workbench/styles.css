@@ -13146,3 +13146,29 @@ body.theme-light .tos-top-manual-btn {
   color: #34d399;
   white-space: nowrap;
 }
+
+/* 徹底消滅左欄水平／垂直捲軸與滑動，一屏緊湊呈現且保留聚光放大安全邊距 */
+.modal.tos-stepper-modal .tos-stepper-left {
+  overflow: hidden !important;
+}
+.modal.tos-stepper-modal .tos-stepper-checklist {
+  overflow-x: hidden !important;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 4px 6px !important;
+}
+.modal.tos-stepper-modal .tos-stepper-checklist::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.modal.tos-stepper-modal .tos-stepper-check-item {
+  box-sizing: border-box;
+  padding: 8px 11px;
+}
+.modal.tos-stepper-modal .tos-stepper-check-item.is-active {
+  transform: translate3d(0, -1px, 0) scale(1.018);
+}
+.modal.tos-stepper-modal .tos-stepper-check-item:hover {
+  transform: translate3d(0, -1px, 0) scale(1.022);
+}
