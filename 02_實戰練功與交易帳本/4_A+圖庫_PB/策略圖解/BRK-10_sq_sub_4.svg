@@ -58,7 +58,7 @@
   <circle cx="507.5" cy="391.8" r="14.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
   <text x="507.5" y="397.3" fill="#FFFFFF" font-size="16.0" font-weight="900" text-anchor="middle">1</text>
 
-  <!-- 右框：入場框短打鎖 OB ≥ 1:2R -->
+  <!-- 右框：入場框短打鎖 OB >= 1:2R -->
   <rect x="614" y="46" width="558" height="572" rx="6" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
   <text x="632" y="76" font-size="16" font-weight="800"><tspan fill="#38BDF8">5M / 15M</tspan><tspan fill="#34D399" dx="5">只打短波段</tspan><tspan fill="#475569" dx="5">｜</tspan><tspan fill="#FBBF24" dx="5">止盈鎖死最近 OB</tspan></text>
   <rect x="970.7" y="226.0" width="179.3" height="191.4" fill="url(#tpGrad)" stroke="#10B981" stroke-width="1" stroke-opacity="0.34"/>

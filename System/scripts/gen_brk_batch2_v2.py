@@ -332,7 +332,7 @@ def gen_brk_10() -> str:
 {draw_candles(bl, cl, width=16.5, wick_w=1.6, hl={10: CYAN_BOS})}
 {badge(bl.bx(10), bl.py(101.8) - 24, "1", "judge")}
 
-  <!-- 右框：入場框短打鎖 OB ≥ 1:2R -->
+  <!-- 右框：入場框短打鎖 OB >= 1:2R -->
   <rect x="614" y="46" width="558" height="572" rx="6" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
   <text x="632" y="76" font-size="16" font-weight="800"><tspan fill="{COLOR_TF}">5M / 15M</tspan><tspan fill="#34D399" dx="5">只打短波段</tspan><tspan fill="#475569" dx="5">｜</tspan><tspan fill="#FBBF24" dx="5">止盈鎖死最近 OB</tspan></text>
   <rect x="{x8:.1f}" y="{y_tp:.1f}" width="{1150 - x8:.1f}" height="{y_e - y_tp:.1f}" fill="url(#tpGrad)" stroke="{GREEN_OB}" stroke-width="1" stroke-opacity="0.34"/>
