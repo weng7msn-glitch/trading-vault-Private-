@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg class="tos-diag-svg" data-tos-v2="1" data-v2-titles='{"judge": "判｜跌破亞盤假突破收回 → 內側圖形勝率大增", "act": "做｜不深回可破位跟進・最理想直回底部 OB", "ban": "禁｜僅為勝率加分項勿硬等・未破結構不盲追"}' viewBox="0 0 1200 640"
+<svg class="tos-diag-svg" data-tos-v2="1" data-v2-titles='{"judge": "判｜跌破亞盤假突破收回 → 勝率大幅加分", "act": "做｜不深回可破位跟進・最理想直回未測 OB", "ban": "禁｜僅為勝率加分項勿硬等・未破結構不盲追"}' viewBox="0 0 1200 640"
      font-family="'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif"
      xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
      xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
@@ -34,7 +34,7 @@
 
   <!-- 主圖極簡外框 -->
   <rect x="28" y="46" width="1144" height="572" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="50" y="76" fill="#E2E8F0" font-size="17.5" font-weight="800">① 跌破亞盤低點掃低 → ② 強動能收回（內側後續圖形勝率大增）→ ③ 最理想直回底部 OB</text>
+  <text x="50" y="76" fill="#E2E8F0" font-size="17.5" font-weight="800">① 跌破亞盤低點掃低 → ② 強動能收回（質量大幅加分）→ ③ 最理想直回未測 OB 掛 Limit</text>
 
   <!-- 區塊 1：淡藍亞盤箱 (Asia) -->
   <rect x="54.0" y="185.9" width="241.8" height="129.9"
@@ -146,11 +146,11 @@
   <text x="443.7" y="517.9" fill="#FFFFFF" font-size="15" font-weight="900" text-anchor="middle">1</text>
   <text x="443.7" y="552.9" fill="#93C5FD" font-size="12" font-weight="800" text-anchor="middle">跌破 ASL 假突破掃低</text>
 
-  <!-- ② 步驟球：強動能收回 ASL → 內側後續圖形（勝率大增） -->
+  <!-- ② 步驟球：強動能收回 ASL → 質量大幅加分 -->
   <circle cx="692.3" cy="168.0" r="13" fill="#7C3AED" stroke="#EDE9FE" stroke-width="1.6"/>
   <text x="692.3" y="173.0" fill="#FFFFFF" font-size="15" font-weight="900" text-anchor="middle">2</text>
-  <text x="692.3" y="203.5" fill="#C4B5FD" font-size="12.5" font-weight="800" text-anchor="middle">收回 ASL・內側後續圖形（勝率大增）</text>
-  <text x="692.3" y="226.5" fill="#94A3B8" font-size="11" font-weight="600" text-anchor="middle">頭肩 / 雙底 / W 底 / 三角 / 旗形（加分項・非硬門檻）</text>
+  <text x="692.3" y="203.5" fill="#C4B5FD" font-size="12.5" font-weight="800" text-anchor="middle">收回 ASL・質量大幅加分</text>
+  <text x="692.3" y="226.5" fill="#94A3B8" font-size="11" font-weight="600" text-anchor="middle">後續形態勝率拉高（僅為加分項・非必要條件）</text>
 
   <!-- ③ 步驟球：最理想直回底部未測 OB 掛 Limit -->
   <circle cx="882.9" cy="384.2" r="13" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>

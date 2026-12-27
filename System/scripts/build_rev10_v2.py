@@ -107,8 +107,8 @@ def build_rev10() -> str:
     ema_pts = " ".join(f"{b.bx(i):.1f},{b.py(v):.1f}" for i, v in enumerate(ema50))
 
     titles = {
-        "judge": "判｜跌破亞盤假突破收回 → 內側圖形勝率大增",
-        "act": "做｜不深回可破位跟進・最理想直回底部 OB",
+        "judge": "判｜跌破亞盤假突破收回 → 勝率大幅加分",
+        "act": "做｜不深回可破位跟進・最理想直回未測 OB",
         "ban": "禁｜僅為勝率加分項勿硬等・未破結構不盲追",
     }
     t_attr = json.dumps(titles, ensure_ascii=False).replace("'", "&apos;")
@@ -149,7 +149,7 @@ def build_rev10() -> str:
 
   <!-- 主圖極簡外框 -->
   <rect x="28" y="46" width="1144" height="572" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="50" y="76" fill="#E2E8F0" font-size="17.5" font-weight="800">① 跌破亞盤低點掃低 → ② 強動能收回（內側後續圖形勝率大增）→ ③ 最理想直回底部 OB</text>
+  <text x="50" y="76" fill="#E2E8F0" font-size="17.5" font-weight="800">① 跌破亞盤低點掃低 → ② 強動能收回（質量大幅加分）→ ③ 最理想直回未測 OB 掛 Limit</text>
 
   <!-- 區塊 1：淡藍亞盤箱 (Asia) -->
   <rect x="{x0 - 12:.1f}" y="{y_ah:.1f}" width="{x8 - x0 + 24:.1f}" height="{y_al - y_ah:.1f}"
@@ -200,11 +200,11 @@ def build_rev10() -> str:
   <text x="{x16 - 58:.1f}" y="{b.py(91.4) + 5:.1f}" fill="#FFFFFF" font-size="15" font-weight="900" text-anchor="middle">1</text>
   <text x="{x16 - 58:.1f}" y="{b.py(88.8):.1f}" fill="#93C5FD" font-size="12" font-weight="800" text-anchor="middle">跌破 ASL 假突破掃低</text>
 
-  <!-- ② 步驟球：強動能收回 ASL → 內側後續圖形（勝率大增） -->
+  <!-- ② 步驟球：強動能收回 ASL → 質量大幅加分 -->
   <circle cx="{x23:.1f}" cy="{b.py(113.8):.1f}" r="13" fill="#7C3AED" stroke="#EDE9FE" stroke-width="1.6"/>
   <text x="{x23:.1f}" y="{b.py(113.8) + 5:.1f}" fill="#FFFFFF" font-size="15" font-weight="900" text-anchor="middle">2</text>
-  <text x="{x23:.1f}" y="{b.py(111.5):.1f}" fill="#C4B5FD" font-size="12.5" font-weight="800" text-anchor="middle">收回 ASL・內側後續圖形（勝率大增）</text>
-  <text x="{x23:.1f}" y="{b.py(110.0):.1f}" fill="#94A3B8" font-size="11" font-weight="600" text-anchor="middle">頭肩 / 雙底 / W 底 / 三角 / 旗形（加分項・非硬門檻）</text>
+  <text x="{x23:.1f}" y="{b.py(111.5):.1f}" fill="#C4B5FD" font-size="12.5" font-weight="800" text-anchor="middle">收回 ASL・質量大幅加分</text>
+  <text x="{x23:.1f}" y="{b.py(110.0):.1f}" fill="#94A3B8" font-size="11" font-weight="600" text-anchor="middle">後續形態勝率拉高（僅為加分項・非必要條件）</text>
 
   <!-- ③ 步驟球：最理想直回底部未測 OB 掛 Limit -->
   <circle cx="{x30:.1f}" cy="{b.py(98.2) - 24:.1f}" r="13" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
