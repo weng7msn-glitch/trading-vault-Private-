@@ -80,56 +80,79 @@ def draw_candles(b: ChartBounds, candles, width=18.0, wick_w=1.8, hl=None) -> st
 
 
 # ==============================================================================
-# REV-11：風險砍半至 -0.5R（倉位不變・拉近止損）
+# REV-11：風險砍半至 -0.5R（視覺引導性強化：三次受阻箭頭＋因果流線＋風險面積砍半對比）
 # ==============================================================================
 def gen_rev_11() -> str:
+    # 18 根真實連續 K 棒：進場推進至 0.8~1.0R → 連三次受阻／退化為通道內小通道
     closes = [
-        100.8, 102.2, 103.6, 104.2,          # 0-3: 進場起漲達 0.8~1.0R
-        103.4, 104.3, 103.2, 104.2, 103.3, 104.3, 103.4, 104.0,  # 4-11: 連三次受阻／通道內小通道
+        100.6, 101.8, 102.8, 104.2,                              # 0-3: 進場起漲推達 0.8~1.0R
+        103.6, 104.4, 103.4, 103.9, 103.2, 104.4, 103.5, 104.0,  # 4-11: 第 1、2 次受阻
+        103.3, 104.4, 103.6, 103.8, 103.4, 103.9,                # 12-17: 第 3 次受阻＋小通道停滯
     ]
     overrides = {
-        3: (102.2, 104.8, 102.0, 104.2),
-        5: (103.4, 104.9, 103.0, 104.3),
-        7: (103.2, 104.8, 102.9, 104.2),
-        9: (103.3, 104.9, 103.0, 104.3),
+        5: (103.6, 104.9, 103.2, 104.4),   # 1st 受阻
+        9: (103.2, 104.9, 102.9, 104.4),   # 2nd 受阻
+        13: (103.3, 104.9, 103.0, 104.4),  # 3rd 受阻
     }
     candles = build_continuous_candles(closes, open0=100.0, overrides=overrides)
-    entry_p = 100.0
-    sl_old = 95.0     # -1.0R
-    sl_new = 97.5     # -0.5R
-    r1_p = 105.0      # +1.0R
+    ema = calc_ema([c[3] for c in candles], period=50, warmup_closes=[98.8 + 0.03 * i for i in range(45)])
 
-    b = auto_bounds(54, 1146, 98, 594, candles, extra_prices=[r1_p + 1.0, sl_old - 0.8], n_bars=18, pad_x=24, pad_top_ratio=0.05, pad_bot_ratio=0.05)
+    entry_p, sl_old, sl_new, r1_p = 100.0, 95.0, 97.5, 105.0
+    b = auto_bounds(54, 1146, 102, 594, candles, extra_prices=[r1_p + 1.4, sl_old - 0.8], n_bars=22, pad_x=20, pad_top_ratio=0.05, pad_bot_ratio=0.05)
     y_r1, y_e, y_new, y_old = b.py(r1_p), b.py(entry_p), b.py(sl_new), b.py(sl_old)
+    ema_pts = " ".join(f"{b.bx(i):.1f},{b.py(v):.1f}" for i, v in enumerate(ema))
+
+    x_split = b.bx(13) + 18
+    # 三次受阻鮮明小紅箭頭（1st / 2nd / 3rd）
+    rej_arrows = ""
+    for lbl, idx in [("1st", 5), ("2nd", 9), ("3rd", 13)]:
+        rx = b.bx(idx)
+        ry_top = b.py(106.0)
+        ry_tip = b.py(105.0) - 3
+        rej_arrows += (
+            f'  <line x1="{rx:.1f}" y1="{ry_top:.1f}" x2="{rx:.1f}" y2="{ry_tip:.1f}" stroke="#F23645" stroke-width="2.0" marker-end="url(#arrR)"/>\n'
+            f'  <text x="{rx:.1f}" y="{ry_top - 5:.1f}" fill="#FB7185" font-size="{FONT_L4}" font-weight="800" text-anchor="middle" font-family="ui-monospace,monospace">{lbl}</text>\n'
+        )
 
     body = f'''  <rect x="28" y="46" width="1144" height="572" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
   <text x="50" y="79" font-size="17" font-weight="800"><tspan fill="#93C5FD">① 浮盈 0.8~1.0R 或連三阻停滯</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 倉位不變・拉近止損至 -0.5R</tspan></text>
 
+  <!-- 左半原風險區（-1.0R 淡紅） vs 右半砍半後新風險區（-0.5R 淡紅）＋ 已移除 50% 風險（淡綠） -->
+  <rect x="54" y="{y_e:.1f}" width="{x_split - 54:.1f}" height="{y_old - y_e:.1f}" fill="#F23645" fill-opacity="0.08"/>
+  <rect x="{x_split:.1f}" y="{y_e:.1f}" width="{1146 - x_split:.1f}" height="{y_new - y_e:.1f}" fill="#F23645" fill-opacity="0.12"/>
+  <rect x="{x_split:.1f}" y="{y_new:.1f}" width="{1146 - x_split:.1f}" height="{y_old - y_new:.1f}" fill="#10B981" fill-opacity="0.09" stroke="#10B981" stroke-width="1" stroke-dasharray="4,4" stroke-opacity="0.45"/>
+  <text x="{(x_split + 1146)/2 + 12:.1f}" y="{(y_new + y_old)/2 + 5:.1f}" fill="#34D399" font-size="{FONT_L3}" font-weight="800" text-anchor="middle">✓ 已移除 50% 風險（倉位不變）</text>
+
   <!-- 0.8~1.0R 目標阻力線 -->
   <line x1="54" y1="{y_r1:.1f}" x2="1146" y2="{y_r1:.1f}" stroke="{COLOR_TP}" stroke-width="1.6" stroke-dasharray="6,4" stroke-opacity="0.82"/>
-  <text x="1140" y="{y_r1 - 9:.1f}" fill="{GREEN_TXT}" font-size="{FONT_L3}" font-weight="800" text-anchor="end">浮盈達 0.8～1.0R 目標區</text>
+  <text x="1140" y="{y_r1 - 9:.1f}" fill="{GREEN_TXT}" font-size="{FONT_L3}" font-weight="800" text-anchor="end">浮盈 0.8～1.0R 阻力區</text>
 
-  <!-- 通道內小通道紅虛框 ＋ 三次受阻箭頭 -->
-  <rect x="{b.bx(4) - 18:.1f}" y="{b.py(105.0):.1f}" width="{b.bx(11) - b.bx(4) + 36:.1f}" height="{b.py(102.6) - b.py(105.0):.1f}" fill="#F23645" fill-opacity="0.08" stroke="#F23645" stroke-width="1.3" stroke-dasharray="5,4"/>
-  <text x="{(b.bx(4) + b.bx(11))/2:.1f}" y="{b.py(105.0) - 12:.1f}" fill="#FB7185" font-size="{FONT_L3}" font-weight="800" text-anchor="middle">連三次受阻 ／ 退化為通道內小通道</text>
+  <!-- 通道內小通道紅虛框 ＋ 三次受阻向下紅箭頭 -->
+  <rect x="{b.bx(4) - 14:.1f}" y="{b.py(105.0):.1f}" width="{b.bx(17) - b.bx(4) + 28:.1f}" height="{b.py(102.7) - b.py(105.0):.1f}" fill="#F23645" fill-opacity="0.07" stroke="#F23645" stroke-width="1.3" stroke-dasharray="5,4"/>
+{rej_arrows}
+  <text x="{b.bx(17) + 14:.1f}" y="{b.py(103.8) + 5:.1f}" fill="#FB7185" font-size="{FONT_L3}" font-weight="800">通道內小通道停滯</text>
+
+  <!-- 因果引導虛線：從第 3 次受阻流向右下方移損動作 -->
+  <path d="M {b.bx(17) + 8:.1f},{b.py(102.7) + 4:.1f} Q {b.bx(18) + 22:.1f},{y_e:.1f} {x_split + 24:.1f},{y_new - 12:.1f}" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="5,4" stroke-opacity="0.78" marker-end="url(#arrG)"/>
 
   <!-- 進場線 / 新止損 -0.5R / 原止損 -1.0R -->
-  <line x1="54" y1="{y_e:.1f}" x2="1146" y2="{y_e:.1f}" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6,5" stroke-opacity="0.68"/>
+  <line x1="54" y1="{y_e:.1f}" x2="1146" y2="{y_e:.1f}" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6,5" stroke-opacity="0.72"/>
   <text x="1140" y="{y_e - 8:.1f}" fill="#CBD5E1" font-size="{FONT_L3}" font-weight="700" text-anchor="end">進場 Entry（0R）</text>
 
-  <line x1="{b.bx(8):.1f}" y1="{y_new:.1f}" x2="1146" y2="{y_new:.1f}" stroke="#34D399" stroke-width="2.4" stroke-dasharray="8,4"/>
-  <text x="1140" y="{y_new - 10:.1f}" fill="#34D399" font-size="{FONT_L2}" font-weight="800" text-anchor="end">新止損 -0.5R（倉位不變・風險砍半）</text>
+  <line x1="{x_split:.1f}" y1="{y_new:.1f}" x2="1146" y2="{y_new:.1f}" stroke="#34D399" stroke-width="2.6" stroke-dasharray="8,4"/>
+  <text x="1140" y="{y_new - 10:.1f}" fill="#34D399" font-size="{FONT_L2}" font-weight="800" text-anchor="end">新止損 -0.5R（風險砍半）</text>
 
-  <line x1="54" y1="{y_old:.1f}" x2="{b.bx(12):.1f}" y2="{y_old:.1f}" stroke="#F23645" stroke-width="2.2"/>
+  <line x1="54" y1="{y_old:.1f}" x2="{x_split + 40:.1f}" y2="{y_old:.1f}" stroke="#F23645" stroke-width="2.2"/>
   <text x="58" y="{y_old - 9:.1f}" fill="{RED_TXT}" font-size="{FONT_L3}" font-weight="800">原止損 SL（-1.0R）</text>
 
   <!-- 止損上移大箭頭 -->
-  <line x1="{b.bx(10):.1f}" y1="{y_old - 6:.1f}" x2="{b.bx(10):.1f}" y2="{y_new + 10:.1f}" stroke="#34D399" stroke-width="3.2" marker-end="url(#arrG)"/>
-  <text x="{b.bx(10) + 18:.1f}" y="{(y_old + y_new)/2 + 5:.1f}" fill="#34D399" font-size="{FONT_L2}" font-weight="800">滿足任一條件 → 立刻拉近止損</text>
+  <line x1="{x_split:.1f}" y1="{y_old - 4:.1f}" x2="{x_split:.1f}" y2="{y_new + 10:.1f}" stroke="#34D399" stroke-width="3.6" marker-end="url(#arrG)"/>
 
-{draw_candles(b, candles, width=18.0, wick_w=1.8, hl={5: CYAN_BOS, 7: CYAN_BOS, 9: CYAN_BOS})}
-{badge((b.bx(4) + b.bx(11))/2, b.py(105.0) - 42, "1", "judge")}
-{badge(b.bx(10) + 18, y_new - 24, "2", "act")}
+{draw_candles(b, candles, width=15.0, wick_w=1.6, hl={5: CYAN_BOS, 9: CYAN_BOS, 13: CYAN_BOS})}
+  <polyline points="{ema_pts}" fill="none" stroke="{EMA50_RED}" stroke-width="1.8" stroke-opacity="0.72" stroke-linecap="round"/>
+
+{badge(b.bx(9), b.py(106.0) - 34, "1", "judge")}
+{badge(x_split - 24, y_new - 20, "2", "act")}
 '''
     return svg_shell(
         "REV-11", "5M / 1H",
@@ -140,65 +163,69 @@ def gen_rev_11() -> str:
 
 
 # ==============================================================================
-# REV-12：平價保護（BE）與 1H EMA50 三階移動止損（24 根真實 1H 波段 ＋ 真算 1H EMA50）
+# REV-12：平價保護（BE）與 1H EMA50 三階移動止損（31 根細膩 1H 波段 ＋ 階梯上推箭頭）
 # ==============================================================================
 def gen_rev_12() -> str:
     closes = [
-        98.6, 100.2, 102.4, 105.2,                    # 0-3: 進場起漲觸 Pivot (105.0) → 推 BE！
-        104.2, 103.6, 105.4, 107.6, 109.2,            # 4-8: 沿 1H EMA50 上行
-        108.0, 107.4, 109.6, 112.4, 114.6,            # 9-13: 創高推進
-        113.2, 112.4, 114.8, 117.6, 119.4,            # 14-18: 大浮盈形成 1H 結構前低 (111.8)
-        117.8, 115.2, 112.4, 109.6,                   # 19-22: 打破 1H 結構前低鎖利出場！
+        98.2, 99.6, 101.2, 103.4, 105.4,                        # 0-4: 進場起漲觸 Pivot (105.2) → 推 BE！
+        104.2, 103.6, 104.6, 106.8, 108.8, 109.6,               # 5-10: 第一波主升
+        108.4, 107.6, 108.6, 111.0, 113.4, 114.6,               # 11-16: 第二波創高（沿 1H EMA50 後方移損）
+        113.4, 112.6, 113.6, 116.2, 118.8, 120.4,               # 17-22: 大浮盈形成 1H 結構前低 (111.8)
+        119.0, 119.6, 117.4, 115.2, 113.4, 110.2, 109.4,        # 23-29: 回落於 Bar 28 實體打破 1H 結構鎖利出場！
     ]
     overrides = {
-        3: (102.4, 105.8, 102.0, 105.2),
-        15: (113.2, 113.6, 111.8, 112.4),  # 1H 結構前低 = 111.8
-        22: (112.4, 112.8, 109.0, 109.6),  # 跌破結構鎖利出場
+        4: (103.4, 105.8, 103.0, 105.4),   # 觸 Pivot
+        18: (113.4, 113.8, 112.0, 112.6),  # 1H 結構前低 = 112.0
+        28: (113.4, 113.8, 109.6, 110.2),  # 實體打破 1H 結構鎖利出場
     }
-    candles = build_continuous_candles(closes, open0=97.8, overrides=overrides)
-    ema = calc_ema([c[3] for c in candles], period=50, warmup_closes=[95.4 + 0.06 * i for i in range(45)])
+    candles = build_continuous_candles(closes, open0=97.6, overrides=overrides)
+    ema = calc_ema([c[3] for c in candles], period=50, warmup_closes=[94.6 + 0.06 * i for i in range(50)])
 
-    entry_p, sl_p, piv_p, struct_p = 98.4, 95.6, 105.2, 111.8
-    b = auto_bounds(54, 1146, 98, 594, candles, extra_prices=[sl_p - 0.8, 121.0] + ema, n_bars=25, pad_x=20, pad_top_ratio=0.05, pad_bot_ratio=0.05)
+    entry_p, sl_p, piv_p, struct_p = 98.0, 95.2, 105.2, 112.0
+    b = auto_bounds(54, 1146, 98, 594, candles, extra_prices=[sl_p - 0.8, 122.0] + ema, n_bars=32, pad_x=18, pad_top_ratio=0.05, pad_bot_ratio=0.05)
 
     y_piv, y_e, y_sl, y_st = b.py(piv_p), b.py(entry_p), b.py(sl_p), b.py(struct_p)
     ema_pts = " ".join(f"{b.bx(i):.1f},{b.py(v):.1f}" for i, v in enumerate(ema))
 
-    # 階梯移損折線（沿 1H EMA50 後方階梯推進）
+    # 三階階梯移損（穩穩走在 1H EMA50 後方下方，視覺清晰不重疊）
+    s1_p, s2_p, s3_p = 98.0, 100.2, 103.0
     step_pts = (
-        f"{b.bx(3):.1f},{y_e:.1f} {b.bx(7):.1f},{y_e:.1f} "
-        f"{b.bx(7):.1f},{b.py(99.8):.1f} {b.bx(11):.1f},{b.py(99.8):.1f} "
-        f"{b.bx(11):.1f},{b.py(102.0):.1f} {b.bx(15):.1f},{b.py(102.0):.1f}"
+        f"{b.bx(4):.1f},{b.py(s1_p):.1f} {b.bx(9):.1f},{b.py(s1_p):.1f} "
+        f"{b.bx(9):.1f},{b.py(s2_p):.1f} {b.bx(15):.1f},{b.py(s2_p):.1f} "
+        f"{b.bx(15):.1f},{b.py(s3_p):.1f} {b.bx(20):.1f},{b.py(s3_p):.1f}"
     )
 
     body = f'''  <rect x="28" y="46" width="1144" height="572" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="50" y="79" font-size="17" font-weight="800"><tspan fill="#93C5FD">① 觸 Pivot 推 BE</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 沿</tspan><tspan fill="{COLOR_TF}" dx="4">1H</tspan><tspan fill="#34D399" dx="4">EMA50 移損・大浮盈緊追結構前低</tspan></text>
+  <text x="50" y="79" font-size="17" font-weight="800"><tspan fill="#93C5FD">① 觸 Pivot 推 BE</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 沿</tspan><tspan fill="{COLOR_TF}" dx="4">1H</tspan><tspan fill="#34D399" dx="4">EMA50 後方階梯移損・大浮盈緊追結構前低</tspan></text>
 
   <!-- Pivot 樞軸線 -->
-  <line x1="54" y1="{y_piv:.1f}" x2="{b.bx(6):.1f}" y2="{y_piv:.1f}" stroke="{COLOR_MONTH}" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <line x1="54" y1="{y_piv:.1f}" x2="{b.bx(7):.1f}" y2="{y_piv:.1f}" stroke="{COLOR_MONTH}" stroke-width="1.6" stroke-dasharray="6,4"/>
   <text x="58" y="{y_piv - 8:.1f}" fill="{COLOR_MONTH}" font-size="{FONT_L3}" font-weight="800">首個 Pivot 樞軸線</text>
 
   <!-- 原止損 SL → 推 BE 0R -->
-  <line x1="54" y1="{y_sl:.1f}" x2="{b.bx(5):.1f}" y2="{y_sl:.1f}" stroke="#F23645" stroke-width="2.0"/>
+  <line x1="54" y1="{y_sl:.1f}" x2="{b.bx(6):.1f}" y2="{y_sl:.1f}" stroke="#F23645" stroke-width="2.0"/>
   <text x="58" y="{y_sl - 8:.1f}" fill="{RED_TXT}" font-size="{FONT_L3}" font-weight="800">原止損 SL</text>
-  <line x1="{b.bx(3):.1f}" y1="{y_sl - 4:.1f}" x2="{b.bx(3):.1f}" y2="{y_e + 8:.1f}" stroke="#34D399" stroke-width="2.6" marker-end="url(#arrG)"/>
-  <text x="{b.bx(3) + 12:.1f}" y="{y_e + 18:.1f}" fill="#34D399" font-size="{FONT_L3}" font-weight="800">推 BE（0R）</text>
+  <line x1="{b.bx(4):.1f}" y1="{y_sl - 4:.1f}" x2="{b.bx(4):.1f}" y2="{y_e + 8:.1f}" stroke="#34D399" stroke-width="2.6" marker-end="url(#arrG)"/>
+  <text x="{b.bx(4) + 12:.1f}" y="{y_e + 18:.1f}" fill="#34D399" font-size="{FONT_L3}" font-weight="800">推 BE（0R）</text>
 
-  <!-- 沿 1H EMA50 後方階梯移損 -->
-  <polyline points="{step_pts}" fill="none" stroke="#34D399" stroke-width="2.2" stroke-dasharray="7,4"/>
-  <text x="{b.bx(11):.1f}" y="{b.py(99.8) + 22:.1f}" font-size="{FONT_L3}" font-weight="800" text-anchor="middle"><tspan fill="#34D399">沿</tspan><tspan fill="{COLOR_TF}" dx="3">1H</tspan><tspan fill="#F23645" dx="3">EMA50</tspan><tspan fill="#34D399" dx="3">後方階梯移損</tspan></text>
+  <!-- 沿 1H EMA50 後方階梯移損（配小上推箭頭） -->
+  <polyline points="{step_pts}" fill="none" stroke="#34D399" stroke-width="2.4" stroke-dasharray="7,4"/>
+  <line x1="{b.bx(12):.1f}" y1="{b.py(s1_p) - 2:.1f}" x2="{b.bx(12):.1f}" y2="{b.py(s2_p) + 6:.1f}" stroke="#34D399" stroke-width="2.0" marker-end="url(#arrG)"/>
+  <line x1="{b.bx(18):.1f}" y1="{b.py(s2_p) - 2:.1f}" x2="{b.bx(18):.1f}" y2="{b.py(s3_p) + 6:.1f}" stroke="#34D399" stroke-width="2.0" marker-end="url(#arrG)"/>
+  <text x="{b.bx(15):.1f}" y="{b.py(s2_p) + 28:.1f}" font-size="{FONT_L3}" font-weight="800" text-anchor="middle"><tspan fill="#34D399">沿</tspan><tspan fill="{COLOR_TF}" dx="3">1H</tspan><tspan fill="#F23645" dx="3">EMA50</tspan><tspan fill="#34D399" dx="3">後方階梯移損</tspan></text>
 
   <!-- 大浮盈緊追 1H 結構前低 → 打破出場 -->
-  <line x1="{b.bx(15) - 14:.1f}" y1="{y_st:.1f}" x2="1144" y2="{y_st:.1f}" stroke="#34D399" stroke-width="2.2" stroke-dasharray="7,4"/>
-  <text x="1140" y="{y_st - 12:.1f}" font-size="{FONT_L3}" font-weight="800" text-anchor="end"><tspan fill="#34D399">打破</tspan><tspan fill="{COLOR_TF}" dx="3">1H</tspan><tspan fill="#34D399" dx="3">結構鎖利出場</tspan></text>
-  <text x="{b.bx(18):.1f}" y="{b.py(119.4) - 18:.1f}" fill="#34D399" font-size="{FONT_L3}" font-weight="800" text-anchor="middle">大浮盈・不設固定止盈天花板</text>
+  <line x1="{b.bx(18) - 12:.1f}" y1="{y_st:.1f}" x2="1144" y2="{y_st:.1f}" stroke="#34D399" stroke-width="2.2" stroke-dasharray="7,4"/>
+  <line x1="{b.bx(20):.1f}" y1="{b.py(s3_p) - 4:.1f}" x2="{b.bx(20):.1f}" y2="{y_st + 10:.1f}" stroke="#34D399" stroke-width="2.4" stroke-dasharray="4,3" marker-end="url(#arrG)"/>
+  <text x="{b.bx(25):.1f}" y="{y_st + 24:.1f}" font-size="{FONT_L3}" font-weight="800" text-anchor="middle"><tspan fill="#34D399">打破</tspan><tspan fill="{COLOR_TF}" dx="3">1H</tspan><tspan fill="#34D399" dx="3">結構鎖利出場</tspan></text>
+  <text x="{b.bx(22):.1f}" y="{b.py(120.4) - 18:.1f}" fill="#34D399" font-size="{FONT_L3}" font-weight="800" text-anchor="middle">大浮盈・不設固定止盈天花板</text>
 
-{draw_candles(b, candles, width=15.0, wick_w=1.6, hl={3: CYAN_BOS, 22: GREEN_TXT})}
+{draw_candles(b, candles, width=12.5, wick_w=1.5, hl={4: CYAN_BOS, 28: GREEN_TXT})}
   <polyline points="{ema_pts}" fill="none" stroke="{EMA50_RED}" stroke-width="2.1" stroke-linecap="round"/>
-  <text x="{b.bx(22) + 12:.1f}" y="{b.py(ema[-1]) + 5:.1f}" font-size="{FONT_L3}" font-weight="800"><tspan fill="{COLOR_TF}">1H</tspan><tspan fill="{EMA50_RED}" dx="4">EMA50</tspan></text>
+  <text x="{b.bx(29) + 12:.1f}" y="{b.py(ema[-1]) + 5:.1f}" font-size="{FONT_L3}" font-weight="800"><tspan fill="{COLOR_TF}">1H</tspan><tspan fill="{EMA50_RED}" dx="4">EMA50</tspan></text>
 
-{badge(b.bx(3), b.py(105.8) - 26, "1", "judge")}
-{badge(b.bx(22), b.py(109.0) + 28, "2", "act")}
+{badge(b.bx(4), b.py(105.8) - 26, "1", "judge")}
+{badge(b.bx(28), b.py(109.6) + 28, "2", "act")}
 '''
     return svg_shell(
         "REV-12", "1H",
