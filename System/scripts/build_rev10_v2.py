@@ -74,18 +74,18 @@ def build_rev10() -> str:
     assert c_left[8][1] > asia_low and c_left[9][3] < asia_low
     assert ob_l_bot <= entry_l <= ob_l_top and sl_l < c_left[6][2]
 
-    # ===== 右半面板：頭肩／雙頂底／海龜湯 → 回調 OB「或」EMA50（主人極簡美學） =====
+    # ===== 右半面板：頭肩／雙頂底／海龜湯 → 回調 OB「或」EMA50（100% 真實 K 線與完整 OB 數據） =====
     br = ChartBounds(x0=626.0, x1=1158.0, y0=92.0, y1=596.0, p_min=88.0, p_max=117.5, n_bars=15, pad_x=18.0)
     neck = 102.8
     c_right = [
         (100.0, 105.6, 99.6, 105.0),   # 0: 左肩起漲
         (105.0, 110.2, 104.6, 109.2),  # 1: 左肩頂
-        (109.2, 109.6, 103.0, 103.6),  # 2: 回落頸線
-        (103.6, 110.8, 103.2, 110.0),  # 3: 衝頭
-        (110.0, 114.8, 109.4, 111.0),  # 4: 頭（假突破）
-        (111.0, 111.4, 103.2, 104.0),  # 5: 回落頸線
-        (104.0, 109.6, 103.6, 108.6),  # 6: 右肩（上方 OB）
-        (108.6, 109.0, 97.4, 98.2),    # 7: 強動能砸破頸線
+        (109.2, 109.6, 103.0, 103.8),  # 2: 回落頸線
+        (103.8, 112.4, 103.4, 111.6),  # 3: 衝高入頭
+        (111.6, 114.6, 109.8, 110.2),  # 4: 真實頭部反轉陰線（高 114.6 > 左肩 110.2，自然上影非避雷針）
+        (110.2, 110.6, 103.2, 106.4),  # 5: 砸回頸線後微彈至 106.4
+        (106.4, 109.4, 106.0, 108.8),  # 6: 右肩最後一根完整陽線 -> 看跌 OB 100% 精準包覆 [106.0, 109.4]！
+        (108.8, 109.2, 97.4, 98.2),    # 7: 強動能大陰線一口氣吞噬右肩並砸破頸線 (< 102.8)！
         (98.2, 99.2, 95.6, 96.8),      # 8: 延伸低點
         (96.8, 100.4, 96.4, 99.8),     # 9: 反抽 1
         (99.8, 102.4, 99.4, 101.6),    # 10: 反抽 2
@@ -93,9 +93,11 @@ def build_rev10() -> str:
     ]
     e_right = [99.2, 101.0, 102.0, 102.6, 103.1, 103.2, 103.4, 103.3, 103.0, 102.8, 102.7, 102.6]
 
-    ob_r_top, ob_r_bot = 109.6, 106.8
+    ob_r_top, ob_r_bot = c_right[6][1], c_right[6][2]  # 100% 精準鎖死右肩最後一根完整陽線 [106.0, 109.4]！
     entry_r = 102.6
     assert c_right[4][1] > c_right[1][1] and c_right[4][1] > c_right[6][1]
+    assert c_right[6][3] > c_right[6][0]               # 右肩 OB 必為完整陽線
+    assert ob_r_top == c_right[6][1] and ob_r_bot == c_right[6][2]
     assert c_right[7][3] < neck
     assert ob_r_bot > neck + 3.0
     assert abs(e_right[11] - entry_r) < 0.3
@@ -195,8 +197,8 @@ def build_rev10() -> str:
   <text x="632" y="76" fill="#E2E8F0" font-size="16.5" font-weight="800">② 頭肩／雙頂底／海龜湯 → 回調 OB「或」EMA50（加分）</text>
 
   <text x="{rx1:.1f}" y="{br.py(110.2) - 10:.1f}" fill="#94A3B8" font-size="11.5" font-weight="700" text-anchor="middle">左肩</text>
-  <text x="{rx4:.1f}" y="{br.py(114.8) - 10:.1f}" fill="#C084FC" font-size="12" font-weight="800" text-anchor="middle">頭（假突破）</text>
-  <text x="{rx6:.1f}" y="{br.py(109.6) - 10:.1f}" fill="#FBBF24" font-size="11.5" font-weight="800" text-anchor="middle">右肩</text>
+  <text x="{rx4:.1f}" y="{br.py(114.6) - 10:.1f}" fill="#E2E8F0" font-size="12" font-weight="800" text-anchor="middle">頭</text>
+  <text x="{rx6:.1f}" y="{br.py(109.4) - 10:.1f}" fill="#FBBF24" font-size="11.5" font-weight="800" text-anchor="middle">右肩</text>
 
   <!-- 上方右肩 OB（極簡標示 OB，留白乾淨） -->
   <rect x="{rx6 - 9:.1f}" y="{ry_ob_t:.1f}" width="{1156 - (rx6 - 9):.1f}" height="{ry_ob_b - ry_ob_t:.1f}"
@@ -211,7 +213,7 @@ def build_rev10() -> str:
   <path d="M {rx11 + 12:.1f},{ry_e + 22:.1f} Q {rx11 + 44:.1f},{br.py(97.0):.1f} 1136,{br.py(90.2):.1f}"
         fill="none" stroke="#34D399" stroke-width="2.0" stroke-dasharray="6,5" stroke-opacity="0.82" marker-end="url(#arrG)"/>
 
-{draw_candles_list(br, c_right, width=15.0, hl={4: PURPLE_PIVOT, 11: GREEN_TXT}, wick_hl={4: PURPLE_PIVOT})}
+{draw_candles_list(br, c_right, width=15.0, hl={11: GREEN_TXT})}
   <polyline points="{ema_r_pts}" fill="none" stroke="#F23645" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="{br.bx(0) - 8:.1f}" y="{br.py(99.6) + 22:.1f}" fill="#F23645" font-size="11.5" font-weight="800">5M EMA50</text>
   <circle cx="{rx11:.1f}" cy="{br.py(103.2) - 34:.1f}" r="13" fill="#059669" stroke="#D1FAE5" stroke-width="1.5"/>
