@@ -1,5 +1,5 @@
 @import url("https://cdn.jsdelivr.net/npm/misans@latest/lib/TC/MiSansTC-Medium.min.css");
-@import url("https://cdn.jsdelivr.net/npm/misans@latest/lib/TC/MiSansTC-Bold.min.css");
+@import url("https://cdn.jsdelivr.net/npm/misans@latest/lib/TC/MiSansTC-Demibold.min.css");
 
 /* ==========================================================================
    Trading OS Workbench — 統一視覺系統（以「策略聖經」為標準）
@@ -12730,9 +12730,22 @@ svg.tos-diag-svg {
   -webkit-font-smoothing: antialiased;
   font-optical-sizing: auto;
 }
+/* 全四模式統一「中黑」字重階梯：一般標註 500 Medium、標題與重點 600 Demibold，徹底告別粗笨厚重感 */
 svg.tos-diag-svg text,
 svg.tos-diag-svg tspan {
   font-family: 'MiSansTC', 'Noto Sans TC', 'PingFang TC', 'Segoe UI', sans-serif;
+}
+svg.tos-diag-svg text[font-weight="600"],
+svg.tos-diag-svg tspan[font-weight="600"],
+svg.tos-diag-svg text[font-weight="700"],
+svg.tos-diag-svg tspan[font-weight="700"] {
+  font-weight: 500 !important;
+}
+svg.tos-diag-svg text[font-weight="800"],
+svg.tos-diag-svg tspan[font-weight="800"],
+svg.tos-diag-svg text[font-weight="900"],
+svg.tos-diag-svg tspan[font-weight="900"] {
+  font-weight: 600 !important;
 }
 svg.tos-diag-svg text[font-family*="monospace" i],
 svg.tos-diag-svg tspan[font-family*="monospace" i] {
@@ -12742,11 +12755,6 @@ svg.tos-diag-svg tspan[font-family*="monospace" i] {
 svg.tos-diag-svg rect[stroke="#F59E0B" i] {
   stroke-width: 1 !important;
   stroke-opacity: 0.36 !important;
-}
-/* 淺底模式收斂極粗字重為原生 700，筆畫勻稱零鋸齒 */
-body.tos-chart-theme-light svg.tos-diag-svg text[font-weight="800"],
-body.tos-chart-theme-light svg.tos-diag-svg tspan[font-weight="800"] {
-  font-weight: 700 !important;
 }
 
 /* ==========================================================================
