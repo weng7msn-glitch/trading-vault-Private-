@@ -18,7 +18,7 @@ from svg_chart_kit import (
     COLOR_MONTH, COLOR_OB, COLOR_PDH, COLOR_PDL, COLOR_TF, COLOR_WEEK,
     CYAN_BOS, EMA50_RED, FONT_L2, FONT_L3, FONT_L4,
     GREEN_TXT, RED_TXT,
-    ChartBounds, auto_bounds, build_continuous_candles, calc_ema,
+    ChartBounds, auto_bounds, build_continuous_candles, calc_ema, veto_card_shell,
 )
 
 VAULT = Path(r"C:\Trading Vault")
@@ -232,7 +232,15 @@ def gen_rev_02() -> str:
     h_tot = y_bot - y_top
     y_t2 = y_top + h_tot * 2.0 / 3.0
 
-    body = f'''  <text x="46" y="72" font-size="17" font-weight="800"><tspan fill="#93C5FD">① </tspan><tspan fill="{COLOR_TF}">1D</tspan><tspan fill="#93C5FD"> 前日 K 收極端上 1/3</tspan><tspan fill="#475569">  →  </tspan><tspan fill="#34D399">② 確認前方空間開闊無阻</tspan></text>
+    # 右側上卡（滿寬 358x264）：夾在月 Pivot 與 1D EMA50 雙障礙間的 10 根真實震盪 K 棒
+    c_trap = build_continuous_candles(
+        [100.8, 102.2, 100.4, 102.0, 99.8, 101.6, 100.2, 102.1, 100.6, 101.4],
+        open0=100.0,
+    )
+    b_trap = auto_bounds(832, 1158, 134, 314, c_trap, extra_prices=[103.6, 98.4], pad_x=14, pad_top_ratio=0.14, pad_bot_ratio=0.16)
+    y_piv_t, y_ema_t = b_trap.py(103.6), b_trap.py(98.4)
+
+    body = f'''  <text x="46" y="72" font-size="17" font-weight="800"><tspan fill="#93C5FD">①</tspan><tspan fill="{COLOR_TF}" dx="4">1D</tspan><tspan fill="#93C5FD" dx="4">前日 K 收極端上 1/3</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 確認前方空間開闊無阻</tspan></text>
 
   <rect x="{cx11 + 22:.1f}" y="102" width="{758 - (cx11 + 22):.1f}" height="{b.py(c11) - 102:.1f}" fill="url(#tpGrad)" stroke="#10B981" stroke-width="1" stroke-opacity="0.34"/>
   <text x="{(cx11 + 22 + 758)/2:.1f}" y="148" fill="#34D399" font-size="{FONT_L2}" font-weight="800" text-anchor="middle">上方空間開闊</text>
@@ -249,23 +257,31 @@ def gen_rev_02() -> str:
 {badge((cx11 + 22 + 758)/2, 108, "2", "act")}
 
 {right_veto_header()}
-  <line x1="826" y1="146" x2="968" y2="146" stroke="{COLOR_MONTH}" stroke-width="2" stroke-dasharray="6,4"/>
-  <text x="897" y="136" fill="{COLOR_MONTH}" font-size="{FONT_L4}" font-weight="800" text-anchor="middle">月 Pivot</text>
-  <rect x="840" y="146" width="114" height="72" fill="#F23645" fill-opacity="0.14"/>
-  <line x1="826" y1="218" x2="968" y2="218" stroke="#F23645" stroke-width="2.2"/>
-  <text x="897" y="240" font-size="{FONT_L4}" font-weight="800" text-anchor="middle"><tspan fill="{COLOR_TF}">1D</tspan><tspan fill="#F23645"> EMA50</tspan></text>
-  <text x="897" y="187" fill="#FDA4AF" font-size="{FONT_L3}" font-weight="800" text-anchor="middle">夾心卡位區</text>
-  <text x="1084" y="180" fill="#FB7185" font-size="18.5" font-weight="800" text-anchor="middle">❌ 夾在雙障礙間</text>
-  <text x="1084" y="210" fill="#CBD5E1" font-size="{FONT_L3}" font-weight="600" text-anchor="middle">尷尬卡位直接觀望</text>
-{veto_divider()}
-  <line x1="846" y1="378" x2="846" y2="496" stroke="#CBD5E1" stroke-width="2"/>
-  <rect x="837" y="454" width="18" height="26" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <line x1="904" y1="398" x2="904" y2="492" stroke="#64748B" stroke-width="2"/>
-  <rect x="895" y="414" width="18" height="58" fill="#161A23" stroke="#64748B" stroke-width="1.2"/>
-  <line x1="938" y1="406" x2="938" y2="496" stroke="#CBD5E1" stroke-width="2"/>
-  <rect x="929" y="422" width="18" height="54" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.2"/>
-  <text x="1084" y="436" fill="#FB7185" font-size="18.5" font-weight="800" text-anchor="middle">❌ 釘形／高重疊 K</text>
-  <text x="1084" y="466" fill="#CBD5E1" font-size="{FONT_L3}" font-weight="600" text-anchor="middle">未收極端 1/3 即無效</text>
+  <!-- 上卡：夾在雙障礙間（滿寬 358x264，10 根真實夾心震盪 K 棒） -->
+{veto_card_shell(70, 264, "❌ 夾在雙障礙間", "尷尬卡位直接觀望")}
+  <rect x="832" y="{y_piv_t:.1f}" width="326" height="{y_ema_t - y_piv_t:.1f}" fill="#F23645" fill-opacity="0.10"/>
+  <line x1="832" y1="{y_piv_t:.1f}" x2="1158" y2="{y_piv_t:.1f}" stroke="{COLOR_MONTH}" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="1154" y="{y_piv_t - 7:.1f}" fill="{COLOR_MONTH}" font-size="{FONT_L4}" font-weight="800" text-anchor="end">月 Pivot</text>
+{draw_candles(b_trap, c_trap, width=14.0, wick_w=1.6)}
+  <line x1="832" y1="{y_ema_t:.1f}" x2="1158" y2="{y_ema_t:.1f}" stroke="{EMA50_RED}" stroke-width="2.0"/>
+  <text x="1154" y="{y_ema_t + 19:.1f}" font-size="{FONT_L4}" font-weight="800" text-anchor="end"><tspan fill="{COLOR_TF}">1D</tspan><tspan fill="{EMA50_RED}" dx="4">EMA50</tspan></text>
+
+  <!-- 下卡：釘形 / 高重疊 K（滿寬 358x264，完整保留主人分組留距美學） -->
+{veto_card_shell(348, 266, "❌ 釘形／高重疊 K", "未收極端 1/3 即無效")}
+  <!-- 左組：獨立長上影釘形 K -->
+  <text x="898" y="416" fill="#94A3B8" font-size="{FONT_L4}" font-weight="700" text-anchor="middle">長影釘形</text>
+  <line x1="898" y1="432" x2="898" y2="592" stroke="#CBD5E1" stroke-width="2.2"/>
+  <rect x="886" y="534" width="24" height="36" fill="#8B9BB4" stroke="#F23645" stroke-width="1.8"/>
+  <!-- 中間極淡分隔線 -->
+  <line x1="974" y1="406" x2="974" y2="596" stroke="#3B455B" stroke-width="1.1" stroke-dasharray="4,4" stroke-opacity="0.55"/>
+  <!-- 右組：高重疊無動能 3 根 K 棒 -->
+  <text x="1074" y="416" fill="#94A3B8" font-size="{FONT_L4}" font-weight="700" text-anchor="middle">高重疊無動能</text>
+  <line x1="1028" y1="444" x2="1028" y2="582" stroke="#64748B" stroke-width="2.1"/>
+  <rect x="1017" y="468" width="22" height="86" fill="#161A23" stroke="#64748B" stroke-width="1.4"/>
+  <line x1="1072" y1="452" x2="1072" y2="588" stroke="#CBD5E1" stroke-width="2.1"/>
+  <rect x="1061" y="476" width="22" height="82" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.4"/>
+  <line x1="1116" y1="448" x2="1116" y2="584" stroke="#64748B" stroke-width="2.1"/>
+  <rect x="1105" y="472" width="22" height="84" fill="#161A23" stroke="#F23645" stroke-width="1.6"/>
 '''
     return svg_shell(
         "REV-02", "1D",

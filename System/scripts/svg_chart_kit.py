@@ -219,6 +219,17 @@ def auto_bounds(
     )
 
 
+def veto_card_shell(y: float, h: float, title: str, desc: str, x: float = 816.0, w: float = 358.0) -> str:
+    """右側滿寬否決禁區卡片外殼（上單行標題說明 ＋ 下全寬真 K 棒大圖，徹底消滅死黑空洞）。"""
+    return (
+        f'  <rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="6" '
+        f'fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>\n'
+        f'  <text x="{x + 14:.1f}" y="{y + 28:.1f}" fill="#FB7185" font-size="16.5" font-weight="800">{title}</text>\n'
+        f'  <text x="{x + w - 14:.1f}" y="{y + 27:.1f}" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">{desc}</text>\n'
+        f'  <line x1="{x + 12:.1f}" y1="{y + 39:.1f}" x2="{x + w - 12:.1f}" y2="{y + 39:.1f}" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>'
+    )
+
+
 def calc_ema(closes: List[float], period: int, warmup_closes: Optional[List[float]] = None) -> List[float]:
     """真實指數移動平均 EMA 遞推計算（支援隱藏預熱序列，消除起始端生硬折角）。"""
     assert period >= 1 and len(closes) > 0
