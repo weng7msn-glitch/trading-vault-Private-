@@ -1,481 +1,113 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg data-tos-v2="1" data-v2-titles='{"judge": "判｜假破回內壓縮 ＋ 貼 8EMA", "act": "做｜碰 8/21 EMA 順排抓 1:4 反轉", "ban": "禁｜否決紅線"}'
-   class="tos-diag-svg"
-   viewBox="0 0 1200 675"
-   font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
-   version="1.1"
-   id="svg26"
-   sodipodi:docname="BRK-09_sq_sub_3.svg"
-   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg">
-  <sodipodi:namedview
-     id="namedview_std"
-     pagecolor="#333333"
-     bordercolor="#000000"
-     borderopacity="0.25"
-     inkscape:showpageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#333333"
-     showguides="true" />
-  <text id="guard-id" x="34" y="38" fill="#333333" font-size="15" font-weight="700" font-family="ui-monospace,monospace">BRK-09</text>
-  <defs
-     id="defs5">
-    <marker
-       id="brk-arrow-green"
-       style="overflow:visible"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.68)"
-         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
-         style="fill:#089981;fill-rule:evenodd;stroke:none"
-         id="path1" />
-    </marker>
-    <marker
-       id="brk-arrow-red"
-       style="overflow:visible"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.68)"
-         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
-         style="fill:#f23645;fill-rule:evenodd;stroke:none"
-         id="path2" />
-    </marker>
-    <linearGradient
-       id="brk10-l-ob"
-       x1="0%"
-       y1="0%"
-       x2="100%"
-       y2="0%">
-      <stop
-         offset="0%"
-         stop-color="#f23645"
-         stop-opacity="0.16"
-         id="stop2" />
-      <stop
-         offset="100%"
-         stop-color="#f23645"
-         stop-opacity="0.44"
-         id="stop3" />
+<svg class="tos-diag-svg" data-tos-v2="1" data-v2-titles='{"judge": "判｜假破昨高低急拉回壓縮", "act": "做｜貼 8/21 破位掛單看 1:4R", "ban": "禁｜未回壓縮摸頂或無空間"}' viewBox="0 0 1200 640"
+     font-family="'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif"
+     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+     xmlns="http://www.w3.org/2000/svg">
+  <sodipodi:namedview pagecolor="#333333" inkscape:deskcolor="#333333" inkscape:pageopacity="0.0" bordercolor="#000000" borderopacity="0.25" inkscape:pagecheckerboard="0" />
+  <defs>
+    <linearGradient id="obGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.08"/>
     </linearGradient>
-    <linearGradient
-       id="brk10-r-ob"
-       x1="0%"
-       y1="0%"
-       x2="100%"
-       y2="0%">
-      <stop
-         offset="0%"
-         stop-color="#f23645"
-         stop-opacity="0.16"
-         id="stop4" />
-      <stop
-         offset="100%"
-         stop-color="#f23645"
-         stop-opacity="0.44"
-         id="stop5" />
+    <linearGradient id="tpGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.15"/>
     </linearGradient>
+    <linearGradient id="slGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F23645" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#F23645" stop-opacity="0.05"/>
+    </linearGradient>
+    <marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#F23645"/>
+    </marker>
+    <marker id="arrG" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#34D399"/>
+    </marker>
   </defs>
-  <line
-     x1="68"
-     y1="232"
-     x2="1132"
-     y2="232"
-     stroke="#cccccc"
-     stroke-width="2.4"
-     stroke-dasharray="8, 6"
-     id="line5" />
-  <text
-     x="1128"
-     y="218"
-     fill="#cccccc"
-     font-size="18px"
-     font-weight="800"
-     text-anchor="end"
-     id="text6">昨日高點 PDH（或 PDL）</text>
-  <line
-     x1="68"
-     y1="596"
-     x2="1132"
-     y2="596"
-     stroke="#089981"
-     stroke-width="2.4"
-     stroke-dasharray="8, 6"
-     id="line6" />
-  <text
-     x="1128"
-     y="624"
-     fill="#089981"
-     font-size="18px"
-     font-weight="800"
-     text-anchor="end"
-     id="text7">TP 目標：反轉大 R（1:4）</text>
-  <!-- 窄箱下移至 y=310..392，上方 SL 線置於 y=292，均線在窄箱上緣與 SL 間不穿線 -->
-  <line
-     x1="440"
-     y1="290"
-     x2="960"
-     y2="290"
-     stroke="#f23645"
-     stroke-width="2.8"
-     id="line7" />
-  <text
-     x="960"
-     y="276"
-     fill="#f23645"
-     font-size="18px"
-     font-weight="800"
-     text-anchor="end"
-     id="text8">SL 放窄箱頂端外側</text>
-  <rect
-     x="440"
-     y="336"
-     width="320"
-     height="82"
-     fill="none"
-     stroke="#089981"
-     stroke-width="2"
-     stroke-dasharray="6, 4"
-     id="rect8" />
-  <path
-     d="m 400,306 q 240,34 530,114"
-     fill="none"
-     stroke="#ffffff"
-     stroke-width="3.2"
-     id="path8" />
-  <path
-     d="m 400,270 q 240,34 530,114"
-     fill="none"
-     stroke="#2962ff"
-     stroke-width="3.2"
-     id="path9" />
-  <text
-     x="938"
-     y="388"
-     fill="#2962ff"
-     font-size="18px"
-     font-weight="700"
-     id="text9">21EMA</text>
-  <text
-     x="938"
-     y="426"
-     fill="#e6e6e6"
-     font-size="18px"
-     font-weight="700"
-     id="text10">8EMA</text>
-  <line
-     x1="121"
-     y1="290"
-     x2="121"
-     y2="386"
-     stroke="#CBD5E1"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line10" />
-  <rect
-     x="110"
-     y="304"
-     width="22"
-     height="68"
-     fill="#8B9BB4"
-     id="rect10" stroke="#CBD5E1" stroke-width="1.3" />
-  <line
-     x1="175"
-     y1="224"
-     x2="175"
-     y2="318"
-     stroke="#CBD5E1"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line11" />
-  <rect
-     x="164"
-     y="238"
-     width="22"
-     height="68"
-     fill="#8B9BB4"
-     id="rect11" stroke="#CBD5E1" stroke-width="1.3" />
-  <line
-     x1="229"
-     y1="146"
-     x2="229"
-     y2="254"
-     stroke="#CBD5E1"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line12" />
-  <rect
-     x="218"
-     y="160"
-     width="22"
-     height="80"
-     fill="#8B9BB4"
-     id="rect12" stroke="#CBD5E1" stroke-width="1.3" />
-  <line
-     x1="283"
-     y1="152"
-     x2="283"
-     y2="278"
-     stroke="#64748B"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line13" />
-  <rect
-     x="272"
-     y="168"
-     width="22"
-     height="96"
-     fill="#161A23"
-     id="rect13" stroke="#64748B" stroke-width="1.3" />
-  <line
-     x1="337"
-     y1="252"
-     x2="337"
-     y2="354"
-     stroke="#64748B"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line14" />
-  <rect
-     x="326"
-     y="266"
-     width="22"
-     height="74"
-     fill="#161A23"
-     id="rect14" stroke="#64748B" stroke-width="1.3" />
-  <line
-     x1="465"
-     y1="338"
-     x2="465"
-     y2="410"
-     stroke="#64748B"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line15" />
-  <rect
-     x="454"
-     y="352"
-     width="22"
-     height="46"
-     fill="#161A23"
-     id="rect15" stroke="#64748B" stroke-width="1.3" />
-  <line
-     x1="513"
-     y1="344"
-     x2="513"
-     y2="410"
-     stroke="#CBD5E1"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line16" />
-  <rect
-     x="502"
-     y="360"
-     width="22"
-     height="42"
-     fill="#8B9BB4"
-     id="rect16" stroke="#CBD5E1" stroke-width="1.3" />
-  <line
-     x1="561"
-     y1="338"
-     x2="561"
-     y2="410"
-     stroke="#64748B"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line17" />
-  <rect
-     x="550"
-     y="350"
-     width="22"
-     height="48"
-     fill="#161A23"
-     id="rect17" stroke="#64748B" stroke-width="1.3" />
-  <line
-     x1="609"
-     y1="342"
-     x2="609"
-     y2="410"
-     stroke="#CBD5E1"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line18" />
-  <rect
-     x="598"
-     y="358"
-     width="22"
-     height="44"
-     fill="#8B9BB4"
-     id="rect18" stroke="#CBD5E1" stroke-width="1.3" />
-  <line
-     x1="657"
-     y1="338"
-     x2="657"
-     y2="408"
-     stroke="#64748B"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line19" />
-  <rect
-     x="646"
-     y="352"
-     width="22"
-     height="46"
-     fill="#161A23"
-     id="rect19" stroke="#64748B" stroke-width="1.3" />
-  <line
-     x1="705"
-     y1="342"
-     x2="705"
-     y2="408"
-     stroke="#CBD5E1"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line20" />
-  <rect
-     x="694"
-     y="358"
-     width="22"
-     height="42"
-     fill="#8B9BB4"
-     id="rect20" stroke="#CBD5E1" stroke-width="1.3" />
-  <line
-     x1="800"
-     y1="370"
-     x2="800"
-     y2="530"
-     stroke="#64748B"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line21" />
-  <rect
-     x="788"
-     y="384"
-     width="24"
-     height="134"
-     fill="#161A23"
-     id="rect21" stroke="#64748B" stroke-width="1.3" />
-  <line
-     x1="853"
-     y1="474"
-     x2="853"
-     y2="572"
-     stroke="#64748B"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line22" />
-  <rect
-     x="842"
-     y="488"
-     width="22"
-     height="70"
-     fill="#161A23"
-     id="rect22" stroke="#64748B" stroke-width="1.3" />
-  <circle
-     cx="284"
-     cy="232"
-     r="6"
-     fill="#ffffff"
-     id="circle22" />
-  <line
-     x1="284"
-     y1="232"
-     x2="352"
-     y2="150"
-     stroke="#ffffff"
-     stroke-width="2"
-     id="line23" />
-  <text
-     x="360"
-     y="146"
-     fill="#f23645"
-     font-size="18px"
-     font-weight="800"
-     id="text23"
-     style="-inkscape-font-specification:'Microsoft JhengHei, PingFang TC, Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif, Ultra-Bold';font-family:'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;font-weight:800;font-style:normal;font-stretch:normal;font-variant:normal;font-size:18px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal">① 衝破昨高後強動能跌回區間內</text>
-  <circle
-     cx="536"
-     cy="418"
-     r="5.5"
-     fill="#ffffff"
-     id="circle23" />
-  <line
-     x1="536"
-     y1="418"
-     x2="536"
-     y2="486"
-     stroke="#ffffff"
-     stroke-width="2"
-     id="line24" />
-  <text
-     x="536"
-     y="510"
-     fill="#e6e6e6"
-     font-size="18px"
-     font-weight="700"
-     text-anchor="middle"
-     id="text24"
-     style="-inkscape-font-specification:'Microsoft JhengHei, PingFang TC, Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif, Ultra-Bold';font-family:'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;font-weight:800;font-style:normal;font-stretch:normal;font-variant:normal;font-size:18px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#e6e6e6">② 第 1 框碰 8/21＋第 2 框貼 8EMA 無障</text>
-  <circle
-     cx="799"
-     cy="444"
-     r="6"
-     fill="#ffffff"
-     id="circle24" />
-  <line
-     x1="799"
-     y1="444"
-     x2="900"
-     y2="464"
-     stroke="#ffffff"
-     stroke-width="2"
-     id="line25" />
-  <text
-     x="908"
-     y="470"
-     fill="#089981"
-     font-size="20px"
-     font-weight="800"
-     id="text25"
-     style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:18px;font-family:'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;-inkscape-font-specification:'Microsoft JhengHei, PingFang TC, Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#089981">③ 破位結構進場</text>
-  <circle
-     cx="1060"
-     cy="463"
-     r="14"
-     fill="#4caf50"
-     id="circle25" />
-  <polyline
-     points="1085.56,451.32 1090.71,455.64 1098.12,446.62"
-     fill="none"
-     stroke="#ffffff"
-     stroke-width="3.36"
-     stroke-linecap="round"
-     stroke-linejoin="round"
-     id="polyline25"
-     transform="translate(-32,12)" />
-  <line
-     x1="881.17725"
-     y1="523.04907"
-     x2="933.35992"
-     y2="577.57397"
-     stroke="#089981"
-     stroke-width="3"
-     stroke-dasharray="8, 5"
-     marker-end="url(#brk-arrow-green)"
-     id="line26" />
+  <line x1="796" y1="22" x2="796" y2="618" stroke="#3B455B" stroke-width="1.2" stroke-opacity="0.42"/>
+  <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">BRK-09</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">5M / 15M</tspan></text>
+  <text x="44" y="72" font-size="17" font-weight="800"><tspan fill="#93C5FD">① 假破 PDH 急拉回內部壓縮</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 向下破位掛 Limit（看 1:4R）</tspan></text>
+
+  <line x1="44" y1="222.8" x2="756" y2="222.8" stroke="#CCCCCC" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="748" y="214.8" fill="#CCCCCC" font-size="14.5" font-weight="800" text-anchor="end">PDH 昨日高點（假突破）</text>
+
+  <rect x="247.1" y="267.1" width="160.9" height="41.3" fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1" stroke-opacity="0.36"/>
+  <text x="303.4" y="326.4" fill="#FBBF24" font-size="13.5" font-weight="800" text-anchor="middle">回內貼 8/21 壓縮</text>
+
+  <rect x="544.9" y="252.3" width="211.1" height="59.0" fill="url(#slGrad)" stroke="#F23645" stroke-width="1" stroke-opacity="0.4"/>
+  <rect x="544.9" y="311.3" width="211.1" height="236.1" fill="url(#tpGrad)" stroke="#10B981" stroke-width="1" stroke-opacity="0.34"/>
+  <text x="556.9" y="535.5" fill="#34D399" font-size="16.0" font-weight="800">TP = 4.0R（反轉大盈虧比）</text>
+  <line x1="534.9" y1="311.3" x2="756" y2="311.3" stroke="#34D399" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="400.0" y1="252.3" x2="756" y2="252.3" stroke="#F23645" stroke-width="1.6"/>
+  <path d="M 560.9,325.3 L 736,521.5" fill="none" stroke="#34D399" stroke-width="2.2" stroke-dasharray="6,5" marker-end="url(#arrG)"/>
+
+  <polyline points="62.0,204.1 110.3,204.4 158.6,204.3 206.9,204.7 255.1,205.2 303.4,205.6 351.7,206.2 400.0,206.6 448.3,207.6 496.6,208.4 544.9,209.0" fill="none" stroke="#22D3EE" stroke-width="1.6" stroke-opacity="0.78" stroke-linecap="round"/>
+  <polyline points="62.0,241.0 110.3,241.2 158.6,238.4 206.9,239.6 255.1,241.8 303.4,243.1 351.7,245.3 400.0,246.8 448.3,252.1 496.6,255.5 544.9,258.0" fill="none" stroke="#F23645" stroke-width="1.8" stroke-opacity="0.88" stroke-linecap="round"/>
+  <polyline points="62.0,261.7 110.3,260.3 158.6,252.0 206.9,253.7 255.1,257.3 303.4,259.0 351.7,262.7 400.0,264.4 448.3,275.1 496.6,281.1 544.9,284.4" fill="none" stroke="#3B82F6" stroke-width="1.7" stroke-opacity="0.90" stroke-linecap="round"/>
+  <polyline points="62.0,272.5 110.3,266.7 158.6,245.2 206.9,250.7 255.1,260.2 303.4,263.7 351.7,271.7 400.0,273.9 448.3,298.0 496.6,307.5 544.9,309.7" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-opacity="0.88" stroke-linecap="round"/>
+  <line x1="62.0" y1="289.2" x2="62.0" y2="333.5" stroke="#CBD5E1" stroke-width="1.7"/>
+  <rect x="53.8" y="299.5" width="16.5" height="23.6" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="110.3" y1="231.5" x2="110.3" y2="314.4" stroke="#CBD5E1" stroke-width="1.7"/>
+  <rect x="102.0" y="246.4" width="16.5" height="53.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="158.6" y1="146.0" x2="158.6" y2="252.3" stroke="#CBD5E1" stroke-width="1.7"/>
+  <rect x="150.3" y="169.7" width="16.5" height="76.7" fill="#8B9BB4" stroke="#F23645" stroke-width="2.2"/>
+  <line x1="206.9" y1="141.6" x2="206.9" y2="298.1" stroke="#64748B" stroke-width="1.7"/>
+  <rect x="198.6" y="169.7" width="16.5" height="100.4" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
+  <line x1="255.1" y1="259.7" x2="255.1" y2="304.0" stroke="#64748B" stroke-width="1.7"/>
+  <rect x="246.9" y="270.0" width="16.5" height="23.6" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
+  <line x1="303.4" y1="265.6" x2="303.4" y2="304.0" stroke="#CBD5E1" stroke-width="1.7"/>
+  <rect x="295.2" y="275.9" width="16.5" height="17.7" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="351.7" y1="265.6" x2="351.7" y2="309.9" stroke="#64748B" stroke-width="1.7"/>
+  <rect x="343.5" y="275.9" width="16.5" height="23.6" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
+  <line x1="400.0" y1="271.5" x2="400.0" y2="309.9" stroke="#CBD5E1" stroke-width="1.7"/>
+  <rect x="391.8" y="281.8" width="16.5" height="17.7" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="448.3" y1="275.9" x2="448.3" y2="394.0" stroke="#64748B" stroke-width="1.7"/>
+  <rect x="440.0" y="281.8" width="16.5" height="100.4" fill="#161A23" stroke="#38BDF8" stroke-width="2.2"/>
+  <line x1="496.6" y1="329.3" x2="496.6" y2="393.7" stroke="#CBD5E1" stroke-width="1.7"/>
+  <rect x="488.3" y="340.9" width="16.5" height="41.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="544.9" y1="305.4" x2="544.9" y2="352.7" stroke="#CBD5E1" stroke-width="1.7"/>
+  <rect x="536.6" y="317.2" width="16.5" height="23.6" fill="#8B9BB4" stroke="#34D399" stroke-width="2.2"/>
+  <circle cx="303.4" cy="245.1" r="14.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
+  <text x="303.4" y="250.6" fill="#FFFFFF" font-size="16.0" font-weight="900" text-anchor="middle">1</text>
+  <circle cx="544.9" cy="281.4" r="14.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
+  <text x="544.9" y="286.9" fill="#FFFFFF" font-size="16.0" font-weight="900" text-anchor="middle">2</text>
+
+  <rect x="816.0" y="24.0" width="358.0" height="288.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
+  <text x="830.0" y="52.0" fill="#FB7185" font-size="16.5" font-weight="800">✕ 未拉回直接摸頂</text>
+  <text x="1160.0" y="51.0" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">強單邊硬空易遭輾壓</text>
+  <line x1="828.0" y1="63.0" x2="1162.0" y2="63.0" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>
+  <line x1="832" y1="197.2" x2="1158" y2="197.2" stroke="#CCCCCC" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <line x1="848.0" y1="243.9" x2="848.0" y2="263.9" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="839.5" y="249.3" width="17.0" height="9.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="906.8" y1="214.0" x2="906.8" y2="257.0" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="898.3" y="221.7" width="17.0" height="27.6" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="965.6" y1="170.7" x2="965.6" y2="232.9" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="957.1" y="181.9" width="17.0" height="39.8" fill="#8B9BB4" stroke="#F23645" stroke-width="2.2"/>
+  <line x1="1024.4" y1="150.5" x2="1024.4" y2="188.7" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="1015.9" y="157.4" width="17.0" height="24.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="1083.2" y1="126.0" x2="1083.2" y2="164.2" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="1074.7" y="132.8" width="17.0" height="24.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="1142.0" y1="115.2" x2="1142.0" y2="138.2" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="1133.5" y="120.6" width="17.0" height="12.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <circle cx="965.6" cy="178.8" r="4.5" fill="#F23645"/>
+
+  <rect x="816.0" y="328.0" width="358.0" height="288.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
+  <text x="830.0" y="356.0" fill="#FB7185" font-size="16.5" font-weight="800">✕ 第 2 框有強支撐</text>
+  <text x="1160.0" y="355.0" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">下方無空間不逆勢硬空</text>
+  <line x1="828.0" y1="367.0" x2="1162.0" y2="367.0" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>
+  <line x1="832" y1="551.1" x2="1158" y2="551.1" stroke="#C084FC" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <line x1="848.0" y1="423.9" x2="848.0" y2="457.3" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="839.5" y="432.9" width="17.0" height="15.4" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
+  <line x1="906.8" y1="435.3" x2="906.8" y2="507.5" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="898.3" y="448.3" width="17.0" height="46.3" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
+  <line x1="965.6" y1="485.6" x2="965.6" y2="529.3" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="957.1" y="494.6" width="17.0" height="25.7" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
+  <line x1="1024.4" y1="511.3" x2="1024.4" y2="544.7" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="1015.9" y="520.3" width="17.0" height="15.4" fill="#161A23" stroke="#F23645" stroke-width="2.2"/>
+  <line x1="1083.2" y1="489.6" x2="1083.2" y2="545.8" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="1074.7" y="499.7" width="17.0" height="36.0" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="1142.0" y1="447.1" x2="1142.0" y2="511.2" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="1133.5" y="458.6" width="17.0" height="41.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+
 </svg>

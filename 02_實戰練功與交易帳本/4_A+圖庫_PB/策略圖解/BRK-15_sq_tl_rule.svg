@@ -1,616 +1,88 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg data-tos-v2="1" data-v2-titles='{"judge": "判｜跨夜風險或觸連虧熔斷", "act": "做｜短線當日結清、達標強制停盤分帳", "ban": "禁｜否決紅線"}'
-   class="tos-diag-svg"
-   viewBox="0 0 1200 675"
-   font-family="&quot;Microsoft JhengHei&quot;, &quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif"
-   version="1.1"
-   id="svg38"
-   sodipodi:docname="BRK-15_sq_tl_rule.svg"
-   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg">
-  <sodipodi:namedview
-     id="namedview_std"
-     pagecolor="#333333"
-     bordercolor="#000000"
-     borderopacity="0.25"
-     inkscape:showpageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#333333"
-     showguides="true" />
-  <text id="guard-id" x="34" y="38" fill="#333333" font-size="15" font-weight="700" font-family="ui-monospace,monospace">BRK-15</text>
-  <defs
-     id="defs5">
-    <marker
-       id="brk-arrow-green"
-       style="overflow:visible"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.68)"
-         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
-         style="fill:#089981;fill-rule:evenodd;stroke:none"
-         id="path1" />
-    </marker>
-    <marker
-       id="brk-arrow-red"
-       style="overflow:visible"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.68)"
-         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
-         style="fill:#f23645;fill-rule:evenodd;stroke:none"
-         id="path2" />
-    </marker>
-    <linearGradient
-       id="brk10-l-ob"
-       x1="0%"
-       y1="0%"
-       x2="100%"
-       y2="0%">
-      <stop
-         offset="0%"
-         stop-color="#f23645"
-         stop-opacity="0.16"
-         id="stop2" />
-      <stop
-         offset="100%"
-         stop-color="#f23645"
-         stop-opacity="0.44"
-         id="stop3" />
+<svg class="tos-diag-svg" data-tos-v2="1" data-v2-titles='{"judge": "判｜確認當日收盤與連虧計數", "act": "做｜收盤前清倉・觸線強制關機", "ban": "禁｜短線過夜或無視熔斷硬打"}' viewBox="0 0 1200 640"
+     font-family="'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif"
+     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+     xmlns="http://www.w3.org/2000/svg">
+  <sodipodi:namedview pagecolor="#333333" inkscape:deskcolor="#333333" inkscape:pageopacity="0.0" bordercolor="#000000" borderopacity="0.25" inkscape:pagecheckerboard="0" />
+  <defs>
+    <linearGradient id="obGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.08"/>
     </linearGradient>
-    <linearGradient
-       id="brk10-r-ob"
-       x1="0%"
-       y1="0%"
-       x2="100%"
-       y2="0%">
-      <stop
-         offset="0%"
-         stop-color="#f23645"
-         stop-opacity="0.16"
-         id="stop4" />
-      <stop
-         offset="100%"
-         stop-color="#f23645"
-         stop-opacity="0.44"
-         id="stop5" />
+    <linearGradient id="tpGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.15"/>
     </linearGradient>
+    <linearGradient id="slGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F23645" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#F23645" stop-opacity="0.05"/>
+    </linearGradient>
+    <marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#F23645"/>
+    </marker>
+    <marker id="arrG" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#34D399"/>
+    </marker>
   </defs>
-  <line
-     x1="28"
-     y1="84"
-     x2="1172"
-     y2="84"
-     stroke="#333333"
-     stroke-width="1.8"
-     stroke-opacity="1"
-     id="line5" />
-  <line
-     x1="400"
-     y1="84"
-     x2="400"
-     y2="574"
-     stroke="#333333"
-     stroke-width="1.8"
-     stroke-opacity="1"
-     id="line6" />
-  <line
-     x1="800"
-     y1="84"
-     x2="800"
-     y2="574"
-     stroke="#333333"
-     stroke-width="1.8"
-     stroke-opacity="1"
-     id="line7" />
-  <!-- ① 1M / 5M 嚴禁過夜 ✕ -->
-  <text
-     x="180"
-     y="128"
-     fill="#ffffff"
-     font-size="24"
-     font-weight="800"
-     text-anchor="middle"
-     id="text7"><tspan
-   fill="#00ffff"
-   id="tspan7">1M / 5M</tspan> 嚴禁過夜</text>
-  <circle
-     cx="328"
-     cy="120"
-     r="15"
-     fill="#f23645"
-     id="circle7" />
-  <line
-     x1="321.70"
-     y1="113.70"
-     x2="334.30"
-     y2="126.30"
-     stroke="#ffffff"
-     stroke-width="3.60"
-     stroke-linecap="round"
-     id="line8" />
-  <line
-     x1="334.30"
-     y1="113.70"
-     x2="321.70"
-     y2="126.30"
-     stroke="#ffffff"
-     stroke-width="3.60"
-     stroke-linecap="round"
-     id="line9" />
-  <line
-     x1="230"
-     y1="204"
-     x2="230"
-     y2="474"
-     stroke="#f23645"
-     stroke-width="2.4"
-     stroke-dasharray="8, 6"
-     id="line10" />
-  <text
-     x="230"
-     y="192"
-     fill="#f23645"
-     font-size="18px"
-     font-weight="800"
-     text-anchor="middle"
-     id="text10">當日收盤（前全平）</text>
-  <line
-     x1="96"
-     y1="310"
-     x2="96"
-     y2="390"
-     stroke="#CBD5E1"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line11" />
-  <rect
-     x="86"
-     y="324"
-     width="20"
-     height="52"
-     fill="#8B9BB4"
-     id="rect11" stroke="#CBD5E1" stroke-width="1.3" />
-  <line
-     x1="136"
-     y1="262"
-     x2="136"
-     y2="344"
-     stroke="#CBD5E1"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line12" />
-  <rect
-     x="126"
-     y="276"
-     width="20"
-     height="54"
-     fill="#8B9BB4"
-     id="rect12" stroke="#CBD5E1" stroke-width="1.3" />
-  <line
-     x1="176"
-     y1="230"
-     x2="176"
-     y2="300"
-     stroke="#CBD5E1"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line13" />
-  <rect
-     x="166"
-     y="244"
-     width="20"
-     height="42"
-     fill="#8B9BB4"
-     id="rect13" stroke="#CBD5E1" stroke-width="1.3" />
-  <!-- 過夜隔夜跳空大陰K掃損 -->
-  <line
-     x1="290"
-     y1="288"
-     x2="290"
-     y2="454"
-     stroke="#64748B"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line14" />
-  <rect
-     x="278"
-     y="304"
-     width="24"
-     height="134"
-     fill="#161A23"
-     id="rect14" stroke="#64748B" stroke-width="1.3" />
-  <line
-     x1="204.50877"
-     y1="272.44022"
-     x2="249.35954"
-     y2="325.88556"
-     stroke="#f23645"
-     stroke-width="2.8"
-     stroke-dasharray="6, 4"
-     marker-end="url(#brk-arrow-red)"
-     id="line15" />
-  <circle
-     cx="340"
-     cy="374"
-     r="22"
-     fill="#f23645"
-     id="circle15" />
-  <line
-     x1="330.76001"
-     y1="364.76001"
-     x2="349.23999"
-     y2="383.23999"
-     stroke="#ffffff"
-     stroke-width="5.28"
-     stroke-linecap="round"
-     id="line16" />
-  <line
-     x1="349.23999"
-     y1="364.76001"
-     x2="330.76001"
-     y2="383.23999"
-     stroke="#ffffff"
-     stroke-width="5.28"
-     stroke-linecap="round"
-     id="line17" />
-  <text
-     x="200"
-     y="518"
-     fill="#e6e6e6"
-     font-size="18px"
-     font-weight="700"
-     text-anchor="middle"
-     id="text17">AXI 持倉須滿 3 分鐘</text>
-  <text
-     x="200"
-     y="558"
-     fill="#089981"
-     font-size="18px"
-     font-weight="800"
-     text-anchor="middle"
-     id="text18">僅 <tspan
-   fill="#00ffff"
-   id="tspan17">1H</tspan> 以上可過夜</text>
-  <!-- ② 連虧強制停盤熔斷 ✕ -->
-  <text
-     x="580"
-     y="128"
-     fill="#ffffff"
-     font-size="24"
-     font-weight="800"
-     text-anchor="middle"
-     id="text19">連虧強制停盤熔斷</text>
-  <circle
-     cx="730"
-     cy="120"
-     r="15"
-     fill="#f23645"
-     id="circle19" />
-  <line
-     x1="723.70"
-     y1="113.70"
-     x2="736.30"
-     y2="126.30"
-     stroke="#ffffff"
-     stroke-width="3.60"
-     stroke-linecap="round"
-     id="line19" />
-  <line
-     x1="736.30"
-     y1="113.70"
-     x2="723.70"
-     y2="126.30"
-     stroke="#ffffff"
-     stroke-width="3.60"
-     stroke-linecap="round"
-     id="line20" />
-  <line
-     x1="452"
-     y1="212"
-     x2="452"
-     y2="298"
-     stroke="#64748B"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line21" />
-  <rect
-     x="441"
-     y="224"
-     width="22"
-     height="62"
-     fill="#161A23"
-     id="rect21" stroke="#64748B" stroke-width="1.3" />
-  <line
-     x1="490"
-     y1="270"
-     x2="490"
-     y2="364"
-     stroke="#64748B"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line22" />
-  <rect
-     x="479"
-     y="284"
-     width="22"
-     height="68"
-     fill="#161A23"
-     id="rect22" stroke="#64748B" stroke-width="1.3" />
-  <line
-     x1="528"
-     y1="336"
-     x2="528"
-     y2="438"
-     stroke="#64748B"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line23" />
-  <rect
-     x="517"
-     y="350"
-     width="22"
-     height="74"
-     fill="#161A23"
-     id="rect23" stroke="#64748B" stroke-width="1.3" />
-  <line
-     x1="428"
-     y1="452"
-     x2="772"
-     y2="452"
-     stroke="#f23645"
-     stroke-width="3"
-     id="line24" />
-  <text
-     x="772"
-     y="262"
-     fill="#e6e6e6"
-     font-size="20px"
-     font-weight="800"
-     text-anchor="end"
-     id="text24">日連虧 3 單 → 停當日</text>
-  <text
-     x="772"
-     y="322"
-     fill="#e6e6e6"
-     font-size="20px"
-     font-weight="800"
-     text-anchor="end"
-     id="text25">週連虧 5 單 → 停當週</text>
-  <text
-     x="772"
-     y="382"
-     fill="#f23645"
-     font-size="20px"
-     font-weight="800"
-     text-anchor="end"
-     id="text26">月連虧 10 單 → 停整月</text>
-  <text
-     x="600"
-     y="488"
-     fill="#f23645"
-     font-size="18px"
-     font-weight="800"
-     text-anchor="middle"
-     id="text27">熔斷紅線（立即關機）</text>
-  <text
-     x="600"
-     y="558"
-     fill="#089981"
-     font-size="18px"
-     font-weight="700"
-     text-anchor="middle"
-     id="text28">（平價保護 BE 不算虧損）</text>
-  <!-- ③ 雙策略獨立分帳 ✅ -->
-  <text
-     x="980"
-     y="128"
-     fill="#ffffff"
-     font-size="24"
-     font-weight="800"
-     text-anchor="middle"
-     id="text29">雙策略獨立分帳</text>
-  <circle
-     cx="1108"
-     cy="120"
-     r="15"
-     fill="#4caf50"
-     id="circle29" />
-  <polyline
-     points="1101.10,120.34 1106.62,124.97 1114.56,115.31"
-     fill="none"
-     stroke="#ffffff"
-     stroke-width="3.60"
-     stroke-linecap="round"
-     stroke-linejoin="round"
-     id="polyline29" />
-  <line
-     x1="1000"
-     y1="216"
-     x2="1000"
-     y2="496"
-     stroke="#333333"
-     stroke-width="2.4"
-     stroke-dasharray="6, 4"
-     id="line29" />
-  <!-- 左半：長線動能回流 (紅 EMA50) -->
-  <text
-     x="904"
-     y="210"
-     fill="#e6e6e6"
-     font-size="18px"
-     font-weight="800"
-     text-anchor="middle"
-     id="text30">長線：動能回流</text>
-  <line
-     x1="866"
-     y1="280"
-     x2="866"
-     y2="374"
-     stroke="#CBD5E1"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line30" />
-  <rect
-     x="856"
-     y="294"
-     width="20"
-     height="68"
-     fill="#8B9BB4"
-     id="rect30" stroke="#CBD5E1" stroke-width="1.3" />
-  <line
-     x1="904"
-     y1="310"
-     x2="904"
-     y2="386"
-     stroke="#64748B"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line31" />
-  <rect
-     x="894"
-     y="324"
-     width="20"
-     height="48"
-     fill="#161A23"
-     id="rect31" stroke="#64748B" stroke-width="1.3" />
-  <line
-     x1="942"
-     y1="258"
-     x2="942"
-     y2="346"
-     stroke="#CBD5E1"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line32" />
-  <rect
-     x="932"
-     y="270"
-     width="20"
-     height="62"
-     fill="#8B9BB4"
-     id="rect32" stroke="#CBD5E1" stroke-width="1.3" />
-  <path
-     d="m 840,424 q 66,-22 136,-56"
-     fill="none"
-     stroke="#f23645"
-     stroke-width="3.5"
-     id="path32" />
-  <text
-     x="908"
-     y="486"
-     fill="#f23645"
-     font-size="18px"
-     font-weight="700"
-     text-anchor="middle"
-     id="text32">EMA50 帳戶</text>
-  <!-- 右半：短線壓縮破位 (8白/21藍) -->
-  <text
-     x="1092"
-     y="210"
-     fill="#e6e6e6"
-     font-size="18px"
-     font-weight="800"
-     text-anchor="middle"
-     id="text33">短線：壓縮破位</text>
-  <line
-     x1="1051"
-     y1="302"
-     x2="1051"
-     y2="368"
-     stroke="#CBD5E1"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line33" />
-  <rect
-     x="1042"
-     y="314"
-     width="18"
-     height="42"
-     fill="#8B9BB4"
-     id="rect33" stroke="#CBD5E1" stroke-width="1.3" />
-  <line
-     x1="1083"
-     y1="306"
-     x2="1083"
-     y2="370"
-     stroke="#64748B"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line34" />
-  <rect
-     x="1074"
-     y="318"
-     width="18"
-     height="38"
-     fill="#161A23"
-     id="rect34" stroke="#64748B" stroke-width="1.3" />
-  <line
-     x1="1116"
-     y1="240"
-     x2="1116"
-     y2="350"
-     stroke="#CBD5E1"
-     stroke-width="3"
-     stroke-linecap="round"
-     id="line35" />
-  <rect
-     x="1106"
-     y="252"
-     width="20"
-     height="86"
-     fill="#8B9BB4"
-     id="rect35" stroke="#CBD5E1" stroke-width="1.3" />
-  <path
-     d="m 1026,396 q 64,-20 130,-54"
-     fill="none"
-     stroke="#ffffff"
-     stroke-width="3"
-     id="path35" />
-  <path
-     d="m 1026,424 q 64,-18 130,-48"
-     fill="none"
-     stroke="#2962ff"
-     stroke-width="3"
-     id="path36" />
-  <text
-     x="1092"
-     y="486"
-     fill="#2962ff"
-     font-size="18px"
-     font-weight="700"
-     text-anchor="middle"
-     id="text36">8/21 獨立帳戶</text>
-  <text
-     x="1000"
-     y="558"
-     fill="#f23645"
-     font-size="18px"
-     font-weight="800"
-     text-anchor="middle"
-     id="text37">嚴禁混單、多空衝突</text>
-  <!-- 底部剔除品種提醒 -->
-  <text
-     x="600"
-     y="628"
-     fill="#e6e6e6"
-     font-size="20"
-     font-weight="700"
-     text-anchor="middle"
-     id="text38">點差過高品種（如銅、鉑金）直接剔除，不消耗精力</text>
+  <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">BRK-15</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">5M / 15M</tspan></text>
+  <!-- 左區：1M / 5M 短線嚴禁過夜（防隔夜跳空） -->
+  <rect x="28" y="46" width="558" height="572" rx="6" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
+  <text x="46" y="76" font-size="16.5" font-weight="800"><tspan fill="#93C5FD">①</tspan><tspan fill="#38BDF8" dx="4">1M / 5M</tspan><tspan fill="#E2E8F0" dx="4">短線當日收盤前清倉</tspan></text>
+  <text x="46" y="100" fill="#94A3B8" font-size="13.5" font-weight="700">AXI 機構規則：每筆單須持滿 3 分鐘以上</text>
+
+  <line x1="445.9" y1="126" x2="445.9" y2="546" stroke="#F23645" stroke-width="2.0" stroke-dasharray="6,4"/>
+  <text x="435.9" y="148" fill="#34D399" font-size="14" font-weight="800" text-anchor="end">收盤前主動平倉 ✓</text>
+  <text x="455.9" y="148" fill="#FB7185" font-size="14" font-weight="800">隔夜跳空風險 ✕</text>
+  <line x1="64.0" y1="374.0" x2="64.0" y2="425.9" stroke="#CBD5E1" stroke-width="1.8"/>
+  <rect x="54.0" y="388.0" width="20.0" height="24.0" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="133.4" y1="316.3" x2="133.4" y2="403.6" stroke="#CBD5E1" stroke-width="1.8"/>
+  <rect x="123.4" y="332.0" width="20.0" height="56.0" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="202.9" y1="260.4" x2="202.9" y2="347.7" stroke="#CBD5E1" stroke-width="1.8"/>
+  <rect x="192.9" y="276.0" width="20.0" height="56.0" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="272.3" y1="262.1" x2="272.3" y2="314.0" stroke="#64748B" stroke-width="1.8"/>
+  <rect x="262.3" y="276.0" width="20.0" height="24.0" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
+  <line x1="341.7" y1="228.4" x2="341.7" y2="315.7" stroke="#CBD5E1" stroke-width="1.8"/>
+  <rect x="331.7" y="244.1" width="20.0" height="56.0" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="411.1" y1="198.1" x2="411.1" y2="258.1" stroke="#CBD5E1" stroke-width="1.8"/>
+  <rect x="401.1" y="212.1" width="20.0" height="32.0" fill="#8B9BB4" stroke="#34D399" stroke-width="2.2"/>
+  <line x1="480.6" y1="403.9" x2="480.6" y2="475.9" stroke="#64748B" stroke-width="1.8"/>
+  <rect x="470.6" y="411.9" width="20.0" height="48.0" fill="#161A23" stroke="#F23645" stroke-width="2.2"/>
+  <rect x="46" y="556" width="522" height="44" rx="6" fill="#23161D" fill-opacity="0.62" stroke="#F23645" stroke-width="1" stroke-opacity="0.5"/>
+  <text x="307" y="583" fill="#FCA5A5" font-size="14.5" font-weight="800" text-anchor="middle">✕ 1M / 5M 短線單嚴禁過夜・獨立帳戶隔離不與回流混打</text>
+
+  <!-- 右區：三級連虧強制熔斷停盤紅線 -->
+  <rect x="614" y="46" width="558" height="572" rx="6" fill="#23161D" fill-opacity="0.52" stroke="#F23645" stroke-width="1.2" stroke-opacity="0.58"/>
+  <text x="634" y="78" font-size="16.5" font-weight="800"><tspan fill="#FB7185">② 三級連虧強制停盤紅線</tspan></text>
+  <text x="634" y="102" fill="#94A3B8" font-size="13.5" font-weight="700">平保（BE）不計入連虧次數・觸線立即強制關機</text>
+
+  <!-- 日連虧 3 -->
+  <rect x="634" y="132" width="518" height="130" rx="8" fill="#18202E" fill-opacity="0.82" stroke="#F23645" stroke-width="1.2" stroke-opacity="0.6"/>
+  <text x="654" y="168" fill="#FCA5A5" font-size="18" font-weight="800">日連虧 3 筆</text>
+  <text x="1132" y="168" fill="#FB7185" font-size="16" font-weight="800" text-anchor="end">當日強制關機停盤</text>
+  <rect x="654" y="192" width="146" height="22" rx="4" fill="#F23645" fill-opacity="0.85"/>
+  <rect x="812" y="192" width="146" height="22" rx="4" fill="#F23645" fill-opacity="0.85"/>
+  <rect x="970" y="192" width="146" height="22" rx="4" fill="#F23645" fill-opacity="0.85"/>
+  <text x="654" y="242" fill="#94A3B8" font-size="13.5" font-weight="700">防情緒失控報復交易・今日徹底收工</text>
+
+  <!-- 週連虧 5 -->
+  <rect x="634" y="286" width="518" height="130" rx="8" fill="#18202E" fill-opacity="0.82" stroke="#F59E0B" stroke-width="1.2" stroke-opacity="0.6"/>
+  <text x="654" y="322" fill="#FBBF24" font-size="18" font-weight="800">週連虧 5 筆</text>
+  <text x="1132" y="322" fill="#FBBF24" font-size="16" font-weight="800" text-anchor="end">本週剩餘時間停盤</text>
+  <rect x="654" y="346" width="84" height="22" rx="4" fill="#F59E0B" fill-opacity="0.85"/>
+  <rect x="748" y="346" width="84" height="22" rx="4" fill="#F59E0B" fill-opacity="0.85"/>
+  <rect x="842" y="346" width="84" height="22" rx="4" fill="#F59E0B" fill-opacity="0.85"/>
+  <rect x="936" y="346" width="84" height="22" rx="4" fill="#F59E0B" fill-opacity="0.85"/>
+  <rect x="1030" y="346" width="84" height="22" rx="4" fill="#F59E0B" fill-opacity="0.85"/>
+  <text x="654" y="396" fill="#94A3B8" font-size="13.5" font-weight="700">市場節奏不對盤・全面覆盤本週所有虧損單</text>
+
+  <!-- 月連虧 10 -->
+  <rect x="634" y="440" width="518" height="156" rx="8" fill="#18202E" fill-opacity="0.82" stroke="#F23645" stroke-width="1.4" stroke-opacity="0.72"/>
+  <text x="654" y="476" fill="#FB7185" font-size="18" font-weight="800">月連虧 10 筆</text>
+  <text x="1132" y="476" fill="#FB7185" font-size="16" font-weight="800" text-anchor="end">本月封盤徹底檢修</text>
+  <rect x="654" y="500" width="462" height="22" rx="4" fill="#F23645" fill-opacity="0.85"/>
+  <text x="885" y="516" fill="#FFFFFF" font-size="13.5" font-weight="800" text-anchor="middle">10 LOSSES — HARD CIRCUIT BREAKER</text>
+  <text x="654" y="550" fill="#94A3B8" font-size="13.5" font-weight="700">強制退回重播模擬盤・修正系統偏差後再歸隊</text>
+  <text x="654" y="576" fill="#34D399" font-size="13.5" font-weight="800">※ 平保出場（BE）不計入日／週／月連虧</text>
+
 </svg>
