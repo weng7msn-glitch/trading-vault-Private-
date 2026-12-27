@@ -11085,11 +11085,12 @@ body.theme-light .modal.tos-stepper-modal .tos-stepper-edit-btn.is-active {
 /* ==========================================================================
  * 視覺精修（第二類 3 項：彈窗毛玻璃、低飽和三軌色標膠囊、Sticky 手數試算）
  * ========================================================================== */
-/* 1. 彈窗背板與立體層次（移除高耗能 backdrop-filter / :has，改用輕量純色半透明） */
+/* 1. 彈窗背板與立體層次（恢復放大模式 14px 毛玻璃背景模糊） */
 .modal-container.tos-diag-zoom-backdrop .modal-bg {
-  background-color: rgba(16, 18, 26, 0.72) !important;
+  background-color: rgba(12, 15, 22, 0.56) !important;
   opacity: 1 !important;
-  backdrop-filter: none !important;
+  backdrop-filter: blur(14px) saturate(115%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(115%) !important;
 }
 
 .modal:has(.tos-trade-modal),
@@ -11836,9 +11837,11 @@ body.theme-light .modal.tos-stepper-modal .tos-stepper-vis-body {
 /* ==========================================================================
  * 實戰拆解再升級｜精品級細節（環境微光、實心步驟球、膠囊跳轉、Focus 光圈、雙模式同步）
  * ========================================================================== */
-/* 移除 :has + blur 背景重算，改用純半透明暗角 */
+/* 放大模式背景毛玻璃模糊同步 */
 .tos-diag-zoom-backdrop .modal-bg {
-  background: rgba(6, 9, 15, 0.78) !important;
+  background: rgba(12, 15, 22, 0.56) !important;
+  backdrop-filter: blur(14px) saturate(115%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(115%) !important;
 }
 .modal.tos-stepper-modal {
   background:
