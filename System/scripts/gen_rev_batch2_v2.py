@@ -124,106 +124,118 @@ def draw_ema(b: ChartBounds, vals, tf_prefix="", label_pos="left", dy=22.0) -> s
 
 
 # ==============================================================================
-# REV-05：5M BOS → 慢回調未測 OB / OTE (60%~79%) 掛 Limit ≥ 1:3R（最高標竿）
+# REV-05：5M BOS → 慢回調未測 OB / OTE (60%~79%) 掛 Limit ≥ 1:3R（26 根細膩多浪 ＋ 右下卡圖文完全相符）
 # ==============================================================================
 def gen_rev_05() -> str:
-    # 15 根真實連續 5M K 棒（前高結構 → 築底完整陰線 OB → 強動能破 BOS 至 Fib 0% → 陰陽交替慢回調進 OB + OTE 掛 Limit）
+    # 25 根細膩真實 5M 多浪波段（前段雙波築底 → 完整陰線 OB → 多根強動能破 BOS 至 Fib 0% → 細膩陰陽慢回調進 OB + OTE 掛 Limit）
     closes = [
-        98.2, 100.2, 99.0, 97.4, 95.8, 94.0,           # 0-5: 前高 100.8 回落築底，Bar 5 完整陰線 OB [92.8, 96.2]
-        98.8, 103.6, 106.4,                             # 6-8: 強動能連陽破前高 BOS (> 100.8) 至高點 107.2 (Fib 0%)
-        104.8, 105.4, 102.6, 100.6, 98.2, 95.6,         # 9-14: 陰陽交替慢回調至未測 OB + OTE (60%~79%) 掛 Limit！
+        97.8, 99.0, 100.4, 99.2, 98.0, 98.8, 97.2, 95.8, 94.0,     # 0-8: 前段結構高 100.8 回落築底，Bar 8 完整陰線 OB [92.8, 96.2]
+        96.6, 99.6, 102.8, 105.4, 107.0,                            # 9-13: 強動能多根連陽破前高 BOS (> 100.8) 至高點 107.6 (Fib 0%)
+        105.8, 106.4, 104.8, 105.2, 103.4, 102.0, 102.6, 100.4, 98.8, 97.4, 95.6,  # 14-24: 11 根陰陽交替細膩慢回調進 OB + OTE 掛 Limit
     ]
     overrides = {
-        1: (98.2, 100.8, 97.8, 100.2),  # 前高 BOS 基準 = 100.8
-        5: (95.8, 96.2, 92.8, 94.0),    # 完整底部陰線 OB [92.8, 96.2]
-        8: (103.6, 107.2, 103.0, 106.4),# 動能頂點 Fib 0% = 107.2
-        14: (98.2, 98.6, 94.8, 95.6),   # ② Limit 進場棒
+        2: (99.0, 100.8, 98.6, 100.4),   # 前高 BOS 基準 = 100.8
+        8: (95.8, 96.2, 92.8, 94.0),     # 完整底部陰線 OB [92.8, 96.2]
+        13: (105.4, 107.6, 104.8, 107.0),# 動能頂點 Fib 0% = 107.6
+        24: (97.4, 97.8, 94.8, 95.6),    # ② Limit 掛單進場棒
     }
     candles = build_continuous_candles(closes, open0=97.0, overrides=overrides)
-    ema = calc_ema([c[3] for c in candles], period=50, warmup_closes=[96.8 - 0.03 * i for i in range(45)])
+    ema = calc_ema([c[3] for c in candles], period=50, warmup_closes=[97.0 - 0.02 * i for i in range(45)])
 
-    bos_p = candles[1][1]                       # 100.8
-    fib_100 = candles[5][2]                     # 92.8
-    fib_0 = candles[8][1]                       # 107.2
-    ote_60 = fib_0 - 0.60 * (fib_0 - fib_100)   # 98.56
-    ote_79 = fib_0 - 0.79 * (fib_0 - fib_100)   # 95.82
-    ob_top, ob_bot = candles[5][1], candles[5][2]  # [92.8, 96.2]
+    bos_p = candles[2][1]                        # 100.8
+    fib_100 = candles[8][2]                      # 92.8
+    fib_0 = candles[13][1]                       # 107.6
+    ote_60 = fib_0 - 0.60 * (fib_0 - fib_100)    # 98.72
+    ote_79 = fib_0 - 0.79 * (fib_0 - fib_100)    # 95.91
+    ob_top, ob_bot = candles[8][1], candles[8][2]
     entry_p = 95.8
     sl_p = 91.6
-    tp_p = entry_p + 3.0 * (entry_p - sl_p)     # 108.4 (精算 3.0R)
+    tp_p = entry_p + 3.0 * (entry_p - sl_p)      # 108.4 (3.0R)
 
-    # 強制幾何數學斷言
-    assert candles[7][3] > bos_p
-    assert ob_top == candles[5][1] and ob_bot == candles[5][2]
+    assert candles[11][3] > bos_p
+    assert ob_top == candles[8][1] and ob_bot == candles[8][2]
     assert ob_bot <= entry_p <= ob_top and sl_p < fib_100
     assert (tp_p - entry_p) / (entry_p - sl_p) >= 3.0
 
     b = auto_bounds(
         46, 764, 96, 602, candles,
         extra_prices=[tp_p + 1.0, sl_p - 0.6],
-        n_bars=20, pad_x=18, pad_top_ratio=0.05, pad_bot_ratio=0.04,
+        n_bars=32, pad_x=16, pad_top_ratio=0.05, pad_bot_ratio=0.04,
     )
-    x1, x5, x7, x8, x14 = b.bx(1), b.bx(5), b.bx(7), b.bx(8), b.bx(14)
+    x2, x8, x11, x13, x24 = b.bx(2), b.bx(8), b.bx(11), b.bx(13), b.bx(24)
     y_bos = b.py(bos_p)
     y_ob_t, y_ob_b = b.py(ob_top), b.py(ob_bot)
     y_60, y_79 = b.py(ote_60), b.py(ote_79)
     y_e, y_sl, y_tp = b.py(entry_p), b.py(sl_p), b.py(tp_p)
 
-    # 右側上卡（滿寬 358x288）：不回調直接起飛盲目追高
+    # 上卡（滿寬 358x288）：不回調直接起飛盲目追高（被套在最高點）
     c_v1 = build_continuous_candles([95.0, 96.4, 98.8, 101.8, 105.2, 108.8, 111.4, 109.6, 106.4, 104.2], open0=94.2)
     bv1 = auto_bounds(832, 1158, 82, 296, c_v1, pad_x=14, pad_top_ratio=0.12, pad_bot_ratio=0.08)
 
-    # 右側下卡（滿寬 358x288）：前方障礙近硬縮止損被掃出
-    c_v2 = build_continuous_candles([98.2, 99.6, 98.4, 97.2, 98.8, 100.4, 99.8, 97.6, 95.8, 96.6], open0=97.6)
-    bv2 = auto_bounds(832, 1158, 386, 598, c_v2, extra_prices=[101.2], pad_x=14, pad_top_ratio=0.14, pad_bot_ratio=0.08)
+    # 下卡（滿寬 358x288，100% 圖文相符！）：前方強阻過近（空間僅 0.8R）→ 硬把 SL 縮進結構內側遭瞬間掃損！
+    c_v2 = build_continuous_candles(
+        [96.6, 98.0, 99.6, 98.4, 97.6, 99.2, 97.4, 100.6],
+        open0=96.0,
+        overrides={5: (97.6, 99.6, 97.4, 99.2), 6: (99.2, 99.4, 97.0, 98.2)},
+    )
+    bv2 = auto_bounds(832, 1158, 392, 594, c_v2, extra_prices=[101.6, 95.8], n_bars=12, pad_x=14, pad_top_ratio=0.10, pad_bot_ratio=0.08)
+    x_e2 = bv2.bx(5)
+    y_res2, y_e2, y_bad_sl, y_real_sl = bv2.py(101.2), bv2.py(99.2), bv2.py(97.8), bv2.py(96.0)
 
-    body = f'''  <text x="46" y="72" font-size="17" font-weight="800"><tspan fill="#93C5FD">① </tspan><tspan fill="{COLOR_TF}" dx="2">5M</tspan><tspan fill="#93C5FD" dx="4">強動能破 BOS</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 慢回調 OB / OTE 掛 Limit</tspan></text>
+    body = f'''  <text x="46" y="72" font-size="17" font-weight="800"><tspan fill="#93C5FD">①</tspan><tspan fill="{COLOR_TF}" dx="4">5M</tspan><tspan fill="#93C5FD" dx="4">強動能破 BOS</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 慢回調 OB / OTE 掛 Limit</tspan></text>
 
   <!-- Fib 100% -> 0% 極淡對角錨點 -->
-  <line x1="{x5:.1f}" y1="{b.py(fib_100):.1f}" x2="{x8:.1f}" y2="{b.py(fib_0):.1f}" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4" stroke-opacity="0.34"/>
-  <text x="{x8:.1f}" y="{b.py(fib_0) - 10:.1f}" fill="#94A3B8" font-size="{FONT_L4}" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">Fib 0%</text>
+  <line x1="{x8:.1f}" y1="{b.py(fib_100):.1f}" x2="{x13:.1f}" y2="{b.py(fib_0):.1f}" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4" stroke-opacity="0.34"/>
+  <text x="{x13:.1f}" y="{b.py(fib_0) - 10:.1f}" fill="#94A3B8" font-size="{FONT_L4}" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">Fib 0%</text>
 
   <!-- BOS 結構破壞虛線 -->
-  <line x1="{x1 - 12:.1f}" y1="{y_bos:.1f}" x2="{x8 + 26:.1f}" y2="{y_bos:.1f}" stroke="#E2E8F0" stroke-width="1.6" stroke-dasharray="6,4" stroke-opacity="0.82"/>
-  <text x="{x8 + 32:.1f}" y="{y_bos + 5:.1f}" fill="#E2E8F0" font-size="{FONT_L3}" font-weight="800">BOS</text>
+  <line x1="{x2 - 10:.1f}" y1="{y_bos:.1f}" x2="{x13 + 26:.1f}" y2="{y_bos:.1f}" stroke="#E2E8F0" stroke-width="1.6" stroke-dasharray="6,4" stroke-opacity="0.82"/>
+  <text x="{x13 + 32:.1f}" y="{y_bos + 5:.1f}" fill="#E2E8F0" font-size="{FONT_L3}" font-weight="800">BOS</text>
 
   <!-- OTE 60%~79% 藍虛線區 -->
-  <rect x="{x8 + 12:.1f}" y="{y_60:.1f}" width="{x14 + 14 - (x8 + 12):.1f}" height="{y_79 - y_60:.1f}" fill="#38BDF8" fill-opacity="0.09" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="5,3" stroke-opacity="0.72"/>
-  <text x="{x8 + 18:.1f}" y="{y_60 + 18:.1f}" fill="#38BDF8" font-size="{FONT_L4}" font-weight="800">OTE 60%～79%</text>
+  <rect x="{x13 + 12:.1f}" y="{y_60:.1f}" width="{x24 + 12 - (x13 + 12):.1f}" height="{y_79 - y_60:.1f}" fill="#38BDF8" fill-opacity="0.09" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="5,3" stroke-opacity="0.72"/>
+  <text x="{x13 + 18:.1f}" y="{y_60 + 18:.1f}" fill="#38BDF8" font-size="{FONT_L4}" font-weight="800">OTE 60%～79%</text>
 
-  <!-- 琥珀金未測 OB（100% 完整包覆 Bar 5 陰線） -->
-  <rect x="{x5 - 10:.1f}" y="{y_ob_t:.1f}" width="{x14 + 14 - (x5 - 10):.1f}" height="{y_ob_b - y_ob_t:.1f}" fill="url(#obGrad)" stroke="{COLOR_OB}" stroke-width="1.3" stroke-opacity="0.82"/>
-  <text x="{(x5 + x14)/2:.1f}" y="{y_ob_b - 8:.1f}" font-size="{FONT_L3}" font-weight="800" text-anchor="middle"><tspan fill="#FBBF24">未測 OB（可切</tspan><tspan fill="{COLOR_TF}" dx="3">3M</tspan><tspan fill="#FBBF24">）</tspan></text>
+  <!-- 琥珀金未測 OB（100% 完整包覆 Bar 8 陰線） -->
+  <rect x="{x8 - 8:.1f}" y="{y_ob_t:.1f}" width="{x24 + 12 - (x8 - 8):.1f}" height="{y_ob_b - y_ob_t:.1f}" fill="url(#obGrad)" stroke="{COLOR_OB}" stroke-width="1.3" stroke-opacity="0.82"/>
+  <text x="{(x8 + x24)/2:.1f}" y="{y_ob_b - 8:.1f}" font-size="{FONT_L3}" font-weight="800" text-anchor="middle"><tspan fill="#FBBF24">未測 OB（可切</tspan><tspan fill="{COLOR_TF}" dx="3">3M</tspan><tspan fill="#FBBF24">）</tspan></text>
 
   <!-- 1:3R 精算 TP / SL 盒 -->
-  <rect x="{x14:.1f}" y="{y_tp:.1f}" width="{764 - x14:.1f}" height="{y_e - y_tp:.1f}" fill="url(#tpGrad)" stroke="{COLOR_TP}" stroke-width="1" stroke-opacity="0.34"/>
-  <rect x="{x14:.1f}" y="{y_e:.1f}" width="{764 - x14:.1f}" height="{y_sl - y_e:.1f}" fill="url(#slGrad)" stroke="{EMA50_RED}" stroke-width="1" stroke-opacity="0.4"/>
-  <text x="{x14 + 12:.1f}" y="{y_tp + 24:.1f}" fill="{GREEN_TXT}" font-size="{FONT_L2}" font-weight="800">TP <tspan font-family="Arial,sans-serif">&#8805;</tspan> 3.0R</text>
-  <line x1="{x14 - 12:.1f}" y1="{y_e:.1f}" x2="764" y2="{y_e:.1f}" stroke="#34D399" stroke-width="1.5" stroke-dasharray="5,3"/>
-  <line x1="{x5 - 14:.1f}" y1="{y_sl:.1f}" x2="764" y2="{y_sl:.1f}" stroke="#F23645" stroke-width="1.6"/>
+  <rect x="{x24:.1f}" y="{y_tp:.1f}" width="{764 - x24:.1f}" height="{y_e - y_tp:.1f}" fill="url(#tpGrad)" stroke="{COLOR_TP}" stroke-width="1" stroke-opacity="0.34"/>
+  <rect x="{x24:.1f}" y="{y_e:.1f}" width="{764 - x24:.1f}" height="{y_sl - y_e:.1f}" fill="url(#slGrad)" stroke="{EMA50_RED}" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="{x24 + 12:.1f}" y="{y_tp + 24:.1f}" fill="{GREEN_TXT}" font-size="{FONT_L2}" font-weight="800">TP <tspan font-family="Arial,sans-serif">&#8805;</tspan> 3.0R</text>
+  <line x1="{x24 - 10:.1f}" y1="{y_e:.1f}" x2="764" y2="{y_e:.1f}" stroke="#34D399" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="{x8 - 12:.1f}" y1="{y_sl:.1f}" x2="764" y2="{y_sl:.1f}" stroke="#F23645" stroke-width="1.6"/>
   <text x="758" y="{y_sl - 8:.1f}" fill="{RED_TXT}" font-size="{FONT_L3}" font-weight="800" text-anchor="end">SL = 1.0R（結構外+點差）</text>
 
   <!-- 預期起飛虛線箭頭（純當下視角，不畫實心未來 K 棒） -->
-  <path d="M {x14 + 16:.1f},{y_e - 18:.1f} Q {x14 + 78:.1f},{b.py(102.8):.1f} 740,{y_tp + 22:.1f}" fill="none" stroke="#34D399" stroke-width="2.2" stroke-dasharray="6,5" marker-end="url(#arrG)"/>
+  <path d="M {x24 + 14:.1f},{y_e - 18:.1f} Q {x24 + 68:.1f},{b.py(102.8):.1f} 740,{y_tp + 22:.1f}" fill="none" stroke="#34D399" stroke-width="2.2" stroke-dasharray="6,5" marker-end="url(#arrG)"/>
 
-{draw_candles(b, candles, width=15.0, wick_w=1.7, hl={7: CYAN_BOS, 14: GREEN_TXT})}
+{draw_candles(b, candles, width=10.5, wick_w=1.4, hl={11: CYAN_BOS, 24: GREEN_TXT})}
 {draw_ema(b, ema, tf_prefix="5M", dy=24.0)}
-  <polygon points="{x14:.1f},{y_e + 2:.1f} {x14 - 5.5:.1f},{y_e + 11:.1f} {x14 + 5.5:.1f},{y_e + 11:.1f}" fill="#34D399"/>
-  <text x="{x14 + 12:.1f}" y="{y_e + 16:.1f}" fill="#34D399" font-size="{FONT_L3}" font-weight="800">Limit 掛單</text>
+  <polygon points="{x24:.1f},{y_e + 2:.1f} {x24 - 5.5:.1f},{y_e + 11:.1f} {x24 + 5.5:.1f},{y_e + 11:.1f}" fill="#34D399"/>
+  <text x="{x24 + 10:.1f}" y="{y_e + 16:.1f}" fill="#34D399" font-size="{FONT_L3}" font-weight="800">Limit 掛單</text>
 
-{badge(x7, b.py(candles[7][1]) - 26, "1", "judge")}
-{badge(x14, b.py(candles[14][1]) - 26, "2", "act")}
+{badge(x11, b.py(candles[11][1]) - 26, "1", "judge")}
+{badge(x24, b.py(candles[24][1]) - 26, "2", "act")}
 
   <!-- 上卡：起飛盲目追高（滿寬 358x288） -->
 {veto_card_shell(24, 288, "❌ 起飛盲目追高", "不回調直接放過不追")}
 {draw_candles(bv1, c_v1, width=14.5, wick_w=1.6, hl={6: EMA50_RED})}
   <circle cx="{bv1.bx(6):.1f}" cy="{bv1.py(c_v1[6][1]):.1f}" r="5" fill="#F23645"/>
 
-  <!-- 下卡：硬縮止損湊數（滿寬 358x288） -->
+  <!-- 下卡：硬縮止損湊數（滿寬 358x288，清楚畫出空間不足＋硬縮 SL 遭影線掃出） -->
 {veto_card_shell(328, 288, "❌ 硬縮止損湊數", "空間不足 1:1.2R 跳過")}
-  <line x1="832" y1="{bv2.py(101.2):.1f}" x2="1158" y2="{bv2.py(101.2):.1f}" stroke="{COLOR_MONTH}" stroke-width="1.7" stroke-dasharray="5,4"/>
-  <text x="1154" y="{bv2.py(101.2) - 7:.1f}" fill="{COLOR_MONTH}" font-size="{FONT_L4}" font-weight="700" text-anchor="end">前方強阻</text>
-{draw_candles(bv2, c_v2, width=14.5, wick_w=1.6, hl={8: EMA50_RED})}
+  <line x1="832" y1="{y_res2:.1f}" x2="1158" y2="{y_res2:.1f}" stroke="{COLOR_MONTH}" stroke-width="1.7" stroke-dasharray="5,4"/>
+  <text x="1154" y="{y_res2 - 7:.1f}" fill="{COLOR_MONTH}" font-size="{FONT_L4}" font-weight="700" text-anchor="end">前方強阻（空間 &lt; 1.2R）</text>
+  <rect x="{x_e2:.1f}" y="{y_res2:.1f}" width="{1156 - x_e2:.1f}" height="{y_e2 - y_res2:.1f}" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-width="1"/>
+  <rect x="{x_e2:.1f}" y="{y_e2:.1f}" width="{1156 - x_e2:.1f}" height="{y_bad_sl - y_e2:.1f}" fill="#F23645" fill-opacity="0.18" stroke="#F23645" stroke-width="1.2"/>
+  <line x1="{x_e2 - 8:.1f}" y1="{y_bad_sl:.1f}" x2="1156" y2="{y_bad_sl:.1f}" stroke="#F23645" stroke-width="2.0"/>
+  <text x="1152" y="{y_bad_sl + 17:.1f}" fill="#FB7185" font-size="{FONT_L4}" font-weight="800" text-anchor="end">硬縮 SL → 瞬間掃損</text>
+  <line x1="832" y1="{y_real_sl:.1f}" x2="1156" y2="{y_real_sl:.1f}" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <text x="1152" y="{y_real_sl - 5:.1f}" fill="#94A3B8" font-size="12.5" font-weight="600" text-anchor="end">合理結構外 SL</text>
+{draw_candles(bv2, c_v2, width=13.0, wick_w=1.5, hl={6: EMA50_RED})}
+  <circle cx="{bv2.bx(6):.1f}" cy="{bv2.py(97.0):.1f}" r="4.5" fill="#F23645"/>
 '''
     return svg_shell(
         "REV-05", "5M / 3M",
@@ -428,15 +440,15 @@ def gen_rev_08() -> str:
     body = f'''  <rect x="30" y="48" width="558" height="568" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
   <text x="48" y="78" font-size="16.5" font-weight="800"><tspan fill="{COLOR_TF}">4H</tspan><tspan fill="#93C5FD" dx="4">仍在 EMA50 反側</tspan><tspan fill="#475569"> ｜ </tspan><tspan fill="#FBBF24">偏逆勢・上方即強阻</tspan></text>
   <rect x="{b4.bx(9):.1f}" y="{y_e4_end:.1f}" width="{570 - b4.bx(9):.1f}" height="{y_c4_end - y_e4_end:.1f}" fill="url(#tpGrad)" stroke="{COLOR_TP}" stroke-width="1" stroke-opacity="0.34"/>
-  <text x="564" y="{y_e4_end - 22:.1f}" font-size="{FONT_L3}" font-weight="800" text-anchor="end"><tspan fill="#FBBF24">▲ 保守止盈天花板：</tspan><tspan fill="{COLOR_TF}">4H</tspan><tspan fill="#F23645" dx="3">EMA50</tspan></text>
+  <text x="564" y="{y_e4_end - 22:.1f}" font-size="{FONT_L3}" font-weight="800" text-anchor="end"><tspan fill="#FBBF24">▲ 保守止盈：</tspan><tspan fill="{COLOR_TF}">4H</tspan><tspan fill="#F23645" dx="3">EMA50</tspan><tspan fill="#FBBF24" dx="3">/ 1D 結構</tspan></text>
 {draw_candles(b4, c4, width=15.5, wick_w=1.7, hl={13: CYAN_BOS})}
 {draw_ema(b4, e4, tf_prefix="4H", dy=-12.0)}
 {badge(b4.bx(13), b4.py(c4[13][1]) - 26, "1", "judge")}
 
   <rect x="612" y="48" width="558" height="568" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="630" y="78" font-size="16.5" font-weight="800"><tspan fill="{COLOR_TF}">1H</tspan><tspan fill="#34D399" dx="4">慢回調 EMA50</tspan><tspan fill="#475569"> ｜ </tspan><tspan fill="#E2E8F0">僅做到 </tspan><tspan fill="{COLOR_TF}">4H</tspan><tspan fill="#F23645" dx="3">EMA50</tspan><tspan fill="#E2E8F0" dx="3">止盈</tspan></text>
+  <text x="630" y="78" font-size="16.5" font-weight="800"><tspan fill="{COLOR_TF}">1H</tspan><tspan fill="#34D399" dx="4">慢回調 EMA50</tspan><tspan fill="#475569"> ｜ </tspan><tspan fill="#E2E8F0">止盈鎖</tspan><tspan fill="{COLOR_TF}" dx="3">4H</tspan><tspan fill="#F23645" dx="3">EMA50</tspan><tspan fill="#E2E8F0" dx="3">/ 1D結構</tspan></text>
   <line x1="628" y1="{b1.py(108.0):.1f}" x2="1152" y2="{b1.py(108.0):.1f}" stroke="{EMA50_RED}" stroke-width="1.6" stroke-dasharray="6,4" stroke-opacity="0.82"/>
-  <text x="1146" y="{b1.py(108.0) - 9:.1f}" font-size="{FONT_L3}" font-weight="800" text-anchor="end"><tspan fill="{COLOR_TF}">4H</tspan><tspan fill="#F23645" dx="3">EMA50 止盈位</tspan></text>
+  <text x="1146" y="{b1.py(108.0) - 9:.1f}" font-size="{FONT_L3}" font-weight="800" text-anchor="end"><tspan fill="{COLOR_TF}">4H</tspan><tspan fill="#F23645" dx="3">EMA50 / 1D 結構止盈</tspan></text>
   <path d="M {b1.bx(13) + 18:.1f},{b1.py(101.8):.1f} L {b1.bx(13) + 78:.1f},{b1.py(107.6):.1f}" fill="none" stroke="#34D399" stroke-width="2.2" stroke-dasharray="6,5" marker-end="url(#arrG)"/>
 {draw_candles(b1, c1, width=14.5, wick_w=1.6, hl={13: GREEN_TXT})}
 {draw_ema(b1, e1, tf_prefix="1H", label_pos="right")}

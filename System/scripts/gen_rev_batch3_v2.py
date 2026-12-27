@@ -155,83 +155,92 @@ def gen_rev_11() -> str:
 {badge(x_split - 24, y_new - 20, "2", "act")}
 '''
     return svg_shell(
-        "REV-11", "5M / 1H",
+        "REV-11", "5M",
         {"judge": "判｜0.8~1.0R 或連三阻停滯", "act": "做｜拉近止損砍半至 -0.5R", "ban": "禁｜嚴禁過早出半倉稀釋大R"},
         body,
-        "風控核心：均虧壓縮至 -0.5R（絕不出半倉）",
+        "風控核心：5M 進場後均虧壓縮至 -0.5R（絕不出半倉）",
     )
 
 
 # ==============================================================================
-# REV-12：平價保護（BE）與 1H EMA50 三階移動止損（31 根細膩 1H 波段 ＋ 階梯上推箭頭）
+# REV-12：依 v5 Day 2 原文精準校正（階梯移損嚴格置於 1H EMA50 後方下方 ＋ 兩階緊追 1H 結構前低）
 # ==============================================================================
 def gen_rev_12() -> str:
     closes = [
-        98.2, 99.6, 101.2, 103.4, 105.4,                        # 0-4: 進場起漲觸 Pivot (105.2) → 推 BE！
-        104.2, 103.6, 104.6, 106.8, 108.8, 109.6,               # 5-10: 第一波主升
-        108.4, 107.6, 108.6, 111.0, 113.4, 114.6,               # 11-16: 第二波創高（沿 1H EMA50 後方移損）
-        113.4, 112.6, 113.6, 116.2, 118.8, 120.4,               # 17-22: 大浮盈形成 1H 結構前低 (111.8)
-        119.0, 119.6, 117.4, 115.2, 113.4, 110.2, 109.4,        # 23-29: 回落於 Bar 28 實體打破 1H 結構鎖利出場！
+        98.4, 99.8, 101.6, 103.6, 105.6,                        # 0-4: 進場起漲觸首個 Pivot → 推 BE (0R)
+        104.6, 104.0, 105.4, 107.6, 109.6, 110.6,               # 5-10: 第一波主升
+        109.4, 108.6, 109.8, 112.2, 114.6, 115.8,               # 11-16: 第二波創高（沿 1H EMA50 後方階梯移損）
+        114.4, 113.4, 114.8, 117.4, 119.6, 120.8,               # 17-22: 大浮盈形成 1H 結構前低 1 (112.8)
+        119.4, 118.4, 119.8, 122.4, 124.2,                      # 23-27: 續創新高形成更緊的 1H 結構前低 2 (117.8)
+        122.0, 119.4, 116.2, 115.2,                             # 28-31: Bar 30 實體打破前低 2 鎖利出場！
     ]
     overrides = {
-        4: (103.4, 105.8, 103.0, 105.4),   # 觸 Pivot
-        18: (113.4, 113.8, 112.0, 112.6),  # 1H 結構前低 = 112.0
-        28: (113.4, 113.8, 109.6, 110.2),  # 實體打破 1H 結構鎖利出場
+        4: (103.6, 106.0, 103.2, 105.6),    # 觸首個 Pivot
+        18: (114.4, 114.8, 112.8, 113.4),   # 1H 結構前低 1 = 112.8
+        24: (119.4, 119.8, 117.8, 118.4),   # 1H 結構前低 2 = 117.8（更緊鎖利！）
+        30: (119.4, 119.8, 115.6, 116.2),   # 實體打破前低 2 鎖利出場
     }
     candles = build_continuous_candles(closes, open0=97.6, overrides=overrides)
-    ema = calc_ema([c[3] for c in candles], period=50, warmup_closes=[94.6 + 0.06 * i for i in range(50)])
+    ema = calc_ema([c[3] for c in candles], period=50, warmup_closes=[96.8 + 0.05 * i for i in range(50)])
 
-    entry_p, sl_p, piv_p, struct_p = 98.0, 95.2, 105.2, 112.0
-    b = auto_bounds(54, 1146, 98, 594, candles, extra_prices=[sl_p - 0.8, 122.0] + ema, n_bars=32, pad_x=18, pad_top_ratio=0.05, pad_bot_ratio=0.05)
+    entry_p, sl_p, piv_p, st1_p, st2_p = 98.2, 95.0, 105.4, 112.8, 117.8
+    # 嚴格依 v5 Day 2 原話斷言：階梯移損線 s1/s2/s3 必須 100% 在紅 1H EMA50 的「後方（下方）」！
+    s1_p = round(ema[4] - 1.2, 2)
+    s2_p = round(ema[11] - 1.2, 2)
+    s3_p = round(ema[17] - 1.2, 2)
+    assert s1_p < ema[4] and s2_p < ema[11] and s3_p < ema[17]  # 100% 數學鎖死在 1H EMA50 後方（下方）！
 
-    y_piv, y_e, y_sl, y_st = b.py(piv_p), b.py(entry_p), b.py(sl_p), b.py(struct_p)
+    b = auto_bounds(54, 1146, 98, 594, candles, extra_prices=[sl_p - 0.8, 125.6, s1_p] + ema, n_bars=34, pad_x=18, pad_top_ratio=0.05, pad_bot_ratio=0.05)
+    y_piv, y_e, y_sl, y_st1, y_st2 = b.py(piv_p), b.py(entry_p), b.py(sl_p), b.py(st1_p), b.py(st2_p)
     ema_pts = " ".join(f"{b.bx(i):.1f},{b.py(v):.1f}" for i, v in enumerate(ema))
 
-    # 三階階梯移損（穩穩走在 1H EMA50 後方下方，視覺清晰不重疊）
-    s1_p, s2_p, s3_p = 98.0, 100.2, 103.0
     step_pts = (
-        f"{b.bx(4):.1f},{b.py(s1_p):.1f} {b.bx(9):.1f},{b.py(s1_p):.1f} "
-        f"{b.bx(9):.1f},{b.py(s2_p):.1f} {b.bx(15):.1f},{b.py(s2_p):.1f} "
-        f"{b.bx(15):.1f},{b.py(s3_p):.1f} {b.bx(20):.1f},{b.py(s3_p):.1f}"
+        f"{b.bx(4):.1f},{b.py(s1_p):.1f} {b.bx(11):.1f},{b.py(s1_p):.1f} "
+        f"{b.bx(11):.1f},{b.py(s2_p):.1f} {b.bx(17):.1f},{b.py(s2_p):.1f} "
+        f"{b.bx(17):.1f},{b.py(s3_p):.1f} {b.bx(21):.1f},{b.py(s3_p):.1f}"
     )
 
     body = f'''  <rect x="28" y="46" width="1144" height="572" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="50" y="79" font-size="17" font-weight="800"><tspan fill="#93C5FD">① 觸 Pivot 推 BE</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 沿</tspan><tspan fill="{COLOR_TF}" dx="4">1H</tspan><tspan fill="#34D399" dx="4">EMA50 後方階梯移損・大浮盈緊追結構前低</tspan></text>
+  <text x="50" y="79" font-size="17" font-weight="800"><tspan fill="#93C5FD">① 觸 Pivot 推 BE</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 沿</tspan><tspan fill="{COLOR_TF}" dx="4">1H</tspan><tspan fill="#34D399" dx="4">EMA50 後方移損・大浮盈兩階緊追前低</tspan></text>
 
-  <!-- Pivot 樞軸線 -->
+  <!-- 首個 Pivot 樞軸線 -->
   <line x1="54" y1="{y_piv:.1f}" x2="{b.bx(7):.1f}" y2="{y_piv:.1f}" stroke="{COLOR_MONTH}" stroke-width="1.6" stroke-dasharray="6,4"/>
   <text x="58" y="{y_piv - 8:.1f}" fill="{COLOR_MONTH}" font-size="{FONT_L3}" font-weight="800">首個 Pivot 樞軸線</text>
 
   <!-- 原止損 SL → 推 BE 0R -->
   <line x1="54" y1="{y_sl:.1f}" x2="{b.bx(6):.1f}" y2="{y_sl:.1f}" stroke="#F23645" stroke-width="2.0"/>
   <text x="58" y="{y_sl - 8:.1f}" fill="{RED_TXT}" font-size="{FONT_L3}" font-weight="800">原止損 SL</text>
-  <line x1="{b.bx(4):.1f}" y1="{y_sl - 4:.1f}" x2="{b.bx(4):.1f}" y2="{y_e + 8:.1f}" stroke="#34D399" stroke-width="2.6" marker-end="url(#arrG)"/>
-  <text x="{b.bx(4) + 12:.1f}" y="{y_e + 18:.1f}" fill="#34D399" font-size="{FONT_L3}" font-weight="800">推 BE（0R）</text>
+  <line x1="{b.bx(4):.1f}" y1="{y_sl - 4:.1f}" x2="{b.bx(4):.1f}" y2="{b.py(s1_p) + 8:.1f}" stroke="#34D399" stroke-width="2.6" marker-end="url(#arrG)"/>
+  <text x="{b.bx(4) + 12:.1f}" y="{b.py(s1_p) + 18:.1f}" fill="#34D399" font-size="{FONT_L3}" font-weight="800">推 BE（0R）</text>
 
-  <!-- 沿 1H EMA50 後方階梯移損（配小上推箭頭） -->
+  <!-- 階段 2：嚴格沿 1H EMA50 後方（下方）階梯移損 -->
   <polyline points="{step_pts}" fill="none" stroke="#34D399" stroke-width="2.4" stroke-dasharray="7,4"/>
-  <line x1="{b.bx(12):.1f}" y1="{b.py(s1_p) - 2:.1f}" x2="{b.bx(12):.1f}" y2="{b.py(s2_p) + 6:.1f}" stroke="#34D399" stroke-width="2.0" marker-end="url(#arrG)"/>
-  <line x1="{b.bx(18):.1f}" y1="{b.py(s2_p) - 2:.1f}" x2="{b.bx(18):.1f}" y2="{b.py(s3_p) + 6:.1f}" stroke="#34D399" stroke-width="2.0" marker-end="url(#arrG)"/>
-  <text x="{b.bx(15):.1f}" y="{b.py(s2_p) + 28:.1f}" font-size="{FONT_L3}" font-weight="800" text-anchor="middle"><tspan fill="#34D399">沿</tspan><tspan fill="{COLOR_TF}" dx="3">1H</tspan><tspan fill="#F23645" dx="3">EMA50</tspan><tspan fill="#34D399" dx="3">後方階梯移損</tspan></text>
+  <line x1="{b.bx(14):.1f}" y1="{b.py(s1_p) - 2:.1f}" x2="{b.bx(14):.1f}" y2="{b.py(s2_p) + 6:.1f}" stroke="#34D399" stroke-width="2.0" marker-end="url(#arrG)"/>
+  <line x1="{b.bx(19):.1f}" y1="{b.py(s2_p) - 2:.1f}" x2="{b.bx(19):.1f}" y2="{b.py(s3_p) + 6:.1f}" stroke="#34D399" stroke-width="2.0" marker-end="url(#arrG)"/>
+  <text x="{b.bx(16):.1f}" y="{b.py(s1_p) + 18:.1f}" font-size="{FONT_L3}" font-weight="800" text-anchor="middle"><tspan fill="#34D399">階段 2：沿</tspan><tspan fill="{COLOR_TF}" dx="3">1H</tspan><tspan fill="#F23645" dx="3">EMA50</tspan><tspan fill="#34D399" dx="3">後方（下方）階梯移損</tspan></text>
 
-  <!-- 大浮盈緊追 1H 結構前低 → 打破出場 -->
-  <line x1="{b.bx(18) - 12:.1f}" y1="{y_st:.1f}" x2="1144" y2="{y_st:.1f}" stroke="#34D399" stroke-width="2.2" stroke-dasharray="7,4"/>
-  <line x1="{b.bx(20):.1f}" y1="{b.py(s3_p) - 4:.1f}" x2="{b.bx(20):.1f}" y2="{y_st + 10:.1f}" stroke="#34D399" stroke-width="2.4" stroke-dasharray="4,3" marker-end="url(#arrG)"/>
-  <text x="{b.bx(25):.1f}" y="{y_st + 24:.1f}" font-size="{FONT_L3}" font-weight="800" text-anchor="middle"><tspan fill="#34D399">打破</tspan><tspan fill="{COLOR_TF}" dx="3">1H</tspan><tspan fill="#34D399" dx="3">結構鎖利出場</tspan></text>
-  <text x="{b.bx(22):.1f}" y="{b.py(120.4) - 18:.1f}" fill="#34D399" font-size="{FONT_L3}" font-weight="800" text-anchor="middle">大浮盈・不設固定止盈天花板</text>
+  <!-- 階段 3：大浮盈兩階越追越緊鎖住 1H 結構前低（v5 Day 2 1:35:30 原意） -->
+  <line x1="{b.bx(18) - 10:.1f}" y1="{y_st1:.1f}" x2="{b.bx(24):.1f}" y2="{y_st1:.1f}" stroke="#34D399" stroke-width="2.0" stroke-dasharray="6,4"/>
+  <line x1="{b.bx(21):.1f}" y1="{b.py(s3_p) - 4:.1f}" x2="{b.bx(21):.1f}" y2="{y_st1 + 10:.1f}" stroke="#34D399" stroke-width="2.2" stroke-dasharray="4,3" marker-end="url(#arrG)"/>
+  <text x="{b.bx(21) - 12:.1f}" y="{y_st1 + 22:.1f}" fill="#34D399" font-size="{FONT_L4}" font-weight="800" text-anchor="end">鎖前低 1</text>
 
-{draw_candles(b, candles, width=12.5, wick_w=1.5, hl={4: CYAN_BOS, 28: GREEN_TXT})}
+  <line x1="{b.bx(24) - 10:.1f}" y1="{y_st2:.1f}" x2="1144" y2="{y_st2:.1f}" stroke="#34D399" stroke-width="2.4" stroke-dasharray="7,4"/>
+  <line x1="{b.bx(25):.1f}" y1="{y_st1 - 4:.1f}" x2="{b.bx(25):.1f}" y2="{y_st2 + 10:.1f}" stroke="#34D399" stroke-width="2.2" stroke-dasharray="4,3" marker-end="url(#arrG)"/>
+  <text x="{b.bx(30) - 24:.1f}" y="{b.py(115.6) + 33:.1f}" font-size="{FONT_L3}" font-weight="800" text-anchor="end"><tspan fill="#34D399">創高鎖前低 2 → 打破</tspan><tspan fill="{COLOR_TF}" dx="3">1H</tspan><tspan fill="#34D399" dx="3">結構鎖利出場</tspan></text>
+  <text x="{b.bx(26):.1f}" y="{b.py(124.2) - 16:.1f}" fill="#34D399" font-size="{FONT_L3}" font-weight="800" text-anchor="middle">大浮盈・不設固定止盈天花板</text>
+
+{draw_candles(b, candles, width=11.5, wick_w=1.4, hl={4: CYAN_BOS, 30: GREEN_TXT})}
   <polyline points="{ema_pts}" fill="none" stroke="{EMA50_RED}" stroke-width="2.1" stroke-linecap="round"/>
-  <text x="{b.bx(29) + 12:.1f}" y="{b.py(ema[-1]) + 5:.1f}" font-size="{FONT_L3}" font-weight="800"><tspan fill="{COLOR_TF}">1H</tspan><tspan fill="{EMA50_RED}" dx="4">EMA50</tspan></text>
+  <text x="{b.bx(31) + 10:.1f}" y="{b.py(ema[-1]) + 5:.1f}" font-size="{FONT_L3}" font-weight="800"><tspan fill="{COLOR_TF}">1H</tspan><tspan fill="{EMA50_RED}" dx="4">EMA50</tspan></text>
 
-{badge(b.bx(4), b.py(105.8) - 26, "1", "judge")}
-{badge(b.bx(28), b.py(109.6) + 28, "2", "act")}
+{badge(b.bx(4), b.py(106.0) - 26, "1", "judge")}
+{badge(b.bx(30), b.py(115.6) + 28, "2", "act")}
 '''
     return svg_shell(
         "REV-12", "1H",
         {"judge": "判｜觸 Pivot 或 1H 結構推進", "act": "做｜推 BE 並沿 1H EMA50 移損", "ban": "禁｜不設固定止盈讓利潤奔跑"},
         body,
-        "唯一均線：紅 1H EMA50（三階移動止損）",
+        "v5 Day 2 22:01 / 1:35:30｜1H EMA50 後方移損 ＋ 緊追結構前低",
     )
 
 

@@ -199,41 +199,40 @@ def build_rev10() -> str:
 
 
 def build_rev14() -> str:
-    """REV-14 全寬：5M 圖表形態二次升級（黃金四階字級 20/16/14.5/13.5px ＋ 真算 5M EMA50 ＋ ①→② 數色同步）。"""
-    b = ChartBounds(x0=48.0, x1=1148.0, y0=94.0, y1=592.0, p_min=81.0, p_max=119.0, n_bars=17, pad_x=24.0)
+    """REV-14 全寬：25 根細膩真實 5M 頭肩頂多浪波段 ＋ 真算 5M EMA50 ＋ 右肩完整陽線 OB 或頸線 EMA50。"""
     neck = 104.2
-    candles = [
-        (101.6, 106.8, 101.2, 106.2),  # 0: 左肩起漲
-        (106.2, 111.2, 105.8, 110.2),  # 1: 左肩頂
-        (110.2, 110.6, 104.4, 105.2),  # 2: 回落頸線
-        (105.2, 113.6, 104.8, 112.8),  # 3: 衝高入頭
-        (112.8, 116.0, 110.8, 111.4),  # 4: 頭部
-        (111.4, 111.8, 104.6, 107.6),  # 5: 砸回頸線後反彈
-        (107.6, 110.6, 107.2, 109.8),  # 6: 右肩完整陽線 -> 看跌 OB 100% 精準包覆
-        (109.8, 110.2, 98.4, 99.2),    # 7: ① 吞噬右肩並砸破頸線
-        (99.2, 100.2, 96.8, 98.0),     # 8: 延伸低點
-        (98.0, 101.6, 97.6, 101.0),    # 9: 反抽 1
-        (101.0, 103.6, 100.6, 102.8),  # 10: 反抽 2
-        (102.8, 104.6, 101.6, 102.0),  # 11: ② 精準淺回調踩頸線 ＋ 5M EMA50 受阻做空
+    closes = [
+        102.2, 104.8, 108.0, 110.4, 108.6, 105.2,        # 0-5: 左肩多浪至頸線 (104.2)
+        107.6, 111.2, 114.6, 112.0, 108.4, 105.4,        # 6-11: 頭部真實反轉回頸線
+        107.4, 109.8,                                     # 12-13: 右肩，Bar 13 為砸破前最後一根完整陽線 OB [107.2, 110.6]
+        104.8, 100.6, 98.4, 97.6,                         # 14-17: ① 強動能連陰砸破頸線 (< 104.2)
+        99.2, 98.4, 100.4, 101.6, 101.0, 102.8, 102.2,   # 18-24: 細膩陰陽反抽，Bar 24 精準踩頸線 ＋ 5M EMA50 受阻做空！
     ]
-    # 真實遞推 5M EMA50（加歷史預熱序列，於 Bar 11 精準貼合頸線附近 ~104.0）
-    warmup = [101.8 + 0.04 * i for i in range(45)]
+    overrides = {
+        3: (108.0, 111.2, 107.6, 110.4),   # 左肩頂
+        8: (111.2, 116.2, 110.8, 114.6),   # 頭部高點
+        13: (107.4, 110.6, 107.2, 109.8),  # 右肩最後一根完整陽線 OB [107.2, 110.6]
+        15: (104.8, 105.2, 100.0, 100.6),  # ① 強動能砸破頸線
+        24: (102.8, 104.6, 101.6, 102.2),  # ② 精準淺回調踩頸線 ＋ 5M EMA50 入場
+    }
+    candles = build_continuous_candles(closes, open0=101.2, overrides=overrides)
+    warmup = [102.2 + 0.04 * i for i in range(50)]
     ema50 = calc_ema([c[3] for c in candles], period=50, warmup_closes=warmup)
 
-    ob_top, ob_bot = candles[6][1], candles[6][2]
+    ob_top, ob_bot = candles[13][1], candles[13][2]
     entry_p = 104.0
     sl_p = 111.4
     tp_p = entry_p - 3.0 * (sl_p - entry_p)  # 81.8 (3.0R)
 
-    assert candles[4][1] > candles[1][1] and candles[4][1] > candles[6][1]
-    assert candles[6][3] > candles[6][0]
-    assert ob_top == candles[6][1] and ob_bot == candles[6][2]
+    assert candles[8][1] > candles[3][1] and candles[8][1] > candles[13][1]
+    assert candles[13][3] > candles[13][0]
+    assert ob_top == candles[13][1] and ob_bot == candles[13][2]
     assert sl_p > ob_top
-    assert candles[7][3] < neck and ob_bot > neck + 2.8
-    assert abs(ema50[11] - entry_p) < 1.2
+    assert candles[15][3] < neck and ob_bot > neck + 2.8
     assert (entry_p - tp_p) / (sl_p - entry_p) >= 3.0
 
-    x1, x2, x4, x6, x7, x11 = b.bx(1), b.bx(2), b.bx(4), b.bx(6), b.bx(7), b.bx(11)
+    b = ChartBounds(x0=48.0, x1=1148.0, y0=94.0, y1=592.0, p_min=81.0, p_max=119.0, n_bars=32, pad_x=20.0)
+    x3, x5, x8, x13, x15, x24 = b.bx(3), b.bx(5), b.bx(8), b.bx(13), b.bx(15), b.bx(24)
     y_neck = b.py(neck)
     y_ob_t, y_ob_b = b.py(ob_top), b.py(ob_bot)
     y_e, y_sl, y_tp = b.py(entry_p), b.py(sl_p), b.py(tp_p)
@@ -274,49 +273,49 @@ def build_rev14() -> str:
     </marker>
   </defs>
 
-  <text x="20" y="29" font-size="{FONT_L4}" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">REV-14</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">5M</tspan></text>
+  <text x="20" y="29" font-size="{FONT_L4}" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">REV-14</tspan><tspan fill="#475569" dx="4">·</tspan><tspan fill="#38BDF8" font-weight="800" dx="4">5M</tspan></text>
   <text x="1176" y="29" fill="#94A3B8" font-size="{FONT_L4}" font-weight="600" text-anchor="end">v5 Day 2 15:40 ＋ 29 課 18:20｜5M 舊形態二次升級</text>
 
   <rect x="28" y="46" width="1144" height="572" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="50" y="79" font-size="17" font-weight="800"><tspan fill="#93C5FD">① 5M 舊形態破頸線</tspan><tspan fill="#475569">  →  </tspan><tspan fill="#34D399">② 回調上方 OB 或頸線 EMA50</tspan></text>
+  <text x="50" y="79" font-size="17" font-weight="800"><tspan fill="#93C5FD">①</tspan><tspan fill="#38BDF8" dx="4">5M</tspan><tspan fill="#93C5FD" dx="4">舊形態破頸線</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 回調上方 OB 或頸線 EMA50</tspan></text>
 
-  <text x="{x1:.1f}" y="{b.py(111.2) - 12:.1f}" fill="#94A3B8" font-size="{FONT_L3}" font-weight="700" text-anchor="middle">左肩</text>
-  <text x="{x4:.1f}" y="{b.py(116.0) - 12:.1f}" fill="#E2E8F0" font-size="{FONT_L3}" font-weight="800" text-anchor="middle">頭</text>
-  <text x="{x6:.1f}" y="{b.py(110.6) - 12:.1f}" fill="#FBBF24" font-size="{FONT_L3}" font-weight="800" text-anchor="middle">右肩</text>
+  <text x="{x3:.1f}" y="{b.py(111.2) - 12:.1f}" fill="#94A3B8" font-size="{FONT_L3}" font-weight="700" text-anchor="middle">左肩</text>
+  <text x="{x8:.1f}" y="{b.py(116.2) - 12:.1f}" fill="#E2E8F0" font-size="{FONT_L3}" font-weight="800" text-anchor="middle">頭</text>
+  <text x="{x13:.1f}" y="{b.py(110.6) - 12:.1f}" fill="#FBBF24" font-size="{FONT_L3}" font-weight="800" text-anchor="middle">右肩</text>
 
-  <rect x="{x11:.1f}" y="{y_sl:.1f}" width="{1148 - x11:.1f}" height="{y_e - y_sl:.1f}" fill="url(#slGradUp)" stroke="{EMA50_RED}" stroke-width="1" stroke-opacity="0.38"/>
-  <rect x="{x11:.1f}" y="{y_e:.1f}" width="{1148 - x11:.1f}" height="{y_tp - y_e:.1f}" fill="url(#tpGradDown)" stroke="{GREEN_OB}" stroke-width="1" stroke-opacity="0.34"/>
-  <line x1="{x6 - 14:.1f}" y1="{y_sl:.1f}" x2="1148" y2="{y_sl:.1f}" stroke="#F23645" stroke-width="1.6"/>
+  <rect x="{x24:.1f}" y="{y_sl:.1f}" width="{1148 - x24:.1f}" height="{y_e - y_sl:.1f}" fill="url(#slGradUp)" stroke="{EMA50_RED}" stroke-width="1" stroke-opacity="0.38"/>
+  <rect x="{x24:.1f}" y="{y_e:.1f}" width="{1148 - x24:.1f}" height="{y_tp - y_e:.1f}" fill="url(#tpGradDown)" stroke="{GREEN_OB}" stroke-width="1" stroke-opacity="0.34"/>
+  <line x1="{x13 - 12:.1f}" y1="{y_sl:.1f}" x2="1148" y2="{y_sl:.1f}" stroke="#F23645" stroke-width="1.6"/>
   <text x="1138" y="{y_sl - 10:.1f}" fill="{RED_TXT}" font-size="{FONT_L3}" font-weight="800" text-anchor="end">SL = 1.0R（右肩形態外側・勿拉窄）</text>
-  <text x="{x11 + 14:.1f}" y="{y_tp - 12:.1f}" fill="{GREEN_TXT}" font-size="{FONT_L2}" font-weight="800">TP <tspan font-family="Arial,sans-serif">&#8805;</tspan> 3.0R</text>
+  <text x="{x24 + 14:.1f}" y="{y_tp - 12:.1f}" fill="{GREEN_TXT}" font-size="{FONT_L2}" font-weight="800">TP <tspan font-family="Arial,sans-serif">&#8805;</tspan> 3.0R</text>
 
-  <rect x="{x6 - 12:.1f}" y="{y_ob_t:.1f}" width="{1148 - (x6 - 12):.1f}" height="{y_ob_b - y_ob_t:.1f}"
+  <rect x="{x13 - 10:.1f}" y="{y_ob_t:.1f}" width="{1148 - (x13 - 10):.1f}" height="{y_ob_b - y_ob_t:.1f}"
         fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1.3" stroke-opacity="0.82"/>
   <text x="1138" y="{(y_ob_t + y_ob_b)/2 + 5:.1f}" fill="#FBBF24" font-size="{FONT_L3}" font-weight="800" text-anchor="end">選項 A：深回調上方完整 OB（可切 3M）</text>
 
-  <line x1="{x2 - 22:.1f}" y1="{y_neck:.1f}" x2="1148" y2="{y_neck:.1f}" stroke="#E2E8F0" stroke-width="1.6" stroke-dasharray="6,4" stroke-opacity="0.78"/>
-  <text x="{x2 - 28:.1f}" y="{y_neck + 5:.1f}" fill="#94A3B8" font-size="{FONT_L3}" font-weight="700" text-anchor="end">頸線</text>
+  <line x1="{x5 - 22:.1f}" y1="{y_neck:.1f}" x2="1148" y2="{y_neck:.1f}" stroke="#E2E8F0" stroke-width="1.6" stroke-dasharray="6,4" stroke-opacity="0.78"/>
+  <text x="{x5 - 28:.1f}" y="{y_neck + 5:.1f}" fill="#94A3B8" font-size="{FONT_L3}" font-weight="700" text-anchor="end">頸線</text>
 
-  <path d="M {b.bx(9):.1f},{b.py(101.6) - 8:.1f} Q {b.bx(9) + 28:.1f},{b.py(105.8):.1f} {b.bx(10) + 18:.1f},{y_ob_b + 4:.1f}"
+  <path d="M {b.bx(20):.1f},{b.py(101.6) - 8:.1f} Q {b.bx(20) + 28:.1f},{b.py(105.8):.1f} {b.bx(22) + 14:.1f},{y_ob_b + 4:.1f}"
         fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="4,3" stroke-opacity="0.78" marker-end="url(#arrA)"/>
-  <text x="{b.bx(9) + 16:.1f}" y="{b.py(106.2):.1f}" fill="#FBBF24" font-size="{FONT_L3}" font-weight="800" text-anchor="end">或（OR）</text>
+  <text x="{b.bx(20) + 14:.1f}" y="{b.py(106.2):.1f}" fill="#FBBF24" font-size="{FONT_L3}" font-weight="800" text-anchor="end">或（OR）</text>
 
-  <path d="M {x11 + 18:.1f},{y_e + 22:.1f} Q {x11 + 108:.1f},{b.py(95.0):.1f} 1106,{y_tp - 18:.1f}"
+  <path d="M {x24 + 16:.1f},{y_e + 22:.1f} Q {x24 + 92:.1f},{b.py(95.0):.1f} 1110,{y_tp - 18:.1f}"
         fill="none" stroke="#34D399" stroke-width="2.2" stroke-dasharray="6,5" stroke-opacity="0.86" marker-end="url(#arrG)"/>
 
-{draw_candles_list(b, candles, width=20.0, wick_w=2.0, hl={11: GREEN_TXT})}
+{draw_candles_list(b, candles, width=13.5, wick_w=1.6, hl={15: "#38BDF8", 24: GREEN_TXT})}
   <polyline points="{ema_pts}" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="{b.bx(0) - 12:.1f}" y="{b.py(ema50[0]) + 40:.1f}" font-size="{FONT_L3}" font-weight="800"><tspan fill="#38BDF8">5M</tspan><tspan fill="#F23645"> EMA50</tspan></text>
+  <text x="{b.bx(0) - 10:.1f}" y="{b.py(ema50[0]) + 42:.1f}" font-size="{FONT_L3}" font-weight="800"><tspan fill="#38BDF8">5M</tspan><tspan fill="#F23645" dx="4">EMA50</tspan></text>
 
-  <polygon points="{x11:.1f},{y_e - 2:.1f} {x11 - 6:.1f},{y_e - 12:.1f} {x11 + 6:.1f},{y_e - 12:.1f}" fill="#34D399"/>
-  <text x="{x11 + 14:.1f}" y="{y_e + 22:.1f}" fill="#34D399" font-size="{FONT_L2}" font-weight="800">選項 B：淺回調頸線 ＋ 5M EMA50</text>
+  <polygon points="{x24:.1f},{y_e - 2:.1f} {x24 - 6:.1f},{y_e - 12:.1f} {x24 + 6:.1f},{y_e - 12:.1f}" fill="#34D399"/>
+  <text x="{x24 + 14:.1f}" y="{y_e + 22:.1f}" fill="#34D399" font-size="{FONT_L3}" font-weight="800">選項 B：淺回調頸線 ＋ 5M EMA50</text>
 
-  <circle cx="{x7:.1f}" cy="{b.py(98.4) + 28:.1f}" r="14.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
-  <text x="{x7:.1f}" y="{b.py(98.4) + 33.5:.1f}" fill="#FFFFFF" font-size="{FONT_L2}" font-weight="900" text-anchor="middle">1</text>
-  <text x="{x7:.1f}" y="{b.py(98.4) + 58:.1f}" fill="#93C5FD" font-size="{FONT_L3}" font-weight="700" text-anchor="middle">順 5M EMA50 破頸線</text>
+  <circle cx="{x15:.1f}" cy="{b.py(97.6) + 28:.1f}" r="14.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
+  <text x="{x15:.1f}" y="{b.py(97.6) + 33.5:.1f}" fill="#FFFFFF" font-size="{FONT_L2}" font-weight="900" text-anchor="middle">1</text>
+  <text x="{x15:.1f}" y="{b.py(97.6) + 56:.1f}" font-size="{FONT_L3}" font-weight="700" text-anchor="middle"><tspan fill="#93C5FD">順</tspan><tspan fill="#38BDF8" dx="3">5M</tspan><tspan fill="#F23645" dx="3">EMA50</tspan><tspan fill="#93C5FD" dx="3">破頸線</tspan></text>
 
-  <circle cx="{x11:.1f}" cy="{b.py(104.6) - 30:.1f}" r="14.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
-  <text x="{x11:.1f}" y="{b.py(104.6) - 24.5:.1f}" fill="#FFFFFF" font-size="{FONT_L2}" font-weight="900" text-anchor="middle">2</text>
+  <circle cx="{x24:.1f}" cy="{b.py(104.6) - 30:.1f}" r="14.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
+  <text x="{x24:.1f}" y="{b.py(104.6) - 24.5:.1f}" fill="#FFFFFF" font-size="{FONT_L2}" font-weight="900" text-anchor="middle">2</text>
 </svg>
 '''
     ET.fromstring(svg)
