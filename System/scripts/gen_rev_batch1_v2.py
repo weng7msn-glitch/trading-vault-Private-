@@ -408,7 +408,7 @@ def gen_rev_04() -> str:
     b1 = auto_bounds(626, 1150, 100, 594, c1, extra_prices=[92.2, 110.2] + e1, pad_x=16, pad_top_ratio=0.06, pad_bot_ratio=0.06)
 
     body = f'''  <rect x="30" y="48" width="558" height="568" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="48" y="78" font-size="16" font-weight="800"><tspan fill="{COLOR_TF}">4H</tspan><tspan fill="#93C5FD" dx="4">力竭（價格跌不下去了）</tspan><tspan fill="#475569" dx="4">｜</tspan><tspan fill="#E2E8F0" dx="4">長影線／釘形／吞噬</tspan></text>
+  <text x="48" y="78" font-size="16" font-weight="800"><tspan fill="{COLOR_TF}">4H</tspan><tspan fill="#93C5FD" dx="4">見長影／釘形</tspan><tspan fill="#475569" dx="4">｜</tspan><tspan fill="#E2E8F0" dx="4">價格跌不下去了</tspan></text>
   <rect x="172" y="{b4.py(97.2):.1f}" width="398" height="{b4.py(93.4) - b4.py(97.2):.1f}" fill="url(#obGrad)" stroke="{COLOR_OB}" stroke-width="1.3" stroke-opacity="0.8"/>
   <text x="186" y="{b4.py(94.4):.1f}" fill="#FBBF24" font-size="{FONT_L3}" font-weight="800"><tspan fill="{COLOR_TF}">4H</tspan><tspan fill="#FBBF24" dx="4">OB 結構位</tspan></text>
 {draw_candles(b4, c4, width=15.0, wick_w=1.7, hl={13: CYAN_BOS, 14: GREEN_TXT})}
@@ -417,7 +417,7 @@ def gen_rev_04() -> str:
 {badge(b4.bx(13), b4.py(99.8) - 28, "1", "judge")}
 
   <rect x="612" y="48" width="558" height="568" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="630" y="78" font-size="16" font-weight="800"><tspan fill="{COLOR_TF}">1H</tspan><tspan fill="#34D399" dx="4">同步力竭（跌不下去）</tspan><tspan fill="#475569" dx="4">｜</tspan><tspan fill="#E2E8F0" dx="4">收盤切</tspan><tspan fill="{COLOR_TF}" dx="4">5M</tspan><tspan fill="#E2E8F0" dx="4">等 BOS</tspan></text>
+  <text x="630" y="78" font-size="16" font-weight="800"><tspan fill="{COLOR_TF}">1H</tspan><tspan fill="#34D399" dx="4">同步跌不下去</tspan><tspan fill="#475569" dx="4">｜</tspan><tspan fill="#E2E8F0" dx="4">確認收盤切</tspan><tspan fill="{COLOR_TF}" dx="4">5M</tspan><tspan fill="#E2E8F0" dx="4">等 BOS</tspan></text>
   <rect x="752" y="{b1.py(97.2):.1f}" width="398" height="{b1.py(93.4) - b1.py(97.2):.1f}" fill="url(#obGrad)" stroke="{COLOR_OB}" stroke-width="1.3" stroke-opacity="0.8"/>
   <text x="766" y="{b1.py(94.4):.1f}" fill="#FBBF24" font-size="{FONT_L3}" font-weight="800"><tspan fill="{COLOR_TF}">1H</tspan><tspan fill="#FBBF24" dx="4">OB 共振位</tspan></text>
 {draw_candles(b1, c1, width=14.0, wick_w=1.6, hl={14: CYAN_BOS, 15: GREEN_TXT})}
@@ -427,7 +427,7 @@ def gen_rev_04() -> str:
 '''
     return svg_shell(
         "REV-04", "4H / 1H",
-        {"judge": "判｜4H/1H 力竭（跌不下去了）", "act": "做｜確認收盤切 5M 等 BOS", "ban": "禁｜未煞車前禁空手接飛刀"},
+        {"judge": "判｜4H/1H 見長影（跌不下去）", "act": "做｜確認收盤切 5M 等 BOS", "ban": "禁｜未煞車前禁空手接飛刀"},
         body,
         "",
         split=False,

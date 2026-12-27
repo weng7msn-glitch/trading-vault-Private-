@@ -402,7 +402,7 @@ def gen_rev_13() -> str:
 
 TARGETS = {
     "REV-11_rev_tl_be.svg": gen_rev_11,
-    "REV-12_rev_tl_trail.svg": gen_rev_12,
+    # "REV-12_rev_tl_trail.svg": gen_rev_12,  # [USER_CURATED PROTECTED] 主人已於 Inkscape 精修定版，嚴禁腳本覆蓋！
     "REV-13_rev_tl_time_exit.svg": gen_rev_13,
 }
 
