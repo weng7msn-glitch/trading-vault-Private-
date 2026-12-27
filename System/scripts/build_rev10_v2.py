@@ -189,8 +189,10 @@ def build_rev10() -> str:
   <text x="{lx0 - 8:.1f}" y="{ly_al + 32:.1f}" fill="#F23645" font-size="11.5" font-weight="800">5M EMA50</text>
   <polygon points="{lx12:.1f},{ly_e + 2:.1f} {lx12 - 5.5:.1f},{ly_e + 11:.1f} {lx12 + 5.5:.1f},{ly_e + 11:.1f}" fill="#34D399"/>
   <text x="{lx12 + 12:.1f}" y="{ly_e + 11:.1f}" fill="#34D399" font-size="11.5" font-weight="800">Limit 加分進場</text>
-  <circle cx="{lx8:.1f}" cy="{bl.py(106.8) - 42:.1f}" r="13" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.5"/>
-  <text x="{lx8:.1f}" y="{bl.py(106.8) - 37:.1f}" fill="#FFFFFF" font-size="15" font-weight="900" text-anchor="middle">1</text>
+  <circle cx="{lx8:.1f}" cy="{bl.py(106.8) - 42:.1f}" r="12" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.5"/>
+  <text x="{lx8:.1f}" y="{bl.py(106.8) - 37.5:.1f}" fill="#FFFFFF" font-size="14" font-weight="900" text-anchor="middle">1</text>
+  <circle cx="{lx12:.1f}" cy="{bl.py(97.6) - 22:.1f}" r="12" fill="#059669" stroke="#D1FAE5" stroke-width="1.5"/>
+  <text x="{lx12:.1f}" y="{bl.py(97.6) - 17.5:.1f}" fill="#FFFFFF" font-size="14" font-weight="900" text-anchor="middle">2</text>
 
   <!-- ==================== 右半：② 頭肩／雙頂底／海龜湯 → 回調 OB「或」EMA50（極簡美學） ==================== -->
   <rect x="612" y="46" width="560" height="572" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
@@ -216,8 +218,10 @@ def build_rev10() -> str:
 {draw_candles_list(br, c_right, width=15.0, hl={11: GREEN_TXT})}
   <polyline points="{ema_r_pts}" fill="none" stroke="#F23645" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="{br.bx(0) - 8:.1f}" y="{br.py(99.6) + 22:.1f}" fill="#F23645" font-size="11.5" font-weight="800">5M EMA50</text>
-  <circle cx="{rx11:.1f}" cy="{br.py(103.2) - 34:.1f}" r="13" fill="#059669" stroke="#D1FAE5" stroke-width="1.5"/>
-  <text x="{rx11:.1f}" y="{br.py(103.2) - 29:.1f}" fill="#FFFFFF" font-size="15" font-weight="900" text-anchor="middle">2</text>
+  <circle cx="{br.bx(7):.1f}" cy="{br.py(97.4) + 22:.1f}" r="12" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.5"/>
+  <text x="{br.bx(7):.1f}" y="{br.py(97.4) + 26.5:.1f}" fill="#FFFFFF" font-size="14" font-weight="900" text-anchor="middle">1</text>
+  <circle cx="{rx11:.1f}" cy="{br.py(103.2) - 26:.1f}" r="12" fill="#059669" stroke="#D1FAE5" stroke-width="1.5"/>
+  <text x="{rx11:.1f}" y="{br.py(103.2) - 21.5:.1f}" fill="#FFFFFF" font-size="14" font-weight="900" text-anchor="middle">2</text>
 </svg>
 '''
     ET.fromstring(svg)
