@@ -260,46 +260,77 @@ def gen_dual_tf_sub(code, titles, top_tf, top_rest, bot_tf, bot_rest, c_top, e_t
 
 
 def gen_rev_06() -> str:
+    # 4H（14 根大波段 4H K 棒：穩健推升 → 5 根慢回調精準踩穩真算 4H EMA50 收下影護盤）
     c_top = build_continuous_candles(
-        [95.6, 97.4, 96.8, 99.6, 102.4, 105.6, 108.4, 109.8, 108.4, 106.8, 107.4, 105.0, 103.0, 101.6, 103.2],
-        open0=94.6, overrides={14: (101.6, 103.8, 100.2, 103.2)},
+        [95.2, 97.6, 96.6, 100.2, 103.6, 107.2, 109.8, 108.4, 109.0, 106.8, 105.0, 103.4, 102.0, 104.2],
+        open0=94.2,
+        overrides={12: (103.4, 103.8, 100.8, 102.0), 13: (102.0, 104.8, 101.2, 104.2)},
     )
-    e_top = calc_ema([c[3] for c in c_top], period=50, warmup_closes=[94.0 + 0.14 * i for i in range(45)])
+    e_top = calc_ema([c[3] for c in c_top], period=50, warmup_closes=[94.0 + 0.16 * i for i in range(45)])
 
+    # 1H（26 根細膩真實 1H K 棒：真實體現 4H 內部微結構多浪推進 → 12 根陰陽漸縮慢回調同步踩穩真算 1H EMA50）
     c_bot = build_continuous_candles(
-        [96.2, 98.0, 100.4, 103.2, 106.0, 108.8, 109.6, 108.2, 108.8, 107.0, 105.6, 106.2, 104.2, 102.8, 101.6, 103.4],
-        open0=95.2, overrides={15: (101.6, 104.0, 100.4, 103.4)},
+        [
+            95.6, 96.8, 96.2, 97.8, 99.6, 98.8, 101.2, 103.4, 102.6, 105.0, 107.4, 109.2, 110.2,  # 0-12: 1H 多浪推升
+            109.0, 109.6, 108.2, 108.7, 107.2, 106.0, 106.6, 105.0, 103.8, 104.2, 102.8, 101.8, 104.0,  # 13-25: 陰陽交替慢回調踩穩 EMA50
+        ],
+        open0=94.8,
+        overrides={24: (102.8, 103.2, 100.9, 101.8), 25: (101.8, 104.6, 101.2, 104.0)},
     )
-    e_bot = calc_ema([c[3] for c in c_bot], period=50, warmup_closes=[94.4 + 0.14 * i for i in range(45)])
+    e_bot = calc_ema([c[3] for c in c_bot], period=50, warmup_closes=[94.6 + 0.14 * i for i in range(45)])
 
-    # 上卡（滿寬 358x288）：回調前先碰淺灰 PDH
-    cv1 = build_continuous_candles([97.2, 99.8, 102.8, 106.0, 108.4, 106.4, 102.2, 98.8, 96.6], open0=96.0, overrides={4: (106.0, 112.2, 105.4, 106.4)})
+    bt = auto_bounds(44, 758, 90, 306, c_top, extra_prices=e_top, pad_x=16, pad_top_ratio=0.14, pad_bot_ratio=0.10)
+    bb = auto_bounds(44, 758, 372, 594, c_bot, extra_prices=e_bot, pad_x=14, pad_top_ratio=0.14, pad_bot_ratio=0.10)
+
+    # 上卡（滿寬 358x288）：10 根真實波段衝破淺灰 PDH 留長上影假突破反殺
+    cv1 = build_continuous_candles(
+        [97.0, 99.2, 101.8, 105.0, 108.4, 106.2, 102.0, 98.8, 99.6, 96.2],
+        open0=96.0,
+        overrides={4: (105.0, 112.4, 104.6, 106.6), 5: (106.6, 107.2, 101.6, 102.0)},
+    )
     bv1 = auto_bounds(832, 1158, 82, 296, cv1, extra_prices=[109.2], pad_x=14, pad_top_ratio=0.10, pad_bot_ratio=0.08)
     v1_card = (
         veto_card_shell(24, 288, "❌ 回調前已碰 PDH", "違反 0721 直接跳過") + "\n"
         f'  <line x1="832" y1="{bv1.py(109.2):.1f}" x2="1158" y2="{bv1.py(109.2):.1f}" stroke="{COLOR_PDH}" stroke-width="1.7" stroke-dasharray="5,4"/>\n'
         f'  <text x="1154" y="{bv1.py(109.2) - 7:.1f}" fill="{COLOR_PDH}" font-size="{FONT_L4}" font-weight="700" text-anchor="end">PDH 昨日高</text>\n'
-        + draw_candles(bv1, cv1, width=15.0, wick_w=1.6, hl={4: EMA50_RED})
-        + f'\n  <circle cx="{bv1.bx(4):.1f}" cy="{bv1.py(112.2):.1f}" r="5" fill="#F23645"/>'
+        + draw_candles(bv1, cv1, width=14.5, wick_w=1.6, hl={4: EMA50_RED, 5: EMA50_RED})
+        + f'\n  <circle cx="{bv1.bx(4):.1f}" cy="{bv1.py(112.4):.1f}" r="5" fill="#F23645"/>'
     )
 
-    # 下卡（滿寬 358x288）：1H 實體重重砸破 1H EMA50
-    cv2 = build_continuous_candles([102.8, 104.2, 105.0, 103.6, 102.0, 97.0, 94.6, 95.6, 93.8], open0=102.0)
-    ev2 = calc_ema([c[3] for c in cv2], period=20, warmup_closes=[101.4] * 25)
+    # 下卡（滿寬 358x288）：10 根真實波段大實體陰線砸穿 1H EMA50（標籤置左下方 0 壓線）
+    cv2 = build_continuous_candles(
+        [102.4, 104.0, 105.4, 104.2, 102.8, 97.4, 94.8, 95.8, 93.6, 92.4],
+        open0=101.6,
+        overrides={5: (102.8, 103.2, 96.8, 97.4), 6: (97.4, 97.8, 94.2, 94.8)},
+    )
+    ev2 = calc_ema([c[3] for c in cv2], period=20, warmup_closes=[101.6] * 25)
     bv2 = auto_bounds(832, 1158, 386, 598, cv2, extra_prices=ev2, pad_x=14, pad_top_ratio=0.08, pad_bot_ratio=0.08)
     ev2_pts = " ".join(f"{bv2.bx(i):.1f},{bv2.py(v):.1f}" for i, v in enumerate(ev2))
     v2_card = (
         veto_card_shell(328, 288, "❌ 1H 實體破 EMA50", "動能結構失效不做") + "\n"
-        + draw_candles(bv2, cv2, width=15.0, wick_w=1.6, hl={5: EMA50_RED, 6: EMA50_RED})
+        + draw_candles(bv2, cv2, width=14.5, wick_w=1.6, hl={5: EMA50_RED, 6: EMA50_RED})
         + f'\n  <polyline points="{ev2_pts}" fill="none" stroke="{EMA50_RED}" stroke-width="2.0"/>\n'
-        + f'  <text x="1154" y="{bv2.py(ev2[-1]) - 10:.1f}" font-size="{FONT_L4}" font-weight="800" text-anchor="end"><tspan fill="{COLOR_TF}">1H</tspan><tspan fill="{EMA50_RED}" dx="4">EMA50</tspan></text>'
+        + f'  <text x="836" y="{bv2.py(ev2[0]) + 22:.1f}" font-size="{FONT_L4}" font-weight="800"><tspan fill="{COLOR_TF}">1H</tspan><tspan fill="{EMA50_RED}" dx="4">EMA50</tspan></text>'
     )
 
-    return gen_dual_tf_sub(
-        "REV-06", {"judge": "判｜4H＋1H 雙時框同步踩 50", "act": "做｜切 5M 等 BOS 確認進場", "ban": "禁｜先碰 PDH 或破均線跳過"},
-        "4H", "同步回調踩穩 EMA50（雙時框共振）", "1H", "同步慢回調踩穩 EMA50 → 切 5M 等 BOS",
-        c_top, e_top, {14: CYAN_BOS}, c_bot, e_bot, {15: GREEN_TXT}, 14, 15, v1_card, v2_card,
-    )
+    body = f'''  <rect x="30" y="48" width="742" height="272" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
+  <text x="48" y="76" font-size="{FONT_L2}" font-weight="800"><tspan fill="{COLOR_TF}">4H</tspan><tspan fill="#E2E8F0" dx="4">同步回調踩穩 EMA50（大波段共振）</tspan></text>
+{draw_candles(bt, c_top, width=16.0, wick_w=1.7, hl={13: CYAN_BOS})}
+{draw_ema(bt, e_top, tf_prefix="4H", label_pos="none")}
+  <text x="{bt.bx(6):.1f}" y="{bt.py(e_top[6]) + 22:.1f}" font-size="{FONT_L3}" font-weight="800" text-anchor="middle"><tspan fill="{COLOR_TF}">4H</tspan><tspan fill="{EMA50_RED}" dx="4">EMA50</tspan></text>
+{badge(bt.bx(13), bt.py(c_top[13][1]) - 24, "1", "judge")}
+
+  <rect x="30" y="334" width="742" height="274" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
+  <text x="48" y="362" font-size="{FONT_L2}" font-weight="800"><tspan fill="{COLOR_TF}">1H</tspan><tspan fill="#E2E8F0" dx="4">細膩多浪慢回調踩穩 EMA50 → 切</tspan><tspan fill="{COLOR_TF}" dx="4">5M</tspan><tspan fill="#E2E8F0" dx="4">等 BOS</tspan></text>
+{draw_candles(bb, c_bot, width=10.5, wick_w=1.4, hl={25: GREEN_TXT})}
+{draw_ema(bb, e_bot, tf_prefix="1H", label_pos="none")}
+  <text x="{bb.bx(11):.1f}" y="{bb.py(e_bot[11]) + 22:.1f}" font-size="{FONT_L3}" font-weight="800" text-anchor="middle"><tspan fill="{COLOR_TF}">1H</tspan><tspan fill="{EMA50_RED}" dx="4">EMA50</tspan></text>
+{badge(bb.bx(25), bb.py(c_bot[25][1]) - 24, "2", "act")}
+
+{v1_card}
+{v2_card}
+'''
+    return svg_shell("REV-06", "4H / 1H", {"judge": "判｜4H＋1H 雙時框同步踩 50", "act": "做｜切 5M 等 BOS 確認進場", "ban": "禁｜先碰 PDH 或破均線跳過"}, body, "唯一均線：紅 4H / 1H EMA50")
 
 
 def gen_rev_07() -> str:
