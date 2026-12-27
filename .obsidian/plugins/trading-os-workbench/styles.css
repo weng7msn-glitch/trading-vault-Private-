@@ -13172,3 +13172,18 @@ body.theme-light .tos-top-manual-btn {
 .modal.tos-stepper-modal .tos-stepper-check-item:hover {
   transform: translate3d(0, -1px, 0) scale(1.022);
 }
+
+/* 實戰拆解全螢幕滿版（100vw × 100vh，零浪費外邊距） */
+.modal-container:has(> .modal.tos-stepper-modal) {
+  padding: 0 !important;
+}
+.modal.tos-stepper-modal {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: none !important;
+  padding: 12px 18px 12px !important;
+}

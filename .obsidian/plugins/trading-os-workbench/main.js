@@ -6109,37 +6109,6 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
     }
     const rightCol = main.createDiv({ cls: "tos-stepper-right" });
     this.renderDiagramBox(rightCol, stage);
-    // 底部 Hard Gate 狀態機列
-    if (!this.editMode) {
-      const gate = this.getPlaybookGate(pb);
-      const saves = this.getAvoidCount();
-      const foot = shell.createDiv({
-        cls: `tos-stepper-footer${gate.anyVeto ? " is-veto" : gate.approved ? " is-approved" : ""}`
-      });
-      const leftMsg = foot.createDiv({ cls: "tos-stepper-foot-msg" });
-      if (gate.anyVeto) {
-        leftMsg.createSpan({ text: "\u{1F6E1}\uFE0F \u89F8\u72AF\u5426\u6C7A\u7D05\u7DDA\u30FB\u56B4\u7981\u958B\u55AE\uFF01\uFF08\u7D2F\u8A08\u6210\u529F\u6514\u622A " + saves + " \u7B46\u721B\u55AE\uFF09" });
-        const saveBtn = foot.createEl("button", { cls: "tos-stepper-foot-btn is-veto", text: "\u{1F6E1}\uFE0F \u78BA\u8A8D\u653E\u68C4\uFF08\u8A18\u9304\u907F\u5751 +1R\uFF09" });
-        saveBtn.type = "button";
-        saveBtn.onclick = () => {
-          const n = this.incAvoidCount();
-          this.resetPlaybookChecks(pb);
-          new import_obsidian4.Notice(`\u{1F6E1}\uFE0F \u5DF2\u6210\u529F\u6514\u622A 1 \u7B46\u975E A+ \u55AE\uFF01\u7D2F\u8A08\u907F\u5751\uFF1A${n} \u7B46`, 4e3);
-          this.render();
-        };
-      } else if (gate.approved) {
-        leftMsg.createSpan({ text: `\u2705 A+ \u6AA2\u6838\u5168\u7DA0\u901A\u904E\uFF08${gate.reqPass}/${gate.reqTotal}\uFF09\u30FB\u6388\u6B0A\u57F7\u884C\uFF01` });
-        const okBtn = foot.createEl("button", { cls: "tos-stepper-foot-btn is-approved", text: "\u2705 \u9032\u5165\u6301\u5009\u7BA1\u7406 \u2192" });
-        okBtn.type = "button";
-        okBtn.onclick = () => this.switchStage(2);
-      } else {
-        const rem = Math.max(0, gate.reqTotal - gate.reqPass);
-        leftMsg.createSpan({ text: `\u23F3 \u5C1A\u9918 ${rem} \u9805\u5FC5\u9A57\uFF08Space \u901A\u904E \xB7 X \u72AF\u898F \xB7 \u2191\u2193 \u5207\u5716 \xB7 1-4 \u968E\u6BB5 \xB7 T \u914D\u8272 \xB7 Z \u653E\u5927\uFF09` });
-        if (saves > 0) {
-          foot.createSpan({ cls: "tos-stepper-foot-saves", text: `\u{1F6E1}\uFE0F \u5DF2\u907F\u5751 ${saves} \u55AE` });
-        }
-      }
-    }
   }
 };
 
