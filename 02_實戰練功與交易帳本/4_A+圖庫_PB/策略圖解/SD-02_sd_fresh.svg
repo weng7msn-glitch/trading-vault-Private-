@@ -1,2 +1,128 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg class="tos-diag-svg" viewBox="0 0 1200 675" font-family='"Microsoft JhengHei", "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' xmlns="http://www.w3.org/2000/svg"><text x="600" y="50" fill="#E2E8F0" font-size="30" font-weight="800" text-anchor="middle">供需區新鮮度鐵律：只做第一次回測（二次以上＝作廢）</text><rect x="80" y="404" width="1040" height="86" rx="4" fill="#089981" fill-opacity="0.16" stroke="#089981" stroke-width="1.6"/><text x="98" y="522" fill="#089981" font-size="19" font-weight="700">機構需求區（殘留未成交買單區）</text><line x1="132" y1="396" x2="132" y2="496" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/><rect x="120" y="412" width="24" height="68" rx="1.5" fill="#161A23" stroke="#64748B" stroke-width="1.5"/><line x1="173" y1="278" x2="173" y2="434" stroke="#CBD5E1" stroke-width="2.2" stroke-linecap="round"/><rect x="160" y="294" width="26" height="126" rx="1.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.5"/><line x1="217" y1="176" x2="217" y2="310" stroke="#CBD5E1" stroke-width="2.2" stroke-linecap="round"/><rect x="204" y="194" width="26" height="100" rx="1.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.5"/><line x1="268" y1="196" x2="268" y2="304" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/><rect x="256" y="212" width="24" height="74" rx="1.5" fill="#161A23" stroke="#64748B" stroke-width="1.5"/><line x1="308" y1="270" x2="308" y2="380" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/><rect x="296" y="286" width="24" height="78" rx="1.5" fill="#161A23" stroke="#64748B" stroke-width="1.5"/><line x1="348" y1="348" x2="348" y2="448" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/><rect x="336" y="364" width="24" height="68" rx="1.5" fill="#161A23" stroke="#64748B" stroke-width="1.5"/><line x1="388" y1="324" x2="388" y2="440" stroke="#CBD5E1" stroke-width="2.2" stroke-linecap="round"/><rect x="376" y="340" width="24" height="84" rx="1.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.5"/><line x1="429" y1="216" x2="429" y2="356" stroke="#CBD5E1" stroke-width="2.2" stroke-linecap="round"/><rect x="416" y="234" width="26" height="106" rx="1.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.5"/><circle cx="366" cy="150" r="15" fill="#4caf50"/><polyline points="359.1,150.345 364.62,154.968 372.555,145.308" fill="none" stroke="#ffffff" stroke-width="3.5999999999999996" stroke-linecap="round" stroke-linejoin="round"/><text x="392" y="158" fill="#089981" font-size="20" font-weight="800">① 首次回測：新鮮大單湧出！</text><line x1="532" y1="234" x2="532" y2="340" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/><rect x="520" y="250" width="24" height="74" rx="1.5" fill="#161A23" stroke="#64748B" stroke-width="1.5"/><line x1="572" y1="308" x2="572" y2="422" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/><rect x="560" y="324" width="24" height="82" rx="1.5" fill="#161A23" stroke="#64748B" stroke-width="1.5"/><line x1="612" y1="370" x2="612" y2="448" stroke="#CBD5E1" stroke-width="2.2" stroke-linecap="round"/><rect x="600" y="386" width="24" height="44" rx="1.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.5"/><line x1="652" y1="324" x2="652" y2="412" stroke="#CBD5E1" stroke-width="2.2" stroke-linecap="round"/><rect x="640" y="340" width="24" height="56" rx="1.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.5"/><line x1="692" y1="338" x2="692" y2="440" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/><rect x="680" y="354" width="24" height="70" rx="1.5" fill="#161A23" stroke="#64748B" stroke-width="1.5"/><line x1="732" y1="402" x2="732" y2="530" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/><rect x="720" y="418" width="24" height="96" rx="1.5" fill="#161A23" stroke="#64748B" stroke-width="1.5"/><line x1="773" y1="480" x2="773" y2="598" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/><rect x="760" y="496" width="26" height="86" rx="1.5" fill="#161A23" stroke="#64748B" stroke-width="1.5"/><circle cx="650" cy="150" r="15" fill="#f23645"/><line x1="643.7" y1="143.7" x2="656.3" y2="156.3" stroke="#ffffff" stroke-width="3.5999999999999996" stroke-linecap="round"/><line x1="656.3" y1="143.7" x2="643.7" y2="156.3" stroke="#ffffff" stroke-width="3.5999999999999996" stroke-linecap="round"/><text x="676" y="158" fill="#f23645" font-size="20" font-weight="800">② 二次以上測試：訂單耗盡・直接穿破止損！</text></svg>
+<svg class="tos-diag-svg" data-tos-v2="1" data-v2-titles='{"judge": "判｜大單首測即消耗大半", "act": "做｜只做首測後立即封存", "ban": "禁｜禁重複交易舊區"}' viewBox="0 0 1200 640"
+     font-family="'HarmonyOS Sans TC','MiSans TC','PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif"
+     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+     xmlns="http://www.w3.org/2000/svg">
+  <sodipodi:namedview pagecolor="#333333" inkscape:deskcolor="#333333" inkscape:pageopacity="0.0" bordercolor="#000000" borderopacity="0.25" inkscape:pagecheckerboard="0" />
+  <defs>
+    <linearGradient id="obGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="tpGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="slGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F23645" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#F23645" stop-opacity="0.05"/>
+    </linearGradient>
+    <marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#F23645"/>
+    </marker>
+    <marker id="arrG" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#34D399"/>
+    </marker>
+    <marker id="arrC" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrA" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#FBBF24"/>
+    </marker>
+  </defs>
+  <line x1="796" y1="22" x2="796" y2="618" stroke="#3B455B" stroke-width="1.2" stroke-opacity="0.42"/>
+  <text x="22" y="28" fill="#64748B" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace">SD-02 · <tspan fill="#38BDF8">1H / 5M</tspan></text>
+  <text x="42" y="68" fill="#E2E8F0" font-size="20.0" font-weight="800"><tspan fill="#34D399">① 只做首次回測（未成交大單最厚）</tspan> → <tspan fill="#FB7185">② 二次以上即封存</tspan></text>
+
+  <rect x="42.0" y="415.2" width="461.3" height="66.2" fill="#F59E0B" fill-opacity="0.20" stroke="#F59E0B" stroke-width="1.1" stroke-opacity="0.72"/>
+  <rect x="503.3" y="415.2" width="256.7" height="66.2" fill="#64748B" fill-opacity="0.12" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.45"/>
+  <text x="222.5" y="501.4" fill="#FBBF24" font-size="14.5" font-weight="800" text-anchor="middle">新鮮未測區（限做 1 次）</text>
+  <text x="643.7" y="501.4" fill="#94A3B8" font-size="14.5" font-weight="700" text-anchor="middle">已測封存（訂單枯竭）</text>
+
+  <line x1="62.0" y1="427.2" x2="62.0" y2="487.4" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="52.8" y="463.3" width="18.5" height="18.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="102.1" y1="434.8" x2="102.1" y2="473.9" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="92.9" y="445.3" width="18.5" height="18.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="142.2" y1="314.3" x2="142.2" y2="473.9" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="133.0" y="343.0" width="18.5" height="102.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="182.4" y1="204.3" x2="182.4" y2="373.3" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="173.1" y="234.7" width="18.5" height="108.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="222.5" y1="149.9" x2="222.5" y2="253.2" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="213.2" y="168.5" width="18.5" height="66.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="262.6" y1="149.9" x2="262.6" y2="253.2" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="253.3" y="168.5" width="18.5" height="66.2" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="302.7" y1="212.8" x2="302.7" y2="334.8" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="293.5" y="234.7" width="18.5" height="78.2" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="342.8" y1="294.4" x2="342.8" y2="397.6" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="333.6" y="312.9" width="18.5" height="66.2" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="382.9" y1="367.1" x2="382.9" y2="463.3" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="373.7" y="379.1" width="18.5" height="48.1" fill="#161A23" stroke="#34D399" stroke-width="2.2"/>
+  <line x1="423.1" y1="318.9" x2="423.1" y2="439.3" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="413.8" y="337.0" width="18.5" height="90.3" fill="#8B9BB4" stroke="#34D399" stroke-width="2.2"/>
+  <line x1="463.2" y1="221.4" x2="463.2" y2="362.2" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="453.9" y="246.7" width="18.5" height="90.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="503.3" y1="200.1" x2="503.3" y2="257.2" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="494.0" y="210.6" width="18.5" height="36.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="543.4" y1="190.4" x2="543.4" y2="303.0" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="534.2" y="210.6" width="18.5" height="72.2" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="583.5" y1="262.6" x2="583.5" y2="375.2" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="574.3" y="282.8" width="18.5" height="72.2" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="623.6" y1="343.0" x2="623.6" y2="451.3" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="614.4" y="355.0" width="18.5" height="66.2" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="663.8" y1="374.6" x2="663.8" y2="431.8" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="654.5" y="385.1" width="18.5" height="36.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="703.9" y1="373.1" x2="703.9" y2="487.4" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="694.6" y="385.1" width="18.5" height="84.2" fill="#161A23" stroke="#F23645" stroke-width="2.2"/>
+  <line x1="744.0" y1="452.5" x2="744.0" y2="546.4" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="734.8" y="469.4" width="18.5" height="60.2" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <circle cx="382.9" cy="343.1" r="14.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
+  <text x="382.9" y="348.6" fill="#FFFFFF" font-size="16" font-weight="900" text-anchor="middle">1</text>
+  <text x="404.9" y="349.1" fill="#34D399" font-size="14.5" font-weight="800">首測減速彈升 ✓</text>
+  <circle cx="703.9" cy="351.1" r="14.5" fill="#DC2626" stroke="#FFE4E6" stroke-width="1.6"/>
+  <text x="703.9" y="356.6" fill="#FFFFFF" font-size="16" font-weight="900" text-anchor="middle">2</text>
+  <text x="703.9" y="547.5" fill="#FB7185" font-size="14.5" font-weight="800" text-anchor="middle">二測後砸穿</text>
+
+  <rect x="816.0" y="30.0" width="358.0" height="282.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
+  <text x="830.0" y="58.0" fill="#FB7185" font-size="16.5" font-weight="800">× 舊區反覆接多</text>
+  <text x="1160.0" y="57.0" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">2 次以上訂單早被吃光</text>
+  <line x1="828.0" y1="69.0" x2="1162.0" y2="69.0" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>
+  <rect x="830.0" y="180.1" width="330.0" height="22.6" fill="#64748B" fill-opacity="0.16" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.50"/>
+  <line x1="850.0" y1="113.2" x2="850.0" y2="140.6" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="842.0" y="118.8" width="16.0" height="16.1" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="891.4" y1="120.5" x2="891.4" y2="201.0" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="883.4" y="135.0" width="16.0" height="51.6" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="932.9" y1="128.8" x2="932.9" y2="199.2" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="924.9" y="141.4" width="16.0" height="45.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="974.3" y1="127.9" x2="974.3" y2="203.3" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="966.3" y="141.4" width="16.0" height="48.4" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="1015.7" y1="152.6" x2="1015.7" y2="197.9" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="1007.7" y="160.8" width="16.0" height="29.0" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="1057.1" y1="151.7" x2="1057.1" y2="202.0" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="1049.1" y="160.8" width="16.0" height="32.2" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="1098.6" y1="180.4" x2="1098.6" y2="250.8" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="1090.6" y="193.0" width="16.0" height="45.1" fill="#161A23" stroke="#F23645" stroke-width="2.2"/>
+  <line x1="1140.0" y1="230.0" x2="1140.0" y2="275.3" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="1132.0" y="238.1" width="16.0" height="29.0" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <text x="1080.6" y="244.6" fill="#FB7185" font-size="13.5" font-weight="700" text-anchor="end">第 3 次直接破底</text>
+
+  <rect x="816.0" y="330.0" width="358.0" height="282.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
+  <text x="830.0" y="358.0" fill="#FB7185" font-size="16.5" font-weight="800">× 碰邊無腦盲掛</text>
+  <text x="1160.0" y="357.0" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">不等減速直接被穿</text>
+  <line x1="828.0" y1="369.0" x2="1162.0" y2="369.0" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>
+  <rect x="830.0" y="496.7" width="330.0" height="19.6" fill="#F59E0B" fill-opacity="0.16" stroke="#F59E0B" stroke-width="1.1" stroke-opacity="0.55"/>
+  <line x1="856.0" y1="411.4" x2="856.0" y2="432.3" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="847.0" y="415.7" width="18.0" height="12.3" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="911.6" y1="419.8" x2="911.6" y2="465.7" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="902.6" y="428.0" width="18.0" height="29.4" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="967.2" y1="447.8" x2="967.2" y2="501.4" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="958.2" y="457.4" width="18.0" height="34.3" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="1022.8" y1="482.8" x2="1022.8" y2="532.6" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="1013.8" y="491.8" width="18.0" height="31.9" fill="#161A23" stroke="#F23645" stroke-width="2.2"/>
+  <line x1="1078.4" y1="515.4" x2="1078.4" y2="561.3" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="1069.4" y="523.7" width="18.0" height="29.4" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="1134.0" y1="548.3" x2="1134.0" y2="575.1" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="1125.0" y="553.1" width="18.0" height="17.2" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <text x="1040.8" y="523.7" fill="#FB7185" font-size="13.5" font-weight="700">瀑布穿區秒掃損</text>
+
+</svg>

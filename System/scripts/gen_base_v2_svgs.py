@@ -1,0 +1,779 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+基礎手冊（Gate 1 裸 K 地圖與看盤標準）12 張公版數據引擎 SVG 生成器
+======================================================================
+嚴格遵循 svg_chart_kit.py v2 製程標準準則：
+  - 畫布：viewBox="0 0 1200 640"、純透明無外框、data-tos-v2="1"
+  - 左上角：CODE · TF（CODE 灰 #64748B，TF 亮青 #38BDF8，13.5px 等寬）
+  - 頂部短導讀：FONT_L1 (20px)，全庫最小字級硬下限 13.5px
+  - 數據引擎：build_continuous_candles + auto_bounds + calc_ema（EMA50 必在 K 線下層）
+  - 四模式色票：陽線 #8B9BB4/#CBD5E1、陰線 #161A23/#64748B，支援深灰/紅綠/淺黑白/淺紅綠
+  - 雙軌版型：
+      * 左右雙區（左 64% 主圖 ＋ 右 36% veto_card_shell 真 K 棒反例）：SNR-01~04, TL-01~02, SD-01~02, WV-01~02
+      * 100% 全寬版型：SYS-01（2x2 四分屏）、SYS-02（Gate 1 → Gate 2 雙框銜接）
+"""
+import json
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+
+from svg_chart_kit import (
+    AMBER_OB, AMBER_TXT, BEAR_FILL, BEAR_STROKE, BEAR_WICK,
+    BULL_FILL, BULL_STROKE, BULL_WICK, COLOR_ASIA, COLOR_EMA50,
+    COLOR_MONTH, COLOR_OB, COLOR_PDH, COLOR_PDL, COLOR_TF, COLOR_TP,
+    COLOR_WEEK, CYAN_BOS, EMA50_RED, FONT_L1, FONT_L2, FONT_L3, FONT_L4,
+    GREEN_OB, GREEN_TXT, PURPLE_PIVOT, RED_TXT, ChartBounds,
+    auto_bounds, build_continuous_candles, calc_ema, veto_card_shell,
+)
+
+VAULT = Path(r"C:\Trading Vault")
+OUT_DIR = VAULT / "02_實戰練功與交易帳本/4_A+圖庫_PB/策略圖解"
+
+
+def svg_shell(
+    code: str,
+    tf: str,
+    titles: dict,
+    body: str,
+    split: bool = True,
+) -> str:
+    t_attr = json.dumps(titles, ensure_ascii=False).replace("'", "&apos;")
+    div_line = (
+        '  <line x1="796" y1="22" x2="796" y2="618" stroke="#3B455B" '
+        'stroke-width="1.2" stroke-opacity="0.42"/>\n'
+        if split else ""
+    )
+    return f'''<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg class="tos-diag-svg" data-tos-v2="1" data-v2-titles='{t_attr}' viewBox="0 0 1200 640"
+     font-family="'HarmonyOS Sans TC','MiSans TC','PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif"
+     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+     xmlns="http://www.w3.org/2000/svg">
+  <sodipodi:namedview pagecolor="#333333" inkscape:deskcolor="#333333" inkscape:pageopacity="0.0" bordercolor="#000000" borderopacity="0.25" inkscape:pagecheckerboard="0" />
+  <defs>
+    <linearGradient id="obGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="tpGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="slGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F23645" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#F23645" stop-opacity="0.05"/>
+    </linearGradient>
+    <marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#F23645"/>
+    </marker>
+    <marker id="arrG" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#34D399"/>
+    </marker>
+    <marker id="arrC" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrA" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#FBBF24"/>
+    </marker>
+  </defs>
+{div_line}  <text x="22" y="28" fill="#64748B" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace">{code} · <tspan fill="{COLOR_TF}">{tf}</tspan></text>
+{body}
+</svg>
+'''
+
+
+def badge(cx: float, cy: float, txt: str, kind: str = "judge") -> str:
+    pal = {
+        "judge": ("#0284C7", "#E0F2FE"),
+        "act": ("#059669", "#D1FAE5"),
+        "ban": ("#DC2626", "#FFE4E6"),
+    }
+    fill, stroke = pal[kind]
+    return (
+        f'  <circle cx="{cx:.1f}" cy="{cy:.1f}" r="14.5" fill="{fill}" stroke="{stroke}" stroke-width="1.6"/>\n'
+        f'  <text x="{cx:.1f}" y="{cy + 5.5:.1f}" fill="#FFFFFF" font-size="16" font-weight="900" text-anchor="middle">{txt}</text>'
+    )
+
+
+def draw_candles(
+    b: ChartBounds,
+    candles: List[Tuple[float, float, float, float]],
+    width: float = 18.0,
+    hl: Optional[Dict[int, str]] = None,
+) -> str:
+    hl = hl or {}
+    out = []
+    for idx, (o, h, l, c) in enumerate(candles):
+        cx = b.bx(idx)
+        yh, yl, yo, yc = b.py(h), b.py(l), b.py(o), b.py(c)
+        top_y = min(yo, yc)
+        body_h = max(2.5, abs(yc - yo))
+        is_bull = c >= o
+        fill = BULL_FILL if is_bull else BEAR_FILL
+        stroke = hl.get(idx, BULL_STROKE if is_bull else BEAR_STROKE)
+        wick = BULL_WICK if is_bull else BEAR_WICK
+        sw = "2.2" if idx in hl else "1.35"
+        out.append(f'  <line x1="{cx:.1f}" y1="{yh:.1f}" x2="{cx:.1f}" y2="{yl:.1f}" stroke="{wick}" stroke-width="1.9"/>')
+        out.append(f'  <rect x="{cx - width/2:.1f}" y="{top_y:.1f}" width="{width:.1f}" height="{body_h:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>')
+    return "\n".join(out)
+
+
+def draw_ema(b: ChartBounds, vals: List[float], label: str = "", label_pos: str = "right", opacity: float = 0.92) -> str:
+    pts = " ".join(f"{b.bx(i):.1f},{b.py(v):.1f}" for i, v in enumerate(vals))
+    lbl = ""
+    if label:
+        if label_pos == "right":
+            lbl = f'\n  <text x="{b.bx(len(vals)-1) + 8:.1f}" y="{b.py(vals[-1]) + 5:.1f}" fill="{EMA50_RED}" font-size="13.5" font-weight="800">{label}</text>'
+        elif label_pos == "left":
+            lbl = f'\n  <text x="{b.x0 + 4:.1f}" y="{b.py(vals[0]) + 18:.1f}" fill="{EMA50_RED}" font-size="13.5" font-weight="800">{label}</text>'
+    return f'  <polyline points="{pts}" fill="none" stroke="{EMA50_RED}" stroke-width="2.0" stroke-opacity="{opacity:.2f}" stroke-linecap="round" stroke-linejoin="round"/>{lbl}'
+
+
+def h_zone(x0: float, x1: float, y_top: float, y_bot: float, color: str, fill_op: float = 0.14, stroke_op: float = 0.55) -> str:
+    h = max(4.0, y_bot - y_top)
+    return f'  <rect x="{x0:.1f}" y="{y_top:.1f}" width="{x1 - x0:.1f}" height="{h:.1f}" fill="{color}" fill-opacity="{fill_op:.2f}" stroke="{color}" stroke-width="1.1" stroke-opacity="{stroke_op:.2f}"/>'
+
+
+# ==============================================================================
+# 1. SNR-01：近場只留 2 支撐 ＋ 2 阻力
+# ==============================================================================
+def gen_snr_01() -> str:
+    closes = [97.8, 99.6, 101.8, 104.2, 105.6, 103.8, 101.4, 99.2, 97.6, 99.8, 102.4, 104.8, 105.8, 103.6, 100.8, 98.4, 100.6, 102.8]
+    candles = build_continuous_candles(closes, open0=96.8)
+    b = auto_bounds(42, 764, 98, 596, candles, extra_prices=[92.2, 96.4, 106.4, 110.2], pad_top_ratio=0.05, pad_bot_ratio=0.05)
+
+    # 右上反例：蜘蛛網多線
+    rc1 = build_continuous_candles([99.0, 101.2, 103.0, 101.6, 100.2, 102.4, 104.0, 102.0, 100.6, 102.2], open0=98.2)
+    rb1 = auto_bounds(832, 1158, 90, 294, rc1, extra_prices=[97.0, 105.5], pad_x=14)
+    spider_lines = "\n".join(
+        f'  <line x1="830" y1="{rb1.py(p):.1f}" x2="1160" y2="{rb1.py(p):.1f}" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3" stroke-opacity="0.72"/>'
+        for p in [97.6, 98.8, 100.0, 101.2, 102.4, 103.6, 104.8]
+    )
+
+    # 右下反例：斜歪手畫線
+    rc2 = build_continuous_candles([98.8, 101.0, 103.4, 104.8, 102.6, 100.4, 101.8, 103.8, 102.2, 100.8], open0=98.0)
+    rb2 = auto_bounds(832, 1158, 392, 594, rc2, extra_prices=[97.0, 106.0], pad_x=14)
+
+    body = f'''  <text x="42" y="68" fill="#E2E8F0" font-size="{FONT_L1}" font-weight="800"><tspan fill="{COLOR_TF}">① 鎖定近場 2 支撐 ＋ 2 阻力</tspan> → <tspan fill="{GREEN_TXT}">② 遠處歷史線全隱藏</tspan></text>
+
+  <line x1="42" y1="{b.py(110.0):.1f}" x2="764" y2="{b.py(110.0):.1f}" stroke="{EMA50_RED}" stroke-width="1.5" stroke-dasharray="7,5" stroke-opacity="0.72"/>
+  <text x="760" y="{b.py(110.0) - 8:.1f}" fill="{RED_TXT}" font-size="{FONT_L3}" font-weight="700" text-anchor="end">R2 近場第二阻力（Shift / Alt+H 鎖平）</text>
+
+{h_zone(42, 764, b.py(106.5), b.py(105.1), EMA50_RED, 0.14, 0.45)}
+  <text x="760" y="{b.py(106.5) - 7:.1f}" fill="{RED_TXT}" font-size="{FONT_L3}" font-weight="700" text-anchor="end">R1 近場第一阻力緩衝區</text>
+
+{h_zone(42, 764, b.py(98.1), b.py(96.7), GREEN_OB, 0.14, 0.45)}
+  <text x="760" y="{b.py(96.7) + 18:.1f}" fill="{GREEN_TXT}" font-size="{FONT_L3}" font-weight="700" text-anchor="end">S1 近場第一支撐緩衝區</text>
+
+  <line x1="42" y1="{b.py(92.6):.1f}" x2="764" y2="{b.py(92.6):.1f}" stroke="{GREEN_OB}" stroke-width="1.5" stroke-dasharray="7,5" stroke-opacity="0.72"/>
+  <text x="760" y="{b.py(92.6) + 18:.1f}" fill="{GREEN_TXT}" font-size="{FONT_L3}" font-weight="700" text-anchor="end">S2 近場第二支撐（其餘遠處線全隱藏）</text>
+
+{draw_candles(b, candles, width=19.0, hl={4: RED_TXT, 8: GREEN_TXT, 12: RED_TXT})}
+{badge(b.bx(4), b.py(106.5) - 22, "1", "judge")}
+{badge(b.bx(8), b.py(96.7) + 26, "2", "act")}
+
+{veto_card_shell(30, 282, "× 蜘蛛網多線", "十幾條線干擾判斷")}
+{spider_lines}
+{draw_candles(rb1, rc1, width=15.0)}
+
+{veto_card_shell(330, 282, "× 斜歪手畫水平線", "必按 Shift / Alt+H")}
+{draw_candles(rb2, rc2, width=15.0)}
+  <line x1="836" y1="{rb2.py(105.2):.1f}" x2="1152" y2="{rb2.py(101.6):.1f}" stroke="{EMA50_RED}" stroke-width="2.4" stroke-dasharray="6,4"/>
+  <text x="1148" y="{rb2.py(101.6) - 10:.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="end">歪斜失去價格共識</text>
+'''
+    return svg_shell("SNR-01", "4H / 1H", {"judge": "判｜近場 2+2 支撐阻力", "act": "做｜Shift 鎖平或切線圖", "ban": "禁｜禁蜘蛛網多線"}, body, split=True)
+
+
+# ==============================================================================
+# 2. SNR-02：初次 U 轉零交易價值（必等二次測試）
+# ==============================================================================
+def gen_snr_02() -> str:
+    closes = [95.4, 97.6, 100.2, 103.0, 105.2, 103.0, 100.4, 98.2, 96.4, 97.2, 96.6, 98.0, 100.4, 103.0, 105.1, 102.6, 99.8, 97.8]
+    candles = build_continuous_candles(
+        closes, open0=94.2,
+        overrides={
+            4: (103.0, 106.4, 102.6, 105.2),   # 首次 U 轉頂
+            14: (103.0, 106.2, 102.8, 105.1),  # 二次測試插針
+            15: (105.1, 105.5, 102.0, 102.6),  # 二次確認長陰
+        },
+    )
+    b = auto_bounds(42, 764, 100, 592, candles, extra_prices=[93.2, 107.6], pad_top_ratio=0.06, pad_bot_ratio=0.06)
+
+    # 右上：首次 U 轉盲接被拉爆
+    rc1 = build_continuous_candles([98.2, 100.4, 102.6, 101.6, 103.4, 105.8, 107.8, 109.2], open0=97.0)
+    rb1 = auto_bounds(832, 1158, 92, 294, rc1, extra_prices=[96.5, 110.2], pad_x=18)
+
+    # 右下：測試過多越碰越弱
+    rc2 = build_continuous_candles([99.2, 102.2, 100.2, 102.3, 100.8, 102.4, 101.4, 102.5, 105.6, 107.8], open0=98.2)
+    rb2 = auto_bounds(832, 1158, 392, 594, rc2, extra_prices=[97.5, 108.8], pad_x=14)
+
+    body = f'''  <text x="42" y="68" fill="#E2E8F0" font-size="{FONT_L1}" font-weight="800"><tspan fill="{AMBER_TXT}">① 首次 U 轉只畫區不進</tspan> → <tspan fill="{GREEN_TXT}">② 脫離後二次測試確認</tspan></text>
+
+{h_zone(42, 764, b.py(106.6), b.py(104.8), COLOR_OB, 0.16, 0.65)}
+  <text x="760" y="{b.py(106.6) - 8:.1f}" fill="{AMBER_TXT}" font-size="{FONT_L3}" font-weight="700" text-anchor="end">阻力緩衝區（首次形成 → 二次確認）</text>
+
+{draw_candles(b, candles, width=19.0, hl={4: AMBER_TXT, 14: CYAN_BOS, 15: GREEN_TXT})}
+{badge(b.bx(4), b.py(106.6) - 24, "1", "judge")}
+  <text x="{b.bx(4) + 22:.1f}" y="{b.py(106.6) - 18:.1f}" fill="{AMBER_TXT}" font-size="{FONT_L3}" font-weight="800">首次 U 轉（零交易價值）</text>
+
+  <path d="M {b.bx(7):.1f} {b.py(95.6):.1f} Q {b.bx(9.5):.1f} {b.py(93.4):.1f} {b.bx(12):.1f} {b.py(96.6):.1f}" fill="none" stroke="{COLOR_TF}" stroke-width="2.0" stroke-dasharray="6,4" marker-end="url(#arrC)"/>
+  <text x="{b.bx(9.5):.1f}" y="{b.py(93.4) + 16:.1f}" fill="{COLOR_TF}" font-size="{FONT_L3}" font-weight="700" text-anchor="middle">徹底脫離拉開時間與空間</text>
+
+{badge(b.bx(14), b.py(106.6) - 24, "2", "act")}
+  <line x1="{b.bx(15) + 12:.1f}" y1="{b.py(102.4):.1f}" x2="{b.bx(17) + 24:.1f}" y2="{b.py(95.8):.1f}" stroke="{GREEN_TXT}" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#arrG)"/>
+  <text x="{b.bx(15) + 24:.1f}" y="{b.py(103.6):.1f}" fill="{GREEN_TXT}" font-size="{FONT_L3}" font-weight="800">二次確認 ✓</text>
+
+{veto_card_shell(30, 282, "× 首次 U 轉左側盲接", "主力防守尚未驗證")}
+{h_zone(830, 1160, rb1.py(103.2), rb1.py(102.2), COLOR_OB, 0.16, 0.55)}
+{draw_candles(rb1, rc1, width=16.0, hl={3: EMA50_RED})}
+  <circle cx="{rb1.bx(3):.1f}" cy="{rb1.py(101.6) + 14:.1f}" r="5" fill="{EMA50_RED}"/>
+  <text x="{rb1.bx(3) + 12:.1f}" y="{rb1.py(101.6) + 18:.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700">盲接空單被拉爆</text>
+
+{veto_card_shell(330, 282, "× 測試過多越碰越弱", "碰 3～4 次易破位")}
+{h_zone(830, 1160, rb2.py(103.0), rb2.py(102.0), EMA50_RED, 0.15, 0.55)}
+{draw_candles(rb2, rc2, width=15.0, hl={8: EMA50_RED})}
+  <text x="{rb2.bx(1):.1f}" y="{rb2.py(103.5):.1f}" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle">1</text>
+  <text x="{rb2.bx(3):.1f}" y="{rb2.py(103.5):.1f}" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle">2</text>
+  <text x="{rb2.bx(5):.1f}" y="{rb2.py(103.5):.1f}" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle">3</text>
+  <text x="{rb2.bx(7):.1f}" y="{rb2.py(103.5):.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="800" text-anchor="middle">4 破</text>
+'''
+    return svg_shell("SNR-02", "4H / 1H", {"judge": "判｜一次形成二次確認", "act": "做｜脫離後二測才交易", "ban": "禁｜禁盲接首次 U 轉"}, body, split=True)
+
+
+# ==============================================================================
+# 3. SNR-03：緩衝區域畫法 ＋ 時間隔離原則
+# ==============================================================================
+def gen_snr_03() -> str:
+    closes = [104.0, 101.6, 99.2, 97.6, 99.8, 102.6, 104.8, 105.6, 103.8, 101.8, 100.2, 98.4, 97.5, 99.6, 102.2, 104.6]
+    candles = build_continuous_candles(
+        closes, open0=105.2,
+        overrides={
+            3: (99.2, 99.6, 95.8, 97.6),   # 長下影定義緩衝區下緣 95.8 ~ 實體 97.6
+            12: (98.4, 98.8, 96.1, 97.5),  # 時間隔離後回踩緩衝區
+            13: (97.5, 100.2, 97.1, 99.6), # 看漲反彈確認
+        },
+    )
+    b = auto_bounds(42, 764, 100, 592, candles, extra_prices=[94.4, 107.0], pad_top_ratio=0.06, pad_bot_ratio=0.06)
+
+    # 右上：單線思維被針掃
+    rc1 = build_continuous_candles([102.0, 100.2, 98.8, 99.6, 101.8, 103.6, 105.0], open0=103.2,
+                                   overrides={2: (100.2, 100.6, 96.8, 98.8)})
+    rb1 = auto_bounds(832, 1158, 92, 294, rc1, extra_prices=[96.0, 106.0], pad_x=20)
+
+    # 右下：原地連碰無隔離
+    rc2 = build_continuous_candles([102.0, 99.4, 98.2, 99.0, 98.1, 98.8, 96.2, 94.6], open0=103.0)
+    rb2 = auto_bounds(832, 1158, 392, 594, rc2, extra_prices=[94.0, 103.6], pad_x=18)
+
+    body = f'''  <text x="42" y="68" fill="#E2E8F0" font-size="{FONT_L1}" font-weight="800"><tspan fill="{AMBER_TXT}">① 影線極值 ↔ 實體收盤畫緩衝區</tspan> → <tspan fill="{GREEN_TXT}">② 拉開時間隔離再測</tspan></text>
+
+{h_zone(42, 764, b.py(97.6), b.py(95.8), COLOR_OB, 0.18, 0.72)}
+  <text x="52" y="{b.py(95.8) + 20:.1f}" fill="{AMBER_TXT}" font-size="{FONT_L3}" font-weight="800">支撐緩衝區（上緣：實體收盤 ↔ 下緣：影線極值）</text>
+
+{draw_candles(b, candles, width=20.0, hl={3: AMBER_TXT, 12: CYAN_BOS, 13: GREEN_TXT})}
+{badge(b.bx(3), b.py(99.6) - 22, "1", "judge")}
+{badge(b.bx(12), b.py(98.8) - 24, "2", "act")}
+
+  <line x1="{b.bx(4):.1f}" y1="{b.py(106.3):.1f}" x2="{b.bx(11):.1f}" y2="{b.py(106.3):.1f}" stroke="{COLOR_TF}" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <text x="{(b.bx(4)+b.bx(11))/2:.1f}" y="{b.py(106.3) - 8:.1f}" fill="{COLOR_TF}" font-size="{FONT_L3}" font-weight="700" text-anchor="middle">時間與空間隔離（徹底脫離後才算次測）</text>
+
+  <line x1="{b.bx(13) + 14:.1f}" y1="{b.py(100.2):.1f}" x2="{b.bx(15) + 18:.1f}" y2="{b.py(105.6):.1f}" stroke="{GREEN_TXT}" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#arrG)"/>
+
+{veto_card_shell(30, 282, "× 單一細線思維", "影線微刺即掃損")}
+  <line x1="830" y1="{rb1.py(98.4):.1f}" x2="1160" y2="{rb1.py(98.4):.1f}" stroke="{EMA50_RED}" stroke-width="1.6" stroke-dasharray="5,4"/>
+{draw_candles(rb1, rc1, width=17.0, hl={2: EMA50_RED})}
+  <circle cx="{rb1.bx(2):.1f}" cy="{rb1.py(96.8):.1f}" r="4.5" fill="{EMA50_RED}"/>
+  <text x="{rb1.bx(2) + 14:.1f}" y="{rb1.py(96.8) + 4:.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700">微刺掃損後才起飛</text>
+
+{veto_card_shell(330, 282, "× 原地連碰無隔離", "不構成第二次測試")}
+{h_zone(830, 1160, rb2.py(98.8), rb2.py(97.6), COLOR_OB, 0.14, 0.5)}
+{draw_candles(rb2, rc2, width=16.0, hl={2: EMA50_RED, 4: EMA50_RED})}
+  <text x="{(rb2.bx(2)+rb2.bx(4))/2:.1f}" y="{rb2.py(100.4):.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="middle">原地晃動非次測</text>
+'''
+    return svg_shell("SNR-03", "4H / 1H", {"judge": "判｜緩衝區與時間隔離", "act": "做｜框影線到實體收盤", "ban": "禁｜禁細線與原地連碰"}, body, split=True)
+
+
+# ==============================================================================
+# 4. SNR-04：實體站穩真破位 & 頂底互換
+# ==============================================================================
+def gen_snr_04() -> str:
+    closes = [95.0, 97.4, 99.6, 100.4, 98.4, 96.8, 98.6, 100.2, 103.6, 105.2, 103.4, 101.2, 100.7, 103.0, 105.8, 108.2]
+    candles = build_continuous_candles(
+        closes, open0=94.0,
+        overrides={
+            8: (100.2, 104.2, 99.8, 103.6),   # 大實體站穩真破位
+            12: (101.2, 101.6, 99.9, 100.7),  # 回踩舊阻力轉支撐
+            13: (100.7, 103.6, 100.4, 103.0), # 極性轉換確認
+        },
+    )
+    b = auto_bounds(42, 764, 100, 592, candles, extra_prices=[93.2, 109.4], pad_top_ratio=0.06, pad_bot_ratio=0.06)
+
+    # 右上：影線假突破
+    rc1 = build_continuous_candles([97.2, 99.4, 100.0, 98.0, 96.0, 94.8], open0=96.2,
+                                   overrides={2: (99.4, 103.8, 99.0, 100.0)})
+    rb1 = auto_bounds(832, 1158, 92, 294, rc1, extra_prices=[94.0, 104.6], pad_x=24)
+
+    # 右下：破位原地追高套頂
+    rc2 = build_continuous_candles([98.0, 100.2, 104.6, 102.4, 100.6, 101.2, 103.2], open0=97.0)
+    rb2 = auto_bounds(832, 1158, 392, 594, rc2, extra_prices=[96.5, 105.8], pad_x=20)
+
+    body = f'''  <text x="42" y="68" fill="#E2E8F0" font-size="{FONT_L1}" font-weight="800"><tspan fill="{COLOR_TF}">① 大實體收盤站穩真破位</tspan> → <tspan fill="{GREEN_TXT}">② 回踩舊阻轉新撐</tspan></text>
+
+{h_zone(42, 764, b.py(101.0), b.py(99.8), COLOR_OB, 0.16, 0.65)}
+  <text x="52" y="{b.py(101.0) - 8:.1f}" fill="{AMBER_TXT}" font-size="{FONT_L3}" font-weight="700">舊阻力區</text>
+  <text x="760" y="{b.py(99.8) + 20:.1f}" fill="{GREEN_TXT}" font-size="{FONT_L3}" font-weight="800" text-anchor="end">極性轉換：新支撐緩衝區 ✓</text>
+
+{draw_candles(b, candles, width=20.0, hl={8: CYAN_BOS, 12: AMBER_TXT, 13: GREEN_TXT})}
+{badge(b.bx(8), b.py(104.2) - 22, "1", "judge")}
+{badge(b.bx(12), b.py(99.8) + 26, "2", "act")}
+  <line x1="{b.bx(13) + 12:.1f}" y1="{b.py(103.4):.1f}" x2="{b.bx(15) + 16:.1f}" y2="{b.py(108.8):.1f}" stroke="{GREEN_TXT}" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#arrG)"/>
+
+{veto_card_shell(30, 282, "× 影線刺穿假突破", "收盤收回區內即無效")}
+{h_zone(830, 1160, rb1.py(100.8), rb1.py(99.8), COLOR_OB, 0.15, 0.55)}
+{draw_candles(rb1, rc1, width=18.0, hl={2: EMA50_RED})}
+  <circle cx="{rb1.bx(2):.1f}" cy="{rb1.py(103.8):.1f}" r="4.5" fill="{EMA50_RED}"/>
+  <text x="{rb1.bx(2) + 14:.1f}" y="{rb1.py(103.4):.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700">僅影線刺破・收盤失敗</text>
+
+{veto_card_shell(330, 282, "× 破位頂端追高", "不等回踩極易掃損")}
+{h_zone(830, 1160, rb2.py(101.0), rb2.py(100.0), COLOR_OB, 0.15, 0.55)}
+{draw_candles(rb2, rc2, width=17.0, hl={2: EMA50_RED})}
+  <circle cx="{rb2.bx(2):.1f}" cy="{rb2.py(105.0):.1f}" r="4.5" fill="{EMA50_RED}"/>
+  <text x="{rb2.bx(2) + 14:.1f}" y="{rb2.py(104.8):.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700">追頂立刻回踩洗出</text>
+'''
+    return svg_shell("SNR-04", "4H / 1H", {"judge": "判｜實體收盤站穩真破位", "act": "做｜回踩極性轉換順勢", "ban": "禁｜禁影線假突與追高"}, body, split=True)
+
+
+# ==============================================================================
+# 5. TL-01：趨勢線可穿影線，嚴禁切過 K 線實體
+# ==============================================================================
+def gen_tl_01() -> str:
+    # 3 個波段低點落在嚴格共線 y = 94.0 + 0.65 * idx 上
+    closes = [95.8, 98.2, 100.6, 99.4, 98.0, 97.6, 100.2, 103.0, 104.8, 103.2, 101.4, 101.0, 103.8, 106.8, 109.2, 107.8, 106.2]
+    candles = build_continuous_candles(
+        closes, open0=94.6,
+        overrides={
+            0: (94.6, 96.4, 94.0, 95.8),    # 第 1 低點 94.0
+            5: (98.0, 98.6, 96.6, 97.6),    # 微穿尖刺影線 96.6（趨勢線在 97.25）
+            11: (101.4, 101.8, 100.8, 101.2),  # 第 3 低點貼合 101.15
+        },
+    )
+    b = auto_bounds(42, 764, 100, 592, candles, extra_prices=[93.0, 110.6], pad_top_ratio=0.06, pad_bot_ratio=0.06)
+    x_s, y_s = b.bx(0) - 10, b.py(94.0 - 0.65 * 0.2)
+    x_e, y_e = b.bx(16) + 12, b.py(94.0 + 0.65 * 16.3)
+
+    # 右上：斜線硬切實體
+    rc1 = build_continuous_candles([96.5, 99.2, 101.4, 98.2, 96.6, 99.8, 102.6, 104.2], open0=95.4)
+    rb1 = auto_bounds(832, 1158, 92, 294, rc1, extra_prices=[94.6, 105.2], pad_x=18)
+
+    # 右下：強行微調湊點
+    rc2 = build_continuous_candles([96.0, 98.8, 100.2, 98.6, 101.6, 103.0, 100.8, 102.2], open0=95.0)
+    rb2 = auto_bounds(832, 1158, 392, 594, rc2, extra_prices=[94.2, 104.2], pad_x=18)
+
+    body = f'''  <text x="42" y="68" fill="#E2E8F0" font-size="{FONT_L1}" font-weight="800"><tspan fill="{COLOR_TF}">① 優先貼合多數波段低點影線</tspan> → <tspan fill="{GREEN_TXT}">② 絕不切過任何實體</tspan></text>
+
+{draw_candles(b, candles, width=19.0, hl={0: CYAN_BOS, 5: AMBER_TXT, 11: GREEN_TXT})}
+  <line x1="{x_s:.1f}" y1="{y_s:.1f}" x2="{x_e:.1f}" y2="{y_e:.1f}" stroke="{COLOR_TF}" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="{b.bx(0):.1f}" cy="{b.py(94.0):.1f}" r="5.5" fill="{COLOR_TF}"/>
+  <circle cx="{b.bx(5):.1f}" cy="{b.py(97.25):.1f}" r="5.5" fill="{AMBER_TXT}"/>
+  <circle cx="{b.bx(11):.1f}" cy="{b.py(101.15):.1f}" r="5.5" fill="{GREEN_TXT}"/>
+{badge(b.bx(5), b.py(96.6) + 26, "1", "judge")}
+  <text x="{b.bx(5) + 22:.1f}" y="{b.py(96.6) + 31:.1f}" fill="{AMBER_TXT}" font-size="{FONT_L3}" font-weight="700">可微穿極端尖刺影線</text>
+{badge(b.bx(11), b.py(100.8) + 26, "2", "act")}
+  <text x="{b.bx(11) + 22:.1f}" y="{b.py(100.8) + 31:.1f}" fill="{GREEN_TXT}" font-size="{FONT_L3}" font-weight="800">全程零切實體 ✓</text>
+
+{veto_card_shell(30, 282, "× 斜線硬切 K 線實體", "破壞趨勢客觀結構")}
+{draw_candles(rb1, rc1, width=16.0, hl={3: EMA50_RED, 4: EMA50_RED})}
+  <line x1="{rb1.bx(0):.1f}" y1="{rb1.py(95.6):.1f}" x2="{rb1.bx(7):.1f}" y2="{rb1.py(102.6):.1f}" stroke="{EMA50_RED}" stroke-width="2.4" stroke-dasharray="6,4"/>
+  <text x="{rb1.bx(4) + 16:.1f}" y="{rb1.py(96.6) + 12:.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700">切穿實體即無效</text>
+
+{veto_card_shell(330, 282, "× 強行湊點歪扭斜率", "主觀自欺畫線法")}
+{draw_candles(rb2, rc2, width=16.0, hl={6: EMA50_RED})}
+  <line x1="{rb2.bx(0):.1f}" y1="{rb2.py(95.4):.1f}" x2="{rb2.bx(7):.1f}" y2="{rb2.py(102.2):.1f}" stroke="{EMA50_RED}" stroke-width="2.2" stroke-dasharray="5,4"/>
+  <text x="{rb2.bx(5):.1f}" y="{rb2.py(96.2):.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="middle">硬湊觸點失去共識</text>
+'''
+    return svg_shell("TL-01", "4H / 1H", {"judge": "判｜可穿影線禁切實體", "act": "做｜連影線極點貼合多數", "ban": "禁｜禁切實體與硬湊點"}, body, split=True)
+
+
+# ==============================================================================
+# 6. TL-02：前兩點拉開距離・第 3 觸碰才具價值
+# ==============================================================================
+def gen_tl_02() -> str:
+    closes = [95.6, 98.4, 101.2, 103.0, 101.4, 99.6, 98.8, 101.6, 104.8, 107.2, 105.6, 103.8, 102.6, 105.4, 108.4, 111.0]
+    candles = build_continuous_candles(
+        closes, open0=94.4,
+        overrides={
+            0: (94.4, 96.0, 94.0, 95.6),    # P1: 94.0
+            6: (99.6, 100.0, 97.6, 98.8),   # P2: 97.6 (拉開 6 根距離)
+            12: (103.8, 104.2, 101.2, 102.6),  # P3: 101.2 (第 3 次共識觸碰)
+            13: (102.6, 106.0, 102.2, 105.4),  # 反轉確認
+        },
+    )
+    b = auto_bounds(42, 764, 100, 592, candles, extra_prices=[92.8, 112.2], pad_top_ratio=0.06, pad_bot_ratio=0.06)
+
+    # 右上：緊鄰幾根陡峭短線
+    rc1 = build_continuous_candles([96.2, 99.6, 103.2, 106.4, 103.0, 99.2, 97.4], open0=95.0)
+    rb1 = auto_bounds(832, 1158, 92, 294, rc1, extra_prices=[94.2, 107.4], pad_x=20)
+
+    # 右下：斜線微破未破水平支撐
+    rc2 = build_continuous_candles([96.2, 99.4, 102.0, 100.2, 103.0, 101.0, 99.4, 102.2, 105.0], open0=95.2)
+    rb2 = auto_bounds(832, 1158, 392, 594, rc2, extra_prices=[94.4, 106.0], pad_x=16)
+
+    body = f'''  <text x="42" y="68" fill="#E2E8F0" font-size="{FONT_L1}" font-weight="800"><tspan fill="{COLOR_TF}">① 1、2 點拉開距離決定斜線</tspan> → <tspan fill="{GREEN_TXT}">② 第 3 觸碰才是共識驗證</tspan></text>
+
+{draw_candles(b, candles, width=19.5, hl={0: CYAN_BOS, 6: CYAN_BOS, 12: GREEN_TXT, 13: GREEN_TXT})}
+  <line x1="{b.bx(0) - 8:.1f}" y1="{b.py(93.8):.1f}" x2="{b.bx(15) + 12:.1f}" y2="{b.py(94.0 + 0.6 * 15.3):.1f}" stroke="{COLOR_TF}" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="{b.bx(0):.1f}" cy="{b.py(94.0):.1f}" r="5.5" fill="{COLOR_TF}"/>
+  <circle cx="{b.bx(6):.1f}" cy="{b.py(97.6):.1f}" r="5.5" fill="{COLOR_TF}"/>
+  <circle cx="{b.bx(12):.1f}" cy="{b.py(101.2):.1f}" r="6.5" fill="{GREEN_TXT}"/>
+{badge(b.bx(0), b.py(94.0) + 24, "1", "judge")}
+  <text x="{b.bx(6):.1f}" y="{b.py(97.6) + 26:.1f}" fill="{COLOR_TF}" font-size="{FONT_L3}" font-weight="800" text-anchor="middle">第 2 點（拉開距離）</text>
+{badge(b.bx(12), b.py(101.2) + 26, "2", "act")}
+  <text x="{b.bx(12) + 24:.1f}" y="{b.py(101.2) + 31:.1f}" fill="{GREEN_TXT}" font-size="{FONT_L3}" font-weight="800">第 3 點回踩進場 ✓</text>
+  <line x1="{b.bx(13) + 12:.1f}" y1="{b.py(105.8):.1f}" x2="{b.bx(15) + 16:.1f}" y2="{b.py(111.6):.1f}" stroke="{GREEN_TXT}" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#arrG)"/>
+
+{veto_card_shell(30, 282, "× 緊鄰陡峭短線", "缺乏時間跨度易假破")}
+{draw_candles(rb1, rc1, width=17.0, hl={4: EMA50_RED})}
+  <line x1="{rb1.bx(0):.1f}" y1="{rb1.py(95.0):.1f}" x2="{rb1.bx(3):.1f}" y2="{rb1.py(106.4):.1f}" stroke="{EMA50_RED}" stroke-width="2.2" stroke-dasharray="5,4"/>
+  <text x="{rb1.bx(4) + 14:.1f}" y="{rb1.py(103.0):.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700">過陡秒破</text>
+
+{veto_card_shell(330, 282, "× 微破斜線盲反手", "未破水平不算真反轉")}
+{h_zone(830, 1160, rb2.py(99.6), rb2.py(98.6), GREEN_OB, 0.16, 0.55)}
+{draw_candles(rb2, rc2, width=16.0, hl={6: GREEN_TXT})}
+  <line x1="{rb2.bx(0):.1f}" y1="{rb2.py(95.2):.1f}" x2="{rb2.bx(7):.1f}" y2="{rb2.py(104.2):.1f}" stroke="{COLOR_TF}" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <text x="1152" y="{rb2.py(98.6) + 16:.1f}" fill="{GREEN_TXT}" font-size="13.5" font-weight="700" text-anchor="end">水平支撐守住即反攻</text>
+'''
+    return svg_shell("TL-02", "4H / 1H", {"judge": "判｜兩點畫線三點驗證", "act": "做｜第 3 次觸碰反轉進場", "ban": "禁｜禁陡峭短線與盲反手"}, body, split=True)
+
+
+# ==============================================================================
+# 7. SD-01：有效起漲源頭（窄基地 ＜10 根 ＋ 必破前高 BOS）
+# ==============================================================================
+def gen_sd_01() -> str:
+    closes = [104.6, 102.2, 99.8, 97.6, 98.2, 97.4, 98.0, 101.6, 105.4, 108.8, 107.6, 105.8, 103.6, 101.2, 98.8, 101.8]
+    candles = build_continuous_candles(
+        closes, open0=105.8,
+        overrides={
+            4: (97.6, 98.6, 97.0, 98.2),
+            5: (98.2, 98.5, 96.8, 97.4),   # 窄基地 3 根
+            6: (97.4, 98.4, 97.0, 98.0),
+            7: (98.0, 102.0, 97.8, 101.6),  # 強動能起漲
+            8: (101.6, 106.0, 101.2, 105.4),  # 打破前高 BOS
+        },
+    )
+    b = auto_bounds(42, 764, 100, 592, candles, extra_prices=[95.4, 110.2], pad_top_ratio=0.06, pad_bot_ratio=0.06)
+
+    # 右上：寬大橫盤 > 10 根
+    rc1 = build_continuous_candles([99.0, 98.2, 99.2, 98.4, 99.1, 98.3, 99.0, 98.5, 99.2, 98.4, 99.1, 98.6], open0=98.4)
+    rb1 = auto_bounds(832, 1158, 92, 294, rc1, extra_prices=[97.0, 101.0], pad_x=12)
+
+    # 右下：起漲未破前高
+    rc2 = build_continuous_candles([104.0, 101.6, 99.2, 99.8, 102.2, 103.0, 100.6, 97.8], open0=105.0)
+    rb2 = auto_bounds(832, 1158, 392, 594, rc2, extra_prices=[96.8, 105.8], pad_x=18)
+
+    body = f'''  <text x="42" y="68" fill="#E2E8F0" font-size="{FONT_L1}" font-weight="800"><tspan fill="{AMBER_TXT}">① 窄基地（＜10 根）</tspan> ＋ <tspan fill="{GREEN_TXT}">② 強動能打破前高 BOS</tspan></text>
+
+  <line x1="{b.bx(0):.1f}" y1="{b.py(104.8):.1f}" x2="{b.bx(11):.1f}" y2="{b.py(104.8):.1f}" stroke="{COLOR_TF}" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="{b.bx(9) + 12:.1f}" y="{b.py(104.8) - 8:.1f}" fill="{COLOR_TF}" font-size="{FONT_L3}" font-weight="800">BOS 打破前高 ✓</text>
+
+{h_zone(b.bx(3) - 10, 760, b.py(98.6), b.py(96.8), COLOR_OB, 0.20, 0.75)}
+  <text x="752" y="{b.py(96.8) + 20:.1f}" fill="{AMBER_TXT}" font-size="{FONT_L3}" font-weight="800" text-anchor="end">有效需求區（3 根窄基地・大單起漲源頭）</text>
+
+{draw_candles(b, candles, width=19.5, hl={5: AMBER_TXT, 8: CYAN_BOS, 14: GREEN_TXT})}
+{badge(b.bx(5), b.py(96.8) + 24, "1", "judge")}
+{badge(b.bx(8), b.py(106.0) - 22, "2", "act")}
+
+{veto_card_shell(30, 282, "× 寬大橫盤 ＞ 10 根", "訂單分散缺乏爆發力")}
+{h_zone(830, 1160, rb1.py(99.6), rb1.py(97.8), EMA50_RED, 0.14, 0.55)}
+{draw_candles(rb1, rc1, width=12.0)}
+  <text x="995" y="{rb1.py(100.3):.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="middle">12 根冗長震盪（非有效基地）</text>
+
+{veto_card_shell(330, 282, "× 起漲未破前高", "沒有 BOS 不算有效區")}
+  <line x1="830" y1="{rb2.py(104.6):.1f}" x2="1160" y2="{rb2.py(104.6):.1f}" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="5,4"/>
+{draw_candles(rb2, rc2, width=16.0, hl={5: EMA50_RED})}
+  <text x="{rb2.bx(5):.1f}" y="{rb2.py(104.6) - 6:.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="middle">未過前高即砸穿</text>
+'''
+    return svg_shell("SD-01", "1H / 15M", {"judge": "判｜窄基地必破前高 BOS", "act": "做｜框選最後反向 K 或窄基地", "ban": "禁｜禁超 10 根寬區與無 BOS"}, body, split=True)
+
+
+# ==============================================================================
+# 8. SD-02：新鮮度鐵律（只做第一次回測）
+# ==============================================================================
+def gen_sd_02() -> str:
+    closes = [96.6, 97.2, 100.6, 104.2, 106.4, 104.2, 101.6, 99.4, 97.8, 100.8, 103.8, 105.0, 102.6, 100.2, 98.0, 99.2, 96.4, 94.4]
+    candles = build_continuous_candles(
+        closes, open0=96.0,
+        overrides={
+            0: (96.0, 97.8, 95.8, 96.6),
+            8: (99.4, 99.8, 96.6, 97.8),   # 首次回測精準反應
+            9: (97.8, 101.4, 97.4, 100.8), # 首次強彈
+            14: (100.2, 100.6, 97.0, 98.0),  # 二次耗竭
+            16: (99.2, 99.6, 95.8, 96.4),    # 直接砸穿
+        },
+    )
+    b = auto_bounds(42, 764, 100, 592, candles, extra_prices=[93.2, 107.8], pad_top_ratio=0.06, pad_bot_ratio=0.06)
+
+    # 右上：舊區反覆接多
+    rc1 = build_continuous_candles([102.0, 98.8, 101.6, 98.6, 100.4, 98.4, 95.6, 93.8], open0=103.0)
+    rb1 = auto_bounds(832, 1158, 92, 294, rc1, extra_prices=[93.0, 103.8], pad_x=18)
+
+    # 右下：急殺瀑布盲掛限價
+    rc2 = build_continuous_candles([104.2, 101.8, 99.0, 96.4, 94.0, 92.6], open0=105.2)
+    rb2 = auto_bounds(832, 1158, 392, 594, rc2, extra_prices=[91.8, 106.0], pad_x=24)
+
+    body = f'''  <text x="42" y="68" fill="#E2E8F0" font-size="{FONT_L1}" font-weight="800"><tspan fill="{GREEN_TXT}">① 只做首次回測（未成交大單最厚）</tspan> → <tspan fill="{RED_TXT}">② 二次以上即封存</tspan></text>
+
+{h_zone(42, b.bx(11), b.py(98.2), b.py(96.0), COLOR_OB, 0.20, 0.72)}
+{h_zone(b.bx(11), 760, b.py(98.2), b.py(96.0), "#64748B", 0.12, 0.45)}
+  <text x="{b.bx(4):.1f}" y="{b.py(96.0) + 20:.1f}" fill="{AMBER_TXT}" font-size="{FONT_L3}" font-weight="800" text-anchor="middle">新鮮未測區（限做 1 次）</text>
+  <text x="{b.bx(14.5):.1f}" y="{b.py(96.0) + 20:.1f}" fill="#94A3B8" font-size="{FONT_L3}" font-weight="700" text-anchor="middle">已測封存（訂單枯竭）</text>
+
+{draw_candles(b, candles, width=18.5, hl={8: GREEN_TXT, 9: GREEN_TXT, 16: EMA50_RED})}
+{badge(b.bx(8), b.py(99.8) - 24, "1", "act")}
+  <text x="{b.bx(8) + 22:.1f}" y="{b.py(99.8) - 18:.1f}" fill="{GREEN_TXT}" font-size="{FONT_L3}" font-weight="800">首測減速彈升 ✓</text>
+{badge(b.bx(16), b.py(99.6) - 22, "2", "ban")}
+  <text x="{b.bx(16):.1f}" y="{b.py(94.4) + 18:.1f}" fill="{RED_TXT}" font-size="{FONT_L3}" font-weight="800" text-anchor="middle">二測後砸穿</text>
+
+{veto_card_shell(30, 282, "× 舊區反覆接多", "2 次以上訂單早被吃光")}
+{h_zone(830, 1160, rb1.py(99.2), rb1.py(97.8), "#64748B", 0.16, 0.5)}
+{draw_candles(rb1, rc1, width=16.0, hl={6: EMA50_RED})}
+  <text x="{rb1.bx(6) - 18:.1f}" y="{rb1.py(95.2):.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="end">第 3 次直接破底</text>
+
+{veto_card_shell(330, 282, "× 碰邊無腦盲掛", "不等減速直接被穿")}
+{h_zone(830, 1160, rb2.py(98.6), rb2.py(97.0), COLOR_OB, 0.16, 0.55)}
+{draw_candles(rb2, rc2, width=18.0, hl={3: EMA50_RED})}
+  <text x="{rb2.bx(3) + 18:.1f}" y="{rb2.py(96.4):.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700">瀑布穿區秒掃損</text>
+'''
+    return svg_shell("SD-02", "1H / 5M", {"judge": "判｜大單首測即消耗大半", "act": "做｜只做首測後立即封存", "ban": "禁｜禁重複交易舊區"}, body, split=True)
+
+
+# ==============================================================================
+# 9. WV-01：衝動啟動第 1 浪 vs 修正回調 → 第 3 浪主升
+# ==============================================================================
+def gen_wv_01() -> str:
+    closes = [95.4, 96.4, 95.6, 96.2, 95.8, 99.0, 102.6, 105.0, 104.2, 103.4, 102.8, 102.0, 101.4, 104.8, 108.6, 112.0]
+    candles = build_continuous_candles(closes, open0=95.8)
+    b = auto_bounds(42, 764, 100, 592, candles, extra_prices=[94.2, 113.4], pad_top_ratio=0.06, pad_bot_ratio=0.06)
+
+    # 右上：吸籌箱體內熬單
+    rc1 = build_continuous_candles([98.4, 97.2, 98.6, 97.0, 98.5, 97.3, 98.4, 97.1, 98.3], open0=97.4)
+    rb1 = auto_bounds(832, 1158, 92, 294, rc1, extra_prices=[96.0, 99.8], pad_x=16)
+
+    # 右下：小碎步誤數第 1 浪
+    rc2 = build_continuous_candles([97.2, 97.8, 97.5, 98.2, 97.9, 98.5, 96.4, 95.0], open0=96.8)
+    rb2 = auto_bounds(832, 1158, 392, 594, rc2, extra_prices=[94.2, 99.6], pad_x=18)
+
+    body = f'''  <text x="42" y="68" fill="#E2E8F0" font-size="{FONT_L1}" font-weight="800"><tspan fill="{COLOR_TF}">① 強動能第 1 浪衝出箱體</tspan> → <tspan fill="{GREEN_TXT}">② 緩慢修正後吃第 3 浪</tspan></text>
+
+{h_zone(42, b.bx(4) + 12, b.py(97.0), b.py(94.8), "#64748B", 0.16, 0.55)}
+  <text x="{b.bx(2):.1f}" y="{b.py(94.8) + 20:.1f}" fill="#94A3B8" font-size="{FONT_L3}" font-weight="700" text-anchor="middle">吸籌震盪（觀望）</text>
+
+{draw_candles(b, candles, width=19.5, hl={5: CYAN_BOS, 6: CYAN_BOS, 13: GREEN_TXT, 14: GREEN_TXT})}
+  <line x1="{b.bx(7):.1f}" y1="{b.py(105.6):.1f}" x2="{b.bx(12):.1f}" y2="{b.py(102.2):.1f}" stroke="{AMBER_TXT}" stroke-width="2.0" stroke-dasharray="5,4"/>
+  <text x="{b.bx(9.5):.1f}" y="{b.py(105.0):.1f}" fill="{AMBER_TXT}" font-size="{FONT_L3}" font-weight="700" text-anchor="middle">多根小 K 慢修正</text>
+
+{badge(b.bx(6), b.py(103.6) - 26, "1", "judge")}
+  <text x="{b.bx(6) - 18:.1f}" y="{b.py(105.0):.1f}" fill="{COLOR_TF}" font-size="{FONT_L3}" font-weight="800" text-anchor="end">第 1 浪衝動</text>
+{badge(b.bx(13), b.py(101.4) + 26, "2", "act")}
+  <text x="{b.bx(13) + 22:.1f}" y="{b.py(101.4) + 31:.1f}" fill="{GREEN_TXT}" font-size="{FONT_L3}" font-weight="800">第 3 浪主升 ✓</text>
+
+{veto_card_shell(30, 282, "× 震盪箱體內熬單", "吸籌派發期來回雙殺")}
+{h_zone(830, 1160, rb1.py(99.0), rb1.py(96.8), EMA50_RED, 0.12, 0.5)}
+{draw_candles(rb1, rc1, width=15.0)}
+
+{veto_card_shell(330, 282, "× 碎步猶豫當第 1 浪", "無爆發力極易跌回")}
+{draw_candles(rb2, rc2, width=16.0, hl={6: EMA50_RED})}
+  <text x="{rb2.bx(3):.1f}" y="{rb2.py(99.0):.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="middle">小碎步缺乏衝動動能</text>
+'''
+    return svg_shell("WV-01", "4H / 1H", {"judge": "判｜大實體衝動 vs 小K修正", "act": "做｜等修正結束切入第 3 浪", "ban": "禁｜禁箱體熬單與碎步誤判"}, body, split=True)
+
+
+# ==============================================================================
+# 10. WV-02：強動能 ＋ 低波動黃金環境
+# ==============================================================================
+def gen_wv_02() -> str:
+    closes = [95.8, 97.6, 99.8, 101.8, 100.8, 100.2, 102.6, 105.0, 107.2, 106.2, 105.6, 108.2, 110.6, 113.0, 111.8, 114.6]
+    warmup = [92.0, 92.6, 93.2, 93.8, 94.4, 95.0] * 4
+    ema_vals = calc_ema(closes, 16, warmup_closes=warmup)
+    candles = build_continuous_candles(closes, open0=94.6)
+    b = auto_bounds(42, 764, 100, 592, candles, extra_prices=ema_vals + [93.2, 116.0], pad_top_ratio=0.06, pad_bot_ratio=0.06)
+
+    # 右上：急殺瀑布接飛刀
+    rc1 = build_continuous_candles([106.0, 103.2, 100.0, 96.6, 93.4, 91.0], open0=107.4)
+    rb1 = auto_bounds(832, 1158, 92, 294, rc1, extra_prices=[90.0, 108.2], pad_x=24)
+
+    # 右下：高波動上下長針洗盤
+    rc2 = [
+        (100.0, 105.4, 96.0, 101.2),
+        (101.2, 105.8, 95.4, 98.4),
+        (98.4, 104.8, 95.8, 102.0),
+        (102.0, 106.0, 96.2, 98.0),
+        (98.0, 104.6, 95.2, 101.6),
+        (101.6, 105.4, 95.6, 98.6),
+    ]
+    rb2 = auto_bounds(832, 1158, 392, 594, rc2, extra_prices=[94.4, 106.8], pad_x=24)
+
+    body = f'''  <text x="42" y="68" fill="#E2E8F0" font-size="{FONT_L1}" font-weight="800"><tspan fill="{COLOR_TF}">① 強動能實體飽滿＋短影線</tspan> → <tspan fill="{GREEN_TXT}">② 低波動穩踩 EMA50 續攻</tspan></text>
+
+{draw_ema(b, ema_vals, label="EMA50", label_pos="right")}
+{draw_candles(b, candles, width=19.5, hl={5: CYAN_BOS, 10: GREEN_TXT, 11: GREEN_TXT})}
+{badge(b.bx(5), b.py(100.2) + 26, "1", "judge")}
+  <text x="{b.bx(5) + 22:.1f}" y="{b.py(100.2) + 31:.1f}" fill="{COLOR_TF}" font-size="{FONT_L3}" font-weight="700">回調淺・無雜亂插針</text>
+{badge(b.bx(10), b.py(105.6) + 26, "2", "act")}
+  <text x="{b.bx(10) + 22:.1f}" y="{b.py(105.6) + 31:.1f}" fill="{GREEN_TXT}" font-size="{FONT_L3}" font-weight="800">黃金環境順勢延伸 ✓</text>
+
+{veto_card_shell(30, 282, "× 急殺瀑布逆勢接刀", "無止跌訊號嚴禁抄底")}
+{draw_candles(rb1, rc1, width=18.0, hl={3: EMA50_RED})}
+  <circle cx="{rb1.bx(3):.1f}" cy="{rb1.py(96.6):.1f}" r="4.5" fill="{EMA50_RED}"/>
+  <text x="{rb1.bx(3) + 14:.1f}" y="{rb1.py(96.6) + 4:.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700">逆勢接多秒穿</text>
+
+{veto_card_shell(330, 282, "× 高波動洗盤期", "上下長針雙殺即觀望")}
+{draw_candles(rb2, rc2, width=17.0)}
+  <text x="995" y="{rb2.py(94.8):.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="middle">無方向性雜訊・果斷跳過</text>
+'''
+    return svg_shell("WV-02", "4H / 1H", {"judge": "判｜強動能低波動黃金環境", "act": "做｜實體飽滿低雜訊再做", "ban": "禁｜禁急殺接刀與洗盤熬單"}, body, split=True)
+
+
+# ==============================================================================
+# 11. SYS-01：29 課精簡四分屏 ＋ 唯一紅 EMA50（全寬 2x2 真數據引擎）
+# ==============================================================================
+def gen_sys_01() -> str:
+    def pane(x, y, w, h, tf_code, title, tag, closes, open0, ema_p, extra_fn):
+        candles = build_continuous_candles(closes, open0=open0)
+        warmup = [open0 - 2.0 + i * 0.1 for i in range(18)]
+        ema = calc_ema(closes, ema_p, warmup_closes=warmup)
+        b = auto_bounds(x + 14, x + w - 14, y + 48, y + h - 18, candles, extra_prices=ema, pad_x=14, pad_top_ratio=0.14, pad_bot_ratio=0.12)
+        extra_svg = extra_fn(b)
+        return f'''  <rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#19202D" fill-opacity="0.52" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
+  <text x="{x + 16}" y="{y + 28}" fill="#E2E8F0" font-size="17" font-weight="800"><tspan fill="{COLOR_TF}">{tf_code}</tspan> {title}</text>
+  <text x="{x + w - 16}" y="{y + 27}" fill="#94A3B8" font-size="13.5" font-weight="600" text-anchor="end">{tag}</text>
+{extra_svg}
+{draw_ema(b, ema, opacity=0.88)}
+{draw_candles(b, candles, width=14.0)}'''
+
+    p1 = pane(
+        26, 44, 564, 278, "1D", "日線｜大局空間", "上月高低 ＋ 紅 EMA50",
+        [96.0, 97.2, 96.8, 98.2, 99.6, 99.0, 100.6, 102.0, 101.6, 103.2, 104.8, 104.2, 106.0, 107.6], 95.2, 14,
+        lambda b: (
+            f'  <line x1="36" y1="{b.py(108.8):.1f}" x2="580" y2="{b.py(108.8):.1f}" stroke="{COLOR_MONTH}" stroke-width="1.4" stroke-dasharray="6,4"/>\n'
+            f'  <text x="574" y="{b.py(108.8) - 6:.1f}" fill="{COLOR_MONTH}" font-size="13.5" font-weight="700" text-anchor="end">上月高 / 月 Pivot</text>'
+        ),
+    )
+    p2 = pane(
+        610, 44, 564, 278, "4H", "四小時｜先畫 2+2 地圖", "近場支撐阻力 ＋ 紅 EMA50",
+        [97.0, 98.8, 100.6, 102.2, 101.0, 99.6, 98.8, 100.4, 102.4, 101.6, 100.2, 101.8, 103.4, 104.2], 96.2, 14,
+        lambda b: (
+            h_zone(620, 1164, b.py(104.8), b.py(103.8), EMA50_RED, 0.14, 0.45) + "\n" +
+            h_zone(620, 1164, b.py(98.6), b.py(97.6), GREEN_OB, 0.14, 0.45) + "\n" +
+            f'  <text x="1158" y="{b.py(104.8) - 6:.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="end">R1 近場阻力</text>'
+        ),
+    )
+    p3 = pane(
+        26, 340, 564, 278, "1H", "一小時｜慢回調不碰昨高低", "PDH/PDL ＋ 紅 EMA50",
+        [96.8, 99.2, 102.0, 104.2, 103.4, 102.6, 101.8, 101.2, 100.6, 100.0, 99.6, 100.8, 102.4, 103.8], 96.0, 14,
+        lambda b: (
+            f'  <line x1="36" y1="{b.py(105.4):.1f}" x2="580" y2="{b.py(105.4):.1f}" stroke="{COLOR_PDH}" stroke-width="1.4" stroke-dasharray="6,4"/>\n'
+            f'  <text x="574" y="{b.py(105.4) - 6:.1f}" fill="{COLOR_PDH}" font-size="13.5" font-weight="700" text-anchor="end">PDH 昨日高（禁碰）</text>\n'
+            f'  <line x1="36" y1="{b.py(95.6):.1f}" x2="580" y2="{b.py(95.6):.1f}" stroke="{COLOR_PDL}" stroke-width="1.3" stroke-dasharray="6,4"/>'
+        ),
+    )
+    p4 = pane(
+        610, 340, 564, 278, "5M", "執行圖｜純 P 軸 ＋ Killzones", "關 S/R ＋ 紅 EMA50",
+        [97.4, 98.2, 97.8, 98.6, 98.0, 97.6, 98.4, 100.8, 102.4, 101.6, 100.8, 100.2, 102.2, 104.0], 97.0, 14,
+        lambda b: (
+            f'  <rect x="634" y="388" width="150" height="212" fill="{COLOR_ASIA}" fill-opacity="0.08"/>\n'
+            f'  <text x="709" y="406" fill="{COLOR_ASIA}" font-size="13.5" font-weight="700" text-anchor="middle">亞盤 KZ 19-23</text>\n'
+            f'  <rect x="836" y="388" width="196" height="212" fill="{COLOR_TP}" fill-opacity="0.08"/>\n'
+            f'  <text x="934" y="406" fill="{GREEN_TXT}" font-size="13.5" font-weight="700" text-anchor="middle">倫敦 KZ 01-05</text>\n'
+            f'  <line x1="620" y1="{b.py(103.6):.1f}" x2="1164" y2="{b.py(103.6):.1f}" stroke="{GREEN_OB}" stroke-width="1.4" stroke-dasharray="5,4"/>\n'
+            f'  <text x="1158" y="{b.py(103.6) - 6:.1f}" fill="{GREEN_TXT}" font-size="13.5" font-weight="700" text-anchor="end">Pivot 純 P 軸</text>'
+        ),
+    )
+    body = f'''{p1}
+{p2}
+{p3}
+{p4}
+{badge(600, 48, "1", "judge")}
+{badge(600, 330, "2", "act")}
+'''
+    return svg_shell("SYS-01", "1D / 4H / 1H / 5M", {"judge": "判｜四分屏與唯一紅 EMA50", "act": "做｜5M 純 P 軸與 Killzones", "ban": "禁｜禁 EMA20/200 與六分屏"}, body, split=False)
+
+
+# ==============================================================================
+# 12. SYS-02：Gate 1 基礎手冊 ↔ Gate 2 實戰手冊雙層分工（全寬雙框真數據引擎）
+# ==============================================================================
+def gen_sys_02() -> str:
+    # 左框：Gate 1 裸 K 地圖（4H / 1H）
+    c1 = build_continuous_candles(
+        [96.6, 98.8, 101.4, 103.6, 102.2, 100.6, 99.4, 101.8, 104.2, 105.6, 103.8, 102.2, 103.4, 105.0], open0=95.6
+    )
+    e1 = calc_ema([c[3] for c in c1], 14, warmup_closes=[94.0 + i * 0.1 for i in range(16)])
+    b1 = auto_bounds(46, 566, 98, 586, c1, extra_prices=e1 + [94.4, 107.6], pad_x=18, pad_top_ratio=0.07, pad_bot_ratio=0.07)
+
+    # 右框：Gate 2 實戰手冊（5M 進場＋精算 RR）
+    c2 = build_continuous_candles(
+        [102.6, 101.2, 99.6, 98.4, 100.4, 102.8, 104.6, 103.8, 102.6, 101.2, 100.0, 100.6], open0=103.4,
+        overrides={
+            3: (99.6, 100.0, 98.0, 98.4),     # 未測 OB
+            10: (101.2, 101.5, 99.4, 100.0),  # 進場棒踩 OB
+        },
+    )
+    e2 = calc_ema([c[3] for c in c2], 14, warmup_closes=[102.0] * 16)
+    b2 = auto_bounds(634, 1154, 98, 586, c2, extra_prices=e2 + [97.4, 107.6], n_bars=15, pad_x=18, pad_top_ratio=0.07, pad_bot_ratio=0.07)
+    entry_p, sl_p, tp_p = 99.8, 97.8, 106.2
+    x_rr0, x_rr1 = b2.bx(10), 1146.0
+
+    body = f'''  <rect x="28" y="46" width="554" height="568" fill="#19202D" fill-opacity="0.45" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
+  <text x="48" y="78" fill="#E2E8F0" font-size="18" font-weight="800"><tspan fill="{COLOR_TF}">Gate 1｜基礎手冊</tspan>（4H / 1H 畫戰場地圖）</text>
+{h_zone(40, 570, b1.py(106.4), b1.py(105.2), EMA50_RED, 0.14, 0.5)}
+  <text x="562" y="{b1.py(106.4) - 6:.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="end">R1 阻力邊界（空間上限）</text>
+{h_zone(40, 570, b1.py(99.8), b1.py(98.6), COLOR_OB, 0.16, 0.6)}
+  <text x="562" y="{b1.py(98.6) + 18:.1f}" fill="{AMBER_TXT}" font-size="13.5" font-weight="700" text-anchor="end">S1 新鮮需求區（戰場底線）</text>
+{draw_ema(b1, e1, label="4H EMA50", label_pos="left")}
+{draw_candles(b1, c1, width=17.5, hl={6: AMBER_TXT, 9: RED_TXT})}
+  <line x1="{b1.bx(0):.1f}" y1="{b1.py(95.6):.1f}" x2="{b1.bx(13):.1f}" y2="{b1.py(101.6):.1f}" stroke="{COLOR_TF}" stroke-width="2.0" stroke-dasharray="6,4"/>
+{badge(562, 72, "1", "judge")}
+
+  <rect x="618" y="46" width="554" height="568" fill="#19202D" fill-opacity="0.45" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
+  <text x="638" y="78" fill="#E2E8F0" font-size="18" font-weight="800"><tspan fill="{GREEN_TXT}">Gate 2｜實戰手冊</tspan>（5M 三大招扣扳機）</text>
+{h_zone(b2.bx(3) - 10, x_rr0 + 20, b2.py(100.0), b2.py(98.0), COLOR_OB, 0.22, 0.72)}
+  <rect x="{x_rr0:.1f}" y="{b2.py(tp_p):.1f}" width="{x_rr1 - x_rr0:.1f}" height="{b2.py(entry_p) - b2.py(tp_p):.1f}" fill="url(#tpGrad)" stroke="{GREEN_OB}" stroke-width="1" stroke-opacity="0.4"/>
+  <rect x="{x_rr0:.1f}" y="{b2.py(entry_p):.1f}" width="{x_rr1 - x_rr0:.1f}" height="{b2.py(sl_p) - b2.py(entry_p):.1f}" fill="url(#slGrad)" stroke="{EMA50_RED}" stroke-width="1" stroke-opacity="0.42"/>
+  <text x="{x_rr0 + 10:.1f}" y="{b2.py(tp_p) + 22:.1f}" fill="{GREEN_TXT}" font-size="{FONT_L2}" font-weight="800">TP ≥ 3.0R</text>
+  <text x="{x_rr1 - 8:.1f}" y="{b2.py(sl_p) - 10:.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="800" text-anchor="end">SL = 1.0R</text>
+{draw_ema(b2, e2, label="5M EMA50", label_pos="left")}
+{draw_candles(b2, c2, width=17.5, hl={3: AMBER_TXT, 10: GREEN_TXT})}
+  <line x1="{x_rr0 + 8:.1f}" y1="{b2.py(entry_p) - 4:.1f}" x2="{x_rr1 - 14:.1f}" y2="{b2.py(tp_p) + 28:.1f}" stroke="{GREEN_TXT}" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#arrG)"/>
+{badge(b2.bx(10), b2.py(101.6) - 24, "2", "act")}
+'''
+    return svg_shell("SYS-02", "4H/1H → 5M", {"judge": "判｜Gate 1 地圖與 Gate 2 扳機", "act": "做｜先畫地圖再切實戰手冊", "ban": "禁｜禁跳過地圖直接進場"}, body, split=False)
+
+
+GENERATORS = [
+    ("SNR-01_snr_2plus2.svg", gen_snr_01),
+    ("SNR-02_snr_second_test.svg", gen_snr_02),
+    ("SNR-03_snr_buffer.svg", gen_snr_03),
+    ("SNR-04_snr_break.svg", gen_snr_04),
+    ("TL-01_tl_body.svg", gen_tl_01),
+    ("TL-02_tl_3rd.svg", gen_tl_02),
+    ("SD-01_sd_origin.svg", gen_sd_01),
+    ("SD-02_sd_fresh.svg", gen_sd_02),
+    ("WV-01_wv_start.svg", gen_wv_01),
+    ("WV-02_wv_env.svg", gen_wv_02),
+    ("SYS-01_sys_ui.svg", gen_sys_01),
+    ("SYS-02_sys_bridge.svg", gen_sys_02),
+]
+
+
+def main() -> None:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    for fname, fn in GENERATORS:
+        svg = fn()
+        # 嚴格 XML 格式驗證
+        ET.fromstring(svg)
+        (OUT_DIR / fname).write_text(svg, encoding="utf-8")
+        print(f"[OK] {fname} ({len(svg)} bytes)")
+    print(f"All {len(GENERATORS)} base manual v2 SVGs generated cleanly.")
+
+
+if __name__ == "__main__":
+    main()
