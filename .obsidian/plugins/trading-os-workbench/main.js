@@ -6410,6 +6410,7 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
     __publicField(this, "saveTimer", null);
     __publicField(this, "checkMap", {});
     __publicField(this, "calcState", { entry: "", sl: "" });
+    __publicField(this, "expandedStages", new Set([0, 1, 2, 3]));
     this.options = options;
     this.state = loadSavedState();
     this.checkMap = this.loadManualChecks();
@@ -6659,22 +6660,12 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
     });
     this.scope.register([], "ArrowUp", () => {
       if (guardKey()) return true;
-      const stage = this.getEffectiveStage(this.getPlaybook(), this.getRawStage());
-      const n = (stage.diagrams || []).length;
-      if (n > 1) {
-        this.activeDiagramIdx = (this.activeDiagramIdx - 1 + n) % n;
-        this.render();
-      }
+      this.stepFlatDiag(-1);
       return false;
     });
     this.scope.register([], "ArrowDown", () => {
       if (guardKey()) return true;
-      const stage = this.getEffectiveStage(this.getPlaybook(), this.getRawStage());
-      const n = (stage.diagrams || []).length;
-      if (n > 1) {
-        this.activeDiagramIdx = (this.activeDiagramIdx + 1) % n;
-        this.render();
-      }
+      this.stepFlatDiag(1);
       return false;
     });
     this.scope.register([], " ", () => {
@@ -6754,9 +6745,26 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
     saveState(this.state);
     this.render();
   }
+  stepFlatDiag(delta) {
+    const pb = this.getPlaybook();
+    const flat = [];
+    pb.stages.forEach((rawSt, sIdx) => {
+      const eff = this.getEffectiveStage(pb, rawSt);
+      (eff.diagrams || []).forEach((_, dIdx) => flat.push({ sIdx, dIdx }));
+    });
+    if (flat.length === 0) return;
+    const cur = Math.max(0, flat.findIndex((e) => e.sIdx === this.state.activeStage && e.dIdx === this.activeDiagramIdx));
+    const nxt = flat[(cur + delta + flat.length) % flat.length];
+    this.state.activeStage = nxt.sIdx;
+    this.activeDiagramIdx = nxt.dIdx;
+    this.expandedStages.add(nxt.sIdx);
+    saveState(this.state);
+    this.render();
+  }
   switchStage(idx) {
     const pb = this.getPlaybook();
     const clamped = Math.max(0, Math.min(pb.stages.length - 1, idx));
+    this.expandedStages.add(clamped);
     if (this.editMode && typeof this._commitSsotEdit === "function") { void this._commitSsotEdit(); this._commitSsotEdit = null; }
     this.state.activeStage = clamped;
     this.activeDiagramIdx = 0;
@@ -7085,6 +7093,33 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
       btn.onclick = () => this.switchPlaybook(item.id);
     }
     const editGrp = topBar.createDiv({ cls: "tos-stepper-edit-grp" });
+    if (stage.diagrams && stage.diagrams.length > 0) {
+      const navSafeIdx = Math.max(0, Math.min(stage.diagrams.length - 1, this.activeDiagramIdx));
+      const navRef = stage.diagrams[navSafeIdx];
+      const { spec: navSpec, extra: navExtra, usingFallback: navFb } = this.resolveRef(navRef.id);
+      if (navSpec) {
+        const navTitle = (navFb && navSpec.title) ? navSpec.title : (navExtra?.title || navSpec.title || navRef.label);
+        const navJumps = resolveDiagramVideoJumps(navSpec.source);
+        const navNotes = this.options.onOpenNote ? resolveDiagramNotes(navSpec.source) : [];
+        if (navJumps.length > 0) {
+          const first = navJumps[0];
+          const playBtn = editGrp.createEl("button", {
+            cls: "tos-diag-action-btn is-primary",
+            text: navJumps.length > 1 ? `\u25B6 ${first.timeLabel} (+${navJumps.length - 1})` : `\u25B6 ${first.timeLabel}`,
+            title: `\u76F4\u8DF3\u539F\u8AB2\u5F71\u7247\u5B9A\u4F4D\uFF1A\n${navJumps.map((j) => `\u2022 ${j.courseLabel} ${j.timeLabel}\uFF1A${j.topic}`).join("\n")}`
+          });
+          playBtn.type = "button";
+          playBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            new VideoJumpModal(this.app, navTitle, navJumps, 0, this.options.onOpenNote).open();
+          };
+        }
+        renderNotesActionBtn(editGrp, navNotes, (p, hints) => {
+          this.close();
+          this.options.onOpenNote?.(p, hints);
+        }, navJumps, navTitle);
+      }
+    }
     const stepperThemeBtn = editGrp.createEl("button", { cls: "tos-stepper-edit-btn tos-chart-theme-btn" });
     stepperThemeBtn.type = "button";
     stepperThemeBtn.onclick = () => cycleChartThemeMode();
@@ -7129,55 +7164,6 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
       const vis = this.contentEl.querySelector(".tos-stepper-vis-body");
       if (vis) vis.click();
     };
-    const navBar = shell.createDiv({ cls: "tos-stepper-nav" });
-    const steps = navBar.createDiv({ cls: "tos-stepper-steps" });
-    pb.stages.forEach((st, idx) => {
-      const eff = this.getEffectiveStage(pb, st);
-      const stats = this.getStageStats(pb, st);
-      const isAllPass = stats.total > 0 && stats.pass === stats.total && stats.veto === 0;
-      const isVeto = stats.veto > 0;
-      const stepBtn = steps.createEl("button", {
-        cls: `tos-stepper-step ${idx === this.state.activeStage ? "is-active" : ""}${isAllPass ? " is-done" : ""}${isVeto ? " is-veto" : ""}`
-      });
-      stepBtn.createSpan({ cls: "tos-stepper-step-num", text: isVeto ? "\u2715" : isAllPass ? "\u2713" : String(idx + 1) });
-      stepBtn.createSpan({ text: eff.pill });
-      if (stats.total > 0) {
-        stepBtn.createSpan({
-          cls: "tos-stepper-step-prog",
-          text: isVeto ? "\u7D05\u7DDA" : `${stats.pass}/${stats.total}`
-        });
-      }
-      stepBtn.onclick = () => this.switchStage(idx);
-    });
-    if (stage.diagrams && stage.diagrams.length > 0) {
-      const navSafeIdx = Math.max(0, Math.min(stage.diagrams.length - 1, this.activeDiagramIdx));
-      const navRef = stage.diagrams[navSafeIdx];
-      const { spec: navSpec, extra: navExtra, usingFallback: navFb } = this.resolveRef(navRef.id);
-      if (navSpec) {
-        const navTitle = (navFb && navSpec.title) ? navSpec.title : (navExtra?.title || navSpec.title || navRef.label);
-        const navJumps = resolveDiagramVideoJumps(navSpec.source);
-        const navNotes = this.options.onOpenNote ? resolveDiagramNotes(navSpec.source) : [];
-        if (navJumps.length > 0 || navNotes.length > 0) {
-          const navActions = navBar.createDiv({ cls: "tos-stepper-nav-actions" });
-          if (navJumps.length > 0) {
-            const first = navJumps[0];
-            const playBtn = navActions.createEl("button", {
-              cls: "tos-diag-action-btn is-primary",
-              text: navJumps.length > 1 ? `\u25B6 ${first.timeLabel} (+${navJumps.length - 1})` : `\u25B6 ${first.timeLabel}`,
-              title: `\u76F4\u8DF3\u539F\u8AB2\u5F71\u7247\u5B9A\u4F4D\uFF1A\n${navJumps.map((j) => `\u2022 ${j.courseLabel} ${j.timeLabel}\uFF1A${j.topic}`).join("\n")}`
-            });
-            playBtn.onclick = (ev) => {
-              ev.stopPropagation();
-              new VideoJumpModal(this.app, navTitle, navJumps, 0, this.options.onOpenNote).open();
-            };
-          }
-          renderNotesActionBtn(navActions, navNotes, (p, hints) => {
-            this.close();
-            this.options.onOpenNote?.(p, hints);
-          }, navJumps, navTitle);
-        }
-      }
-    }
     if (this.editMode) {
       const metaEdit = shell.createDiv({ cls: "tos-stepper-edit-meta" });
       const pbInp = metaEdit.createEl("input", { cls: "tos-stepper-edit-input", type: "text" });
@@ -7202,41 +7188,108 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
     const main = shell.createDiv({ cls: "tos-stepper-main" });
     const leftCol = main.createDiv({ cls: "tos-stepper-left" });
     if (this.editMode) {
+      const edStages = leftCol.createDiv({ cls: "tos-stepper-steps" });
+      edStages.style.marginBottom = "6px";
+      pb.stages.forEach((stRaw, sIdx) => {
+        const effSt = this.getEffectiveStage(pb, stRaw);
+        const sb = edStages.createEl("button", {
+          cls: `tos-stepper-step ${sIdx === this.state.activeStage ? "is-active" : ""}`,
+          text: `${sIdx + 1}. ${effSt.pill}`
+        });
+        sb.type = "button";
+        sb.onclick = () => this.switchStage(sIdx);
+      });
       this.renderDiagramEditor(leftCol, stage);
     } else {
-      if (stage.headline) {
-        const brief = leftCol.createDiv({ cls: "tos-stepper-step-brief", text: stage.headline });
-        highlightPlainTextNodes(brief);
-      }
-      const list = leftCol.createDiv({ cls: "tos-stepper-checklist" });
-      const safeIdx = Math.max(0, Math.min(stage.diagrams.length - 1, this.activeDiagramIdx));
-      stage.diagrams.forEach((ref, idx) => {
-        const { spec } = this.resolveRef(ref.id);
-        const st = this.getItemStatus(pb, stage, ref);
-        const btn = list.createEl("button", {
-          cls: `tos-stepper-check-item ${idx === safeIdx ? "is-active" : ""}${st === "pass" ? " is-pass" : ""}${st === "veto" ? " is-veto" : ""}`
-        });
-        btn.type = "button";
-        const dot = btn.createSpan({
-          cls: `tos-stepper-check-state${st ? " is-" + st : ""}`,
-          text: st === "pass" ? "\u2713" : st === "veto" ? "\u2715" : "\u25CB",
-          title: "\u9EDE\u64CA\u5207\u63DB\u901A\u904E / \u672A\u9A57"
-        });
-        dot.onclick = (ev) => {
-          ev.stopPropagation();
-          this.activeDiagramIdx = idx;
-          this.setItemStatus(pb, stage, ref, st === "pass" ? "" : "pass");
-          this.render();
-        };
-        const shortTitle = String(spec?.title || ref.label || ref.id)
-          .replace(/^(?:REV|BRK|LIQ)-\d+\s*/i, "")
-          .trim();
-        btn.createSpan({ cls: "tos-stepper-check-title", text: shortTitle });
-        btn.onclick = () => {
-          this.activeDiagramIdx = idx;
-          this.render();
-        };
+      const outlineHdr = leftCol.createDiv({ cls: "tos-base-outline-hdr" });
+      const allExpanded = this.expandedStages.size >= pb.stages.length;
+      const toggleAllBtn = outlineHdr.createEl("button", {
+        cls: "tos-base-outline-toggle",
+        text: allExpanded ? "僅展本階" : "全部展開",
+        title: allExpanded ? "收合其餘階段，僅保留目前階段" : "展開本招全部 4 個階段"
       });
+      toggleAllBtn.type = "button";
+      toggleAllBtn.onclick = () => {
+        if (allExpanded) {
+          this.expandedStages = new Set([this.state.activeStage]);
+        } else {
+          this.expandedStages = new Set(pb.stages.map((_, i) => i));
+        }
+        this.render();
+      };
+
+      const outline = leftCol.createDiv({ cls: "tos-stepper-checklist tos-base-outline" });
+      let activeRowEl = null;
+      pb.stages.forEach((stRaw, sIdx) => {
+        const effSt = this.getEffectiveStage(pb, stRaw);
+        const stats = this.getStageStats(pb, stRaw);
+        const isExpanded = this.expandedStages.has(sIdx);
+        const isActiveSec = sIdx === this.state.activeStage;
+        const isAllPass = stats.total > 0 && stats.pass === stats.total && stats.veto === 0;
+        const isVeto = stats.veto > 0;
+
+        const grp = outline.createDiv({ cls: `tos-base-sec-group ${isActiveSec ? "is-active-sec" : ""}` });
+        const secBtn = grp.createEl("button", {
+          cls: `tos-base-sec-hdr ${isExpanded ? "is-open" : ""}${isActiveSec ? " is-active" : ""}`
+        });
+        secBtn.type = "button";
+        secBtn.createSpan({ cls: "tos-base-sec-caret", text: isExpanded ? "▾" : "▸" });
+        secBtn.createSpan({ cls: "tos-base-sec-name", text: `0${sIdx + 1} ${effSt.pill}` });
+        if (stats.total > 0) {
+          secBtn.createSpan({
+            cls: `tos-base-sec-prog${isAllPass ? " is-done" : ""}${isVeto ? " is-veto" : ""}`,
+            text: isVeto ? "紅線" : `${stats.pass}/${stats.total}`
+          });
+        }
+        secBtn.onclick = () => {
+          if (this.expandedStages.has(sIdx)) this.expandedStages.delete(sIdx);
+          else this.expandedStages.add(sIdx);
+          this.render();
+        };
+
+        if (isExpanded) {
+          const itemsWrap = grp.createDiv({ cls: "tos-base-sec-items" });
+          const safeIdx = Math.max(0, Math.min(effSt.diagrams.length - 1, this.activeDiagramIdx));
+          effSt.diagrams.forEach((ref, idx) => {
+            const { spec } = this.resolveRef(ref.id);
+            const st = this.getItemStatus(pb, effSt, ref);
+            const isCur = isActiveSec && idx === safeIdx;
+            const btn = itemsWrap.createEl("button", {
+              cls: `tos-stepper-check-item tos-base-outline-item ${isCur ? "is-active" : ""}${st === "pass" ? " is-pass" : ""}${st === "veto" ? " is-veto" : ""}`
+            });
+            btn.type = "button";
+            const dot = btn.createSpan({
+              cls: `tos-stepper-check-state${st ? " is-" + st : ""}`,
+              text: st === "pass" ? "\u2713" : st === "veto" ? "\u2715" : "\u25CB",
+              title: "\u9EDE\u64CA\u5207\u63DB\u901A\u904E / \u672A\u9A57"
+            });
+            dot.onclick = (ev) => {
+              ev.stopPropagation();
+              this.state.activeStage = sIdx;
+              this.activeDiagramIdx = idx;
+              saveState(this.state);
+              this.setItemStatus(pb, effSt, ref, st === "pass" ? "" : "pass");
+              this.render();
+            };
+            const shortTitle = String(spec?.title || ref.label || ref.id)
+              .replace(/^(?:REV|BRK|LIQ)-\d+\s*/i, "")
+              .trim();
+            btn.createSpan({ cls: "tos-stepper-check-title", text: shortTitle });
+            btn.onclick = () => {
+              this.state.activeStage = sIdx;
+              this.activeDiagramIdx = idx;
+              saveState(this.state);
+              this.render();
+            };
+            if (isCur) activeRowEl = btn;
+          });
+        }
+      });
+      if (activeRowEl) {
+        requestAnimationFrame(() => {
+          activeRowEl?.scrollIntoView({ block: "nearest" });
+        });
+      }
       // 快速核對雙鍵（Space 通過 / X 犯規 / R 重置）
       const actBar = leftCol.createDiv({ cls: "tos-stepper-act-bar" });
       const passBtn = actBar.createEl("button", { cls: "tos-stepper-act-btn is-pass", text: "\u2713 \u901A\u904E (Space)" });
