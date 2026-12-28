@@ -3742,23 +3742,24 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
       this.isFullscreen = false;
     }
     this.showV2Caption = false;
-    const themeBtn = this.modalEl.createEl("button", { cls: "tos-diag-theme-btn tos-chart-theme-btn" });
+    const actionsBar = this.modalEl.createDiv({ cls: "tos-diag-zoom-actions" });
+    const capBtn = actionsBar.createEl("button", { cls: "tos-diag-cap-btn", text: "\u{1F4DD} \u5716\u8AAA" });
+    capBtn.type = "button";
+    capBtn.title = "\u5C55\u958B / \u6536\u5408\u4E0B\u65B9\u5224/\u505A/\u7981\u5716\u8AAA\uFF08C\uFF09";
+    capBtn.style.display = "none";
+    const resetBtn = actionsBar.createEl("button", { cls: "tos-diag-reset-btn", text: "\u21BA \u9084\u539F" });
+    resetBtn.type = "button";
+    resetBtn.title = "\u9084\u539F\u6B64\u5716\u8AAA\u70BA\u7A0B\u5F0F\u9810\u8A2D\u5167\u5BB9";
+    const themeBtn = actionsBar.createEl("button", { cls: "tos-diag-theme-btn tos-chart-theme-btn" });
     themeBtn.type = "button";
     themeBtn.onclick = (ev) => {
       ev.stopPropagation();
       cycleChartThemeMode();
     };
     applyChartThemeMode(getChartThemeMode(), false);
-    const capBtn = this.modalEl.createEl("button", { cls: "tos-diag-cap-btn", text: "\u{1F4DD} \u5716\u8AAA" });
-    capBtn.type = "button";
-    capBtn.title = "\u5C55\u958B / \u6536\u5408\u4E0B\u65B9\u5224/\u505A/\u7981\u5716\u8AAA\uFF08C\uFF09";
-    capBtn.style.display = "none";
-    const editBtn = this.modalEl.createEl("button", { cls: "tos-diag-edit-btn" });
+    const editBtn = actionsBar.createEl("button", { cls: "tos-diag-edit-btn" });
     editBtn.type = "button";
-    const resetBtn = this.modalEl.createEl("button", { cls: "tos-diag-reset-btn", text: "\u21BA \u9084\u539F" });
-    resetBtn.type = "button";
-    resetBtn.title = "\u9084\u539F\u6B64\u5716\u8AAA\u70BA\u7A0B\u5F0F\u9810\u8A2D\u5167\u5BB9";
-    const fsBtn = this.modalEl.createEl("button", { cls: "tos-diag-fs-btn" });
+    const fsBtn = actionsBar.createEl("button", { cls: "tos-diag-fs-btn" });
     fsBtn.type = "button";
     const applyFullscreen = (on, persist = true) => {
       this.isFullscreen = on;

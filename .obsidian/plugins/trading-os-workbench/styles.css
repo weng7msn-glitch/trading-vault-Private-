@@ -12761,12 +12761,23 @@ svg.tos-diag-svg rect[stroke="#F59E0B" i] {
  * 策略圖解 K 線三模式即時切換（預設深灰 ↔ 熊紅牛綠 ↔ 黑白淺底）
  * 零改原檔、全站同步（策略聖經內嵌圖 ＋ Lightbox ＋ 實戰拆解 Stepper）
  * ========================================================================== */
-.modal.tos-diag-zoom-shell .tos-diag-theme-btn {
+.modal.tos-diag-zoom-shell .tos-diag-zoom-actions {
   position: absolute;
-  left: auto;
-  right: 196px;
-  top: 5px !important;
+  top: 5px;
+  right: 44px;
   z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.modal.tos-diag-zoom-shell .tos-diag-zoom-actions > button {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  left: auto !important;
+  margin: 0 !important;
+}
+.modal.tos-diag-zoom-shell .tos-diag-theme-btn {
   height: 22px !important;
   min-height: 22px !important;
   padding: 0 9px !important;
