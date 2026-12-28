@@ -3771,7 +3771,19 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
     } catch {
       this.isFullscreen = false;
     }
-    this.showV2Caption = false;
+    const capStorageKey = "tos_diag_zoom_show_cap";
+    try {
+      this.showV2Caption = window.localStorage?.getItem(capStorageKey) === "1";
+    } catch {
+      this.showV2Caption = false;
+    }
+    const saveShowV2Caption = (on) => {
+      this.showV2Caption = Boolean(on);
+      try {
+        window.localStorage?.setItem(capStorageKey, this.showV2Caption ? "1" : "0");
+      } catch {
+      }
+    };
     const actionsBar = this.modalEl.createDiv({ cls: "tos-diag-zoom-actions" });
     const capBtn = actionsBar.createEl("button", { cls: "tos-diag-cap-btn", text: "\u{1F4DD} \u5716\u8AAA" });
     capBtn.type = "button";
@@ -3988,7 +4000,7 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
         const auditIssues = auditDiagramConsistency(activeSpec.imgCode, activeSpec.svg, jSeg, aSeg, bSeg, false);
         const hintMsg = fmtIssue || auditIssues[0] || "";
         if (isV2Svg && triLines.length > 0) {
-          // v2 純圖表模式：預設 100% 純圖最大化；點擊「圖說」(C) 或偵測到圖文數值衝突時展開下方 SSOT 三欄
+          // v2 純圖表模式：與手冊主畫面 100% 統一為極簡三欄條（只讀 SSOT，圖說開關持久記憶）
           this.modalEl.classList.add("is-v2-split");
           stage.classList.add("is-v2-split");
           body.style.display = "none";
@@ -3998,39 +4010,11 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
           capBtn.classList.toggle("is-active", shouldShowV2);
           capBtn.onclick = (ev) => {
             ev.stopPropagation();
-            this.showV2Caption = !shouldShowV2;
+            saveShowV2Caption(!shouldShowV2);
             renderCurrent(this.activeIdx);
           };
-          const stepsBox = v2Side.createDiv({ cls: "tos-v2-steps" });
-          const pickHeading = (fallback, rawText) => {
-            const s = String(rawText || "").trim();
-            const mBr = s.match(/^【([^】]{2,14})】\s*(.*)$/);
-            if (mBr) return { title: mBr[1], body: mBr[2] || s };
-            return { title: fallback, body: s };
-          };
-          let svgTitles = {};
-          try {
-            const rawT = mediaBox.querySelector("svg")?.getAttribute("data-v2-titles");
-            if (rawT) svgTitles = JSON.parse(rawT) || {};
-          } catch { }
-          const customTitles = { ...svgTitles, ...(activeSpec.v2Titles || {}) };
-          const jInfo = pickHeading(customTitles.judge || "\u5224\uFF5C\u7D50\u69CB\u8207\u7A7A\u9593", jSeg);
-          const aInfo = pickHeading(customTitles.act || "\u505A\uFF5C\u5171\u632F\u8207\u57F7\u884C", aSeg);
-          const bInfo = pickHeading(customTitles.ban || "\u7981\uFF5C\u5426\u6C7A\u7D05\u7DDA", bSeg);
-          const rows = [
-            { num: "1", cls: "is-judge", label: jInfo.title, text: jInfo.body },
-            { num: "2", cls: "is-act", label: aInfo.title, text: aInfo.body },
-            { num: "\u2715", cls: "is-ban", label: bInfo.title, text: bInfo.body }
-          ].filter((r) => r.text);
-          for (const r of rows) {
-            const card = stepsBox.createDiv({ cls: `tos-v2-step-card ${r.cls}` });
-            const badge = card.createDiv({ cls: `tos-v2-step-num ${r.cls}`, text: r.num });
-            badge.setAttribute("aria-hidden", "true");
-            const txtWrap = card.createDiv({ cls: "tos-v2-step-body" });
-            txtWrap.createDiv({ cls: `tos-v2-step-lbl ${r.cls}`, text: r.label });
-            const valEl = txtWrap.createDiv({ cls: "tos-v2-step-val" });
-            renderHighlightedCaption(valEl, r.text);
-          }
+          const triBar = v2Side.createDiv({ cls: "tos-stepper-tri-bar" });
+          renderHighlightedCaption(triBar, triLines.join("\uFF1B"));
           if (hintMsg) {
             const hint = v2Side.createDiv({ cls: "tos-diag-audit-hint" });
             hint.textContent = `\u26A0\uFE0F \u5716\u6587\u5FAE\u9632\u5446\uFF1A${hintMsg}${entry.diagramKey ? "\uFF08\u9EDE\u53F3\u4E0A \u270F\uFE0F \u53EF\u5FEB\u901F\u4FEE\u6B63\uFF09" : ""}`;
@@ -4110,7 +4094,7 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
         applyFullscreen(!this.isFullscreen);
       } else if ((ev.key === "c" || ev.key === "C") && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !this.isEditing && capBtn.style.display !== "none") {
         ev.preventDefault();
-        this.showV2Caption = !this.showV2Caption;
+        saveShowV2Caption(!this.showV2Caption);
         renderCurrent(this.activeIdx);
       }
     };
@@ -4153,6 +4137,7 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
       this.modalEl.removeEventListener("click", this.outsideClickHandler);
       this.outsideClickHandler = null;
     }
+    this.modalEl.querySelector(".tos-diag-zoom-actions")?.remove();
     this.modalEl.querySelector(".tos-diag-cap-btn")?.remove();
     this.modalEl.querySelector(".tos-diag-edit-btn")?.remove();
     this.modalEl.querySelector(".tos-diag-reset-btn")?.remove();
@@ -4162,7 +4147,7 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
     this.contentEl.empty();
   }
 };
-var DIAG_KW_RE = /(≥\s*1:\d+(?:\.\d+)?R?|1:\d+(?:\.\d+)?(?:[~～]\d+(?:\.\d+)?)?R?|\d+(?:\.\d+)?[~～]\d+(?:\.\d+)?R|[+-]?\d+(?:\.\d+)?R|\b(?:1D|4H|1H|30M|15M|5M|3M|1M|EMA50|EMA20|50EMA|200EMA|200SMA|8EMA|21EMA|10\/20\s*EMA|BOS\/MSS|BOS|MSS|OB\/FVG|OB\/OTE|OB|OTE|FVG|Sweep|Fakeout|Limit|Pinbar|Pin\s*Bar|PO3|QM|BE|SL|PDH\/PDL|PDH|PDL|PMH\/PML|ASH\/ASL|ASH|ASL|Pivot|Order\s*Flow|BSL|SSL)\b|\d+(?:\.\d+)?%[~～]\d+(?:\.\d+)?%|\d+(?:\.\d+)?%)/g;
+var DIAG_KW_RE = /(≥\s*1:\d+(?:\.\d+)?R?|(?<!\d)1:(?!00\b|15\b|30\b|45\b)\d+(?:\.\d+)?(?:[~～]\d+(?:\.\d+)?)?R?|\d+(?:\.\d+)?[~～]\d+(?:\.\d+)?R|[+-]?\d+(?:\.\d+)?R|\b(?:1D|4H|1H|30M|15M|5M|3M|1M|EMA50|EMA20|50EMA|200EMA|200SMA|8EMA|21EMA|10\/20\s*EMA|BOS\/MSS|BOS|MSS|OB\/FVG|OB\/OTE|OB|OTE|FVG|Sweep|Fakeout|Limit|Pinbar|Pin\s*Bar|PO3|QM|BE|SL|PDH\/PDL|PDH|PDL|PMH\/PML|ASH\/ASL|ASH|ASL|Pivot|Order\s*Flow|BSL|SSL)\b|\d+(?:\.\d+)?%[~～]\d+(?:\.\d+)?%|\d+(?:\.\d+)?%)/g;
 function diagKwClass(tok) {
   if (/^(?:1D|4H|1H|30M|15M|5M|3M|1M)$/.test(tok)) return "tos-diag-kw tos-kw-tf";
   if (/^(?:EMA50|50EMA|SL|-0\.5R|-1R)$/.test(tok)) return "tos-diag-kw tos-kw-ema";
@@ -6160,16 +6145,6 @@ var BaseManualModal = class extends import_obsidian4.Modal {
         navTitle
       );
     }
-    const zoomBtn = rightGrp.createEl("button", {
-      cls: "tos-stepper-edit-btn",
-      text: "⛶ 放大",
-      title: "放大檢視 (Z)"
-    });
-    zoomBtn.type = "button";
-    zoomBtn.onclick = (ev) => {
-      ev.stopPropagation();
-      this.openCurrentZoom(rawItem);
-    };
     const themeBtn = rightGrp.createEl("button", { cls: "tos-stepper-edit-btn tos-chart-theme-btn" });
     themeBtn.type = "button";
     themeBtn.onclick = () => cycleChartThemeMode();
@@ -6185,6 +6160,17 @@ var BaseManualModal = class extends import_obsidian4.Modal {
       this.flushEdit();
       this.editMode = !this.editMode;
       this.render();
+    };
+
+    const zoomBtn = rightGrp.createEl("button", {
+      cls: "tos-stepper-edit-btn",
+      text: "⛶ 放大",
+      title: "放大檢視 (Z)"
+    });
+    zoomBtn.type = "button";
+    zoomBtn.onclick = (ev) => {
+      ev.stopPropagation();
+      this.openCurrentZoom(rawItem);
     };
 
     // 主體兩欄（完全複用實戰手冊 .tos-stepper-main / left / right）
@@ -7098,17 +7084,6 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
       btn.onclick = () => this.switchPlaybook(item.id);
     }
     const editGrp = topBar.createDiv({ cls: "tos-stepper-edit-grp" });
-    const stepperZoomBtn = editGrp.createEl("button", {
-      cls: "tos-stepper-edit-btn",
-      text: "⛶ 放大",
-      title: "放大檢視 (Z)"
-    });
-    stepperZoomBtn.type = "button";
-    stepperZoomBtn.onclick = (ev) => {
-      ev.stopPropagation();
-      const vis = this.contentEl.querySelector(".tos-stepper-vis-body");
-      if (vis) vis.click();
-    };
     const stepperThemeBtn = editGrp.createEl("button", { cls: "tos-stepper-edit-btn tos-chart-theme-btn" });
     stepperThemeBtn.type = "button";
     stepperThemeBtn.onclick = () => cycleChartThemeMode();
@@ -7141,6 +7116,17 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
       }
       this.editMode = !this.editMode;
       this.render();
+    };
+    const stepperZoomBtn = editGrp.createEl("button", {
+      cls: "tos-stepper-edit-btn",
+      text: "⛶ 放大",
+      title: "放大檢視 (Z)"
+    });
+    stepperZoomBtn.type = "button";
+    stepperZoomBtn.onclick = (ev) => {
+      ev.stopPropagation();
+      const vis = this.contentEl.querySelector(".tos-stepper-vis-body");
+      if (vis) vis.click();
     };
     const navBar = shell.createDiv({ cls: "tos-stepper-nav" });
     const steps = navBar.createDiv({ cls: "tos-stepper-steps" });
