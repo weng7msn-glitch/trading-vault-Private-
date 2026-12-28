@@ -5217,6 +5217,532 @@ function getCatalogOptions() {
   }));
   return [...base, ...extras].map(({ key, text }) => ({ key, text }));
 }
+
+// ============================================================================
+// 策略聖經：📘 基礎手冊（Gate 1 裸 K 地圖 × 2+2 SNR × 看盤標準 × 策略銜接）
+// ============================================================================
+var BASE_MANUAL_CHECKS_KEY = "tos_base_manual_checks_v1";
+
+var BASE_MANUAL_SECTIONS = [
+  {
+    id: "snr",
+    tab: "📐 2+2 支撐阻力",
+    title: "水平支撐與阻力（SNR）四大鐵律",
+    sub: "工具篇 04 ＋ v1.0 Day 3｜先畫戰場邊界，再談進場策略",
+    notePath: "Allen/交易倫_工具篇/4_支撐與阻力（整理）.md",
+    items: [
+      {
+        id: "snr_2plus2",
+        code: "SNR-01",
+        title: "近場只留 2 支撐 ＋ 2 阻力",
+        badge: "畫面降噪",
+        judge: "只標記離現價最近、最顯眼的 2 條阻力與 2 條支撐（遠處歷史線先隱藏）",
+        action: "畫水平線必按住 Shift 或用 Alt+H 鎖平，保持圖面清爽可視",
+        ban: "禁止畫滿十幾條蜘蛛網水平線干擾判斷；禁止斜歪手畫水平線",
+        notePath: "Allen/交易倫_工具篇/4_支撐與阻力（整理）.md",
+        svg: `<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+          <rect class="bg" width="640" height="300" fill="#0d1117"/>
+          <rect x="30" y="34" width="580" height="18" fill="#ef4444" fill-opacity="0.16"/>
+          <line x1="30" y1="43" x2="610" y2="43" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="6 4"/>
+          <text x="42" y="30" fill="#f87171" font-size="12" font-weight="600">近場阻力 R2（遠離現價者不畫）</text>
+          <rect x="30" y="88" width="580" height="18" fill="#ef4444" fill-opacity="0.18"/>
+          <line x1="30" y1="97" x2="610" y2="97" stroke="#ef4444" stroke-width="2"/>
+          <text x="42" y="83" fill="#f87171" font-size="12" font-weight="600">近場阻力 R1（Shift / Alt+H 鎖平）</text>
+          <polyline points="60,200 120,104 185,175 255,100 320,198 400,145 455,196 530,130" fill="none" stroke="#94a3b8" stroke-width="2.4" stroke-linejoin="round"/>
+          <rect x="30" y="192" width="580" height="18" fill="#10b981" fill-opacity="0.18"/>
+          <line x1="30" y1="201" x2="610" y2="201" stroke="#10b981" stroke-width="2"/>
+          <text x="42" y="225" fill="#34d399" font-size="12" font-weight="600">近場支撐 S1</text>
+          <rect x="30" y="248" width="580" height="16" fill="#10b981" fill-opacity="0.14"/>
+          <line x1="30" y1="256" x2="610" y2="256" stroke="#10b981" stroke-width="1.6" stroke-dasharray="6 4"/>
+          <text x="42" y="280" fill="#34d399" font-size="12" font-weight="600">近場支撐 S2（維持 2+2，其餘全部隱藏）</text>
+        </svg>`
+      },
+      {
+        id: "snr_second_test",
+        code: "SNR-02",
+        title: "初次 U 轉零交易價值（必等二次測試）",
+        badge: "最高優先",
+        judge: "價格首次走出倒 U 轉或 V 反只代表「潛在位置」，尚未證明主力防守存在",
+        action: "先畫出區域靜待觀察；等價格回來「第二次測試並再次出現 U 轉反應」才算數",
+        ban: "禁止看到第一次 U 轉就左側盲接；禁止把未經二次確認的線當作鐵板",
+        notePath: "Allen/交易倫_工具篇/4_支撐與阻力（整理）.md",
+        svg: `<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+          <rect class="bg" width="640" height="300" fill="#0d1117"/>
+          <rect x="40" y="64" width="560" height="26" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1"/>
+          <text x="50" y="54" fill="#fbbf24" font-size="12" font-weight="600">阻力緩衝區（極端最高影線 ↔ 實體收盤價）</text>
+          <polyline points="55,230 140,74 220,185 330,175 430,78 510,165 575,235" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="140" cy="74" r="16" fill="#ef4444" fill-opacity="0.2" stroke="#ef4444" stroke-width="1.8"/>
+          <text x="92" y="114" fill="#f87171" font-size="12" font-weight="700">✕ 首次 U 轉：零交易價值</text>
+          <path d="M 225 198 Q 325 225 415 100" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 4"/>
+          <text x="248" y="228" fill="#38bdf8" font-size="12">時間＋空間徹底脫離後再回來</text>
+          <circle cx="430" cy="78" r="16" fill="#10b981" fill-opacity="0.22" stroke="#10b981" stroke-width="2"/>
+          <text x="372" y="42" fill="#34d399" font-size="12" font-weight="700">✓ 第二次測試確認：正式生效！</text>
+        </svg>`
+      },
+      {
+        id: "snr_buffer",
+        code: "SNR-03",
+        title: "緩衝區域畫法 ＋ 時間隔離原則",
+        badge: "區域思維",
+        judge: "支撐阻力是「從波段極端高低價到實體收盤價」的緩衝區域，非單一死板細線",
+        action: "用矩形框出影線到收盤區間；必須徹底脫離該區拉開時間與空間後再回來才算次測",
+        ban: "禁止把相鄰 3～5 根緊挨著觸碰同一水平的 K 線當成「多次測試確認」",
+        notePath: "Allen/交易倫_工具篇/4_支撐與阻力（整理）.md",
+        svg: `<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+          <rect class="bg" width="640" height="300" fill="#0d1117"/>
+          <rect x="40" y="72" width="560" height="32" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-width="1.2"/>
+          <text x="50" y="62" fill="#7dd3fc" font-size="12" font-weight="600">緩衝區上緣＝最高影線｜下緣＝K線實體收盤</text>
+          <polyline points="70,210 120,82 142,115 162,80 185,112 208,84 260,190" fill="none" stroke="#94a3b8" stroke-width="2.2"/>
+          <rect x="108" y="66" width="112" height="62" rx="6" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <text x="90" y="148" fill="#f87171" font-size="11.5" font-weight="600">相鄰 3~5 根連碰＝只算「同一次」</text>
+          <polyline points="260,190 350,230 480,86 565,205" fill="none" stroke="#10b981" stroke-width="2.4"/>
+          <circle cx="480" cy="86" r="14" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-width="2"/>
+          <text x="415" y="128" fill="#34d399" font-size="12" font-weight="700">✓ 脫離拉開後才算第二次</text>
+        </svg>`
+      },
+      {
+        id: "snr_break",
+        code: "SNR-04",
+        title: "實體站穩真破位 ＆ 頂底互換",
+        badge: "角色轉換",
+        judge: "長實體明確收盤站出區域外側，才確立結構突破並轉為頂底互換",
+        action: "強勢實體突破後，原阻力轉為未來潛在支撐（需再等回測反應）",
+        ban: "禁止把上影線刺破、但實體仍收在線內的假刺穿誤判為真破位",
+        notePath: "Allen/交易倫_工具篇/4_支撐與阻力（整理）.md",
+        svg: `<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+          <rect class="bg" width="640" height="300" fill="#0d1117"/>
+          <rect x="40" y="135" width="560" height="24" fill="#f59e0b" fill-opacity="0.14" stroke="#f59e0b" stroke-width="1"/>
+          <text x="46" y="126" fill="#fbbf24" font-size="12" font-weight="600">關鍵 SNR 緩衝區（阻力 → 破位後轉支撐）</text>
+          <line x1="150" y1="100" x2="150" y2="190" stroke="#ef4444" stroke-width="2"/>
+          <rect x="140" y="158" width="20" height="34" fill="#ef4444"/>
+          <text x="95" y="88" fill="#f87171" font-size="12" font-weight="700">✕ 僅影線刺穿（收盤收回內側）</text>
+          <line x1="360" y1="76" x2="360" y2="178" stroke="#10b981" stroke-width="2"/>
+          <rect x="348" y="86" width="24" height="70" fill="#10b981"/>
+          <text x="305" y="64" fill="#34d399" font-size="12" font-weight="700">✓ 實體飽滿收在線外＝真破位</text>
+          <polyline points="372,102 455,142 545,64" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="5 3"/>
+          <circle cx="455" cy="142" r="10" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="1.8"/>
+          <text x="435" y="182" fill="#7dd3fc" font-size="12">頂底互換回測</text>
+        </svg>`
+      }
+    ]
+  },
+  {
+    id: "trendline",
+    tab: "📈 趨勢線",
+    title: "趨勢線畫法鐵律（嚴禁切實體）",
+    sub: "工具篇 03｜對齊 U/M 轉拐點，第 3 次觸碰才具備高價值",
+    notePath: "Allen/交易倫_工具篇/3_趨勢線（整理）.md",
+    items: [
+      {
+        id: "tl_body",
+        code: "TL-01",
+        title: "可穿影線・嚴禁切過 K 線實體",
+        badge: "絕對紅線",
+        judge: "趨勢線連結兩個以上明顯 U 轉／M 轉拐點，貼合波段結構",
+        action: "優先連影線極點；必要時可略微穿過尖刺影線以貼合多數起點",
+        ban: "絕對禁止斜線從任何 K 線實體中間切過去；禁止為了湊點位強行微調斜率",
+        notePath: "Allen/交易倫_工具篇/3_趨勢線（整理）.md",
+        svg: `<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+          <rect class="bg" width="640" height="300" fill="#0d1117"/>
+          <line x1="60" y1="245" x2="310" y2="95" stroke="#10b981" stroke-width="2.4"/>
+          <circle cx="110" cy="215" r="8" fill="#10b981" fill-opacity="0.25" stroke="#10b981" stroke-width="2"/>
+          <circle cx="215" cy="152" r="8" fill="#10b981" fill-opacity="0.25" stroke="#10b981" stroke-width="2"/>
+          <circle cx="285" cy="110" r="10" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="2"/>
+          <text x="64" y="54" fill="#34d399" font-size="13" font-weight="700">✓ 正確：貼合 U 轉・第 3 觸碰具價值</text>
+          <text x="98" y="242" fill="#94a3b8" font-size="11">1</text>
+          <text x="206" y="180" fill="#94a3b8" font-size="11">2（拉開距離）</text>
+          <text x="265" y="140" fill="#7dd3fc" font-size="11">3（高價值觸碰）</text>
+          <line x1="330" y1="20" x2="330" y2="280" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
+          <rect x="445" y="128" width="20" height="54" fill="#10b981"/>
+          <line x1="370" y1="230" x2="590" y2="105" stroke="#ef4444" stroke-width="2.4"/>
+          <text x="366" y="54" fill="#f87171" font-size="13" font-weight="700">✕ 違規：趨勢線切過 K 線實體</text>
+          <circle cx="455" cy="175" r="18" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 3"/>
+        </svg>`
+      },
+      {
+        id: "tl_3rd",
+        code: "TL-02",
+        title: "前兩點拉開距離・第 3 觸碰才具價值",
+        badge: "節奏過濾",
+        judge: "兩點決定一條線（畫線用），第 3 點回踩反應才是市場共識驗證",
+        action: "確認前兩點間距充分拉開後，等待第 3 次觸碰搭配 EMA50／結構反轉訊號",
+        ban: "禁止拿緊鄰幾根 K 線連出一條陡峭短線當趨勢線交易",
+        notePath: "Allen/交易倫_工具篇/3_趨勢線（整理）.md",
+        svg: null
+      }
+    ]
+  },
+  {
+    id: "sd",
+    tab: "🧱 供需區 SD",
+    title: "供應與需求區（只做首次新鮮回測）",
+    sub: "工具篇 05 / 06｜抓強動能爆發底座，破前結構才算有效",
+    notePath: "Allen/交易倫_工具篇/5_供應需求（整理）.md",
+    items: [
+      {
+        id: "sd_origin",
+        code: "SD-01",
+        title: "垂直爆發前最後反向 K / <10 根窄基地",
+        badge: "有效底座",
+        judge: "上漲需求區必須真正打破前高（BOS）；下跌供應區必須打破前低",
+        action: "框選強動能垂直起爆前最後一根反向 K 線（或 <10 根緊密盤整基地）",
+        ban: "禁止框選超過 10 根的寬大震盪區；沒有破高/破低的起漲不算有效需求區",
+        notePath: "Allen/交易倫_工具篇/5_供應需求（整理）.md",
+        svg: `<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+          <rect class="bg" width="640" height="300" fill="#0d1117"/>
+          <line x1="60" y1="120" x2="380" y2="120" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+          <text x="64" y="112" fill="#94a3b8" font-size="11.5">前波高點（必須強勢突破 BOS）</text>
+          <rect x="145" y="196" width="18" height="32" fill="#ef4444"/>
+          <rect x="140" y="192" width="440" height="40" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-width="1.4"/>
+          <text x="148" y="252" fill="#34d399" font-size="12" font-weight="600">需求區＝垂直爆發前最後反向陰線</text>
+          <rect x="180" y="148" width="18" height="56" fill="#10b981"/>
+          <rect x="206" y="78" width="20" height="76" fill="#10b981"/>
+          <text x="235" y="88" fill="#34d399" font-size="12" font-weight="700">✓ 強動能破前高（BOS）</text>
+          <polyline points="226,86 350,204 420,96" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
+          <circle cx="350" cy="204" r="11" fill="#10b981" fill-opacity="0.25" stroke="#10b981" stroke-width="2"/>
+          <text x="305" y="176" fill="#7dd3fc" font-size="12" font-weight="700">✓ 首次回測（新鮮！）</text>
+          <polyline points="420,96 495,212 555,265" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="458" y="176" fill="#f87171" font-size="12" font-weight="700">✕ 二次以上＝作廢</text>
+        </svg>`
+      },
+      {
+        id: "sd_fresh",
+        code: "SD-02",
+        title: "嚴格只做「首次回測」（新鮮度原則）",
+        badge: "一次消耗",
+        judge: "供需區的未成交機構訂單在第一次回測時即被消耗大半",
+        action: "標記區間後只關注首次回踩反應；回測過即把區域縮短封存",
+        ban: "禁止重複進場已被回測過 2 次以上的舊供需區（極易直接穿破）",
+        notePath: "Allen/交易倫_工具篇/6_供需例子（整理）.md",
+        svg: null
+      }
+    ]
+  },
+  {
+    id: "wave",
+    tab: "🌊 衝動修正",
+    title: "衝動波 vs 修正波（黃金環境篩選）",
+    sub: "工具篇 07 / 08 ＋ v1.0 Day 3｜只做強動能＋低波動，避開飛刀與噪音",
+    notePath: "Allen/交易倫_工具篇/7_趨勢解析（整理）.md",
+    items: [
+      {
+        id: "wv_start",
+        code: "WV-01",
+        title: "威科夫吸籌／派發箱體・長實體爆破起算",
+        badge: "算浪起點",
+        judge: "只有帶長實體大陽／大陰線徹底遠離震盪箱體邊界，才算確立第 1 衝動浪",
+        action: "等箱體強勢破出並走出回調拐點後，再切入後續順勢推演",
+        ban: "禁止把箱體內部小陰小陽猶豫走勢誤認成「第 1 浪」並提早數浪",
+        notePath: "Allen/交易倫_工具篇/7_趨勢解析（整理）.md",
+        svg: `<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+          <rect class="bg" width="640" height="300" fill="#0d1117"/>
+          <rect x="30" y="130" width="260" height="110" rx="8" fill="#10b981" fill-opacity="0.08" stroke="#10b981" stroke-width="1.2"/>
+          <text x="42" y="120" fill="#34d399" font-size="12.5" font-weight="700">✓ 黃金環境：強動能＋低波動</text>
+          <polyline points="45,220 95,155 135,180 190,145 270,190" fill="none" stroke="#10b981" stroke-width="2.5"/>
+          <text x="48" y="258" fill="#94a3b8" font-size="11.5">衝動乾淨利落・修正平緩有秩序</text>
+          <rect x="340" y="100" width="270" height="140" rx="8" fill="#ef4444" fill-opacity="0.08" stroke="#ef4444" stroke-width="1.2"/>
+          <text x="352" y="90" fill="#f87171" font-size="12.5" font-weight="700">✕ 觀望環境：急跌飛刀／高波動噪音</text>
+          <polyline points="355,120 385,225 415,130 445,220 480,125 515,230 585,140" fill="none" stroke="#ef4444" stroke-width="2.2"/>
+          <text x="355" y="258" fill="#94a3b8" font-size="11.5">上下長影掃損・毫無節奏＝直接觀望</text>
+        </svg>`
+      },
+      {
+        id: "wv_env",
+        code: "WV-02",
+        title: "只做「強動能＋低波動」・拒接急跌飛刀",
+        badge: "環境過濾",
+        judge: "黃金環境具備「推動果斷、回調階梯式縮小且低波動」特徵",
+        action: "看到高波動寬幅亂掃或無減速急殺，直接標記觀望換下一個品種",
+        ban: "禁止在無止跌訊號的急殺瀑布中逆勢接飛刀",
+        notePath: "Allen/交易倫_工具篇/8_趨勢解析深入（整理）.md",
+        svg: null
+      }
+    ]
+  },
+  {
+    id: "bridge",
+    tab: "🧭 介面與策略銜接",
+    title: "29 課看盤標準 ＆ 基礎裸 K × 三大策略分工",
+    sub: "L0 憲法總綱｜解惑：為什麼 44 張實戰圖不重畫 2+2 SNR？",
+    notePath: "System/00_AI_最新規則憲法_Allen.md",
+    items: [
+      {
+        id: "sys_ui",
+        code: "SYS-01",
+        title: "29 課唯一看盤介面標準（已廢止舊 6 分屏 / EMA20）",
+        badge: "憲法基準",
+        judge: "四分屏（1D / 4H / 1H / 5M）＋ 紐約時區 ＋ OANDA / 盈透數據源",
+        action: "全圖唯一紅 EMA50；5M 掛三層 Traditional Pivot 純 P 軸（月紫/週深綠/日淺綠）＋ Weekly Open ＋ Killzones",
+        ban: "嚴禁再掛已廢止的 EMA20 / 六分屏；支撐與阻力先於 4H/1H 畫好 2+2 地圖再切入策略",
+        notePath: "System/00_AI_最新規則憲法_Allen.md",
+        svg: null
+      },
+      {
+        id: "sys_bridge",
+        code: "SYS-02",
+        title: "基礎裸 K（地圖）× 三大策略（扳機）雙層分工",
+        badge: "核心心法",
+        judge: "基礎手冊（Gate 1）負責畫戰場地圖；實戰手冊（44 張 SVG）負責執行進場與移損",
+        action: "① 先用 2+2 SNR / 趨勢線 / 供需區定空間與障礙 → ② 確認無 1:1R 障礙阻擋 → ③ 套用 REV / BRK / LIQ 扣動扳機",
+        ban: "切勿把兩層混為一談，也切勿跳過地圖與 1:1.2R 障礙檢查直接看 5M 形態下單",
+        notePath: "01_我的交易憲法與SOP/3_頂級交易員養成SOP.md",
+        svg: `<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+          <rect class="bg" width="640" height="300" fill="#0d1117"/>
+          <rect x="34" y="46" width="248" height="206" rx="12" fill="#38bdf8" fill-opacity="0.10" stroke="#38bdf8" stroke-width="1.6"/>
+          <text x="54" y="78" fill="#38bdf8" font-size="14" font-weight="700">Layer 1｜📘 基礎手冊（畫地圖）</text>
+          <text x="54" y="110" fill="#e2e8f0" font-size="12">• 2+2 支撐阻力（二次測試確認）</text>
+          <text x="54" y="138" fill="#e2e8f0" font-size="12">• 趨勢線（U/M 轉・不切實體）</text>
+          <text x="54" y="166" fill="#e2e8f0" font-size="12">• 供需區（破高破低・僅首次）</text>
+          <text x="54" y="194" fill="#e2e8f0" font-size="12">• 衝動環境（避開飛刀與噪音）</text>
+          <text x="54" y="230" fill="#fbbf24" font-size="12" font-weight="600">→ 輸出：前方障礙 ＆ 1:1.2R 空間</text>
+          <path d="M 290 150 L 344 150" stroke="#94a3b8" stroke-width="2.4" marker-end="url(#arr)"/>
+          <polygon points="344,143 356,150 344,157" fill="#94a3b8"/>
+          <rect x="362" y="46" width="244" height="206" rx="12" fill="#10b981" fill-opacity="0.10" stroke="#10b981" stroke-width="1.6"/>
+          <text x="382" y="78" fill="#34d399" font-size="14" font-weight="700">Layer 2｜📖 實戰手冊（扣扳機）</text>
+          <text x="382" y="110" fill="#e2e8f0" font-size="12">• REV 動能回流（1H EMA50）</text>
+          <text x="382" y="138" fill="#e2e8f0" font-size="12">• BRK 壓縮破位（四均線突破）</text>
+          <text x="382" y="166" fill="#e2e8f0" font-size="12">• LIQ 流動性獵殺（內外清掃）</text>
+          <text x="382" y="194" fill="#e2e8f0" font-size="12">• 5M OB 精準進場 ＋ 動態移損</text>
+          <text x="382" y="230" fill="#34d399" font-size="12" font-weight="600">→ 輸出：授權進場 ＋ 算倉執行</text>
+        </svg>`
+      }
+    ]
+  }
+];
+
+var BaseManualModal = class extends import_obsidian4.Modal {
+  constructor(app, options = {}) {
+    super(app);
+    this.options = options;
+    this.activeSecIdx = 0;
+    this.activeItemIdx = 0;
+    this.checkMap = this.loadChecks();
+    this._keyHandler = null;
+  }
+  loadChecks() {
+    try {
+      const raw = localStorage.getItem(BASE_MANUAL_CHECKS_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && typeof p === "object") return p;
+      }
+    } catch {}
+    return {};
+  }
+  saveChecks() {
+    try {
+      localStorage.setItem(BASE_MANUAL_CHECKS_KEY, JSON.stringify(this.checkMap));
+    } catch {}
+  }
+  getCheck(id) {
+    return this.checkMap[id] || "none";
+  }
+  setCheck(id, val, autoAdvance = false) {
+    this.checkMap[id] = val;
+    this.saveChecks();
+    if (autoAdvance && val === "pass") {
+      const sec = BASE_MANUAL_SECTIONS[this.activeSecIdx];
+      if (sec && this.activeItemIdx < sec.items.length - 1) {
+        this.activeItemIdx += 1;
+      } else if (this.activeSecIdx < BASE_MANUAL_SECTIONS.length - 1) {
+        this.activeSecIdx += 1;
+        this.activeItemIdx = 0;
+      }
+    }
+    this.render();
+  }
+  onOpen() {
+    this.modalEl.addClass("tos-replay-modal", "tos-stepper-modal", "tos-base-modal");
+    syncHideWinBtns(this.modalEl, true);
+    this._keyHandler = (ev) => {
+      if (ev.target && ["INPUT", "TEXTAREA", "SELECT"].includes(ev.target.tagName)) return;
+      const sec = BASE_MANUAL_SECTIONS[this.activeSecIdx];
+      const item = sec?.items?.[this.activeItemIdx];
+      if (ev.key === "ArrowDown") {
+        ev.preventDefault();
+        if (sec && sec.items.length > 0) {
+          this.activeItemIdx = (this.activeItemIdx + 1) % sec.items.length;
+          this.render();
+        }
+      } else if (ev.key === "ArrowUp") {
+        ev.preventDefault();
+        if (sec && sec.items.length > 0) {
+          this.activeItemIdx = (this.activeItemIdx - 1 + sec.items.length) % sec.items.length;
+          this.render();
+        }
+      } else if (ev.key === "ArrowRight") {
+        ev.preventDefault();
+        this.activeSecIdx = (this.activeSecIdx + 1) % BASE_MANUAL_SECTIONS.length;
+        this.activeItemIdx = 0;
+        this.render();
+      } else if (ev.key === "ArrowLeft") {
+        ev.preventDefault();
+        this.activeSecIdx = (this.activeSecIdx - 1 + BASE_MANUAL_SECTIONS.length) % BASE_MANUAL_SECTIONS.length;
+        this.activeItemIdx = 0;
+        this.render();
+      } else if ((ev.key === " " || ev.key === "Enter") && item) {
+        ev.preventDefault();
+        this.setCheck(item.id, "pass", true);
+      } else if ((ev.key === "x" || ev.key === "X") && item) {
+        ev.preventDefault();
+        this.setCheck(item.id, "veto", false);
+      } else if (ev.key === "t" || ev.key === "T") {
+        ev.preventDefault();
+        cycleChartThemeMode();
+      } else if (ev.key === "r" || ev.key === "R") {
+        ev.preventDefault();
+        this.checkMap = {};
+        this.saveChecks();
+        this.render();
+      }
+    };
+    window.addEventListener("keydown", this._keyHandler);
+    this.render();
+  }
+  onClose() {
+    if (this._keyHandler) {
+      window.removeEventListener("keydown", this._keyHandler);
+      this._keyHandler = null;
+    }
+    syncHideWinBtns(this.modalEl, false);
+    this.contentEl.empty();
+  }
+  render() {
+    const { contentEl } = this;
+    contentEl.empty();
+    const sec = BASE_MANUAL_SECTIONS[this.activeSecIdx] || BASE_MANUAL_SECTIONS[0];
+    const safeIdx = Math.max(0, Math.min(sec.items.length - 1, this.activeItemIdx));
+    const item = sec.items[safeIdx] || sec.items[0];
+
+    const allItems = BASE_MANUAL_SECTIONS.flatMap((s) => s.items);
+    const passCount = allItems.filter((x) => this.getCheck(x.id) === "pass").length;
+
+    const shell = contentEl.createDiv({ cls: "tos-stepper-shell tos-base-shell" });
+    const topBar = shell.createDiv({ cls: "tos-stepper-top" });
+    const tabs = topBar.createDiv({ cls: "tos-stepper-tabs" });
+    BASE_MANUAL_SECTIONS.forEach((s, idx) => {
+      const secPass = s.items.filter((x) => this.getCheck(x.id) === "pass").length;
+      const btn = tabs.createEl("button", {
+        cls: `tos-stepper-tab ${idx === this.activeSecIdx ? "is-active" : ""}`,
+        text: `${s.tab} (${secPass}/${s.items.length})`
+      });
+      btn.type = "button";
+      btn.onclick = () => {
+        this.activeSecIdx = idx;
+        this.activeItemIdx = 0;
+        this.render();
+      };
+    });
+
+    const rightGrp = topBar.createDiv({ cls: "tos-stepper-edit-grp" });
+    rightGrp.createSpan({
+      cls: "tos-base-progress-pill",
+      text: `Gate 1 基礎核對 ${passCount}/${allItems.length}`
+    });
+    const themeBtn = rightGrp.createEl("button", { cls: "tos-stepper-edit-btn tos-chart-theme-btn" });
+    themeBtn.type = "button";
+    themeBtn.onclick = () => cycleChartThemeMode();
+    applyChartThemeMode(getChartThemeMode(), false);
+
+    const resetBtn = rightGrp.createEl("button", {
+      cls: "tos-stepper-edit-btn",
+      text: "↺ 重置",
+      title: "清空基礎手冊全部打勾狀態 (R)"
+    });
+    resetBtn.type = "button";
+    resetBtn.onclick = () => {
+      this.checkMap = {};
+      this.saveChecks();
+      this.render();
+    };
+    const closeBtn = rightGrp.createEl("button", {
+      cls: "tos-stepper-edit-btn",
+      text: "✕ 關閉",
+      title: "關閉視窗 (Esc)"
+    });
+    closeBtn.type = "button";
+    closeBtn.onclick = () => this.close();
+
+    const body = shell.createDiv({ cls: "tos-base-body" });
+    const left = body.createDiv({ cls: "tos-base-left" });
+    const leftHdr = left.createDiv({ cls: "tos-base-left-hdr" });
+    leftHdr.createDiv({ cls: "tos-base-sec-title", text: sec.title });
+    leftHdr.createDiv({ cls: "tos-base-sec-sub", text: sec.sub });
+
+    const list = left.createDiv({ cls: "tos-stepper-checklist tos-base-checklist" });
+    sec.items.forEach((it, idx) => {
+      const st = this.getCheck(it.id);
+      const card = list.createDiv({
+        cls: `tos-stepper-check-item ${idx === safeIdx ? "is-active" : ""} is-st-${st}`
+      });
+      card.onclick = () => {
+        this.activeItemIdx = idx;
+        this.render();
+      };
+      const dot = card.createSpan({
+        cls: `tos-check-dot is-${st}`,
+        text: st === "pass" ? "✓" : st === "veto" ? "✕" : "○"
+      });
+      dot.onclick = (ev) => {
+        ev.stopPropagation();
+        const nxt = st === "none" ? "pass" : st === "pass" ? "veto" : "none";
+        this.setCheck(it.id, nxt, false);
+      };
+      card.createSpan({ cls: "tos-diag-code-pill", text: it.code });
+      card.createSpan({ cls: "tos-stepper-check-title", text: it.title });
+      card.createSpan({ cls: "tos-base-badge", text: it.badge });
+    });
+
+    const actRow = left.createDiv({ cls: "tos-base-act-row" });
+    const passBtn = actRow.createEl("button", {
+      cls: "tos-base-btn is-pass",
+      text: "✓ 符合標準 (Space)"
+    });
+    passBtn.type = "button";
+    passBtn.onclick = () => this.setCheck(item.id, "pass", true);
+    const vetoBtn = actRow.createEl("button", {
+      cls: "tos-base-btn is-veto",
+      text: "✕ 犯規須修正 (X)"
+    });
+    vetoBtn.type = "button";
+    vetoBtn.onclick = () => this.setCheck(item.id, "veto", false);
+
+    const right = body.createDiv({ cls: "tos-base-right" });
+    const stageTop = right.createDiv({ cls: "tos-base-stage-top" });
+    const titleWrap = stageTop.createDiv({ cls: "tos-base-stage-title-wrap" });
+    titleWrap.createSpan({ cls: "tos-diag-code-pill", text: item.code });
+    titleWrap.createSpan({ cls: "tos-base-stage-title", text: item.title });
+    const noteBtn = stageTop.createEl("button", {
+      cls: "tos-stepper-edit-btn",
+      text: "📄 開啟原課筆記"
+    });
+    noteBtn.type = "button";
+    noteBtn.onclick = () => {
+      if (item.notePath) {
+        this.close();
+        this.options.onOpenNote?.(item.notePath);
+      }
+    };
+
+    if (item.svg) {
+      const vis = right.createDiv({ cls: "tos-base-svg-wrap" });
+      vis.innerHTML = item.svg;
+      const svgEl = vis.querySelector("svg");
+      if (svgEl) svgEl.classList.add("tos-diag-svg");
+    }
+
+    const tri = right.createDiv({ cls: "tos-base-tri-grid" });
+    const mkCol = (cls, lbl, txt) => {
+      const box = tri.createDiv({ cls: `tos-base-tri-card ${cls}` });
+      box.createDiv({ cls: "tos-base-tri-lbl", text: lbl });
+      box.createDiv({ cls: "tos-base-tri-txt", text: txt });
+    };
+    mkCol("is-judge", "判｜核心判斷", item.judge);
+    mkCol("is-action", "做｜標準畫法", item.action);
+    mkCol("is-ban", "禁｜常見地雷", item.ban);
+  }
+};
+
 var StrategyReplayModal = class extends import_obsidian4.Modal {
   constructor(app, options = {}) {
     super(app);
@@ -13041,6 +13567,17 @@ ${block}`;
         onOpenNote: (p, hints) => this.openNotePath(p, hints)
       }).open();
     };
+    const baseManualBtn = topToolbar.createEl("button", {
+      cls: "tos-filter-pill tos-base-launch-btn",
+      text: "\u{1F4D8} \u57FA\u790E\u624B\u518A",
+      title: "\u958B\u555F Gate 1 \u88F8 K \u57FA\u790E\u624B\u518A\uFF082+2 \u652F\u6490\u963B\u529B / \u8DA8\u52E2\u7DDA / \u4F9B\u9700\u5340 / \u885D\u52D5\u4FEE\u6B63 / \u770B\u76E4\u6A19\u6E96\uFF09"
+    });
+    baseManualBtn.onclick = (ev) => {
+      ev.stopPropagation();
+      new BaseManualModal(this.app, {
+        onOpenNote: (p, hints) => this.openNotePath(p, hints)
+      }).open();
+    };
     const stagePills = topToolbar.createDiv({ cls: "tos-strat-stage-pills" });
     const STAGES = [
       { id: "all", label: "\u5168\u90E8" },
@@ -13831,6 +14368,17 @@ ${isFull ? "\u5DF2\u901A\u95DC" : gb.need}
     manualQuickBtn.type = "button";
     manualQuickBtn.onclick = () => {
       new StrategyReplayModal(this.app, {
+        onOpenNote: (p, hints) => this.openNotePath(p, hints)
+      }).open();
+    };
+    const baseQuickBtn = tabsRight.createEl("button", {
+      cls: "tos-top-base-btn",
+      text: "\u{1F4D8} \u57FA\u790E\u624B\u518A",
+      title: "\u96A8\u6642 1 \u79D2\u6AA2\u6838 Gate 1 \u88F8 K \u5730\u5716\uFF082+2 SNR / \u8DA8\u52E2\u7DDA / \u4F9B\u9700\u5340 / \u8207\u4E09\u5927\u7B56\u7565\u5206\u5DE5\uFF09"
+    });
+    baseQuickBtn.type = "button";
+    baseQuickBtn.onclick = () => {
+      new BaseManualModal(this.app, {
         onOpenNote: (p, hints) => this.openNotePath(p, hints)
       }).open();
     };

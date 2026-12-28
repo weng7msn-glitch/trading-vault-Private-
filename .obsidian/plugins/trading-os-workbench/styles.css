@@ -13187,3 +13187,200 @@ body.theme-light .tos-top-manual-btn {
   border: none !important;
   padding: 12px 18px 12px !important;
 }
+
+/* ============================================================================
+   📘 基礎手冊（Gate 1 裸 K 地圖與看盤標準）
+   ============================================================================ */
+.tos-top-base-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid rgba(16, 185, 129, 0.42);
+  background: rgba(16, 185, 129, 0.12);
+  color: #34d399;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.tos-top-base-btn:hover {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: #34d399;
+}
+.tos-base-launch-btn {
+  border-color: color-mix(in srgb, #10b981 48%, transparent) !important;
+  background: color-mix(in srgb, #10b981 12%, transparent) !important;
+  color: #34d399 !important;
+  font-weight: 700;
+}
+.tos-base-launch-btn:hover {
+  border-color: #10b981 !important;
+  background: color-mix(in srgb, #10b981 22%, transparent) !important;
+}
+.tos-base-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  gap: 10px;
+}
+.tos-base-progress-pill {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34d399;
+}
+.tos-base-body {
+  display: grid;
+  grid-template-columns: minmax(280px, 34%) 1fr;
+  gap: 14px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.tos-base-left {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--background-secondary);
+}
+.tos-base-sec-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-normal);
+}
+.tos-base-sec-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.tos-base-checklist {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden !important;
+  padding: 4px 6px;
+}
+.tos-base-badge {
+  margin-left: auto;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.tos-base-act-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.tos-base-btn {
+  height: 34px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tos-base-btn.is-pass {
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+}
+.tos-base-btn.is-pass:hover {
+  background: rgba(16, 185, 129, 0.24);
+}
+.tos-base-btn.is-veto {
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.14);
+  color: #f87171;
+}
+.tos-base-btn.is-veto:hover {
+  background: rgba(239, 68, 68, 0.24);
+}
+.tos-base-right {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: var(--background-primary);
+  overflow-y: auto;
+}
+.tos-base-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tos-base-stage-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tos-base-stage-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-normal);
+}
+.tos-base-svg-wrap {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--background-modifier-border);
+  background: #0d1117;
+}
+.tos-base-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  max-height: 340px;
+  display: block;
+}
+.tos-base-tri-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.tos-base-tri-card {
+  border-radius: 10px;
+  padding: 11px 13px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+}
+.tos-base-tri-card.is-judge { border-left: 3px solid #38bdf8; }
+.tos-base-tri-card.is-action { border-left: 3px solid #10b981; }
+.tos-base-tri-card.is-ban { border-left: 3px solid #ef4444; }
+.tos-base-tri-lbl {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.tos-base-tri-card.is-judge .tos-base-tri-lbl { color: #38bdf8; }
+.tos-base-tri-card.is-action .tos-base-tri-lbl { color: #34d399; }
+.tos-base-tri-card.is-ban .tos-base-tri-lbl { color: #f87171; }
+.tos-base-tri-txt {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-normal);
+}
+@media (max-width: 860px) {
+  .tos-base-body {
+    grid-template-columns: 1fr;
+  }
+  .tos-base-tri-grid {
+    grid-template-columns: 1fr;
+  }
+}
