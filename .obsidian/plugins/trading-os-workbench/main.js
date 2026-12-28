@@ -5249,6 +5249,12 @@ function baseZone(x, y, w, h, clr, op = 0.16, stroke = true) {
   const st = stroke ? ` stroke="${clr}" stroke-width="1.6"` : "";
   return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${clr}" fill-opacity="${op}"${st}/>`;
 }
+function baseBar(x, bodyTop, bodyH, isUp, wickTop, wickBot, w = 24) {
+  const cx = x + w / 2;
+  const fill = isUp ? "#8B9BB4" : "#161A23";
+  const stroke = isUp ? "#CBD5E1" : "#64748B";
+  return `<line x1="${cx}" y1="${wickTop}" x2="${cx}" y2="${wickBot}" stroke="${stroke}" stroke-width="2.2" stroke-linecap="round"/><rect x="${x}" y="${bodyTop}" width="${w}" height="${Math.max(8, bodyH)}" rx="1.5" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
+}
 
 var BASE_MANUAL_SECTIONS = [
   {
@@ -5263,11 +5269,11 @@ var BASE_MANUAL_SECTIONS = [
         title: "近場只留 2 支撐 ＋ 2 阻力",
         badge: "畫面降噪",
         judge: "只標記離現價最近、最顯眼的 2 條阻力與 2 條支撐（遠處歷史線先隱藏）",
-        action: "畫水平線必按住 Shift 或用 Alt+H 鎖平；找不到轉折點就切換線圖（Line Chart）鎖定近場防線",
-        ban: "禁止畫滿十幾條蜘蛛網水平線干擾判斷；禁止斜歪手畫水平線",
+        action: "畫水平線必按住 Shift 或用 Alt+H 鎖平，找不到轉折點就切換線圖（Line Chart）鎖定近場防線",
+        ban: "禁止畫滿十幾條蜘蛛網水平線干擾判斷，禁止斜歪手畫水平線",
         source: { label: "📺 工具篇04 · 07:41 | 極簡線位原則：近場 2 支撐＋2 阻力", notePath: NOTE_SNR_04 },
         svg: wrapSvg16x9(
-          `<text x="600" y="50" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">近場只留 2 支撐 ＋ 2 阻力（其餘遠處線全數隱藏）</text>` +
+          `<text x="600" y="50" fill="#E2E8F0" font-size="30" font-weight="800" text-anchor="middle">近場只留 2 支撐 ＋ 2 阻力（其餘遠處線全數隱藏）</text>` +
           baseZone(54, 96, 1092, 34, "#f23645", 0.14) +
           `<line x1="54" y1="113" x2="1146" y2="113" stroke="#f23645" stroke-width="2" stroke-dasharray="8 6"/>` +
           `<text x="72" y="88" fill="#f23645" font-size="18" font-weight="700">R2 近場第二阻力（Shift / Alt+H 鎖平）</text>` +
@@ -5280,27 +5286,27 @@ var BASE_MANUAL_SECTIONS = [
           baseZone(54, 540, 1092, 34, "#089981", 0.14) +
           `<line x1="54" y1="557" x2="1146" y2="557" stroke="#089981" stroke-width="2" stroke-dasharray="8 6"/>` +
           `<text x="72" y="596" fill="#089981" font-size="18" font-weight="700">S2 近場第二支撐（維持 2+2，禁止蜘蛛網多線）</text>` +
-          tvBar(120, 340, 96, true, 322, 452, 24) +
-          tvBar(158, 250, 90, true, 232, 356, 24) +
-          tvBar(196, 214, 44, true, 198, 272, 24) +
-          tvBar(234, 218, 62, false, 206, 298, 24) +
-          tvBar(272, 280, 76, false, 266, 374, 24) +
-          tvBar(310, 356, 78, false, 342, 456, 24) +
-          tvBar(348, 382, 54, true, 366, 454, 24) +
-          tvBar(386, 314, 68, true, 298, 398, 24) +
-          tvBar(424, 252, 62, true, 234, 330, 24) +
-          tvBar(462, 216, 44, false, 202, 276, 24) +
-          tvBar(500, 260, 74, false, 246, 350, 24) +
-          tvBar(538, 334, 84, false, 320, 448, 24) +
-          tvBar(576, 376, 58, true, 358, 456, 24) +
-          tvBar(614, 310, 66, true, 296, 390, 24) +
-          tvBar(652, 246, 64, true, 228, 326, 24) +
-          tvBar(690, 216, 42, false, 200, 272, 24) +
-          tvBar(728, 258, 66, false, 244, 342, 24) +
-          tvBar(766, 324, 62, false, 310, 404, 24) +
-          tvBar(804, 340, 48, true, 324, 402, 24) +
-          tvBar(842, 286, 54, true, 272, 356, 24) +
-          tvBar(880, 290, 60, false, 276, 368, 24) +
+          baseBar(120, 340, 96, true, 322, 452, 24) +
+          baseBar(158, 250, 90, true, 232, 356, 24) +
+          baseBar(196, 214, 44, true, 198, 272, 24) +
+          baseBar(234, 218, 62, false, 206, 298, 24) +
+          baseBar(272, 280, 76, false, 266, 374, 24) +
+          baseBar(310, 356, 78, false, 342, 456, 24) +
+          baseBar(348, 382, 54, true, 366, 454, 24) +
+          baseBar(386, 314, 68, true, 298, 398, 24) +
+          baseBar(424, 252, 62, true, 234, 330, 24) +
+          baseBar(462, 216, 44, false, 202, 276, 24) +
+          baseBar(500, 260, 74, false, 246, 350, 24) +
+          baseBar(538, 334, 84, false, 320, 448, 24) +
+          baseBar(576, 376, 58, true, 358, 456, 24) +
+          baseBar(614, 310, 66, true, 296, 390, 24) +
+          baseBar(652, 246, 64, true, 228, 326, 24) +
+          baseBar(690, 216, 42, false, 200, 272, 24) +
+          baseBar(728, 258, 66, false, 244, 342, 24) +
+          baseBar(766, 324, 62, false, 310, 404, 24) +
+          baseBar(804, 340, 48, true, 324, 402, 24) +
+          baseBar(842, 286, 54, true, 272, 356, 24) +
+          baseBar(880, 290, 60, false, 276, 368, 24) +
           badgeOk(980, 632, 15) +
           `<text x="1006" y="639" fill="#089981" font-size="19" font-weight="700">圖面極簡 2+2</text>`
         )
@@ -5310,41 +5316,41 @@ var BASE_MANUAL_SECTIONS = [
         code: "SNR-02",
         title: "初次 U 轉零交易價值（必等二次測試）",
         badge: "最高優先",
-        judge: "一次形成 → 二次確認 → 三次交易；首次走出倒 U 轉或 V 反尚未證明主力防守存在",
-        action: "先畫出區域靜待觀察；等價格脫離後回來「第二次測試並再次出現 U 轉反應」才確認有效",
-        ban: "禁止看到第一次 U 轉就左側盲接；同時警惕碰太多次反而越來越弱",
+        judge: "一次形成 → 二次確認 → 三次交易，首次走出倒 U 轉或 V 反尚未證明主力防守存在",
+        action: "先畫出區域靜待觀察，等價格脫離後回來「第二次測試並再次出現 U 轉反應」才確認有效",
+        ban: "禁止看到第一次 U 轉就左側盲接，同時警惕碰太多次反而越來越弱",
         source: { label: "📺 工具篇04 · 02:08 | 一次形成 → 二次確認 / 02:23 | 測試越多越弱律", notePath: NOTE_SNR_04 },
         svg: wrapSvg16x9(
-          `<text x="600" y="50" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">初次 U 轉零交易價值｜必等「第二次測試確認」才算數</text>` +
+          `<text x="600" y="50" fill="#E2E8F0" font-size="30" font-weight="800" text-anchor="middle">初次 U 轉零交易價值｜必等「第二次測試確認」才算數</text>` +
           baseZone(60, 128, 1080, 52, "#f59e0b", 0.16) +
           `<text x="76" y="114" fill="#fbbf24" font-size="19" font-weight="700">阻力緩衝區（最高影線 ↔ 實體收盤價）</text>` +
-          tvBar(120, 390, 90, true, 376, 496, 24) +
-          tvBar(160, 290, 100, true, 274, 404, 24) +
-          tvBar(200, 180, 110, true, 134, 304, 24) +
-          tvBar(240, 178, 86, false, 144, 282, 24) +
-          tvBar(280, 264, 96, false, 248, 378, 24) +
-          tvBar(320, 360, 88, false, 344, 466, 24) +
+          baseBar(120, 390, 90, true, 376, 496, 24) +
+          baseBar(160, 290, 100, true, 274, 404, 24) +
+          baseBar(200, 180, 110, true, 134, 304, 24) +
+          baseBar(240, 178, 86, false, 144, 282, 24) +
+          baseBar(280, 264, 96, false, 248, 378, 24) +
+          baseBar(320, 360, 88, false, 344, 466, 24) +
           badgeNo(220, 106, 16) +
           `<text x="246" y="113" fill="#f23645" font-size="20" font-weight="800">① 首次 U 轉：零交易價值（只畫線・不進場）</text>` +
-          tvBar(390, 420, 52, true, 402, 488, 24) +
-          tvBar(430, 400, 48, false, 386, 468, 24) +
-          tvBar(470, 412, 50, true, 396, 478, 24) +
-          tvBar(510, 376, 58, true, 360, 450, 24) +
+          baseBar(390, 420, 52, true, 402, 488, 24) +
+          baseBar(430, 400, 48, false, 386, 468, 24) +
+          baseBar(470, 412, 50, true, 396, 478, 24) +
+          baseBar(510, 376, 58, true, 360, 450, 24) +
           `<path d="M 340 486 Q 450 546 565 444" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-dasharray="8 6"/>` +
           `<text x="450" y="566" fill="#38bdf8" font-size="19" font-weight="700" text-anchor="middle">徹底脫離該區・拉開時間與空間回調</text>` +
-          tvBar(575, 290, 86, true, 274, 392, 24) +
-          tvBar(615, 198, 92, true, 174, 306, 24) +
-          tvBar(655, 168, 36, true, 136, 224, 24) +
-          tvBar(695, 172, 92, false, 150, 280, 24) +
-          tvBar(735, 264, 96, false, 248, 378, 24) +
+          baseBar(575, 290, 86, true, 274, 392, 24) +
+          baseBar(615, 198, 92, true, 174, 306, 24) +
+          baseBar(655, 168, 36, true, 136, 224, 24) +
+          baseBar(695, 172, 92, false, 150, 280, 24) +
+          baseBar(735, 264, 96, false, 248, 378, 24) +
           badgeOk(675, 106, 16) +
           `<text x="702" y="113" fill="#089981" font-size="20" font-weight="800">② 第二次測試確認：正式生效！</text>` +
-          tvBar(835, 296, 66, true, 282, 378, 24) +
-          tvBar(875, 226, 70, true, 210, 312, 24) +
-          tvBar(915, 168, 58, true, 142, 242, 24) +
-          tvBar(955, 174, 98, false, 156, 288, 24) +
-          tvBar(995, 272, 114, false, 256, 404, 24) +
-          tvBar(1035, 386, 98, false, 370, 502, 24) +
+          baseBar(835, 296, 66, true, 282, 378, 24) +
+          baseBar(875, 226, 70, true, 210, 312, 24) +
+          baseBar(915, 168, 58, true, 142, 242, 24) +
+          baseBar(955, 174, 98, false, 156, 288, 24) +
+          baseBar(995, 272, 114, false, 256, 404, 24) +
+          baseBar(1035, 386, 98, false, 370, 502, 24) +
           `<text x="955" y="113" fill="#38bdf8" font-size="19" font-weight="800" text-anchor="middle">③ 第三次測試＋反轉訊號：高勝率出手</text>`
         )
       },
@@ -5354,35 +5360,35 @@ var BASE_MANUAL_SECTIONS = [
         title: "緩衝區域畫法 ＋ 時間隔離原則",
         badge: "區域思維",
         judge: "支撐阻力是「從波段極端高低價到實體收盤價」的緩衝區域，非單一死板細線",
-        action: "用矩形框出影線極值到實體收盤；必須徹底脫離該區拉開時間與空間後再回來才算次測",
+        action: "用矩形框出影線極值到實體收盤，必須徹底脫離該區拉開時間與空間後再回來才算次測",
         ban: "禁止把相鄰 3～5 根緊挨著觸碰同一水平的 K 線當成「多次測試確認」",
         source: { label: "📺 工具篇04 · 00:00 | 緩衝區域定義 / 03:00 | 兩種客觀畫法", notePath: NOTE_SNR_04 },
         svg: wrapSvg16x9(
-          `<text x="600" y="50" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">緩衝區域畫法（影線↔實體）＋ 時間隔離原則</text>` +
+          `<text x="600" y="50" fill="#E2E8F0" font-size="30" font-weight="800" text-anchor="middle">緩衝區域畫法（影線↔實體）＋ 時間隔離原則</text>` +
           baseZone(60, 128, 1080, 58, "#38bdf8", 0.14) +
           `<line x1="60" y1="128" x2="1140" y2="128" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6 4"/>` +
           `<line x1="60" y1="186" x2="1140" y2="186" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6 4"/>` +
           `<text x="76" y="114" fill="#7dd3fc" font-size="18" font-weight="700">緩衝區上緣＝最高影線｜下緣＝K 線實體收盤價</text>` +
-          tvBar(110, 320, 96, true, 304, 434, 24) +
-          tvBar(150, 190, 130, true, 146, 336, 24) +
-          tvBar(190, 186, 52, false, 140, 256, 24) +
-          tvBar(230, 188, 48, true, 148, 252, 24) +
-          tvBar(270, 186, 54, false, 138, 260, 24) +
-          tvBar(310, 240, 92, false, 224, 348, 24) +
+          baseBar(110, 320, 96, true, 304, 434, 24) +
+          baseBar(150, 190, 130, true, 146, 336, 24) +
+          baseBar(190, 186, 52, false, 140, 256, 24) +
+          baseBar(230, 188, 48, true, 148, 252, 24) +
+          baseBar(270, 186, 54, false, 138, 260, 24) +
+          baseBar(310, 240, 92, false, 224, 348, 24) +
           `<rect x="138" y="122" width="170" height="148" rx="8" fill="none" stroke="#f23645" stroke-width="2.4" stroke-dasharray="8 6"/>` +
           badgeNo(158, 298, 14) +
           `<text x="180" y="305" fill="#f23645" font-size="18" font-weight="800">相鄰 3~5 根連碰＝只算「同一次測試」</text>` +
-          tvBar(420, 376, 86, false, 360, 480, 24) +
-          tvBar(460, 432, 54, true, 416, 502, 24) +
-          tvBar(500, 410, 48, false, 396, 476, 24) +
-          tvBar(540, 424, 58, true, 408, 498, 24) +
-          tvBar(580, 354, 70, true, 338, 440, 24) +
+          baseBar(420, 376, 86, false, 360, 480, 24) +
+          baseBar(460, 432, 54, true, 416, 502, 24) +
+          baseBar(500, 410, 48, false, 396, 476, 24) +
+          baseBar(540, 424, 58, true, 408, 498, 24) +
+          baseBar(580, 354, 70, true, 338, 440, 24) +
           `<path d="M 350 492 Q 490 554 640 444" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-dasharray="6 5"/>` +
           `<text x="495" y="576" fill="#38bdf8" font-size="18" font-weight="700" text-anchor="middle">徹底脫離緩衝區・拉開時間與空間距離</text>` +
-          tvBar(720, 264, 90, true, 248, 370, 24) +
-          tvBar(760, 186, 78, true, 140, 282, 24) +
-          tvBar(800, 188, 96, false, 144, 302, 24) +
-          tvBar(840, 284, 112, false, 268, 414, 24) +
+          baseBar(720, 264, 90, true, 248, 370, 24) +
+          baseBar(760, 186, 78, true, 140, 282, 24) +
+          baseBar(800, 188, 96, false, 144, 302, 24) +
+          baseBar(840, 284, 112, false, 268, 414, 24) +
           badgeOk(778, 102, 15) +
           `<text x="804" y="109" fill="#089981" font-size="19" font-weight="800">時間隔離後再回來＝有效第二次測試</text>`
         )
@@ -5397,23 +5403,23 @@ var BASE_MANUAL_SECTIONS = [
         ban: "禁止把上影線刺穿、但實體仍收在區域內的假刺穿誤判為真破位",
         source: { label: "📺 工具篇04 · 06:38 | 真假突破驗證 / 04:39 | 破位順勢與極性轉換", notePath: NOTE_SNR_04 },
         svg: wrapSvg16x9(
-          `<text x="600" y="50" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">收盤實體站穩線外才算真破位｜影線刺穿不算突破</text>` +
+          `<text x="600" y="50" fill="#E2E8F0" font-size="30" font-weight="800" text-anchor="middle">收盤實體站穩線外才算真破位｜影線刺穿不算突破</text>` +
           `<line x1="600" y1="86" x2="600" y2="630" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.45" stroke-dasharray="8 6"/>` +
           baseZone(54, 280, 496, 46, "#f59e0b", 0.16) +
-          tvBar(120, 380, 74, true, 364, 470, 26) +
-          tvBar(170, 336, 56, true, 320, 408, 26) +
-          tvBar(220, 326, 62, false, 206, 406, 26) +
-          tvBar(270, 388, 92, false, 372, 498, 26) +
+          baseBar(120, 380, 74, true, 364, 470, 26) +
+          baseBar(170, 336, 56, true, 320, 408, 26) +
+          baseBar(220, 326, 62, false, 206, 406, 26) +
+          baseBar(270, 388, 92, false, 372, 498, 26) +
           badgeNo(180, 134, 16) +
           `<text x="206" y="142" fill="#f23645" font-size="22" font-weight="800">假突破：僅影線刺穿</text>` +
           `<text x="234" y="182" fill="#cbd5e1" font-size="18" text-anchor="middle">K 線收盤實體仍在緩衝區內側 → 無效</text>` +
           baseZone(646, 280, 500, 46, "#089981", 0.16) +
-          tvBar(690, 380, 76, true, 366, 472, 26) +
-          tvBar(740, 204, 176, true, 184, 396, 28) +
-          tvBar(794, 210, 58, false, 194, 284, 24) +
-          tvBar(844, 250, 44, true, 234, 310, 24) +
-          tvBar(894, 162, 88, true, 142, 264, 26) +
-          tvBar(946, 108, 66, true, 90, 190, 26) +
+          baseBar(690, 380, 76, true, 366, 472, 26) +
+          baseBar(740, 204, 176, true, 184, 396, 28) +
+          baseBar(794, 210, 58, false, 194, 284, 24) +
+          baseBar(844, 250, 44, true, 234, 310, 24) +
+          baseBar(894, 162, 88, true, 142, 264, 26) +
+          baseBar(946, 108, 66, true, 90, 190, 26) +
           badgeOk(770, 134, 16) +
           `<text x="796" y="142" fill="#089981" font-size="22" font-weight="800">真破位：實體飽滿站穩外側</text>` +
           `<text x="868" y="364" fill="#38bdf8" font-size="18" font-weight="700" text-anchor="middle">原阻力 → 極性轉換成支撐回踩</text>`
@@ -5433,34 +5439,34 @@ var BASE_MANUAL_SECTIONS = [
         title: "可穿影線・嚴禁切過 K 線實體",
         badge: "絕對紅線",
         judge: "趨勢線連結兩個以上明顯 U 轉／M 轉拐點，貼合波段主要斜率結構",
-        action: "優先連影線極點；必要時可略微穿過尖刺影線以貼合多數波段起點",
-        ban: "絕對禁止斜線從任何 K 線實體中間切過去；禁止為了湊點位強行微調斜率",
+        action: "優先連影線極點，必要時可略微穿過尖刺影線以貼合多數波段起點",
+        ban: "絕對禁止斜線從任何 K 線實體中間切過去，禁止為了湊點位強行微調斜率",
         source: { label: "📺 工具篇03 · 00:07 | U/M 轉趨勢線畫法（嚴禁切實體）", notePath: NOTE_TL_03 },
         svg: wrapSvg16x9(
-          `<text x="600" y="50" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">趨勢線鐵律：可穿影線・絕對禁止切過 K 線實體</text>` +
+          `<text x="600" y="50" fill="#E2E8F0" font-size="30" font-weight="800" text-anchor="middle">趨勢線鐵律：可穿影線・絕對禁止切過 K 線實體</text>` +
           `<line x1="600" y1="86" x2="600" y2="630" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.45" stroke-dasharray="8 6"/>` +
           badgeOk(110, 120, 16) +
           `<text x="138" y="128" fill="#089981" font-size="22" font-weight="800">正確：貼合 U 轉低點・僅碰影線</text>` +
-          tvBar(110, 420, 74, false, 404, 528, 24) +
-          tvBar(150, 360, 62, true, 344, 438, 24) +
-          tvBar(190, 330, 54, true, 314, 402, 24) +
-          tvBar(230, 342, 68, false, 326, 444, 24) +
-          tvBar(270, 290, 64, true, 274, 370, 24) +
-          tvBar(310, 240, 68, true, 224, 322, 24) +
-          tvBar(350, 252, 66, false, 238, 358, 24) +
-          tvBar(390, 184, 84, true, 166, 282, 24) +
+          baseBar(110, 420, 74, false, 404, 528, 24) +
+          baseBar(150, 360, 62, true, 344, 438, 24) +
+          baseBar(190, 330, 54, true, 314, 402, 24) +
+          baseBar(230, 342, 68, false, 326, 444, 24) +
+          baseBar(270, 290, 64, true, 274, 370, 24) +
+          baseBar(310, 240, 68, true, 224, 322, 24) +
+          baseBar(350, 252, 66, false, 238, 358, 24) +
+          baseBar(390, 184, 84, true, 166, 282, 24) +
           `<line x1="80" y1="548" x2="480" y2="288" stroke="#089981" stroke-width="3.2"/>` +
           `<circle cx="122" cy="521" r="10" fill="#089981" fill-opacity="0.28" stroke="#089981" stroke-width="2.2"/>` +
           `<circle cx="242" cy="442" r="10" fill="#089981" fill-opacity="0.28" stroke="#089981" stroke-width="2.2"/>` +
           `<circle cx="362" cy="364" r="11" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-width="2.4"/>` +
           badgeNo(680, 120, 16) +
           `<text x="708" y="128" fill="#f23645" font-size="22" font-weight="800">違規：趨勢線穿過 K 線實體</text>` +
-          tvBar(700, 410, 82, false, 394, 514, 24) +
-          tvBar(745, 350, 64, true, 336, 430, 24) +
-          tvBar(790, 320, 96, false, 304, 436, 24) +
-          tvBar(835, 310, 74, true, 294, 400, 24) +
-          tvBar(880, 260, 84, true, 244, 360, 24) +
-          tvBar(925, 224, 90, false, 208, 334, 24) +
+          baseBar(700, 410, 82, false, 394, 514, 24) +
+          baseBar(745, 350, 64, true, 336, 430, 24) +
+          baseBar(790, 320, 96, false, 304, 436, 24) +
+          baseBar(835, 310, 74, true, 294, 400, 24) +
+          baseBar(880, 260, 84, true, 244, 360, 24) +
+          baseBar(925, 224, 90, false, 208, 334, 24) +
           `<line x1="660" y1="510" x2="1060" y2="250" stroke="#f23645" stroke-width="3.2"/>` +
           `<circle cx="802" cy="416" r="24" fill="none" stroke="#f23645" stroke-width="2.4" stroke-dasharray="6 4"/>` +
           `<text x="802" y="478" fill="#f23645" font-size="18" font-weight="700" text-anchor="middle">切穿實體＝無效斜線！</text>`
@@ -5471,36 +5477,36 @@ var BASE_MANUAL_SECTIONS = [
         code: "TL-02",
         title: "前兩點拉開距離・第 3 觸碰才具價值",
         badge: "節奏過濾",
-        judge: "兩點決定一條線（畫線用），第 3 點回踩反應才是市場共識驗證；破線若未破水平不算真反轉",
-        action: "確認 1、2 點間距充分拉開後，於第 3 次觸碰搭配反轉訊號進場；假突破後動態調整斜率",
-        ban: "禁止拿緊鄰幾根 K 線連出一條陡峭短線；禁止只因斜線微破就盲目反手",
+        judge: "兩點決定一條線（畫線用），第 3 點回踩反應才是市場共識驗證，破線若未破水平不算真反轉",
+        action: "確認 1、2 點間距充分拉開後，於第 3 次觸碰搭配反轉訊號進場，假突破後動態調整斜率",
+        ban: "禁止拿緊鄰幾根 K 線連出一條陡峭短線，禁止只因斜線微破就盲目反手",
         source: { label: "📺 工具篇03 · 01:51 | 第 3 次有效觸碰 / 03:08 | 假突破與斜率調整", notePath: NOTE_TL_03 },
         svg: wrapSvg16x9(
-          `<text x="600" y="50" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">前兩點拉開距離 → 第 3 次觸碰才是高價值進場點</text>` +
+          `<text x="600" y="50" fill="#E2E8F0" font-size="30" font-weight="800" text-anchor="middle">前兩點拉開距離 → 第 3 次觸碰才是高價值進場點</text>` +
           `<line x1="90" y1="540" x2="1080" y2="175" stroke="#089981" stroke-width="3"/>` +
-          tvBar(140, 440, 68, false, 422, 520, 24) +
-          tvBar(180, 386, 62, true, 368, 464, 24) +
-          tvBar(220, 356, 56, true, 340, 428, 24) +
-          tvBar(260, 336, 52, true, 320, 404, 24) +
-          tvBar(300, 346, 70, false, 330, 434, 24) +
-          tvBar(340, 376, 66, false, 360, 448, 24) +
-          tvBar(380, 320, 64, true, 304, 398, 24) +
-          tvBar(420, 286, 66, true, 270, 368, 24) +
-          tvBar(460, 250, 68, true, 234, 334, 24) +
-          tvBar(500, 260, 66, false, 246, 344, 24) +
-          tvBar(540, 302, 74, false, 288, 392, 24) +
-          tvBar(580, 326, 62, false, 312, 396, 24) +
-          tvBar(620, 268, 66, true, 252, 350, 24) +
-          tvBar(660, 224, 68, true, 208, 308, 24) +
-          tvBar(700, 186, 64, true, 170, 266, 24) +
-          tvBar(740, 198, 68, false, 182, 284, 24) +
-          tvBar(780, 232, 64, false, 218, 304, 24) +
-          tvBar(820, 188, 72, true, 170, 276, 24) +
-          tvBar(860, 132, 78, true, 112, 226, 24) +
+          baseBar(140, 440, 68, false, 422, 520, 24) +
+          baseBar(180, 386, 62, true, 368, 464, 24) +
+          baseBar(220, 356, 56, true, 340, 428, 24) +
+          baseBar(260, 336, 52, true, 320, 404, 24) +
+          baseBar(300, 346, 70, false, 330, 434, 24) +
+          baseBar(340, 376, 66, false, 360, 448, 24) +
+          baseBar(380, 320, 64, true, 304, 398, 24) +
+          baseBar(420, 286, 66, true, 270, 368, 24) +
+          baseBar(460, 250, 68, true, 234, 334, 24) +
+          baseBar(500, 260, 66, false, 246, 344, 24) +
+          baseBar(540, 302, 74, false, 288, 392, 24) +
+          baseBar(580, 326, 62, false, 312, 396, 24) +
+          baseBar(620, 268, 66, true, 252, 350, 24) +
+          baseBar(660, 224, 68, true, 208, 308, 24) +
+          baseBar(700, 186, 64, true, 170, 266, 24) +
+          baseBar(740, 198, 68, false, 182, 284, 24) +
+          baseBar(780, 232, 64, false, 218, 304, 24) +
+          baseBar(820, 188, 72, true, 170, 276, 24) +
+          baseBar(860, 132, 78, true, 112, 226, 24) +
           `<circle cx="152" cy="517" r="12" fill="#94a3b8" fill-opacity="0.25" stroke="#ffffff" stroke-width="2"/>` +
-          `<text x="152" y="575" fill="#ffffff" font-size="18" font-weight="700" text-anchor="middle">① 起點</text>` +
+          `<text x="152" y="575" fill="#E2E8F0" font-size="18" font-weight="700" text-anchor="middle">① 起點</text>` +
           `<circle cx="592" cy="355" r="12" fill="#94a3b8" fill-opacity="0.25" stroke="#ffffff" stroke-width="2"/>` +
-          `<text x="592" y="438" fill="#ffffff" font-size="18" font-weight="700" text-anchor="middle">② 確認斜率（間距拉開）</text>` +
+          `<text x="592" y="438" fill="#E2E8F0" font-size="18" font-weight="700" text-anchor="middle">② 確認斜率（間距拉開）</text>` +
           `<circle cx="792" cy="281" r="15" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-width="2.5"/>` +
           badgeOk(792, 344, 15) +
           `<text x="820" y="352" fill="#38bdf8" font-size="20" font-weight="800">③ 第 3 觸碰見反轉訊號：高勝率順勢</text>`
@@ -5519,33 +5525,33 @@ var BASE_MANUAL_SECTIONS = [
         code: "SD-01",
         title: "垂直爆發前最後反向 K / <10 根窄基地",
         badge: "有效底座",
-        judge: "上漲需求區必須真正打破前高（BOS）；下跌供應區必須打破前低，且離場動能具壓倒性",
+        judge: "上漲需求區必須真正打破前高（BOS），下跌供應區必須打破前低，且離場動能具壓倒性",
         action: "框選強動能垂直起爆前最後一根反向 K 線（或 <10 根緊密盤整基地）",
-        ban: "禁止框選超過 10 根的寬大橫盤區；沒有破高／破低的起漲不算有效需求區",
+        ban: "禁止框選超過 10 根的寬大橫盤區，沒有破高／破低的起漲不算有效需求區",
         source: { label: "📺 工具篇05 · 04:58 | 基地框選 vs 最後一根反向 K / 11:38 | 少於 10 根窄基地", notePath: NOTE_SD_05 },
         svg: wrapSvg16x9(
-          `<text x="600" y="50" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">供需區畫法：破結構（BOS）前最後反向 K / &lt;10 根窄基地</text>` +
+          `<text x="600" y="50" fill="#E2E8F0" font-size="30" font-weight="800" text-anchor="middle">供需區畫法：破結構（BOS）前最後反向 K / &lt;10 根窄基地</text>` +
           `<line x1="80" y1="240" x2="720" y2="240" stroke="#ffffff" stroke-width="2" stroke-dasharray="8 6" stroke-opacity="0.7"/>` +
           `<text x="94" y="226" fill="#cbd5e1" font-size="18" font-weight="700">前波高點（必須強勢實體突破 BOS）</text>` +
-          tvBar(120, 290, 62, false, 274, 368, 24) +
-          tvBar(160, 250, 52, true, 238, 318, 24) +
-          tvBar(200, 298, 56, false, 282, 370, 24) +
-          tvBar(240, 354, 68, false, 338, 438, 24) +
-          tvBar(280, 422, 64, false, 404, 504, 24) +
+          baseBar(120, 290, 62, false, 274, 368, 24) +
+          baseBar(160, 250, 52, true, 238, 318, 24) +
+          baseBar(200, 298, 56, false, 282, 370, 24) +
+          baseBar(240, 354, 68, false, 338, 438, 24) +
+          baseBar(280, 422, 64, false, 404, 504, 24) +
           baseZone(270, 412, 820, 88, "#089981", 0.16) +
           `<text x="288" y="532" fill="#089981" font-size="19" font-weight="800">需求區＝強動能垂直爆發前最後一根陰線（&lt;10 根窄基地）</text>` +
-          tvBar(324, 310, 128, true, 294, 454, 28) +
-          tvBar(370, 178, 132, true, 160, 326, 28) +
-          tvBar(416, 136, 56, true, 118, 208, 26) +
+          baseBar(324, 310, 128, true, 294, 454, 28) +
+          baseBar(370, 178, 132, true, 160, 326, 28) +
+          baseBar(416, 136, 56, true, 118, 208, 26) +
           badgeOk(454, 108, 15) +
           `<text x="480" y="115" fill="#089981" font-size="20" font-weight="800">垂直大陽線打破前高（BOS）</text>` +
-          tvBar(520, 156, 68, false, 140, 240, 24) +
-          tvBar(560, 224, 72, false, 208, 312, 24) +
-          tvBar(600, 296, 68, false, 280, 380, 24) +
-          tvBar(640, 364, 68, false, 348, 448, 24) +
-          tvBar(680, 372, 66, true, 354, 456, 24) +
-          tvBar(720, 276, 96, true, 258, 388, 26) +
-          tvBar(764, 186, 90, true, 168, 292, 26) +
+          baseBar(520, 156, 68, false, 140, 240, 24) +
+          baseBar(560, 224, 72, false, 208, 312, 24) +
+          baseBar(600, 296, 68, false, 280, 380, 24) +
+          baseBar(640, 364, 68, false, 348, 448, 24) +
+          baseBar(680, 372, 66, true, 354, 456, 24) +
+          baseBar(720, 276, 96, true, 258, 388, 26) +
+          baseBar(764, 186, 90, true, 168, 292, 26) +
           `<circle cx="668" cy="434" r="14" fill="#38bdf8" fill-opacity="0.26" stroke="#38bdf8" stroke-width="2.4"/>` +
           `<text x="692" y="458" fill="#38bdf8" font-size="19" font-weight="800">首次回測見反轉＝有效進場！</text>`
         )
@@ -5555,31 +5561,31 @@ var BASE_MANUAL_SECTIONS = [
         code: "SD-02",
         title: "嚴格只做「首次回測」（新鮮度原則）",
         badge: "一次消耗",
-        judge: "機構未成交大單在第一次回測時即被吃掉大半；回測第二次以上訂單已枯竭",
-        action: "標記供需區後只關注首次回踩減速破位；回測過即縮短封存，不再二次掛單",
-        ban: "禁止重複交易已被回測過 2 次以上的舊供需區；禁止碰邊無腦盲掛限價單",
+        judge: "機構未成交大單在第一次回測時即被吃掉大半，回測第二次以上訂單已枯竭",
+        action: "標記供需區後只關注首次回踩減速破位，回測過即縮短封存，不再二次掛單",
+        ban: "禁止重複交易已被回測過 2 次以上的舊供需區，禁止碰邊無腦盲掛限價單",
         source: { label: "📺 工具篇05 · 06:51 | 新鮮度鐵律：只做第一次回測 / 工具篇06 · 02:54 | 舊區假突破", notePath: NOTE_SD_05 },
         svg: wrapSvg16x9(
-          `<text x="600" y="50" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">供需區新鮮度鐵律：只做第一次回測（二次以上＝作廢）</text>` +
+          `<text x="600" y="50" fill="#E2E8F0" font-size="30" font-weight="800" text-anchor="middle">供需區新鮮度鐵律：只做第一次回測（二次以上＝作廢）</text>` +
           baseZone(80, 404, 1040, 86, "#089981", 0.16) +
           `<text x="98" y="522" fill="#089981" font-size="19" font-weight="700">機構需求區（殘留未成交買單區）</text>` +
-          tvBar(120, 412, 68, false, 396, 496, 24) +
-          tvBar(160, 294, 126, true, 278, 434, 26) +
-          tvBar(204, 194, 100, true, 176, 310, 26) +
-          tvBar(256, 212, 74, false, 196, 304, 24) +
-          tvBar(296, 286, 78, false, 270, 380, 24) +
-          tvBar(336, 364, 68, false, 348, 448, 24) +
-          tvBar(376, 340, 84, true, 324, 440, 24) +
-          tvBar(416, 234, 106, true, 216, 356, 26) +
+          baseBar(120, 412, 68, false, 396, 496, 24) +
+          baseBar(160, 294, 126, true, 278, 434, 26) +
+          baseBar(204, 194, 100, true, 176, 310, 26) +
+          baseBar(256, 212, 74, false, 196, 304, 24) +
+          baseBar(296, 286, 78, false, 270, 380, 24) +
+          baseBar(336, 364, 68, false, 348, 448, 24) +
+          baseBar(376, 340, 84, true, 324, 440, 24) +
+          baseBar(416, 234, 106, true, 216, 356, 26) +
           badgeOk(366, 150, 15) +
           `<text x="392" y="158" fill="#089981" font-size="20" font-weight="800">① 首次回測：新鮮大單湧出！</text>` +
-          tvBar(520, 250, 74, false, 234, 340, 24) +
-          tvBar(560, 324, 82, false, 308, 422, 24) +
-          tvBar(600, 386, 44, true, 370, 448, 24) +
-          tvBar(640, 340, 56, true, 324, 412, 24) +
-          tvBar(680, 354, 70, false, 338, 440, 24) +
-          tvBar(720, 418, 96, false, 402, 530, 24) +
-          tvBar(760, 496, 86, false, 480, 598, 26) +
+          baseBar(520, 250, 74, false, 234, 340, 24) +
+          baseBar(560, 324, 82, false, 308, 422, 24) +
+          baseBar(600, 386, 44, true, 370, 448, 24) +
+          baseBar(640, 340, 56, true, 324, 412, 24) +
+          baseBar(680, 354, 70, false, 338, 440, 24) +
+          baseBar(720, 418, 96, false, 402, 530, 24) +
+          baseBar(760, 496, 86, false, 480, 598, 26) +
           badgeNo(650, 150, 15) +
           `<text x="676" y="158" fill="#f23645" font-size="20" font-weight="800">② 二次以上測試：訂單耗盡・直接穿破止損！</text>`
         )
@@ -5599,29 +5605,29 @@ var BASE_MANUAL_SECTIONS = [
         badge: "算浪起點",
         judge: "只有帶長實體大陽／大陰線徹底遠離吸籌／派發箱體邊界，才算正式確立第 1 衝動浪",
         action: "第 1 浪起爆後耐心等 2 浪緩慢修正結束，全力鎖定「黃金第 3 主升段」",
-        ban: "禁止在吸籌／派發震盪箱體內部熬單；禁止把小碎步猶豫走勢誤數為第 1 浪",
+        ban: "禁止在吸籌／派發震盪箱體內部熬單，禁止把小碎步猶豫走勢誤數為第 1 浪",
         source: { label: "📺 工具篇07 · 03:03 | 衝動波 vs 修正波 / 工具篇08 · 07:31 | 黃金主升段（第 3 浪）", notePath: NOTE_WV_07 },
         svg: wrapSvg16x9(
-          `<text x="600" y="50" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">算浪起點：箱體爆破長實體＝第 1 浪 → 全力抓第 3 主升段</text>` +
+          `<text x="600" y="50" fill="#E2E8F0" font-size="30" font-weight="800" text-anchor="middle">算浪起點：箱體爆破長實體＝第 1 浪 → 全力抓第 3 主升段</text>` +
           baseZone(64, 384, 240, 146, "#94a3b8", 0.14) +
           `<text x="184" y="562" fill="#cbd5e1" font-size="18" font-weight="700" text-anchor="middle">吸籌震盪箱體（空倉觀望）</text>` +
-          tvBar(90, 440, 42, true, 420, 502, 20) +
-          tvBar(124, 426, 46, false, 412, 492, 20) +
-          tvBar(158, 434, 44, true, 416, 498, 20) +
-          tvBar(192, 420, 48, false, 404, 488, 20) +
-          tvBar(226, 430, 42, true, 412, 490, 20) +
-          tvBar(260, 416, 46, false, 400, 482, 20) +
-          tvBar(316, 300, 128, true, 284, 444, 26) +
-          tvBar(356, 186, 114, true, 168, 316, 26) +
+          baseBar(90, 440, 42, true, 420, 502, 20) +
+          baseBar(124, 426, 46, false, 412, 492, 20) +
+          baseBar(158, 434, 44, true, 416, 498, 20) +
+          baseBar(192, 420, 48, false, 404, 488, 20) +
+          baseBar(226, 430, 42, true, 412, 490, 20) +
+          baseBar(260, 416, 46, false, 400, 482, 20) +
+          baseBar(316, 300, 128, true, 284, 444, 26) +
+          baseBar(356, 186, 114, true, 168, 316, 26) +
           `<text x="345" y="150" fill="#089981" font-size="20" font-weight="800">第 1 浪：長實體爆破遠離箱體</text>` +
-          tvBar(416, 198, 48, false, 184, 262, 22) +
-          tvBar(450, 246, 52, false, 232, 314, 22) +
-          tvBar(484, 298, 48, false, 284, 362, 22) +
-          tvBar(518, 332, 44, false, 318, 392, 22) +
+          baseBar(416, 198, 48, false, 184, 262, 22) +
+          baseBar(450, 246, 52, false, 232, 314, 22) +
+          baseBar(484, 298, 48, false, 284, 362, 22) +
+          baseBar(518, 332, 44, false, 318, 392, 22) +
           `<text x="480" y="424" fill="#fbbf24" font-size="18" font-weight="700" text-anchor="middle">第 2 浪：低波動慢回調</text>` +
-          tvBar(570, 266, 98, true, 250, 380, 26) +
-          tvBar(612, 164, 102, true, 146, 282, 26) +
-          tvBar(654, 86, 78, true, 70, 180, 26) +
+          baseBar(570, 266, 98, true, 250, 380, 26) +
+          baseBar(612, 164, 102, true, 146, 282, 26) +
+          baseBar(654, 86, 78, true, 70, 180, 26) +
           badgeOk(714, 118, 16) +
           `<text x="742" y="126" fill="#089981" font-size="22" font-weight="800">第 3 浪：黃金主升段（唯一主力戰場！）</text>`
         )
@@ -5633,31 +5639,31 @@ var BASE_MANUAL_SECTIONS = [
         badge: "環境過濾",
         judge: "黃金環境具備「推動果斷、回調階梯式縮小且無雙向長影亂掃」特徵",
         action: "看到高波動亂掃或無減速急殺，立刻標記觀望、切換下一個乾淨品種",
-        ban: "禁止在無止跌訊號的急殺瀑布中逆勢接飛刀；禁止在建倉洗盤期熬單",
+        ban: "禁止在無止跌訊號的急殺瀑布中逆勢接飛刀，禁止在建倉洗盤期熬單",
         source: { label: "📺 工具篇07 · 11:26 | 強動能＋低波動黃金環境 / 工具篇08 · 06:18 | 建倉洗盤期觀望", notePath: NOTE_WV_08 },
         svg: wrapSvg16x9(
-          `<text x="600" y="50" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">環境篩選：強動能＋低波動（可做）vs 高波動亂掃飛刀（觀望）</text>` +
+          `<text x="600" y="50" fill="#E2E8F0" font-size="30" font-weight="800" text-anchor="middle">環境篩選：強動能＋低波動（可做）vs 高波動亂掃飛刀（觀望）</text>` +
           `<line x1="600" y1="86" x2="600" y2="630" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.45" stroke-dasharray="8 6"/>` +
           badgeOk(90, 114, 16) +
           `<text x="118" y="122" fill="#089981" font-size="22" font-weight="800">黃金環境：強動能＋低波動</text>` +
-          tvBar(100, 390, 94, true, 376, 498, 24) +
-          tvBar(140, 290, 100, true, 274, 404, 24) +
-          tvBar(180, 298, 42, false, 284, 356, 20) +
-          tvBar(216, 336, 44, false, 322, 394, 20) +
-          tvBar(252, 260, 88, true, 244, 364, 24) +
-          tvBar(292, 180, 80, true, 164, 276, 24) +
-          tvBar(332, 188, 38, false, 174, 240, 20) +
-          tvBar(368, 222, 42, false, 208, 278, 20) +
-          tvBar(404, 146, 86, true, 130, 248, 24) +
+          baseBar(100, 390, 94, true, 376, 498, 24) +
+          baseBar(140, 290, 100, true, 274, 404, 24) +
+          baseBar(180, 298, 42, false, 284, 356, 20) +
+          baseBar(216, 336, 44, false, 322, 394, 20) +
+          baseBar(252, 260, 88, true, 244, 364, 24) +
+          baseBar(292, 180, 80, true, 164, 276, 24) +
+          baseBar(332, 188, 38, false, 174, 240, 20) +
+          baseBar(368, 222, 42, false, 208, 278, 20) +
+          baseBar(404, 146, 86, true, 130, 248, 24) +
           `<text x="275" y="558" fill="#cbd5e1" font-size="18" text-anchor="middle">推動乾脆・回調有秩序・低雜訊</text>` +
           badgeNo(660, 114, 16) +
           `<text x="688" y="122" fill="#f23645" font-size="22" font-weight="800">高波動噪音＋無減速飛刀</text>` +
-          tvBar(680, 210, 92, false, 140, 410, 24) +
-          tvBar(724, 250, 110, true, 170, 460, 24) +
-          tvBar(768, 190, 128, false, 130, 440, 24) +
-          tvBar(812, 240, 140, true, 150, 490, 24) +
-          tvBar(856, 260, 150, false, 210, 520, 24) +
-          tvBar(900, 380, 140, false, 340, 560, 24) +
+          baseBar(680, 210, 92, false, 140, 410, 24) +
+          baseBar(724, 250, 110, true, 170, 460, 24) +
+          baseBar(768, 190, 128, false, 130, 440, 24) +
+          baseBar(812, 240, 140, true, 150, 490, 24) +
+          baseBar(856, 260, 150, false, 210, 520, 24) +
+          baseBar(900, 380, 140, false, 340, 560, 24) +
           `<text x="840" y="558" fill="#f23645" font-size="18" font-weight="700" text-anchor="middle">上下長影線雙向掃損 → 100% 觀望換品種</text>`
         )
       }
@@ -5675,29 +5681,29 @@ var BASE_MANUAL_SECTIONS = [
         title: "29 課唯一看盤介面標準（已廢止 6 分屏 / EMA20）",
         badge: "憲法基準",
         judge: "四分屏（1D / 4H / 1H / 5M）＋ 紐約時區（America/New_York）＋ OANDA / 盈透源",
-        action: "全圖唯一紅 EMA50；5M 掛三層 Traditional Pivot 純 P 軸（月紫/週深綠/日淺綠）＋ Weekly Open ＋ Killzones",
-        ban: "嚴禁再掛已廢止的 EMA20 / 200 / 六分屏；先於 4H/1H 畫完 2+2 基礎地圖再切策略",
-        source: { label: "📺 29課 · 01:11 | 精簡四分屏介面 / L0憲法", notePath: NOTE_29 },
+        action: "全圖唯一紅 EMA50，5M 掛三層 Traditional Pivot 純 P 軸（月紫/週深綠/日淺綠）＋ Weekly Open ＋ Killzones",
+        ban: "嚴禁再掛已廢止的 EMA20 / 200 / 六分屏，先於 4H/1H 畫完 2+2 基礎地圖再切策略",
+        source: { label: "📺 29課 · 01:11 | 精簡四分屏介面（對齊 L0 憲法）", notePath: NOTE_29 },
         svg: wrapSvg16x9(
-          `<text x="600" y="50" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">29 課唯一標準四分屏｜紐約時區・唯一紅 EMA50</text>` +
+          `<text x="600" y="50" fill="#E2E8F0" font-size="30" font-weight="800" text-anchor="middle">29 課唯一標準四分屏｜紐約時區・唯一紅 EMA50</text>` +
           `<line x1="600" y1="84" x2="600" y2="594" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.6"/>` +
           `<line x1="40" y1="338" x2="1160" y2="338" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.6"/>` +
-          `<text x="66" y="126" fill="#ffffff" font-size="24" font-weight="800">1D（兼看 W1 / MN）</text>` +
+          `<text x="66" y="126" fill="#E2E8F0" font-size="24" font-weight="800">1D（兼看 W1 / MN）</text>` +
           `<text x="66" y="158" fill="#cbd5e1" font-size="18">FX365：上月 / 去年高低｜定大空間</text>` +
           `<path d="M70 288 Q300 258 550 214" fill="none" stroke="#f23645" stroke-width="4"/>` +
-          tvBar(140, 210, 48, true, 194, 274, 22) + tvBar(178, 174, 42, true, 158, 232, 22) + tvBar(216, 180, 36, false, 166, 230, 22) +
-          `<text x="630" y="126" fill="#ffffff" font-size="24" font-weight="800">4H</text>` +
+          baseBar(140, 210, 48, true, 194, 274, 22) + baseBar(178, 174, 42, true, 158, 232, 22) + baseBar(216, 180, 36, false, 166, 230, 22) +
+          `<text x="630" y="126" fill="#E2E8F0" font-size="24" font-weight="800">4H</text>` +
           `<text x="630" y="158" fill="#cbd5e1" font-size="18">FX365：上週高低｜畫 2+2 SNR 與定招</text>` +
           `<path d="M634 288 Q890 258 1136 214" fill="none" stroke="#f23645" stroke-width="4"/>` +
-          tvBar(700, 210, 46, true, 194, 270, 22) + tvBar(738, 174, 40, true, 160, 228, 22) + tvBar(776, 182, 46, false, 168, 242, 22) +
-          `<text x="66" y="382" fill="#ffffff" font-size="24" font-weight="800">1H</text>` +
+          baseBar(700, 210, 46, true, 194, 270, 22) + baseBar(738, 174, 40, true, 160, 228, 22) + baseBar(776, 182, 46, false, 168, 242, 22) +
+          `<text x="66" y="382" fill="#E2E8F0" font-size="24" font-weight="800">1H</text>` +
           `<text x="66" y="414" fill="#cbd5e1" font-size="18">FX365：昨日高低 PDH/PDL｜等回調 EMA50</text>` +
           `<path d="M70 538 Q300 510 550 466" fill="none" stroke="#f23645" stroke-width="4"/>` +
-          tvBar(140, 460, 46, true, 444, 520, 22) + tvBar(178, 424, 42, true, 410, 480, 22) + tvBar(216, 434, 48, false, 420, 496, 22) +
-          `<text x="630" y="382" fill="#ffffff" font-size="24" font-weight="800">5M 執行圖</text>` +
+          baseBar(140, 460, 46, true, 444, 520, 22) + baseBar(178, 424, 42, true, 410, 480, 22) + baseBar(216, 434, 48, false, 420, 496, 22) +
+          `<text x="630" y="382" fill="#E2E8F0" font-size="24" font-weight="800">5M 執行圖</text>` +
           `<text x="630" y="414" fill="#089981" font-size="18" font-weight="700">月週日 Pivot 純 P 線 ＋ Weekly Open ＋ Killzones</text>` +
           `<path d="M634 538 Q890 510 1136 466" fill="none" stroke="#f23645" stroke-width="4"/>` +
-          tvBar(700, 460, 44, true, 446, 518, 22) + tvBar(738, 438, 38, false, 424, 490, 22) + tvBar(776, 420, 48, true, 404, 484, 22) +
+          baseBar(700, 460, 44, true, 446, 518, 22) + baseBar(738, 438, 38, false, 424, 490, 22) + baseBar(776, 420, 48, true, 404, 484, 22) +
           badgeNo(340, 632, 15) +
           `<text x="366" y="640" fill="#f23645" font-size="20" font-weight="800">嚴禁再掛已廢止之 EMA20 / 200 / 六分屏</text>`
         )
@@ -5707,29 +5713,29 @@ var BASE_MANUAL_SECTIONS = [
         code: "SYS-02",
         title: "基礎裸 K（地圖）× 三大策略（扳機）雙層分工",
         badge: "核心心法",
-        judge: "基礎手冊（Gate 1）負責畫戰場邊界與障礙；實戰手冊（44 張圖）負責扣動扳機與動態移損",
+        judge: "基礎手冊（Gate 1）負責畫戰場邊界與障礙，實戰手冊（44 張圖）負責扣動扳機與動態移損",
         action: "① 先用 2+2 SNR / 趨勢線 / 供需區定空間與障礙 → ② 確認有 1:1.2R 空間 → ③ 套用 REV / BRK / LIQ",
         ban: "切勿把兩層混為一談，也切勿跳過地圖與 1:1.2R 障礙檢查直接切 5M 下單",
         source: { label: "📺 工具篇04 · 09:27 | 交易倫體系地位 / 29課 · 02:47 | 新三大招改動總覽", notePath: NOTE_SOP_3 },
         svg: wrapSvg16x9(
-          `<text x="600" y="50" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">雙層工作流：📘 基礎手冊（畫地圖）→ 📖 實戰手冊（扣扳機）</text>` +
+          `<text x="600" y="50" fill="#E2E8F0" font-size="30" font-weight="800" text-anchor="middle">雙層工作流：📘 基礎手冊（畫地圖）→ 📖 實戰手冊（扣扳機）</text>` +
           baseZone(64, 108, 486, 464, "#38bdf8", 0.10) +
           `<text x="96" y="156" fill="#38bdf8" font-size="24" font-weight="800">Layer 1｜📘 基礎手冊（Gate 1 地圖）</text>` +
-          `<text x="96" y="212" fill="#ffffff" font-size="20">• 2+2 支撐阻力（必等二次測試確認）</text>` +
-          `<text x="96" y="258" fill="#ffffff" font-size="20">• 趨勢線（對齊 U/M 轉・嚴禁切實體）</text>` +
-          `<text x="96" y="304" fill="#ffffff" font-size="20">• 供需區（破高破低・僅做首次回測）</text>` +
-          `<text x="96" y="350" fill="#ffffff" font-size="20">• 衝動修正（只做強動能＋低波動）</text>` +
-          `<text x="96" y="396" fill="#ffffff" font-size="20">• 29 課四分屏 ＋ 唯一紅 EMA50</text>` +
+          `<text x="96" y="212" fill="#E2E8F0" font-size="20">• 2+2 支撐阻力（必等二次測試確認）</text>` +
+          `<text x="96" y="258" fill="#E2E8F0" font-size="20">• 趨勢線（對齊 U/M 轉・嚴禁切實體）</text>` +
+          `<text x="96" y="304" fill="#E2E8F0" font-size="20">• 供需區（破高破低・僅做首次回測）</text>` +
+          `<text x="96" y="350" fill="#E2E8F0" font-size="20">• 衝動修正（只做強動能＋低波動）</text>` +
+          `<text x="96" y="396" fill="#E2E8F0" font-size="20">• 29 課四分屏 ＋ 唯一紅 EMA50</text>` +
           `<text x="96" y="476" fill="#fbbf24" font-size="21" font-weight="800">→ 輸出：前方障礙 ＆ 1:1.2R 開闊空間</text>` +
           `<line x1="564" y1="340" x2="628" y2="340" stroke="#ffffff" stroke-width="4"/>` +
-          `<polygon points="622,328 644,340 622,352" fill="#ffffff"/>` +
+          `<polygon points="622,328 644,340 622,352" fill="#E2E8F0"/>` +
           baseZone(650, 108, 486, 464, "#089981", 0.10) +
           `<text x="682" y="156" fill="#089981" font-size="24" font-weight="800">Layer 2｜📖 實戰手冊（44 張標準圖）</text>` +
-          `<text x="682" y="212" fill="#ffffff" font-size="20">• REV 動能回流（1H EMA50 新三招）</text>` +
-          `<text x="682" y="258" fill="#ffffff" font-size="20">• BRK 壓縮破位（四均線突破路徑）</text>` +
-          `<text x="682" y="304" fill="#ffffff" font-size="20">• LIQ 流動性獵殺（內外流動性清掃）</text>` +
-          `<text x="682" y="350" fill="#ffffff" font-size="20">• 5M OB 精準進場 ＋ -0.5R 動態壓損</text>` +
-          `<text x="682" y="396" fill="#ffffff" font-size="20">• 三階移動鎖利 ＋ 8H 時間止損</text>` +
+          `<text x="682" y="212" fill="#E2E8F0" font-size="20">• REV 動能回流（1H EMA50 新三招）</text>` +
+          `<text x="682" y="258" fill="#E2E8F0" font-size="20">• BRK 壓縮破位（四均線突破路徑）</text>` +
+          `<text x="682" y="304" fill="#E2E8F0" font-size="20">• LIQ 流動性獵殺（內外流動性清掃）</text>` +
+          `<text x="682" y="350" fill="#E2E8F0" font-size="20">• 5M OB 精準進場 ＋ -0.5R 動態壓損</text>` +
+          `<text x="682" y="396" fill="#E2E8F0" font-size="20">• 三階移動鎖利 ＋ 8H 時間止損</text>` +
           `<text x="682" y="476" fill="#089981" font-size="21" font-weight="800">→ 輸出：A+ 授權進場 ＋ R 倍數算倉</text>` +
           `<text x="600" y="632" fill="#cbd5e1" font-size="19" text-anchor="middle">雙層配合：先確認「地基沒問題」，再交給三大策略精準狙擊</text>`
         )
@@ -5745,8 +5751,72 @@ var BaseManualModal = class extends import_obsidian4.Modal {
     this.activeSecIdx = 0;
     this.activeItemIdx = 0;
     this.expandedSecs = /* @__PURE__ */ new Set([0]);
+    this.editMode = false;
+    this.ssotSaveTimer = null;
+    this._commitSsotEdit = null;
     this.checkMap = this.loadChecks();
     this._keyHandler = null;
+  }
+  resolveLiveItem(item) {
+    const ov = STRATEGY_DIAGRAMS[item.id] || null;
+    const clean = (s) => String(s || "").replace(/；/g, "，").trim();
+    let title = item.title;
+    let judge = clean(item.judge);
+    let action = clean(item.action);
+    let ban = clean(item.ban);
+    let source = item.source ? { ...item.source } : { label: "", notePath: "" };
+    if (ov) {
+      if (ov.title) {
+        title = String(ov.title).replace(new RegExp(`^${item.code}\\s*[｜|]?\\s*`, "i"), "").trim() || item.title;
+      }
+      if (ov.caption) {
+        const segs = String(ov.caption).split("；").map((x) => x.trim()).filter(Boolean);
+        for (const seg of segs) {
+          if (seg.startsWith("判：") || seg.startsWith("判:")) judge = clean(seg.replace(/^判[:：]\s*/, ""));
+          else if (seg.startsWith("做：") || seg.startsWith("做:")) action = clean(seg.replace(/^做[:：]\s*/, ""));
+          else if (seg.startsWith("禁：") || seg.startsWith("禁:")) ban = clean(seg.replace(/^禁[:：]\s*/, ""));
+        }
+      }
+      if (typeof ov.guardrail === "string" && ov.guardrail.trim()) {
+        ban = clean(ov.guardrail);
+      }
+      if (ov.source && (ov.source.label || ov.source.notePath)) {
+        source = { ...source, ...ov.source };
+      }
+    }
+    const baseSpec = {
+      imgCode: item.code,
+      title: `${item.code} ${title}`,
+      svg: item.svg,
+      caption: `判：${judge}；做：${action}`,
+      guardrail: ban,
+      source
+    };
+    const diagRef = { diagramKey: item.id };
+    const imgSrc = resolveAutoImagePath(this.app, diagRef, baseSpec);
+    const extSvg = !imgSrc ? resolveAutoSvgContent(this.app, diagRef, baseSpec) : "";
+    const svg = extSvg || item.svg;
+    return {
+      ...item,
+      title,
+      judge,
+      action,
+      ban,
+      source,
+      imgSrc,
+      svg,
+      spec: { ...baseSpec, svg }
+    };
+  }
+  flushEdit() {
+    if (this.editMode && typeof this._commitSsotEdit === "function") {
+      void this._commitSsotEdit();
+      this._commitSsotEdit = null;
+    }
+    if (this.ssotSaveTimer) {
+      window.clearTimeout(this.ssotSaveTimer);
+      this.ssotSaveTimer = null;
+    }
   }
   loadChecks() {
     try {
@@ -5813,36 +5883,30 @@ var BaseManualModal = class extends import_obsidian4.Modal {
     this.render();
   }
   openCurrentZoom(item) {
-    const spec = {
-      imgCode: item.code,
-      title: `${item.code}｜${item.title}`,
-      svg: item.svg,
-      caption: `判：${item.judge}；做：${item.action}；禁：${item.ban}`,
-      source: item.source
-    };
+    const live = this.resolveLiveItem(item);
     const series = BASE_MANUAL_SECTIONS.flatMap((s) =>
-      s.items.map((it) => ({
-        diagramKey: it.id,
-        spec: {
-          imgCode: it.code,
-          title: `${it.code}｜${it.title}`,
-          svg: it.svg,
-          caption: `判：${it.judge}；做：${it.action}；禁：${it.ban}`,
-          source: it.source
-        }
-      }))
+      s.items.map((it) => {
+        const li = this.resolveLiveItem(it);
+        return {
+          diagramKey: it.id,
+          spec: {
+            ...li.spec,
+            caption: `判：${li.judge}；做：${li.action}；禁：${li.ban}`
+          }
+        };
+      })
     );
     const initIdx = Math.max(0, series.findIndex((s) => s.diagramKey === item.id));
     new DiagramZoomModal(
       this.app,
-      spec.title,
-      spec,
-      "",
+      live.spec.title,
+      live.spec,
+      live.imgSrc || "",
       (p, hints) => {
         this.close();
         this.options.onOpenNote?.(p, hints);
       },
-      spec.caption,
+      `判：${live.judge}；做：${live.action}；禁：${live.ban}`,
       series,
       initIdx
     ).open();
@@ -5851,6 +5915,7 @@ var BaseManualModal = class extends import_obsidian4.Modal {
     this.modalEl.addClass("tos-replay-modal", "tos-stepper-modal", "tos-base-modal");
     syncHideWinBtns(this.modalEl, true);
     this._keyHandler = (ev) => {
+      if (this.editMode) return;
       if (ev.target && ["INPUT", "TEXTAREA", "SELECT"].includes(ev.target.tagName)) return;
       if (document.querySelector(".modal.tos-diag-zoom-shell")) return;
       const sec = BASE_MANUAL_SECTIONS[this.activeSecIdx];
@@ -5896,6 +5961,7 @@ var BaseManualModal = class extends import_obsidian4.Modal {
     this.render();
   }
   onClose() {
+    this.flushEdit();
     if (this._keyHandler) {
       window.removeEventListener("keydown", this._keyHandler);
       this._keyHandler = null;
@@ -5904,11 +5970,13 @@ var BaseManualModal = class extends import_obsidian4.Modal {
     this.contentEl.empty();
   }
   render() {
+    this.flushEdit();
     const { contentEl } = this;
     contentEl.empty();
     const sec = BASE_MANUAL_SECTIONS[this.activeSecIdx] || BASE_MANUAL_SECTIONS[0];
     const safeIdx = Math.max(0, Math.min(sec.items.length - 1, this.activeItemIdx));
-    const item = sec.items[safeIdx] || sec.items[0];
+    const rawItem = sec.items[safeIdx] || sec.items[0];
+    const item = this.resolveLiveItem(rawItem);
     this.expandedSecs.add(this.activeSecIdx);
 
     const allItems = BASE_MANUAL_SECTIONS.flatMap((s) => s.items);
@@ -5916,7 +5984,7 @@ var BaseManualModal = class extends import_obsidian4.Modal {
 
     const shell = contentEl.createDiv({ cls: "tos-stepper-shell" });
 
-    // 頂部單列極簡工具列（左：麵包屑與進度；右：影片/筆記/放大/配色/關閉）
+    // 頂部單列極簡工具列（左：麵包屑與進度；右：影片/筆記/放大/配色/編輯）
     const topBar = shell.createDiv({ cls: "tos-stepper-top tos-base-top" });
     const crumb = topBar.createDiv({ cls: "tos-base-crumb" });
     crumb.createSpan({ cls: "tos-base-brand", text: "📘 基礎手冊" });
@@ -5966,12 +6034,24 @@ var BaseManualModal = class extends import_obsidian4.Modal {
     zoomBtn.type = "button";
     zoomBtn.onclick = (ev) => {
       ev.stopPropagation();
-      this.openCurrentZoom(item);
+      this.openCurrentZoom(rawItem);
     };
     const themeBtn = rightGrp.createEl("button", { cls: "tos-stepper-edit-btn tos-chart-theme-btn" });
     themeBtn.type = "button";
     themeBtn.onclick = () => cycleChartThemeMode();
     applyChartThemeMode(getChartThemeMode(), false);
+
+    const editBtn = rightGrp.createEl("button", {
+      cls: `tos-stepper-edit-btn ${this.editMode ? "is-active" : ""}`,
+      text: this.editMode ? "✓ 完成" : "✏️ 編輯",
+      title: this.editMode ? "結束編輯並同步存檔至 trading-os-config.json" : "編輯目前條目的標題、判/做/禁與跳轉時間戳"
+    });
+    editBtn.type = "button";
+    editBtn.onclick = () => {
+      this.flushEdit();
+      this.editMode = !this.editMode;
+      this.render();
+    };
 
     // 主體兩欄（完全複用實戰手冊 .tos-stepper-main / left / right）
     const main = shell.createDiv({ cls: "tos-stepper-main" });
@@ -6050,7 +6130,7 @@ var BaseManualModal = class extends import_obsidian4.Modal {
             this.activeItemIdx = iIdx;
             this.setCheck(it.id, nxt, false);
           };
-          row.createSpan({ cls: "tos-stepper-check-title", text: it.title });
+          row.createSpan({ cls: "tos-stepper-check-title", text: this.resolveLiveItem(it).title });
           row.onclick = () => {
             this.activeSecIdx = sIdx;
             this.activeItemIdx = iIdx;
@@ -6093,8 +6173,15 @@ var BaseManualModal = class extends import_obsidian4.Modal {
 
     const rightCol = main.createDiv({ cls: "tos-stepper-right" });
     const body = rightCol.createDiv({ cls: "tos-stepper-vis-body" });
-    body.innerHTML = item.svg;
-    body.title = "點擊放大檢視結構圖解 (Z)";
+    if (item.imgSrc) {
+      const img = body.createEl("img", { cls: "tos-stepper-img" });
+      img.src = item.imgSrc;
+      img.alt = item.title;
+      body.title = "點擊放大檢視圖解 (Z)";
+    } else {
+      body.innerHTML = item.svg;
+      body.title = "點擊放大檢視結構圖解 (Z)";
+    }
     if (allItems.length > 1) {
       body.style.position = "relative";
       const prevBtn = body.createEl("button", { cls: "tos-diag-nav-btn is-prev", text: "‹" });
@@ -6114,11 +6201,84 @@ var BaseManualModal = class extends import_obsidian4.Modal {
     }
     body.onclick = (ev) => {
       ev.stopPropagation();
-      this.openCurrentZoom(item);
+      this.openCurrentZoom(rawItem);
     };
 
-    const triBar = rightCol.createDiv({ cls: "tos-stepper-tri-bar" });
-    renderHighlightedCaption(triBar, `判：${item.judge}；做：${item.action}；禁：${item.ban}`);
+    if (this.editMode) {
+      const panel = rightCol.createDiv({ cls: "tos-stepper-ssot-edit tos-diag-edit-panel" });
+      let lastInp = null;
+      const fmtCtrl = renderSmartFormatBar(panel, () => lastInp);
+      const mkRow = (lblCls, lblText, val, ph) => {
+        const r = panel.createDiv({ cls: "tos-diag-edit-row" });
+        r.createSpan({ cls: `tos-diag-edit-lbl ${lblCls}`, text: lblText });
+        const inp = r.createEl("input", { cls: "tos-diag-edit-input", type: "text" });
+        inp.value = val;
+        inp.placeholder = ph;
+        return inp;
+      };
+      const tInp = mkRow("is-title", "標題", `${item.code} ${item.title}`, "圖解標題...");
+      const jInp = mkRow("is-judge", "判", item.judge, "判斷條件...");
+      const aInp = mkRow("is-act", "做", item.action, "執行動作...");
+      const bInp = mkRow("is-ban", "禁", item.ban, "紅線禁令...");
+      const srcRow = panel.createDiv({ cls: "tos-diag-edit-row" });
+      srcRow.createSpan({ cls: "tos-diag-edit-lbl is-src", text: "跳轉" });
+      const srcHost = srcRow.createDiv({ cls: "tos-diag-edit-input" });
+      srcHost.style.padding = "6px 8px";
+      renderVideoSourceEditor(srcHost, {
+        getValue: () => item.source?.label || "",
+        setValue: (next) => {
+          const nextVal = next || "";
+          item.source.label = nextVal;
+          fmtCtrl.setSaveState(true);
+          void saveGlobalDiagMetaOverride(this.app, item.id, {
+            imgCode: item.code,
+            sourceLabel: nextVal
+          }).then((res) => {
+            fmtCtrl.setSaveState(false, res && !res.ok ? res.err : "");
+          });
+        },
+        defaultValue: "",
+        notePath: item.source?.notePath || "",
+        getDefaultTopic: () => tInp?.value || item.title || ""
+      });
+      lastInp = jInp;
+      const cleanSeg = (v) => String(v || "").replace(/；/g, "，").trim();
+      const commitSsot = (immediate = false) => {
+        const capSegs = [];
+        if (cleanSeg(jInp.value)) capSegs.push(`判：${cleanSeg(jInp.value)}`);
+        if (cleanSeg(aInp.value)) capSegs.push(`做：${cleanSeg(aInp.value)}`);
+        const patch = {
+          title: tInp.value.trim(),
+          caption: capSegs.join("；"),
+          guardrail: cleanSeg(bInp.value)
+        };
+        const fmtIssue = [tInp.value, jInp.value, aInp.value, bInp.value].map(checkFormatIssues).find(Boolean) || "";
+        fmtCtrl.setWarn(fmtIssue);
+        fmtCtrl.setSaveState(true);
+        if (this.ssotSaveTimer) window.clearTimeout(this.ssotSaveTimer);
+        if (immediate) {
+          this.ssotSaveTimer = null;
+          return saveGlobalDiagMetaOverride(this.app, item.id, patch).then((res) => {
+            fmtCtrl.setSaveState(false, res && !res.ok ? res.err : "");
+          });
+        }
+        this.ssotSaveTimer = window.setTimeout(() => {
+          this.ssotSaveTimer = null;
+          void saveGlobalDiagMetaOverride(this.app, item.id, patch).then((res) => {
+            fmtCtrl.setSaveState(false, res && !res.ok ? res.err : "");
+          });
+        }, 350);
+      };
+      this._commitSsotEdit = () => commitSsot(true);
+      [tInp, jInp, aInp, bInp].forEach((inp) => {
+        inp.onfocus = () => { lastInp = inp; };
+        inp.oninput = () => commitSsot(false);
+        inp.onblur = () => commitSsot(true);
+      });
+    } else {
+      const triBar = rightCol.createDiv({ cls: "tos-stepper-tri-bar" });
+      renderHighlightedCaption(triBar, `判：${item.judge}；做：${item.action}；禁：${item.ban}`);
+    }
   }
 };
 var StrategyReplayModal = class extends import_obsidian4.Modal {
