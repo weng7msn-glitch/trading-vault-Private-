@@ -5853,9 +5853,12 @@ var BaseManualModal = class extends import_obsidian4.Modal {
       flat.findIndex((e) => e.secIdx === this.activeSecIdx && e.itemIdx === this.activeItemIdx)
     );
     const nxt = flat[(cur + delta + flat.length) % flat.length];
+    const keepAll = this.expandedSecs.size >= BASE_MANUAL_SECTIONS.length;
     this.activeSecIdx = nxt.secIdx;
     this.activeItemIdx = nxt.itemIdx;
-    this.expandedSecs.add(nxt.secIdx);
+    this.expandedSecs = keepAll
+      ? new Set(BASE_MANUAL_SECTIONS.map((_, i) => i))
+      : new Set([nxt.secIdx]);
     this.render();
   }
   switchSection(idx) {
@@ -5864,7 +5867,7 @@ var BaseManualModal = class extends import_obsidian4.Modal {
     const target = ((idx % n) + n) % n;
     this.activeSecIdx = target;
     this.activeItemIdx = 0;
-    this.expandedSecs.add(target);
+    this.expandedSecs = new Set([target]);
     this.render();
   }
   setCheck(id, val, autoAdvance = false) {
@@ -5875,9 +5878,12 @@ var BaseManualModal = class extends import_obsidian4.Modal {
       if (sec && this.activeItemIdx < sec.items.length - 1) {
         this.activeItemIdx += 1;
       } else if (this.activeSecIdx < BASE_MANUAL_SECTIONS.length - 1) {
+        const keepAll = this.expandedSecs.size >= BASE_MANUAL_SECTIONS.length;
         this.activeSecIdx += 1;
         this.activeItemIdx = 0;
-        this.expandedSecs.add(this.activeSecIdx);
+        this.expandedSecs = keepAll
+          ? new Set(BASE_MANUAL_SECTIONS.map((_, i) => i))
+          : new Set([this.activeSecIdx]);
       }
     }
     this.render();
@@ -5977,14 +5983,13 @@ var BaseManualModal = class extends import_obsidian4.Modal {
     const safeIdx = Math.max(0, Math.min(sec.items.length - 1, this.activeItemIdx));
     const rawItem = sec.items[safeIdx] || sec.items[0];
     const item = this.resolveLiveItem(rawItem);
-    this.expandedSecs.add(this.activeSecIdx);
 
     const allItems = BASE_MANUAL_SECTIONS.flatMap((s) => s.items);
     const passCount = allItems.filter((x) => this.getCheck(x.id) === "pass").length;
 
     const shell = contentEl.createDiv({ cls: "tos-stepper-shell" });
 
-    // 頂部單列極簡工具列（左：麵包屑與進度；右：影片/筆記/放大/配色/編輯）
+    // 頂部單列極簡工具列（左：麵包屑；右：影片/筆記/放大/配色/編輯）
     const topBar = shell.createDiv({ cls: "tos-stepper-top tos-base-top" });
     const crumb = topBar.createDiv({ cls: "tos-base-crumb" });
     crumb.createSpan({ cls: "tos-base-brand", text: "📘 基礎手冊" });
@@ -5992,10 +5997,6 @@ var BaseManualModal = class extends import_obsidian4.Modal {
     crumb.createSpan({ cls: "tos-base-sec-crumb", text: sec.tab });
     crumb.createSpan({ cls: "tos-base-sep", text: "›" });
     crumb.createSpan({ cls: "tos-base-item-crumb", text: `${item.code}｜${item.title}` });
-    crumb.createSpan({
-      cls: "tos-base-progress-pill",
-      text: `${passCount}/${allItems.length}`
-    });
 
     const rightGrp = topBar.createDiv({ cls: "tos-stepper-edit-grp" });
     if (item.source) {
@@ -6058,10 +6059,6 @@ var BaseManualModal = class extends import_obsidian4.Modal {
     const leftCol = main.createDiv({ cls: "tos-stepper-left" });
 
     const outlineHdr = leftCol.createDiv({ cls: "tos-base-outline-hdr" });
-    outlineHdr.createSpan({
-      cls: "tos-base-outline-title",
-      text: `大綱目錄 · ${BASE_MANUAL_SECTIONS.length} 章 ${allItems.length} 條`
-    });
     const allExpanded = this.expandedSecs.size >= BASE_MANUAL_SECTIONS.length;
     const toggleAllBtn = outlineHdr.createEl("button", {
       cls: "tos-base-outline-toggle",
@@ -6101,10 +6098,15 @@ var BaseManualModal = class extends import_obsidian4.Modal {
         text: secVeto > 0 ? "紅線" : `${secPass}/${s.items.length}`
       });
       secBtn.onclick = () => {
-        if (this.expandedSecs.has(sIdx)) {
-          this.expandedSecs.delete(sIdx);
+        const isOnlyThisOpen = this.expandedSecs.size === 1 && this.expandedSecs.has(sIdx);
+        if (isOnlyThisOpen) {
+          this.expandedSecs = new Set();
         } else {
-          this.expandedSecs.add(sIdx);
+          this.expandedSecs = new Set([sIdx]);
+          if (this.activeSecIdx !== sIdx) {
+            this.activeSecIdx = sIdx;
+            this.activeItemIdx = 0;
+          }
         }
         this.render();
       };
