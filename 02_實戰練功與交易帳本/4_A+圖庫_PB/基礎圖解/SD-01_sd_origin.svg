@@ -151,7 +151,7 @@
      font-size="20.0"
      font-weight="800"
      id="text11"><tspan
-   fill="#FBBF24"
+   fill="#38BDF8"
    id="tspan10">① 窄基地（＜10 根）</tspan> ＋ <tspan
    fill="#34D399"
    id="tspan11">② 強動能打破前高 BOS</tspan></text>
@@ -185,8 +185,8 @@
      id="rect12"
      style="stroke-width:0.8;stroke-dasharray:none" />
   <text
-     x="694.39209"
-     y="511.74487"
+     x="591.01355"
+     y="554.35895"
      fill="#fbbf24"
      font-size="14.5px"
      font-weight="800"
@@ -291,7 +291,7 @@
      width="19.5"
      height="23.7"
      fill="#161A23"
-     stroke="#FBBF24"
+     stroke="#38BDF8"
      stroke-width="2.2"
      id="rect18" />
   <line
@@ -342,7 +342,7 @@
      width="19.5"
      height="112.8"
      fill="#8B9BB4"
-     stroke="#38BDF8"
+     stroke="#34D399"
      stroke-width="2.2"
      id="rect21" />
   <line
@@ -468,8 +468,8 @@
      cx="289.3"
      cy="548.1"
      r="14.5"
-     fill="#D97706"
-     stroke="#FEF3C7"
+     fill="#0284C7"
+     stroke="#E0F2FE"
      stroke-width="1.6"
      id="circle28" />
   <text

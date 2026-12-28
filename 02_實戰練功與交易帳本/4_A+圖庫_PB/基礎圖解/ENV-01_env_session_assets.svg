@@ -32,7 +32,7 @@
     </marker>
   </defs>
   <text x="22" y="28" fill="#64748B" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace">ENV-01 · <tspan fill="#38BDF8">GMT+8 全天</tspan></text>
-  <text x="26" y="66" fill="#E2E8F0" font-size="20.0" font-weight="800"><tspan fill="#34D399">① 重兵押 15:00 倫敦起勢 ＆ 17:00–23:00 歐美重疊</tspan> ｜ <tspan fill="#FB7185">② 避開 05:00–07:00 Rollover 展期</tspan></text>
+  <text x="26" y="66" fill="#E2E8F0" font-size="20.0" font-weight="800"><tspan fill="#38BDF8">① 重兵押 15:00 倫敦起勢 ＆ 17:00–23:00 歐美重疊</tspan> ｜ <tspan fill="#FB7185">② 避開 05:00–07:00 Rollover 展期</tspan></text>
 
   <rect x="26" y="88" width="1148" height="398" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.45"/>
 

@@ -151,7 +151,7 @@
      font-size="20px"
      font-weight="800"
      id="text11"><tspan
-   fill="#FBBF24"
+   fill="#38BDF8"
    id="tspan10"
    style="fill:#38bdf8;fill-opacity:1">① 賣方曲線急跌掃低吸籌</tspan> → <tspan
    style="fill:#34d399;fill-opacity:1"
@@ -370,7 +370,7 @@
      width="19.5"
      height="23.1"
      fill="#161A23"
-     stroke="#FBBF24"
+     stroke="#38BDF8"
      stroke-width="2.2"
      id="rect22" />
   <line
@@ -387,7 +387,7 @@
      width="19.5"
      height="75.1"
      fill="#8B9BB4"
-     stroke="#34D399"
+     stroke="#38BDF8"
      stroke-width="2.2"
      id="rect23" />
   <line
@@ -438,7 +438,7 @@
      width="19.5"
      height="63.6"
      fill="#8B9BB4"
-     stroke="#38BDF8"
+     stroke="#34D399"
      stroke-width="2.2"
      id="rect26" />
   <line
@@ -493,8 +493,8 @@
      cx="500.4"
      cy="443.4"
      r="14.5"
-     fill="#D97706"
-     stroke="#FEF3C7"
+     fill="#0284C7"
+     stroke="#E0F2FE"
      stroke-width="1.6"
      id="circle28" />
   <text

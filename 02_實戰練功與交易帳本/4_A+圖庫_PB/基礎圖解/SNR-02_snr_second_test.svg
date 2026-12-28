@@ -151,7 +151,7 @@
      font-size="20.0"
      font-weight="800"
      id="text11"><tspan
-   fill="#FBBF24"
+   fill="#38BDF8"
    id="tspan10">① 首次 U 轉只畫區不進</tspan> → <tspan
    fill="#34D399"
    id="tspan11">② 脫離後二次測試確認</tspan></text>
@@ -256,7 +256,7 @@
      width="19.0"
      height="67.1"
      fill="#8B9BB4"
-     stroke="#FBBF24"
+     stroke="#38BDF8"
      stroke-width="2.2"
      id="rect16" />
   <line
@@ -426,7 +426,7 @@
      width="19.0"
      height="64.1"
      fill="#8B9BB4"
-     stroke="#38BDF8"
+     stroke="#34D399"
      stroke-width="2.2"
      id="rect26" />
   <line
@@ -484,8 +484,8 @@
      cx="222.5"
      cy="132.9"
      r="14.5"
-     fill="#D97706"
-     stroke="#FEF3C7"
+     fill="#0284C7"
+     stroke="#E0F2FE"
      stroke-width="1.6"
      id="circle29" />
   <text
@@ -524,7 +524,7 @@
      cy="101.33402"
      r="14.5"
      fill="#059669"
-     stroke="#d1fae5"
+     stroke="#D1FAE5"
      stroke-width="1.6"
      id="circle31" />
   <text

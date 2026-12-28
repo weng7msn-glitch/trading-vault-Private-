@@ -142,9 +142,9 @@
      font-size="20.0"
      font-weight="800"
      id="text11"><tspan
-   fill="#34D399"
+   fill="#38BDF8"
    id="tspan10">① 單筆風險鎖死 0.3%～1%（活著才有複利）</tspan> ｜ <tspan
-   fill="#FBBF24"
+   fill="#34D399"
    id="tspan11">② 用利潤墊拉風險・連虧即降倉</tspan></text>
   <rect
      x="26"
@@ -241,8 +241,8 @@
      cx="562.0"
      cy="114.0"
      r="14.5"
-     fill="#059669"
-     stroke="#D1FAE5"
+     fill="#0284C7"
+     stroke="#E0F2FE"
      stroke-width="1.6"
      id="circle16" />
   <text
@@ -374,8 +374,8 @@
      cx="1148.0"
      cy="114.0"
      r="14.5"
-     fill="#D97706"
-     stroke="#FEF3C7"
+     fill="#059669"
+     stroke="#D1FAE5"
      stroke-width="1.6"
      id="circle27" />
   <text
