@@ -13520,7 +13520,7 @@ body.theme-light .tos-base-outline-item:hover {
   border-radius: 5px;
   border: none !important;
   background: transparent !important;
-  color: var(--text-muted);
+  color: #7dd3fc;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.015em;
@@ -13528,22 +13528,31 @@ body.theme-light .tos-base-outline-item:hover {
   text-align: left;
   transition: color 130ms ease, background-color 130ms ease;
 }
-.tos-pb-stage-hdr:hover {
-  color: var(--text-normal);
-  background: rgba(255, 255, 255, 0.035) !important;
+.tos-pb-stage-hdr .tos-base-sec-caret {
+  color: #38bdf8;
 }
-body.theme-light .tos-pb-stage-hdr:hover {
-  background: rgba(0, 0, 0, 0.035) !important;
-}
-.tos-pb-stage-hdr.is-active {
-  color: #7dd3fc;
-  background: transparent !important;
-}
-body.theme-light .tos-pb-stage-hdr.is-active {
+body.theme-light .tos-pb-stage-hdr {
   color: #0284c7;
 }
+body.theme-light .tos-pb-stage-hdr .tos-base-sec-caret {
+  color: #0284c7;
+}
+.tos-pb-stage-hdr:hover {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+body.theme-light .tos-pb-stage-hdr:hover {
+  background: rgba(0, 0, 0, 0.04) !important;
+}
+.tos-pb-stage-hdr.is-active {
+  color: #34d399;
+  background: transparent !important;
+}
 .tos-pb-stage-hdr.is-active .tos-base-sec-caret {
-  color: #38bdf8;
+  color: #34d399;
+}
+body.theme-light .tos-pb-stage-hdr.is-active,
+body.theme-light .tos-pb-stage-hdr.is-active .tos-base-sec-caret {
+  color: #059669;
 }
 .tos-pb-stage-items {
   display: flex;
