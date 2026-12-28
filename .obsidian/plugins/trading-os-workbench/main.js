@@ -5289,7 +5289,7 @@ function baseBar(x, bodyTop, bodyH, isUp, wickTop, wickBot, w = 24) {
 var BASE_MANUAL_SECTIONS = [
   {
     id: "candle",
-    tab: "🕯️ 01 K 線語言（工具篇02）",
+    tab: "🕯️ 01 K 線語言",
     title: "四大核心 K 線形態與收盤確認",
     sub: "工具篇 02｜釘型、吞噬、內含線、晨星夜星",
     items: [
@@ -5319,7 +5319,7 @@ var BASE_MANUAL_SECTIONS = [
   },
   {
     id: "trendline",
-    tab: "📈 02 趨勢線（工具篇03）",
+    tab: "📈 02 趨勢線",
     title: "趨勢線畫法鐵律（嚴禁切實體）",
     sub: "工具篇 03｜對齊 U/M 轉拐點，前兩點拉開・第 3 次觸碰高價值",
     items: [
@@ -5406,7 +5406,7 @@ var BASE_MANUAL_SECTIONS = [
   },
   {
     id: "snr",
-    tab: "📐 03 支撐阻力（工具篇04）",
+    tab: "📐 03 支撐阻力",
     title: "水平支撐與阻力（SNR）四大鐵律",
     sub: "工具篇 04｜先畫近場 2+2 戰場邊界，再談進場策略",
     items: [
@@ -5576,7 +5576,7 @@ var BASE_MANUAL_SECTIONS = [
   },
   {
     id: "sd",
-    tab: "🧱 04 供需區 SD（工具篇05-06）",
+    tab: "🧱 04 供需區 SD",
     title: "供應與需求區（只做首次新鮮回測）",
     sub: "工具篇 05 / 06｜抓強動能爆發底座，破前結構才算有效",
     items: [
@@ -5654,7 +5654,7 @@ var BASE_MANUAL_SECTIONS = [
   },
   {
     id: "wave",
-    tab: "🌊 05 波浪與道氏結構（工具篇07-08＋清單05）",
+    tab: "🌊 05 波浪與道氏結構",
     title: "衝動波 vs 修正波（黃金環境篩選）",
     sub: "工具篇 07 / 08｜只做「強動能＋低波動」，避開飛刀與噪音",
     items: [
@@ -5742,7 +5742,7 @@ var BASE_MANUAL_SECTIONS = [
   },
   {
     id: "mtf_model",
-    tab: "🔭 06 多時框與趨勢模型（清單01-04）",
+    tab: "🔭 06 多時框與趨勢模型",
     title: "由上而下多時框共識、MMXM ＆ V 型態",
     sub: "清單 01-04｜1D 定偏向、4H 濾橫盤、MMXM 籌碼循環、V 反鎖利",
     items: [
@@ -5783,7 +5783,7 @@ var BASE_MANUAL_SECTIONS = [
   },
   {
     id: "env_setup",
-    tab: "🧭 07 時段選品與盤面設置（清單09＋29課）",
+    tab: "🧭 07 時段選品與盤面設置",
     title: "全球交易時段、品種紅線 ＆ 29 課四分屏",
     sub: "新手村 2.3 ＋ 清單 09 ＋ 29 課｜選對黃金窗口與唯一看盤標準",
     items: [
@@ -5813,7 +5813,7 @@ var BASE_MANUAL_SECTIONS = [
   },
   {
     id: "risk_bridge",
-    tab: "🛡️ 08 期望值、風控與實戰銜接（新手村＋v5＋29課）",
+    tab: "🛡️ 08 期望值、風控與實戰銜接",
     title: "正期望值數學、倉位防守 ＆ Gate 1→Gate 2 閉環",
     sub: "新手村 1.7/3.1 ＋ v5 Day 4 ＋ 29 課｜光看攻略就能獨立執行",
     items: [
