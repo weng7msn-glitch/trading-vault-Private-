@@ -71,7 +71,7 @@
 
   <line x1="786" y1="46" x2="786" y2="618" stroke="#334155" stroke-width="1.2" stroke-opacity="0.5"/>
   <rect x="802" y="46" width="370" height="180" rx="8" fill="#18202E" fill-opacity="0.78" stroke="#3B455B" stroke-width="1.2" stroke-opacity="0.72"/>
-  <text x="816" y="71" font-size="14.5" font-weight="800"><tspan fill="#34D399">a.</tspan><tspan fill="#E2E8F0" dx="5">沒動能一段時間</tspan></text>
+  <text x="816" y="71" font-size="14.5" font-weight="800"><tspan fill="#34D399">a.</tspan><tspan fill="#34D399" dx="5">沒動能一段時間</tspan></text>
   <text x="1158" y="71" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="end">主動手動出場</text>
   <line x1="816" y1="81" x2="1158" y2="81" stroke="#3B455B" stroke-width="1" stroke-opacity="0.45"/>
   <line x1="828.0" y1="167.0" x2="828.0" y2="199.1" stroke="#CBD5E1" stroke-width="1.4"/>
@@ -94,7 +94,7 @@
   <rect x="1100.1" y="138.7" width="14.0" height="4.9" fill="#161A23" stroke="#34D399" stroke-width="2.2"/>
   <text x="1152" y="109.0" fill="#34D399" font-size="13.5" font-weight="800" text-anchor="end">久盤不推 → 主動手動出場</text>
   <rect x="802" y="242" width="370" height="180" rx="8" fill="#18202E" fill-opacity="0.78" stroke="#3B455B" stroke-width="1.2" stroke-opacity="0.72"/>
-  <text x="816" y="267" font-size="14.5" font-weight="800"><tspan fill="#34D399">b.</tspan><tspan fill="#E2E8F0" dx="5">大數據快公布</tspan></text>
+  <text x="816" y="267" font-size="14.5" font-weight="800"><tspan fill="#E2E8F0">b.</tspan><tspan fill="#E2E8F0" dx="5">大數據快公布</tspan></text>
   <text x="1158" y="267" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="end">提前減倉／出完</text>
   <line x1="816" y1="277" x2="1158" y2="277" stroke="#3B455B" stroke-width="1" stroke-opacity="0.45"/>
   <line x1="1050.6" y1="286" x2="1050.6" y2="412" stroke="#F23645" stroke-width="1.5" stroke-dasharray="4,3"/>
@@ -114,7 +114,7 @@
   <rect x="1086.3" y="310.4" width="16.0" height="68.0" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
   <text x="998.9" y="310.4" fill="#FCA5A5" font-size="13.5" font-weight="800" text-anchor="end">數據前直接出完／減倉</text>
   <rect x="802" y="438" width="370" height="180" rx="8" fill="#18202E" fill-opacity="0.78" stroke="#3B455B" stroke-width="1.2" stroke-opacity="0.72"/>
-  <text x="816" y="463" font-size="14.5" font-weight="800"><tspan fill="#34D399">c.</tspan><tspan fill="#E2E8F0" dx="5">轉中長線機會</tspan></text>
+  <text x="816" y="463" font-size="14.5" font-weight="800"><tspan fill="#E2E8F0">c.</tspan><tspan fill="#E2E8F0" dx="5">轉中長線機會</tspan></text>
   <text x="1158" y="463" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="end">改跟第 1 框 21EMA</text>
   <line x1="816" y1="473" x2="1158" y2="473" stroke="#3B455B" stroke-width="1" stroke-opacity="0.45"/>
   <polyline points="828.0,585.2 862.9,583.8 897.8,581.2 932.7,579.5 967.6,576.4 1002.4,572.1 1037.3,568.9 1072.2,564.0 1107.1,558.2" fill="none" stroke="#3B82F6" stroke-width="2.0"/>

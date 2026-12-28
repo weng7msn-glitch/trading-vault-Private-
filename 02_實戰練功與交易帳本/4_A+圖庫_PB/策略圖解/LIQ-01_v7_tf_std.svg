@@ -59,7 +59,7 @@
 
   <!-- 面板 2：訂單流方向 -->
   <rect x="420" y="46" width="360" height="572" rx="6" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
-  <text x="436" y="76" font-size="16" font-weight="800"><tspan fill="#34D399">② 訂單流</tspan><tspan fill="#38BDF8" dx="5">1H</tspan></text>
+  <text x="436" y="76" font-size="16" font-weight="800"><tspan fill="#34D399">② 訂單流</tspan><tspan fill="#34D399" dx="5">1H</tspan></text>
   <text x="436" y="98" fill="#94A3B8" font-size="13.5" font-weight="700">單一方向不雙刷・框容錯區</text>
   <rect x="528.8" y="393.1" width="138.4" height="49.5" fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1" stroke-opacity="0.36"/>
   <text x="598.0" y="460.7" fill="#FBBF24" font-size="13.5" font-weight="800" text-anchor="middle">內部流動性容錯區塊</text>
@@ -89,7 +89,7 @@
 
   <!-- 面板 3：右側掃蕩進場 -->
   <rect x="812" y="46" width="360" height="572" rx="6" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
-  <text x="828" y="76" font-size="16" font-weight="800"><tspan fill="#FBBF24">③ 右側進場</tspan><tspan fill="#38BDF8" dx="5">15M / 5M</tspan></text>
+  <text x="828" y="76" font-size="16" font-weight="800"><tspan fill="#FBBF24">③ 右側進場</tspan><tspan fill="#FBBF24" dx="5">15M / 5M</tspan></text>
   <text x="828" y="98" fill="#94A3B8" font-size="13.5" font-weight="700">寫好劇本設警報（或 1H 經典 K）</text>
   <line x1="828" y1="183.3" x2="1156" y2="183.3" stroke="#34D399" stroke-width="1.6" stroke-dasharray="6,4"/>
   <text x="1148" y="175.3" fill="#34D399" font-size="13.5" font-weight="800" text-anchor="end">目標：對側流動性（<tspan font-family="Arial,sans-serif">&#8805;</tspan> 2R）</text>

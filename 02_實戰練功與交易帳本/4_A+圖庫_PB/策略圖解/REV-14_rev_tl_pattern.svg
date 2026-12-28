@@ -712,7 +712,7 @@
      font-size="14.5"
      font-weight="800"
      id="text47"><tspan
-       fill="#38BDF8"
+       fill="#F23645"
        id="tspan46">5M</tspan><tspan
        fill="#F23645"
        dx="4"
@@ -751,15 +751,15 @@
      font-weight="700"
      text-anchor="middle"
      id="text52"><tspan
-       fill="#93C5FD"
+       fill="#38BDF8"
        id="tspan49">順</tspan><tspan
        fill="#38BDF8"
        dx="3"
        id="tspan50">5M</tspan><tspan
-       fill="#F23645"
+       fill="#38BDF8"
        dx="3"
        id="tspan51">EMA50</tspan><tspan
-       fill="#93C5FD"
+       fill="#38BDF8"
        dx="3"
        id="tspan52">破頸線</tspan></text>
   <circle

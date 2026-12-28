@@ -28,7 +28,7 @@
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">BRK-15</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">5M / 15M</tspan></text>
   <!-- 左區：1M / 5M 短線嚴禁過夜（防隔夜跳空） -->
   <rect x="28" y="46" width="558" height="572" rx="6" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
-  <text x="46" y="76" font-size="16.5" font-weight="800"><tspan fill="#38BDF8">①</tspan><tspan fill="#38BDF8" dx="4">1M / 5M</tspan><tspan fill="#E2E8F0" dx="4">短線當日收盤前清倉</tspan></text>
+  <text x="46" y="76" font-size="16.5" font-weight="800"><tspan fill="#38BDF8">①</tspan><tspan fill="#38BDF8" dx="4">1M / 5M</tspan><tspan fill="#38BDF8" dx="4">短線當日收盤前清倉</tspan></text>
   <text x="46" y="100" fill="#94A3B8" font-size="13.5" font-weight="700">AXI 機構規則：每筆單須持滿 3 分鐘以上</text>
 
   <line x1="445.9" y1="126" x2="445.9" y2="546" stroke="#F23645" stroke-width="2.0" stroke-dasharray="6,4"/>

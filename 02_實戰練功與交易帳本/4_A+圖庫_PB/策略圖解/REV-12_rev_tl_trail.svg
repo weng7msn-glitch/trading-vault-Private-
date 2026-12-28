@@ -223,16 +223,16 @@
        fill="#475569"
        dx="5"
        id="tspan7">→</tspan><tspan
-       fill="#34d399"
+       fill="#34D399"
        dx="5"
        id="tspan8">② 跟</tspan><tspan
-       fill="#38bdf8"
+       fill="#34D399"
        dx="3"
        id="tspan9">1H</tspan><tspan
-       fill="#f23645"
+       fill="#34D399"
        dx="3"
        id="tspan10">EMA50</tspan><tspan
-       fill="#34d399"
+       fill="#34D399"
        dx="3"
        id="tspan11">後方・價格脫離後 鎖前低</tspan></text>
   <!-- 首個 Pivot 樞軸線（5M / 支撐阻力移風險） -->
@@ -312,15 +312,15 @@
      font-weight="800"
      text-anchor="middle"
      id="text17"><tspan
-       fill="#34d399"
+       fill="#34D399"
        id="tspan14">2. 回報最大化：沿</tspan><tspan
-       fill="#38bdf8"
+       fill="#34D399"
        dx="3"
        id="tspan15">1H</tspan><tspan
-       fill="#f23645"
+       fill="#34D399"
        dx="3"
        id="tspan16">EMA50</tspan><tspan
-       fill="#34d399"
+       fill="#34D399"
        dx="3"
        id="tspan17">後方移損（在動能回流第二招最神）</tspan></text>
   <!-- 3. 鎖住利潤：脫離 EMA50 改逐階緊追 1H 前低（前低 1 → 前低 2 → 前低 3 → 1:8R） -->
@@ -418,12 +418,12 @@
      font-weight="800"
      text-anchor="end"
      id="text25"><tspan
-       fill="#34d399"
+       fill="#34D399"
        id="tspan23">破</tspan><tspan
-       fill="#38bdf8"
+       fill="#34D399"
        dx="3"
        id="tspan24">1H</tspan><tspan
-       fill="#34d399"
+       fill="#34D399"
        dx="3"
        id="tspan25">結構出場</tspan></text>
   <line
@@ -917,9 +917,9 @@
      font-weight="800"
      text-anchor="end"
      id="text53"><tspan
-       fill="#38bdf8"
+       fill="#F23645"
        id="tspan52">1H</tspan><tspan
-       fill="#f23645"
+       fill="#F23645"
        dx="4"
        id="tspan53">EMA50</tspan></text>
   <circle
@@ -986,10 +986,10 @@
      id="text57"><tspan
        fill="#34D399"
        id="tspan55">a.</tspan><tspan
-       fill="#38BDF8"
+       fill="#34D399"
        dx="4"
        id="tspan56">1H</tspan><tspan
-       fill="#E2E8F0"
+       fill="#34D399"
        dx="4"
        id="tspan57">結構破壞即出</tspan></text>
   <text
@@ -1215,12 +1215,12 @@
      font-size="13.5"
      font-weight="800"
      id="text71"><tspan
-       fill="#38BDF8"
+       fill="#F23645"
        id="tspan69">1H</tspan><tspan
        fill="#F23645"
        dx="3"
        id="tspan70">EMA50</tspan><tspan
-       fill="#94A3B8"
+       fill="#F23645"
        dx="4"
        id="tspan71">尚在下方</tspan></text>
   <rect
@@ -1241,9 +1241,9 @@
      font-size="14.5px"
      font-weight="800"
      id="text73"><tspan
-       fill="#34d399"
+       fill="#E2E8F0"
        id="tspan72">b.</tspan><tspan
-       fill="#e2e8f0"
+       fill="#E2E8F0"
        dx="4"
        id="tspan73">突發強動能急噴/跌</tspan></text>
   <text
@@ -1480,12 +1480,12 @@
      font-size="14.5"
      font-weight="800"
      id="text87"><tspan
-       fill="#34D399"
+       fill="#E2E8F0"
        id="tspan85">c.</tspan><tspan
        fill="#E2E8F0"
        dx="4"
        id="tspan86">高檔貼近</tspan><tspan
-       fill="#F23645"
+       fill="#E2E8F0"
        dx="4"
        id="tspan87">EMA50</tspan></text>
   <text

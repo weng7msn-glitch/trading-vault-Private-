@@ -27,7 +27,7 @@
   </defs>
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">REV-01</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">1D / 4H / 1H / 5M</tspan></text>
   <rect x="28" y="46" width="560" height="276" fill="#19202D" fill-opacity="0.52" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
-  <text x="44" y="74" font-size="16.0" font-weight="800"><tspan fill="#38BDF8">1D</tspan><tspan fill="#E2E8F0"> 日線｜大局空間</tspan></text>
+  <text x="44" y="74" font-size="16.0" font-weight="800"><tspan fill="#38BDF8">1D</tspan><tspan fill="#38BDF8"> 日線｜大局空間</tspan></text>
   <text x="572" y="73" fill="#94A3B8" font-size="13.5" font-weight="600" text-anchor="end">上月高低 ＋ 紅 EMA50</text>
   <line x1="40" y1="118.6" x2="576" y2="118.6" stroke="#C084FC" stroke-width="1.5" stroke-dasharray="6,4" stroke-opacity="0.78"/>
   <text x="570" y="111.6" fill="#C084FC" font-size="13.5" font-weight="700" text-anchor="end">上月高 / 月 Pivot</text>
@@ -69,7 +69,7 @@
   <rect x="553.8" y="140.3" width="12.5" height="10.0" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
   <polyline points="56.0,289.9 85.6,289.2 115.3,288.7 144.9,287.8 174.6,286.3 204.2,285.1 233.9,283.3 263.5,281.1 293.2,279.3 322.8,277.0 352.5,274.2 382.1,271.8 411.8,268.8 441.4,265.4 471.1,262.4 500.7,258.8 530.4,254.6 560.0,250.1" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="612" y="46" width="560" height="276" fill="#19202D" fill-opacity="0.52" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
-  <text x="628" y="74" font-size="16.0" font-weight="800"><tspan fill="#38BDF8">4H</tspan><tspan fill="#E2E8F0"> 四小時｜秒定新三招</tspan></text>
+  <text x="628" y="74" font-size="16.0" font-weight="800"><tspan fill="#38BDF8">4H</tspan><tspan fill="#38BDF8"> 四小時｜秒定新三招</tspan></text>
   <text x="1156" y="73" fill="#94A3B8" font-size="13.5" font-weight="600" text-anchor="end">上週高低 ＋ 紅 EMA50</text>
   <line x1="624" y1="118.6" x2="1158" y2="118.6" stroke="#34D399" stroke-width="1.5" stroke-dasharray="6,4" stroke-opacity="0.78"/>
   <text x="1152" y="111.6" fill="#34D399" font-size="13.5" font-weight="700" text-anchor="end">上週高</text>
@@ -111,7 +111,7 @@
   <rect x="1137.8" y="148.9" width="12.5" height="22.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
   <polyline points="640.0,270.5 669.6,270.2 699.3,269.2 728.9,268.5 758.6,266.8 788.2,264.2 817.9,261.1 847.5,257.5 877.2,254.6 906.8,252.5 936.5,250.2 966.1,248.6 995.8,247.7 1025.4,247.2 1055.1,246.1 1084.7,244.2 1114.4,241.3 1144.0,237.7" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="28" y="340" width="560" height="278" fill="#19202D" fill-opacity="0.52" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
-  <text x="44" y="368" font-size="16.0" font-weight="800"><tspan fill="#38BDF8">1H</tspan><tspan fill="#E2E8F0"> 一小時｜慢回調不碰昨高低</tspan></text>
+  <text x="44" y="368" font-size="16.0" font-weight="800"><tspan fill="#34D399">1H</tspan><tspan fill="#34D399"> 一小時｜慢回調不碰昨高低</tspan></text>
   <text x="572" y="367" fill="#94A3B8" font-size="13.5" font-weight="600" text-anchor="end">PDH/PDL ＋ 紅 EMA50</text>
   <line x1="40" y1="412.8" x2="576" y2="412.8" stroke="#CCCCCC" stroke-width="1.5" stroke-dasharray="6,4" stroke-opacity="0.85"/>
   <text x="570" y="405.8" fill="#CCCCCC" font-size="13.5" font-weight="700" text-anchor="end">PDH 昨日高（禁碰）</text>
@@ -155,7 +155,7 @@
   <rect x="553.8" y="479.2" width="12.5" height="22.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
   <polyline points="56.0,553.7 85.6,553.6 115.3,552.4 144.9,550.1 174.6,546.7 204.2,542.6 233.9,539.0 263.5,535.3 293.2,532.4 322.8,529.4 352.5,527.3 382.1,525.8 411.8,524.1 441.4,523.2 471.1,522.7 500.7,522.5 530.4,521.7 560.0,520.0" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="612" y="340" width="560" height="278" fill="#19202D" fill-opacity="0.52" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
-  <text x="628" y="368" font-size="16.0" font-weight="800"><tspan fill="#38BDF8">5M</tspan><tspan fill="#E2E8F0"> 執行圖｜純 P 軸 ＋ Killzones</tspan></text>
+  <text x="628" y="368" font-size="16.0" font-weight="800"><tspan fill="#38BDF8">5M</tspan><tspan fill="#38BDF8"> 執行圖｜純 P 軸 ＋ Killzones</tspan></text>
   <text x="1156" y="367" fill="#94A3B8" font-size="13.5" font-weight="600" text-anchor="end">關 S/R ＋ 紅 EMA50</text>
   <rect x="632.0" y="388" width="164.2" height="218" fill="#60A5FA" fill-opacity="0.06"/>
   <text x="714.1" y="405" fill="#60A5FA" font-size="13.5" font-weight="700" text-anchor="middle">亞盤 KZ 19-23</text>

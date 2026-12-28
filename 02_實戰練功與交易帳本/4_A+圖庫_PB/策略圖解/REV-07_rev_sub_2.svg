@@ -146,7 +146,7 @@
      id="text11"><tspan
        fill="#38BDF8"
        id="tspan10">4H</tspan><tspan
-       fill="#E2E8F0"
+       fill="#38BDF8"
        dx="4"
        id="tspan11">維持在 EMA50 順勢側（節奏放慢・未碰 50）</tspan></text>
   <line
@@ -402,7 +402,7 @@
      font-weight="800"
      text-anchor="middle"
      id="text25"><tspan
-       fill="#38BDF8"
+       fill="#F23645"
        id="tspan24">4H</tspan><tspan
        fill="#F23645"
        dx="4"
@@ -440,10 +440,10 @@
      font-size="16px"
      font-weight="800"
      id="text29"
-     style="fill:#e2e8f0;fill-opacity:1"><tspan
+     style="fill:#e2e8f0;fill-opacity:1"><tspan fill="#34D399"
    style="fill:#38bdf8;fill-opacity:1"
    id="tspan81">1H</tspan> 慢回調踩穩 EMA50 → 順<tspan
-   fill="#38bdf8"
+   fill="#34D399"
    dx="4 0 4"
    id="tspan28"
    style="fill:#e2e8f0;fill-opacity:1"><tspan
@@ -906,7 +906,7 @@
      font-weight="800"
      text-anchor="middle"
      id="text55"><tspan
-       fill="#38BDF8"
+       fill="#F23645"
        id="tspan54">1H</tspan><tspan
        fill="#F23645"
        dx="4"
@@ -1173,7 +1173,7 @@
      font-weight="800"
      text-anchor="end"
      id="text71"><tspan
-       fill="#38BDF8"
+       fill="#F23645"
        id="tspan70">1D</tspan><tspan
        fill="#F23645"
        dx="4"

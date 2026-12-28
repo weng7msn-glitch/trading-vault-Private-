@@ -75,7 +75,7 @@
   <text x="1160.0" y="51.0" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">遠離 8EMA 撞大均線跳過</text>
   <line x1="828.0" y1="63.0" x2="1162.0" y2="63.0" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>
   <line x1="832" y1="127.2" x2="1158" y2="127.2" stroke="#22D3EE" stroke-width="2.0"/>
-  <text x="1154" y="120.2" font-size="13.5" font-weight="800" text-anchor="end"><tspan fill="#38BDF8">4H</tspan><tspan fill="#22D3EE" dx="4">200SMA</tspan></text>
+  <text x="1154" y="120.2" font-size="13.5" font-weight="800" text-anchor="end"><tspan fill="#22D3EE">4H</tspan><tspan fill="#22D3EE" dx="4">200SMA</tspan></text>
   <polyline points="844.0,261.4 887.1,253.2 930.3,239.6 973.4,220.6 1016.6,201.7 1059.7,194.1 1102.9,196.7 1146.0,204.0" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
   <line x1="844.0" y1="244.1" x2="844.0" y2="261.6" stroke="#CBD5E1" stroke-width="1.5"/>
   <rect x="836.5" y="248.8" width="15.0" height="8.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
