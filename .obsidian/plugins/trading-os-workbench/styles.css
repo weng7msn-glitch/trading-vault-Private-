@@ -13620,7 +13620,19 @@ body.theme-light .tos-outline-lvl-btn.is-active {
   color: #0284c7;
 }
 
-/* 全系統三欄圖說（判/做/禁）禁用所有滑過藍框、變暗與放大效果 */
+/* 全系統三欄圖說（判/做/禁）：統一柔和色系、保留中間分隔線、禁用滑過藍框與放大 */
+.tos-stepper-tri-bar,
+.modal.tos-diag-zoom-shell .tos-stepper-tri-bar,
+.modal.tos-stepper-modal .tos-stepper-tri-bar {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+body.theme-light .tos-stepper-tri-bar,
+body.theme-light .modal.tos-diag-zoom-shell .tos-stepper-tri-bar,
+body.theme-light .modal.tos-stepper-modal .tos-stepper-tri-bar {
+  background: rgba(0, 0, 0, 0.025) !important;
+  border: 1px solid rgba(0, 0, 0, 0.09) !important;
+}
 .tos-stepper-tri-bar:has(> .tos-diag-cap-pair:hover) > .tos-diag-cap-pair:not(:hover),
 .tos-stepper-tri-bar > .tos-diag-cap-pair,
 .tos-stepper-tri-bar > .tos-diag-cap-pair:hover,
@@ -13629,10 +13641,23 @@ body.theme-light .tos-outline-lvl-btn.is-active {
   opacity: 1 !important;
   transform: none !important;
   box-shadow: none !important;
-  border-color: transparent !important;
+  border-top: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
   outline: none !important;
   background: transparent !important;
   transition: none !important;
   cursor: default !important;
   z-index: auto !important;
+}
+.tos-stepper-tri-bar > .tos-diag-cap-pair:first-child {
+  border-left: none !important;
+}
+.tos-stepper-tri-bar > .tos-diag-cap-pair:not(:first-child),
+.tos-stepper-tri-bar > .tos-diag-cap-pair:not(:first-child):hover {
+  border-left: 1px solid rgba(255, 255, 255, 0.11) !important;
+}
+body.theme-light .tos-stepper-tri-bar > .tos-diag-cap-pair:not(:first-child),
+body.theme-light .tos-stepper-tri-bar > .tos-diag-cap-pair:not(:first-child):hover {
+  border-left: 1px solid rgba(0, 0, 0, 0.11) !important;
 }
