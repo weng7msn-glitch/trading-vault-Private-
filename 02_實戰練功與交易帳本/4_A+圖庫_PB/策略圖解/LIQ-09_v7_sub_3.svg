@@ -28,7 +28,7 @@
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">LIQ-09</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">1H</tspan></text>
   <!-- 左框：1H Pin Bar 掃蕩邊界 -->
   <rect x="28" y="46" width="558" height="572" rx="6" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
-  <text x="46" y="76" font-size="16" font-weight="800"><tspan fill="#38BDF8">1H</tspan><tspan fill="#38BDF8" dx="5">Pin Bar（長下影掃蕩收回）</tspan></text>
+  <text x="46" y="76" font-size="20.0" font-weight="800"><tspan fill="#38BDF8">1H</tspan><tspan fill="#38BDF8" dx="5">Pin Bar（長下影掃蕩收回）</tspan></text>
   <line x1="46" y1="430.6" x2="568" y2="430.6" stroke="#60A5FA" stroke-width="1.6" stroke-dasharray="6,4"/>
   <text x="560" y="448.6" fill="#60A5FA" font-size="13.5" font-weight="800" text-anchor="end">SSL 外部邊界</text>
   <line x1="68.0" y1="197.2" x2="68.0" y2="252.7" stroke="#64748B" stroke-width="1.8"/>
@@ -50,7 +50,7 @@
 
   <!-- 右框：1H 吞噬／晨星夜星 -->
   <rect x="614" y="46" width="558" height="572" rx="6" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
-  <text x="632" y="76" font-size="16" font-weight="800"><tspan fill="#FBBF24">1H</tspan><tspan fill="#FBBF24" dx="5">吞噬 / 晨星夜星</tspan><tspan fill="#FBBF24" dx="6" font-size="13.5">損大毀賠率則等回調或棄單</tspan></text>
+  <text x="632" y="76" font-size="20.0" font-weight="800"><tspan fill="#FBBF24">1H</tspan><tspan fill="#FBBF24" dx="5">吞噬 / 晨星夜星</tspan><tspan fill="#FBBF24" dx="6" font-size="13.5">損大毀賠率則等回調或棄單</tspan></text>
   <line x1="628" y1="465.7" x2="1150" y2="465.7" stroke="#60A5FA" stroke-width="1.6" stroke-dasharray="6,4"/>
   <text x="1142" y="483.7" fill="#60A5FA" font-size="13.5" font-weight="800" text-anchor="end">掃蕩邊界後大陽吞噬</text>
   <line x1="650.0" y1="183.1" x2="650.0" y2="245.1" stroke="#64748B" stroke-width="1.8"/>

@@ -14418,28 +14418,6 @@ ${block}`;
     const cov = countCoveredDiagrams(this.app);
     const topToolbar = topHdr.createDiv({ cls: "tos-strat-toolbar" });
     topToolbar.onclick = (ev) => ev.stopPropagation();
-    const replayBtn = topToolbar.createEl("button", {
-      cls: "tos-filter-pill tos-replay-launch-btn",
-      text: "\u{1F9ED} \u5BE6\u6230\u62C6\u89E3",
-      title: "\u958B\u555F\u4E09\u8ECC\u7B56\u7565\u5168\u5716\u89E3\u9010\u6B65\u62C6\u89E3\u5C0E\u89BD\uFF08\u52D5\u80FD\u56DE\u6D41\uFF0F\u58D3\u7E2E\u7834\u4F4D\uFF0F\u6D41\u52D5\u6027\uFF09"
-    });
-    replayBtn.onclick = (ev) => {
-      ev.stopPropagation();
-      new StrategyReplayModal(this.app, {
-        onOpenNote: (p, hints) => this.openNotePath(p, hints)
-      }).open();
-    };
-    const baseManualBtn = topToolbar.createEl("button", {
-      cls: "tos-filter-pill tos-base-launch-btn",
-      text: "\u{1F4D8} \u57FA\u790E\u624B\u518A",
-      title: "\u958B\u555F Gate 1 \u88F8 K \u57FA\u790E\u624B\u518A\uFF082+2 \u652F\u6490\u963B\u529B / \u8DA8\u52E2\u7DDA / \u4F9B\u9700\u5340 / \u885D\u52D5\u4FEE\u6B63 / \u770B\u76E4\u6A19\u6E96\uFF09"
-    });
-    baseManualBtn.onclick = (ev) => {
-      ev.stopPropagation();
-      new BaseManualModal(this.app, {
-        onOpenNote: (p, hints) => this.openNotePath(p, hints)
-      }).open();
-    };
     const stagePills = topToolbar.createDiv({ cls: "tos-strat-stage-pills" });
     const STAGES = [
       { id: "all", label: "\u5168\u90E8" },

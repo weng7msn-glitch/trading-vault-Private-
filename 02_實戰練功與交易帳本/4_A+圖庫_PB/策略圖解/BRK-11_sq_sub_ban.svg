@@ -28,7 +28,7 @@
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">BRK-11</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">5M / 4H</tspan></text>
   <!-- 左禁區：全程卡昨高低內純震盪 -->
   <rect x="28" y="46" width="558" height="572" rx="6" fill="#23161D" fill-opacity="0.62" stroke="#F23645" stroke-width="1.2" stroke-opacity="0.58"/>
-  <text x="46" y="76" font-size="16" font-weight="800"><tspan fill="#FB7185">✕ 禁區 ①</tspan><tspan fill="#FB7185" dx="5">全程卡在昨高低內純震盪</tspan></text>
+  <text x="46" y="76" font-size="20.0" font-weight="800"><tspan fill="#FB7185">✕ 禁區 ①</tspan><tspan fill="#FB7185" dx="5">全程卡在昨高低內純震盪</tspan></text>
   <line x1="46" y1="190.7" x2="568" y2="190.7" stroke="#CCCCCC" stroke-width="1.6" stroke-dasharray="6,4"/>
   <text x="560" y="182.7" fill="#CCCCCC" font-size="14.5" font-weight="800" text-anchor="end">PDH 昨日高點</text>
   <line x1="46" y1="507.3" x2="568" y2="507.3" stroke="#808080" stroke-width="1.6" stroke-dasharray="6,4"/>
@@ -59,7 +59,7 @@
 
   <!-- 右禁區：遠離 8EMA 硬撞 4H 200SMA -->
   <rect x="614" y="46" width="558" height="572" rx="6" fill="#23161D" fill-opacity="0.62" stroke="#F23645" stroke-width="1.2" stroke-opacity="0.58"/>
-  <text x="632" y="76" font-size="16" font-weight="800"><tspan fill="#FB7185">✕ 禁區 ②</tspan><tspan fill="#FB7185" dx="5">遠離 8EMA 貼</tspan><tspan fill="#FB7185" dx="4">4H</tspan><tspan fill="#FB7185" dx="4">200SMA</tspan></text>
+  <text x="632" y="76" font-size="20.0" font-weight="800"><tspan fill="#FB7185">✕ 禁區 ②</tspan><tspan fill="#FB7185" dx="5">遠離 8EMA 貼</tspan><tspan fill="#FB7185" dx="4">4H</tspan><tspan fill="#FB7185" dx="4">200SMA</tspan></text>
   <line x1="628" y1="188.6" x2="1150" y2="188.6" stroke="#22D3EE" stroke-width="2.2"/>
   <text x="1142" y="179.6" font-size="14.5" font-weight="800" text-anchor="end"><tspan fill="#22D3EE">4H</tspan><tspan fill="#22D3EE" dx="4">200SMA 強天花板</tspan></text>
   <polyline points="644.0,545.0 693.0,528.7 742.0,503.4 791.0,468.4 840.0,424.4 889.0,374.8 938.0,346.0 987.0,343.2 1036.0,357.8 1085.0,378.9" fill="none" stroke="#94A3B8" stroke-width="1.8"/>

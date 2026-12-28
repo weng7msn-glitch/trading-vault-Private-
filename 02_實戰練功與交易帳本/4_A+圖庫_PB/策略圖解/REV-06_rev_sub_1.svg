@@ -1,178 +1,1384 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg class="tos-diag-svg" data-tos-v2="1" data-v2-titles='{"judge": "判｜4H＋1H 雙時框同步踩 50", "act": "做｜切 5M 等 BOS 確認進場", "ban": "禁｜先碰 PDH 或破均線跳過"}' viewBox="0 0 1200 640"
-     font-family="'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif"
-     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-     xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-     xmlns="http://www.w3.org/2000/svg">
-  <sodipodi:namedview pagecolor="#333333" inkscape:deskcolor="#333333" inkscape:pageopacity="0.0" bordercolor="#000000" borderopacity="0.25" inkscape:pagecheckerboard="0" />
-  <defs>
-    <linearGradient id="obGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.26"/>
-      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.08"/>
+<svg
+   class="tos-diag-svg"
+   data-tos-v2="1"
+   data-v2-titles="{&quot;judge&quot;: &quot;判｜4H＋1H 雙時框同步踩 50&quot;, &quot;act&quot;: &quot;做｜切 5M 等 BOS 確認進場&quot;, &quot;ban&quot;: &quot;禁｜先碰 PDH 或破均線跳過&quot;}"
+   viewBox="0 0 1200 640"
+   font-family="'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif"
+   version="1.1"
+   id="svg82"
+   sodipodi:docname="REV-06_rev_sub_1.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     pagecolor="#333333"
+     inkscape:deskcolor="#333333"
+     inkscape:pageopacity="0.0"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:pagecheckerboard="0"
+     id="namedview1"
+     inkscape:showpageshadow="2"
+     inkscape:current-layer="svg82" />
+  <defs
+     id="defs7">
+    <linearGradient
+       id="obGrad"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#F59E0B"
+         stop-opacity="0.26"
+         id="stop1" />
+      <stop
+         offset="100%"
+         stop-color="#F59E0B"
+         stop-opacity="0.08"
+         id="stop2" />
     </linearGradient>
-    <linearGradient id="tpGrad" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#10B981" stop-opacity="0.16"/>
+    <linearGradient
+       id="tpGrad"
+       x1="0%"
+       y1="100%"
+       x2="0%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#10B981"
+         stop-opacity="0.05"
+         id="stop3" />
+      <stop
+         offset="100%"
+         stop-color="#10B981"
+         stop-opacity="0.16"
+         id="stop4" />
     </linearGradient>
-    <linearGradient id="slGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#F23645" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#F23645" stop-opacity="0.05"/>
+    <linearGradient
+       id="slGrad"
+       x1="0%"
+       y1="0%"
+       x2="0%"
+       y2="100%">
+      <stop
+         offset="0%"
+         stop-color="#F23645"
+         stop-opacity="0.16"
+         id="stop5" />
+      <stop
+         offset="100%"
+         stop-color="#F23645"
+         stop-opacity="0.05"
+         id="stop6" />
     </linearGradient>
-    <marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <polygon points="0,1 7,4 0,7" fill="#F23645"/>
+    <marker
+       id="arrR"
+       markerWidth="8"
+       markerHeight="8"
+       refX="6"
+       refY="4"
+       orient="auto">
+      <polygon
+         points="0,1 7,4 0,7"
+         fill="#F23645"
+         id="polygon6" />
     </marker>
-    <marker id="arrG" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <polygon points="0,1 7,4 0,7" fill="#34D399"/>
+    <marker
+       id="arrG"
+       markerWidth="8"
+       markerHeight="8"
+       refX="6"
+       refY="4"
+       orient="auto">
+      <polygon
+         points="0,1 7,4 0,7"
+         fill="#34D399"
+         id="polygon7" />
     </marker>
   </defs>
-  <line x1="796" y1="22" x2="796" y2="618" stroke="#3B455B" stroke-width="1.2" stroke-opacity="0.42"/>
-  <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">REV-06</tspan><tspan fill="#475569" dx="4">·</tspan><tspan fill="#38BDF8" font-weight="800" dx="4">4H / 1H</tspan></text>
-  <rect x="30" y="48" width="742" height="272" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="48" y="76" font-size="16.0" font-weight="800"><tspan fill="#38BDF8">4H</tspan><tspan fill="#38BDF8" dx="4">同步回調踩穩 EMA50（大波段共振）</tspan></text>
-  <line x1="60.0" y1="270.8" x2="60.0" y2="288.6" stroke="#CBD5E1" stroke-width="1.7"/>
-  <rect x="52.0" y="274.5" width="16.0" height="10.4" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="112.5" y1="242.4" x2="112.5" y2="281.5" stroke="#CBD5E1" stroke-width="1.7"/>
-  <rect x="104.5" y="249.4" width="16.0" height="25.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="164.9" y1="245.8" x2="164.9" y2="263.5" stroke="#64748B" stroke-width="1.7"/>
-  <rect x="156.9" y="249.4" width="16.0" height="10.4" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="217.4" y1="211.7" x2="217.4" y2="270.4" stroke="#CBD5E1" stroke-width="1.7"/>
-  <rect x="209.4" y="222.3" width="16.0" height="37.6" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="269.8" y1="176.8" x2="269.8" y2="232.2" stroke="#CBD5E1" stroke-width="1.7"/>
-  <rect x="261.8" y="186.7" width="16.0" height="35.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="322.3" y1="138.6" x2="322.3" y2="197.3" stroke="#CBD5E1" stroke-width="1.7"/>
-  <rect x="314.3" y="149.1" width="16.0" height="37.6" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="374.8" y1="114.4" x2="374.8" y2="156.8" stroke="#CBD5E1" stroke-width="1.7"/>
-  <rect x="366.8" y="122.0" width="16.0" height="27.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="427.2" y1="117.9" x2="427.2" y2="140.7" stroke="#64748B" stroke-width="1.7"/>
-  <rect x="419.2" y="122.0" width="16.0" height="14.6" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="479.7" y1="126.7" x2="479.7" y2="140.3" stroke="#CBD5E1" stroke-width="1.7"/>
-  <rect x="471.7" y="130.3" width="16.0" height="6.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="532.2" y1="123.9" x2="532.2" y2="159.8" stroke="#64748B" stroke-width="1.7"/>
-  <rect x="524.2" y="130.3" width="16.0" height="23.0" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="584.6" y1="148.1" x2="584.6" y2="177.4" stroke="#64748B" stroke-width="1.7"/>
-  <rect x="576.6" y="153.3" width="16.0" height="18.8" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="637.1" y1="167.4" x2="637.1" y2="193.5" stroke="#64748B" stroke-width="1.7"/>
-  <rect x="629.1" y="172.1" width="16.0" height="16.7" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="689.5" y1="184.7" x2="689.5" y2="216.0" stroke="#64748B" stroke-width="1.7"/>
-  <rect x="681.5" y="188.8" width="16.0" height="14.6" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="742.0" y1="174.2" x2="742.0" y2="211.8" stroke="#CBD5E1" stroke-width="1.7"/>
-  <rect x="734.0" y="180.5" width="16.0" height="23.0" fill="#8B9BB4" stroke="#38BDF8" stroke-width="2.2"/>
-  <polyline points="60.0,248.4 112.5,248.5 164.9,248.9 217.4,247.9 269.8,245.5 322.3,241.7 374.8,237.0 427.2,233.1 479.7,229.0 532.2,226.1 584.6,224.0 637.1,222.6 689.5,221.8 742.0,220.2" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="374.8" y="259.0" font-size="14.5" font-weight="800" text-anchor="middle"><tspan fill="#F23645">4H</tspan><tspan fill="#F23645" dx="4">EMA50</tspan></text>
-  <circle cx="742.0" cy="150.2" r="14.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
-  <text x="742.0" y="155.7" fill="#FFFFFF" font-size="16.0" font-weight="900" text-anchor="middle">1</text>
-
-  <rect x="30" y="334" width="742" height="274" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="48" y="362" font-size="16.0" font-weight="800"><tspan fill="#34D399">1H</tspan><tspan fill="#34D399" dx="4">細膩多浪慢回調踩穩 EMA50 → 切</tspan><tspan fill="#34D399" dx="4">5M</tspan><tspan fill="#34D399" dx="4">等 BOS</tspan></text>
-  <line x1="58.0" y1="559.4" x2="58.0" y2="576.1" stroke="#CBD5E1" stroke-width="1.4"/>
-  <rect x="52.8" y="563.3" width="10.5" height="8.9" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="85.4" y1="546.1" x2="85.4" y2="567.2" stroke="#CBD5E1" stroke-width="1.4"/>
-  <rect x="80.2" y="550.0" width="10.5" height="13.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="112.9" y1="546.1" x2="112.9" y2="560.5" stroke="#64748B" stroke-width="1.4"/>
-  <rect x="107.6" y="550.0" width="10.5" height="6.7" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="140.3" y1="533.9" x2="140.3" y2="561.6" stroke="#CBD5E1" stroke-width="1.4"/>
-  <rect x="135.1" y="538.8" width="10.5" height="17.8" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="167.8" y1="513.2" x2="167.8" y2="544.4" stroke="#CBD5E1" stroke-width="1.4"/>
-  <rect x="162.5" y="518.8" width="10.5" height="20.0" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="195.2" y1="514.9" x2="195.2" y2="531.6" stroke="#64748B" stroke-width="1.4"/>
-  <rect x="190.0" y="518.8" width="10.5" height="8.9" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="222.6" y1="493.6" x2="222.6" y2="535.2" stroke="#CBD5E1" stroke-width="1.4"/>
-  <rect x="217.4" y="501.0" width="10.5" height="26.7" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="250.1" y1="469.7" x2="250.1" y2="507.9" stroke="#CBD5E1" stroke-width="1.4"/>
-  <rect x="244.8" y="476.6" width="10.5" height="24.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="277.5" y1="472.7" x2="277.5" y2="489.4" stroke="#64748B" stroke-width="1.4"/>
-  <rect x="272.3" y="476.6" width="10.5" height="8.9" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="305.0" y1="451.3" x2="305.0" y2="492.9" stroke="#CBD5E1" stroke-width="1.4"/>
-  <rect x="299.7" y="458.8" width="10.5" height="26.7" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="332.4" y1="424.6" x2="332.4" y2="466.3" stroke="#CBD5E1" stroke-width="1.4"/>
-  <rect x="327.2" y="432.1" width="10.5" height="26.7" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="359.8" y1="406.5" x2="359.8" y2="437.7" stroke="#CBD5E1" stroke-width="1.4"/>
-  <rect x="354.6" y="412.1" width="10.5" height="20.0" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="387.3" y1="397.1" x2="387.3" y2="416.0" stroke="#CBD5E1" stroke-width="1.4"/>
-  <rect x="382.0" y="401.0" width="10.5" height="11.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="414.7" y1="397.1" x2="414.7" y2="418.2" stroke="#64748B" stroke-width="1.4"/>
-  <rect x="409.5" y="401.0" width="10.5" height="13.3" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="442.2" y1="403.7" x2="442.2" y2="418.2" stroke="#CBD5E1" stroke-width="1.4"/>
-  <rect x="436.9" y="407.6" width="10.5" height="6.7" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="469.6" y1="403.3" x2="469.6" y2="427.6" stroke="#64748B" stroke-width="1.4"/>
-  <rect x="464.4" y="407.6" width="10.5" height="15.6" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="497.0" y1="413.7" x2="497.0" y2="427.1" stroke="#CBD5E1" stroke-width="1.4"/>
-  <rect x="491.8" y="417.6" width="10.5" height="5.6" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="524.5" y1="413.0" x2="524.5" y2="439.0" stroke="#64748B" stroke-width="1.4"/>
-  <rect x="519.2" y="417.6" width="10.5" height="16.7" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="551.9" y1="430.4" x2="551.9" y2="451.6" stroke="#64748B" stroke-width="1.4"/>
-  <rect x="546.7" y="434.3" width="10.5" height="13.3" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="579.4" y1="437.1" x2="579.4" y2="451.6" stroke="#CBD5E1" stroke-width="1.4"/>
-  <rect x="574.1" y="441.0" width="10.5" height="6.7" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="606.8" y1="436.0" x2="606.8" y2="463.8" stroke="#64748B" stroke-width="1.4"/>
-  <rect x="601.6" y="441.0" width="10.5" height="17.8" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="634.2" y1="454.9" x2="634.2" y2="476.0" stroke="#64748B" stroke-width="1.4"/>
-  <rect x="629.0" y="458.8" width="10.5" height="13.3" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="661.7" y1="463.8" x2="661.7" y2="476.0" stroke="#CBD5E1" stroke-width="1.4"/>
-  <rect x="656.4" y="467.7" width="10.5" height="4.4" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="689.1" y1="463.3" x2="689.1" y2="487.6" stroke="#64748B" stroke-width="1.4"/>
-  <rect x="683.9" y="467.7" width="10.5" height="15.6" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="716.6" y1="478.8" x2="716.6" y2="504.4" stroke="#64748B" stroke-width="1.4"/>
-  <rect x="711.3" y="483.2" width="10.5" height="11.1" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="744.0" y1="463.2" x2="744.0" y2="501.0" stroke="#CBD5E1" stroke-width="1.4"/>
-  <rect x="738.8" y="469.9" width="10.5" height="24.5" fill="#8B9BB4" stroke="#34D399" stroke-width="2.2"/>
-  <polyline points="58.0,538.5 85.4,539.0 112.9,539.7 140.3,539.6 167.8,538.8 195.2,538.4 222.6,536.9 250.1,534.6 277.5,532.6 305.0,529.7 332.4,525.9 359.8,521.4 387.3,516.7 414.7,512.7 442.2,508.6 469.6,505.2 497.0,501.8 524.5,499.1 551.9,497.1 579.4,494.9 606.8,493.5 634.2,492.7 661.7,491.7 689.1,491.4 716.6,491.5 744.0,490.6" fill="none" stroke="#F23645" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="359.8" y="543.4" font-size="14.5" font-weight="800" text-anchor="middle"><tspan fill="#F23645">1H</tspan><tspan fill="#F23645" dx="4">EMA50</tspan></text>
-  <circle cx="744.0" cy="439.2" r="14.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
-  <text x="744.0" y="444.7" fill="#FFFFFF" font-size="16.0" font-weight="900" text-anchor="middle">2</text>
-
-  <rect x="816.0" y="24.0" width="358.0" height="288.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
-  <text x="830.0" y="52.0" fill="#FB7185" font-size="16.5" font-weight="800">✕ 回調前已碰 PDH</text>
-  <text x="1160.0" y="51.0" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">違反 0721 直接跳過</text>
-  <line x1="828.0" y1="63.0" x2="1162.0" y2="63.0" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>
-  <line x1="832" y1="134.0" x2="1158" y2="134.0" stroke="#CCCCCC" stroke-width="1.7" stroke-dasharray="5,4"/>
-  <text x="1154" y="127.0" fill="#CCCCCC" font-size="13.5" font-weight="700" text-anchor="end">PDH 昨日高</text>
-  <line x1="846.0" y1="259.3" x2="846.0" y2="277.2" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="838.8" y="263.0" width="14.5" height="10.6" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="879.1" y1="233.2" x2="879.1" y2="269.5" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="871.9" y="239.7" width="14.5" height="23.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="912.2" y1="204.5" x2="912.2" y2="247.4" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="905.0" y="212.2" width="14.5" height="27.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="945.3" y1="168.9" x2="945.3" y2="221.7" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="938.1" y="178.4" width="14.5" height="33.8" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="978.4" y1="100.1" x2="978.4" y2="182.6" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="971.2" y="161.5" width="14.5" height="16.9" fill="#8B9BB4" stroke="#F23645" stroke-width="2.2"/>
-  <line x1="1011.6" y1="155.1" x2="1011.6" y2="214.3" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="1004.3" y="161.5" width="14.5" height="48.6" fill="#161A23" stroke="#F23645" stroke-width="2.2"/>
-  <line x1="1044.7" y1="206.4" x2="1044.7" y2="213.8" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="1037.4" y="210.1" width="14.5" height="2.0" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="1077.8" y1="200.6" x2="1077.8" y2="253.4" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="1070.5" y="210.1" width="14.5" height="33.8" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="1110.9" y1="231.8" x2="1110.9" y2="247.6" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="1103.6" y="235.5" width="14.5" height="8.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="1144.0" y1="225.4" x2="1144.0" y2="281.5" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="1136.8" y="235.5" width="14.5" height="35.9" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <circle cx="978.4" cy="100.1" r="5" fill="#F23645"/>
-  <rect x="816.0" y="328.0" width="358.0" height="288.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
-  <text x="830.0" y="356.0" fill="#FB7185" font-size="16.5" font-weight="800">✕ 1H 實體破 EMA50</text>
-  <text x="1160.0" y="355.0" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">動能結構失效不做</text>
-  <line x1="828.0" y1="367.0" x2="1162.0" y2="367.0" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>
-  <line x1="846.0" y1="441.1" x2="846.0" y2="461.0" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="838.8" y="445.7" width="14.5" height="10.6" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="879.1" y1="418.5" x2="879.1" y2="451.7" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="871.9" y="424.5" width="14.5" height="21.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="912.2" y1="400.6" x2="912.2" y2="429.7" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="905.0" y="405.8" width="14.5" height="18.6" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="945.3" y1="401.2" x2="945.3" y2="426.4" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="938.1" y="405.8" width="14.5" height="16.0" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="978.4" y1="416.6" x2="978.4" y2="445.6" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="971.2" y="421.8" width="14.5" height="18.6" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="1011.6" y1="435.1" x2="1011.6" y2="520.2" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="1004.3" y="440.4" width="14.5" height="71.8" fill="#161A23" stroke="#F23645" stroke-width="2.2"/>
-  <line x1="1044.7" y1="506.9" x2="1044.7" y2="554.8" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="1037.4" y="512.2" width="14.5" height="34.6" fill="#161A23" stroke="#F23645" stroke-width="2.2"/>
-  <line x1="1077.8" y1="528.9" x2="1077.8" y2="551.5" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="1070.5" y="533.5" width="14.5" height="13.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="1110.9" y1="525.3" x2="1110.9" y2="571.0" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="1103.6" y="533.5" width="14.5" height="29.3" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="1144.0" y1="558.1" x2="1144.0" y2="583.4" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="1136.8" y="562.8" width="14.5" height="16.0" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <polyline points="846.0,455.4 879.1,452.4 912.2,448.0 945.3,445.5 978.4,445.0 1011.6,451.4 1044.7,460.5 1077.8,467.4 1110.9,476.5 1144.0,486.3" fill="none" stroke="#F23645" stroke-width="2.0"/>
-  <text x="836" y="477.4" font-size="13.5" font-weight="800"><tspan fill="#F23645">1H</tspan><tspan fill="#F23645" dx="4">EMA50</tspan></text>
-
+  <rect
+     x="816.0"
+     y="328.0"
+     width="358.0"
+     height="288.0"
+     rx="6"
+     fill="#23161D"
+     fill-opacity="0.38"
+     stroke="#F23645"
+     stroke-width="1"
+     stroke-opacity="0.30"
+     id="rect70" />
+  <polyline
+     points="846.0,455.4 879.1,452.4 912.2,448.0 945.3,445.5 978.4,445.0 1011.6,451.4 1044.7,460.5 1077.8,467.4 1110.9,476.5 1144.0,486.3"
+     fill="none"
+     stroke="#F23645"
+     stroke-width="2.0"
+     id="polyline81" />
+  <rect
+     x="30"
+     y="48"
+     width="742"
+     height="272"
+     fill="#19202D"
+     fill-opacity="0.4"
+     stroke="#3B455B"
+     stroke-width="1"
+     stroke-opacity="0.42"
+     id="rect9" />
+  <polyline
+     points="60.0,248.4 112.5,248.5 164.9,248.9 217.4,247.9 269.8,245.5 322.3,241.7 374.8,237.0 427.2,233.1 479.7,229.0 532.2,226.1 584.6,224.0 637.1,222.6 689.5,221.8 742.0,220.2"
+     fill="none"
+     stroke="#F23645"
+     stroke-width="2.0"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="polyline24" />
+  <rect
+     x="30"
+     y="334"
+     width="742"
+     height="274"
+     fill="#19202D"
+     fill-opacity="0.4"
+     stroke="#3B455B"
+     stroke-width="1"
+     stroke-opacity="0.42"
+     id="rect26" />
+  <polyline
+     points="58.0,538.5 85.4,539.0 112.9,539.7 140.3,539.6 167.8,538.8 195.2,538.4 222.6,536.9 250.1,534.6 277.5,532.6 305.0,529.7 332.4,525.9 359.8,521.4 387.3,516.7 414.7,512.7 442.2,508.6 469.6,505.2 497.0,501.8 524.5,499.1 551.9,497.1 579.4,494.9 606.8,493.5 634.2,492.7 661.7,491.7 689.1,491.4 716.6,491.5 744.0,490.6"
+     fill="none"
+     stroke="#F23645"
+     stroke-width="2.0"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="polyline54" />
+  <line
+     x1="796"
+     y1="22"
+     x2="796"
+     y2="618"
+     stroke="#3B455B"
+     stroke-width="1.2"
+     stroke-opacity="0.42"
+     id="line7" />
+  <text
+     x="20"
+     y="29"
+     font-size="13.5"
+     font-weight="700"
+     font-family="ui-monospace,monospace"
+     id="text9"><tspan
+       fill="#64748B"
+       opacity="0.82"
+       id="tspan7">REV-06</tspan><tspan
+       fill="#475569"
+       dx="4"
+       id="tspan8">·</tspan><tspan
+       fill="#38BDF8"
+       font-weight="800"
+       dx="4"
+       id="tspan9">4H / 1H</tspan></text>
+  <text
+     x="48"
+     y="76"
+     font-size="20.0"
+     font-weight="800"
+     id="text11"><tspan
+       fill="#38BDF8"
+       id="tspan10">4H</tspan><tspan
+       fill="#38BDF8"
+       dx="4"
+       id="tspan11">同步回調踩穩 EMA50（大波段共振）</tspan></text>
+  <line
+     x1="60.0"
+     y1="270.8"
+     x2="60.0"
+     y2="288.6"
+     stroke="#CBD5E1"
+     stroke-width="1.7"
+     id="line11" />
+  <rect
+     x="52.0"
+     y="274.5"
+     width="16.0"
+     height="10.4"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect11" />
+  <line
+     x1="112.5"
+     y1="242.4"
+     x2="112.5"
+     y2="281.5"
+     stroke="#CBD5E1"
+     stroke-width="1.7"
+     id="line12" />
+  <rect
+     x="104.5"
+     y="249.4"
+     width="16.0"
+     height="25.1"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect12" />
+  <line
+     x1="164.9"
+     y1="245.8"
+     x2="164.9"
+     y2="263.5"
+     stroke="#64748B"
+     stroke-width="1.7"
+     id="line13" />
+  <rect
+     x="156.9"
+     y="249.4"
+     width="16.0"
+     height="10.4"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect13" />
+  <line
+     x1="217.4"
+     y1="211.7"
+     x2="217.4"
+     y2="270.4"
+     stroke="#CBD5E1"
+     stroke-width="1.7"
+     id="line14" />
+  <rect
+     x="209.4"
+     y="222.3"
+     width="16.0"
+     height="37.6"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect14" />
+  <line
+     x1="269.8"
+     y1="176.8"
+     x2="269.8"
+     y2="232.2"
+     stroke="#CBD5E1"
+     stroke-width="1.7"
+     id="line15" />
+  <rect
+     x="261.8"
+     y="186.7"
+     width="16.0"
+     height="35.5"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect15" />
+  <line
+     x1="322.3"
+     y1="138.6"
+     x2="322.3"
+     y2="197.3"
+     stroke="#CBD5E1"
+     stroke-width="1.7"
+     id="line16" />
+  <rect
+     x="314.3"
+     y="149.1"
+     width="16.0"
+     height="37.6"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect16" />
+  <line
+     x1="374.8"
+     y1="114.4"
+     x2="374.8"
+     y2="156.8"
+     stroke="#CBD5E1"
+     stroke-width="1.7"
+     id="line17" />
+  <rect
+     x="366.8"
+     y="122.0"
+     width="16.0"
+     height="27.2"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect17" />
+  <line
+     x1="427.2"
+     y1="117.9"
+     x2="427.2"
+     y2="140.7"
+     stroke="#64748B"
+     stroke-width="1.7"
+     id="line18" />
+  <rect
+     x="419.2"
+     y="122.0"
+     width="16.0"
+     height="14.6"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect18" />
+  <line
+     x1="479.7"
+     y1="126.7"
+     x2="479.7"
+     y2="140.3"
+     stroke="#CBD5E1"
+     stroke-width="1.7"
+     id="line19" />
+  <rect
+     x="471.7"
+     y="130.3"
+     width="16.0"
+     height="6.3"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect19" />
+  <line
+     x1="532.2"
+     y1="123.9"
+     x2="532.2"
+     y2="159.8"
+     stroke="#64748B"
+     stroke-width="1.7"
+     id="line20" />
+  <rect
+     x="524.2"
+     y="130.3"
+     width="16.0"
+     height="23.0"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect20" />
+  <line
+     x1="584.6"
+     y1="148.1"
+     x2="584.6"
+     y2="177.4"
+     stroke="#64748B"
+     stroke-width="1.7"
+     id="line21" />
+  <rect
+     x="576.6"
+     y="153.3"
+     width="16.0"
+     height="18.8"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect21" />
+  <line
+     x1="637.1"
+     y1="167.4"
+     x2="637.1"
+     y2="193.5"
+     stroke="#64748B"
+     stroke-width="1.7"
+     id="line22" />
+  <rect
+     x="629.1"
+     y="172.1"
+     width="16.0"
+     height="16.7"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect22" />
+  <line
+     x1="689.5"
+     y1="184.7"
+     x2="689.5"
+     y2="216.0"
+     stroke="#64748B"
+     stroke-width="1.7"
+     id="line23" />
+  <rect
+     x="681.5"
+     y="188.8"
+     width="16.0"
+     height="14.6"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect23" />
+  <line
+     x1="742.0"
+     y1="174.2"
+     x2="742.0"
+     y2="211.8"
+     stroke="#CBD5E1"
+     stroke-width="1.7"
+     id="line24" />
+  <rect
+     x="734.0"
+     y="180.5"
+     width="16.0"
+     height="23.0"
+     fill="#8B9BB4"
+     stroke="#38BDF8"
+     stroke-width="2.2"
+     id="rect24" />
+  <text
+     x="374.8"
+     y="259.0"
+     font-size="14.5"
+     font-weight="800"
+     text-anchor="middle"
+     id="text25"><tspan
+       fill="#F23645"
+       id="tspan24">4H</tspan><tspan
+       fill="#F23645"
+       dx="4"
+       id="tspan25">EMA50</tspan></text>
+  <circle
+     cx="742.0"
+     cy="150.2"
+     r="14.5"
+     fill="#0284C7"
+     stroke="#E0F2FE"
+     stroke-width="1.6"
+     id="circle25" />
+  <text
+     x="742.0"
+     y="155.7"
+     fill="#FFFFFF"
+     font-size="16.0"
+     font-weight="900"
+     text-anchor="middle"
+     id="text26">1</text>
+  <text
+     x="48"
+     y="362"
+     font-size="20.0"
+     font-weight="800"
+     id="text29"><tspan
+       fill="#34D399"
+       id="tspan26">1H</tspan><tspan
+       fill="#34D399"
+       dx="4"
+       id="tspan27">細膩多浪慢回調踩穩 EMA50 → 切</tspan><tspan
+       fill="#34D399"
+       dx="4"
+       id="tspan28">5M</tspan><tspan
+       fill="#34D399"
+       dx="4"
+       id="tspan29">等 BOS</tspan></text>
+  <line
+     x1="58.0"
+     y1="559.4"
+     x2="58.0"
+     y2="576.1"
+     stroke="#CBD5E1"
+     stroke-width="1.4"
+     id="line29" />
+  <rect
+     x="52.8"
+     y="563.3"
+     width="10.5"
+     height="8.9"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect29" />
+  <line
+     x1="85.4"
+     y1="546.1"
+     x2="85.4"
+     y2="567.2"
+     stroke="#CBD5E1"
+     stroke-width="1.4"
+     id="line30" />
+  <rect
+     x="80.2"
+     y="550.0"
+     width="10.5"
+     height="13.3"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect30" />
+  <line
+     x1="112.9"
+     y1="546.1"
+     x2="112.9"
+     y2="560.5"
+     stroke="#64748B"
+     stroke-width="1.4"
+     id="line31" />
+  <rect
+     x="107.6"
+     y="550.0"
+     width="10.5"
+     height="6.7"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect31" />
+  <line
+     x1="140.3"
+     y1="533.9"
+     x2="140.3"
+     y2="561.6"
+     stroke="#CBD5E1"
+     stroke-width="1.4"
+     id="line32" />
+  <rect
+     x="135.1"
+     y="538.8"
+     width="10.5"
+     height="17.8"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect32" />
+  <line
+     x1="167.8"
+     y1="513.2"
+     x2="167.8"
+     y2="544.4"
+     stroke="#CBD5E1"
+     stroke-width="1.4"
+     id="line33" />
+  <rect
+     x="162.5"
+     y="518.8"
+     width="10.5"
+     height="20.0"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect33" />
+  <line
+     x1="195.2"
+     y1="514.9"
+     x2="195.2"
+     y2="531.6"
+     stroke="#64748B"
+     stroke-width="1.4"
+     id="line34" />
+  <rect
+     x="190.0"
+     y="518.8"
+     width="10.5"
+     height="8.9"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect34" />
+  <line
+     x1="222.6"
+     y1="493.6"
+     x2="222.6"
+     y2="535.2"
+     stroke="#CBD5E1"
+     stroke-width="1.4"
+     id="line35" />
+  <rect
+     x="217.4"
+     y="501.0"
+     width="10.5"
+     height="26.7"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect35" />
+  <line
+     x1="250.1"
+     y1="469.7"
+     x2="250.1"
+     y2="507.9"
+     stroke="#CBD5E1"
+     stroke-width="1.4"
+     id="line36" />
+  <rect
+     x="244.8"
+     y="476.6"
+     width="10.5"
+     height="24.5"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect36" />
+  <line
+     x1="277.5"
+     y1="472.7"
+     x2="277.5"
+     y2="489.4"
+     stroke="#64748B"
+     stroke-width="1.4"
+     id="line37" />
+  <rect
+     x="272.3"
+     y="476.6"
+     width="10.5"
+     height="8.9"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect37" />
+  <line
+     x1="305.0"
+     y1="451.3"
+     x2="305.0"
+     y2="492.9"
+     stroke="#CBD5E1"
+     stroke-width="1.4"
+     id="line38" />
+  <rect
+     x="299.7"
+     y="458.8"
+     width="10.5"
+     height="26.7"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect38" />
+  <line
+     x1="332.4"
+     y1="424.6"
+     x2="332.4"
+     y2="466.3"
+     stroke="#CBD5E1"
+     stroke-width="1.4"
+     id="line39" />
+  <rect
+     x="327.2"
+     y="432.1"
+     width="10.5"
+     height="26.7"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect39" />
+  <line
+     x1="359.8"
+     y1="406.5"
+     x2="359.8"
+     y2="437.7"
+     stroke="#CBD5E1"
+     stroke-width="1.4"
+     id="line40" />
+  <rect
+     x="354.6"
+     y="412.1"
+     width="10.5"
+     height="20.0"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect40" />
+  <line
+     x1="387.3"
+     y1="397.1"
+     x2="387.3"
+     y2="416.0"
+     stroke="#CBD5E1"
+     stroke-width="1.4"
+     id="line41" />
+  <rect
+     x="382.0"
+     y="401.0"
+     width="10.5"
+     height="11.1"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect41" />
+  <line
+     x1="414.7"
+     y1="397.1"
+     x2="414.7"
+     y2="418.2"
+     stroke="#64748B"
+     stroke-width="1.4"
+     id="line42" />
+  <rect
+     x="409.5"
+     y="401.0"
+     width="10.5"
+     height="13.3"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect42" />
+  <line
+     x1="442.2"
+     y1="403.7"
+     x2="442.2"
+     y2="418.2"
+     stroke="#CBD5E1"
+     stroke-width="1.4"
+     id="line43" />
+  <rect
+     x="436.9"
+     y="407.6"
+     width="10.5"
+     height="6.7"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect43" />
+  <line
+     x1="469.6"
+     y1="403.3"
+     x2="469.6"
+     y2="427.6"
+     stroke="#64748B"
+     stroke-width="1.4"
+     id="line44" />
+  <rect
+     x="464.4"
+     y="407.6"
+     width="10.5"
+     height="15.6"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect44" />
+  <line
+     x1="497.0"
+     y1="413.7"
+     x2="497.0"
+     y2="427.1"
+     stroke="#CBD5E1"
+     stroke-width="1.4"
+     id="line45" />
+  <rect
+     x="491.8"
+     y="417.6"
+     width="10.5"
+     height="5.6"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect45" />
+  <line
+     x1="524.5"
+     y1="413.0"
+     x2="524.5"
+     y2="439.0"
+     stroke="#64748B"
+     stroke-width="1.4"
+     id="line46" />
+  <rect
+     x="519.2"
+     y="417.6"
+     width="10.5"
+     height="16.7"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect46" />
+  <line
+     x1="551.9"
+     y1="430.4"
+     x2="551.9"
+     y2="451.6"
+     stroke="#64748B"
+     stroke-width="1.4"
+     id="line47" />
+  <rect
+     x="546.7"
+     y="434.3"
+     width="10.5"
+     height="13.3"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect47" />
+  <line
+     x1="579.4"
+     y1="437.1"
+     x2="579.4"
+     y2="451.6"
+     stroke="#CBD5E1"
+     stroke-width="1.4"
+     id="line48" />
+  <rect
+     x="574.1"
+     y="441.0"
+     width="10.5"
+     height="6.7"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect48" />
+  <line
+     x1="606.8"
+     y1="436.0"
+     x2="606.8"
+     y2="463.8"
+     stroke="#64748B"
+     stroke-width="1.4"
+     id="line49" />
+  <rect
+     x="601.6"
+     y="441.0"
+     width="10.5"
+     height="17.8"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect49" />
+  <line
+     x1="634.2"
+     y1="454.9"
+     x2="634.2"
+     y2="476.0"
+     stroke="#64748B"
+     stroke-width="1.4"
+     id="line50" />
+  <rect
+     x="629.0"
+     y="458.8"
+     width="10.5"
+     height="13.3"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect50" />
+  <line
+     x1="661.7"
+     y1="463.8"
+     x2="661.7"
+     y2="476.0"
+     stroke="#CBD5E1"
+     stroke-width="1.4"
+     id="line51" />
+  <rect
+     x="656.4"
+     y="467.7"
+     width="10.5"
+     height="4.4"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect51" />
+  <line
+     x1="689.1"
+     y1="463.3"
+     x2="689.1"
+     y2="487.6"
+     stroke="#64748B"
+     stroke-width="1.4"
+     id="line52" />
+  <rect
+     x="683.9"
+     y="467.7"
+     width="10.5"
+     height="15.6"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect52" />
+  <line
+     x1="716.6"
+     y1="478.8"
+     x2="716.6"
+     y2="504.4"
+     stroke="#64748B"
+     stroke-width="1.4"
+     id="line53" />
+  <rect
+     x="711.3"
+     y="483.2"
+     width="10.5"
+     height="11.1"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect53" />
+  <line
+     x1="744.0"
+     y1="463.2"
+     x2="744.0"
+     y2="501.0"
+     stroke="#CBD5E1"
+     stroke-width="1.4"
+     id="line54" />
+  <rect
+     x="738.8"
+     y="469.9"
+     width="10.5"
+     height="24.5"
+     fill="#8B9BB4"
+     stroke="#34D399"
+     stroke-width="2.2"
+     id="rect54" />
+  <text
+     x="359.8"
+     y="543.4"
+     font-size="14.5"
+     font-weight="800"
+     text-anchor="middle"
+     id="text55"><tspan
+       fill="#F23645"
+       id="tspan54">1H</tspan><tspan
+       fill="#F23645"
+       dx="4"
+       id="tspan55">EMA50</tspan></text>
+  <circle
+     cx="744.0"
+     cy="439.2"
+     r="14.5"
+     fill="#059669"
+     stroke="#D1FAE5"
+     stroke-width="1.6"
+     id="circle55" />
+  <text
+     x="744.0"
+     y="444.7"
+     fill="#FFFFFF"
+     font-size="16.0"
+     font-weight="900"
+     text-anchor="middle"
+     id="text56">2</text>
+  <rect
+     x="816.0"
+     y="24.0"
+     width="358.0"
+     height="288.0"
+     rx="6"
+     fill="#23161D"
+     fill-opacity="0.38"
+     stroke="#F23645"
+     stroke-width="1"
+     stroke-opacity="0.30"
+     id="rect56" />
+  <text
+     x="830.0"
+     y="52.0"
+     fill="#FB7185"
+     font-size="16.5"
+     font-weight="800"
+     id="text57">✕ 回調前已碰 PDH</text>
+  <text
+     x="1160.0"
+     y="51.0"
+     fill="#CBD5E1"
+     font-size="13.5"
+     font-weight="600"
+     text-anchor="end"
+     id="text58">違反 0721 直接跳過</text>
+  <line
+     x1="828.0"
+     y1="63.0"
+     x2="1162.0"
+     y2="63.0"
+     stroke="#F23645"
+     stroke-width="0.9"
+     stroke-opacity="0.22"
+     id="line58" />
+  <line
+     x1="832"
+     y1="134.0"
+     x2="1158"
+     y2="134.0"
+     stroke="#CCCCCC"
+     stroke-width="1.7"
+     stroke-dasharray="5,4"
+     id="line59" />
+  <text
+     x="1154"
+     y="127.0"
+     fill="#CCCCCC"
+     font-size="13.5"
+     font-weight="700"
+     text-anchor="end"
+     id="text59">PDH 昨日高</text>
+  <line
+     x1="846.0"
+     y1="259.3"
+     x2="846.0"
+     y2="277.2"
+     stroke="#CBD5E1"
+     stroke-width="1.6"
+     id="line60" />
+  <rect
+     x="838.8"
+     y="263.0"
+     width="14.5"
+     height="10.6"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect60" />
+  <line
+     x1="879.1"
+     y1="233.2"
+     x2="879.1"
+     y2="269.5"
+     stroke="#CBD5E1"
+     stroke-width="1.6"
+     id="line61" />
+  <rect
+     x="871.9"
+     y="239.7"
+     width="14.5"
+     height="23.3"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect61" />
+  <line
+     x1="912.2"
+     y1="204.5"
+     x2="912.2"
+     y2="247.4"
+     stroke="#CBD5E1"
+     stroke-width="1.6"
+     id="line62" />
+  <rect
+     x="905.0"
+     y="212.2"
+     width="14.5"
+     height="27.5"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect62" />
+  <line
+     x1="945.3"
+     y1="168.9"
+     x2="945.3"
+     y2="221.7"
+     stroke="#CBD5E1"
+     stroke-width="1.6"
+     id="line63" />
+  <rect
+     x="938.1"
+     y="178.4"
+     width="14.5"
+     height="33.8"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect63" />
+  <line
+     x1="978.4"
+     y1="100.1"
+     x2="978.4"
+     y2="182.6"
+     stroke="#CBD5E1"
+     stroke-width="1.6"
+     id="line64" />
+  <rect
+     x="971.2"
+     y="161.5"
+     width="14.5"
+     height="16.9"
+     fill="#8B9BB4"
+     stroke="#F23645"
+     stroke-width="2.2"
+     id="rect64" />
+  <line
+     x1="1011.6"
+     y1="155.1"
+     x2="1011.6"
+     y2="214.3"
+     stroke="#64748B"
+     stroke-width="1.6"
+     id="line65" />
+  <rect
+     x="1004.3"
+     y="161.5"
+     width="14.5"
+     height="48.6"
+     fill="#161A23"
+     stroke="#F23645"
+     stroke-width="2.2"
+     id="rect65" />
+  <line
+     x1="1044.7"
+     y1="206.4"
+     x2="1044.7"
+     y2="213.8"
+     stroke="#CBD5E1"
+     stroke-width="1.6"
+     id="line66" />
+  <rect
+     x="1037.4"
+     y="210.1"
+     width="14.5"
+     height="2.0"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect66" />
+  <line
+     x1="1077.8"
+     y1="200.6"
+     x2="1077.8"
+     y2="253.4"
+     stroke="#64748B"
+     stroke-width="1.6"
+     id="line67" />
+  <rect
+     x="1070.5"
+     y="210.1"
+     width="14.5"
+     height="33.8"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect67" />
+  <line
+     x1="1110.9"
+     y1="231.8"
+     x2="1110.9"
+     y2="247.6"
+     stroke="#CBD5E1"
+     stroke-width="1.6"
+     id="line68" />
+  <rect
+     x="1103.6"
+     y="235.5"
+     width="14.5"
+     height="8.5"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect68" />
+  <line
+     x1="1144.0"
+     y1="225.4"
+     x2="1144.0"
+     y2="281.5"
+     stroke="#64748B"
+     stroke-width="1.6"
+     id="line69" />
+  <rect
+     x="1136.8"
+     y="235.5"
+     width="14.5"
+     height="35.9"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect69" />
+  <circle
+     cx="978.4"
+     cy="100.1"
+     r="5"
+     fill="#F23645"
+     id="circle69" />
+  <text
+     x="830.0"
+     y="356.0"
+     fill="#FB7185"
+     font-size="16.5"
+     font-weight="800"
+     id="text70">✕ 1H 實體破 EMA50</text>
+  <text
+     x="1160.0"
+     y="355.0"
+     fill="#CBD5E1"
+     font-size="13.5"
+     font-weight="600"
+     text-anchor="end"
+     id="text71">動能結構失效不做</text>
+  <line
+     x1="828.0"
+     y1="367.0"
+     x2="1162.0"
+     y2="367.0"
+     stroke="#F23645"
+     stroke-width="0.9"
+     stroke-opacity="0.22"
+     id="line71" />
+  <line
+     x1="846.0"
+     y1="441.1"
+     x2="846.0"
+     y2="461.0"
+     stroke="#CBD5E1"
+     stroke-width="1.6"
+     id="line72" />
+  <rect
+     x="838.8"
+     y="445.7"
+     width="14.5"
+     height="10.6"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect72" />
+  <line
+     x1="879.1"
+     y1="418.5"
+     x2="879.1"
+     y2="451.7"
+     stroke="#CBD5E1"
+     stroke-width="1.6"
+     id="line73" />
+  <rect
+     x="871.9"
+     y="424.5"
+     width="14.5"
+     height="21.3"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect73" />
+  <line
+     x1="912.2"
+     y1="400.6"
+     x2="912.2"
+     y2="429.7"
+     stroke="#CBD5E1"
+     stroke-width="1.6"
+     id="line74" />
+  <rect
+     x="905.0"
+     y="405.8"
+     width="14.5"
+     height="18.6"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect74" />
+  <line
+     x1="945.3"
+     y1="401.2"
+     x2="945.3"
+     y2="426.4"
+     stroke="#64748B"
+     stroke-width="1.6"
+     id="line75" />
+  <rect
+     x="938.1"
+     y="405.8"
+     width="14.5"
+     height="16.0"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect75" />
+  <line
+     x1="978.4"
+     y1="416.6"
+     x2="978.4"
+     y2="445.6"
+     stroke="#64748B"
+     stroke-width="1.6"
+     id="line76" />
+  <rect
+     x="971.2"
+     y="421.8"
+     width="14.5"
+     height="18.6"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect76" />
+  <line
+     x1="1011.6"
+     y1="435.1"
+     x2="1011.6"
+     y2="520.2"
+     stroke="#64748B"
+     stroke-width="1.6"
+     id="line77" />
+  <rect
+     x="1004.3"
+     y="440.4"
+     width="14.5"
+     height="71.8"
+     fill="#161A23"
+     stroke="#F23645"
+     stroke-width="2.2"
+     id="rect77" />
+  <line
+     x1="1044.7"
+     y1="506.9"
+     x2="1044.7"
+     y2="554.8"
+     stroke="#64748B"
+     stroke-width="1.6"
+     id="line78" />
+  <rect
+     x="1037.4"
+     y="512.2"
+     width="14.5"
+     height="34.6"
+     fill="#161A23"
+     stroke="#F23645"
+     stroke-width="2.2"
+     id="rect78" />
+  <line
+     x1="1077.8"
+     y1="528.9"
+     x2="1077.8"
+     y2="551.5"
+     stroke="#CBD5E1"
+     stroke-width="1.6"
+     id="line79" />
+  <rect
+     x="1070.5"
+     y="533.5"
+     width="14.5"
+     height="13.3"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect79" />
+  <line
+     x1="1110.9"
+     y1="525.3"
+     x2="1110.9"
+     y2="571.0"
+     stroke="#64748B"
+     stroke-width="1.6"
+     id="line80" />
+  <rect
+     x="1103.6"
+     y="533.5"
+     width="14.5"
+     height="29.3"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect80" />
+  <line
+     x1="1144.0"
+     y1="558.1"
+     x2="1144.0"
+     y2="583.4"
+     stroke="#64748B"
+     stroke-width="1.6"
+     id="line81" />
+  <rect
+     x="1136.8"
+     y="562.8"
+     width="14.5"
+     height="16.0"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect81" />
+  <text
+     x="836"
+     y="477.4"
+     font-size="13.5"
+     font-weight="800"
+     id="text82"><tspan
+       fill="#F23645"
+       id="tspan81">1H</tspan><tspan
+       fill="#F23645"
+       dx="4"
+       id="tspan82">EMA50</tspan></text>
 </svg>

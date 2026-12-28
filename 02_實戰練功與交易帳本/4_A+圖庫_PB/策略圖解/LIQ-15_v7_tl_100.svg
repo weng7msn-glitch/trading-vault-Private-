@@ -28,7 +28,7 @@
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">LIQ-15</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">100 TRADES</tspan></text>
   <!-- 左區：百筆小真倉機率權益曲線 -->
   <rect x="28" y="46" width="558" height="572" rx="6" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
-  <text x="46" y="76" font-size="16.5" font-weight="800"><tspan fill="#38BDF8">① 小真倉固定風險（1%）打滿 100 筆</tspan></text>
+  <text x="46" y="76" font-size="20.0" font-weight="800"><tspan fill="#38BDF8">① 小真倉固定風險（1%）打滿 100 筆</tspan></text>
   <text x="46" y="100" fill="#94A3B8" font-size="13.5" font-weight="700">重塑機率大腦・滿百筆再做 EV 期望值分級</text>
 
   <line x1="56" y1="501" x2="560" y2="501" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,4"/>
@@ -43,7 +43,7 @@
 
   <!-- 右區：三大鐵血紀律紅線 -->
   <rect x="614" y="46" width="558" height="572" rx="6" fill="#23161D" fill-opacity="0.52" stroke="#F23645" stroke-width="1.2" stroke-opacity="0.58"/>
-  <text x="634" y="78" font-size="16.5" font-weight="800"><tspan fill="#FB7185">② 百筆試煉三大鐵血紅線</tspan></text>
+  <text x="634" y="78" font-size="20.0" font-weight="800"><tspan fill="#FB7185">② 百筆試煉三大鐵血紅線</tspan></text>
   <text x="634" y="102" fill="#94A3B8" font-size="13.5" font-weight="700">嚴守一致性・絕不偷工減料</text>
 
   <rect x="634" y="132" width="518" height="134" rx="8" fill="#18202E" fill-opacity="0.82" stroke="#F23645" stroke-width="1.2" stroke-opacity="0.6"/>

@@ -28,7 +28,7 @@
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">LIQ-11</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">1D / 1H</tspan></text>
   <!-- 禁區 1：50% 中軸內耗 -->
   <rect x="28" y="46" width="360" height="572" rx="6" fill="#23161D" fill-opacity="0.62" stroke="#F23645" stroke-width="1.2" stroke-opacity="0.58"/>
-  <text x="44" y="76" font-size="16" font-weight="800"><tspan fill="#FB7185">✕ 禁區 ①</tspan><tspan fill="#FB7185" dx="5">50% 中軸內耗</tspan></text>
+  <text x="44" y="76" font-size="20.0" font-weight="800"><tspan fill="#FB7185">✕ 禁區 ①</tspan><tspan fill="#FB7185" dx="5">50% 中軸內耗</tspan></text>
   <text x="44" y="98" fill="#FCA5A5" font-size="13.5" font-weight="700">不在外側流動性・雙向打臉</text>
   <rect x="44" y="286.9" width="328" height="138.0" fill="#F23645" fill-opacity="0.14"/>
   <line x1="44" y1="355.9" x2="372" y2="355.9" stroke="#F23645" stroke-width="1.4" stroke-dasharray="5,4"/>
@@ -51,7 +51,7 @@
 
   <!-- 禁區 2：只看 PDH/PDL 定偏向 -->
   <rect x="420" y="46" width="360" height="572" rx="6" fill="#23161D" fill-opacity="0.62" stroke="#F23645" stroke-width="1.2" stroke-opacity="0.58"/>
-  <text x="436" y="76" font-size="16" font-weight="800"><tspan fill="#FB7185">✕ 禁區 ②</tspan><tspan fill="#FB7185" dx="5">單看 PDH/PDL</tspan></text>
+  <text x="436" y="76" font-size="20.0" font-weight="800"><tspan fill="#FB7185">✕ 禁區 ②</tspan><tspan fill="#FB7185" dx="5">單看 PDH/PDL</tspan></text>
   <text x="436" y="98" fill="#FCA5A5" font-size="13.5" font-weight="700">忽略 1D 外部區間逆主趨勢</text>
   <line x1="436" y1="307.3" x2="764" y2="307.3" stroke="#CCCCCC" stroke-width="1.5" stroke-dasharray="5,4"/>
   <text x="756" y="299.3" fill="#CCCCCC" font-size="13.5" font-weight="700" text-anchor="end">只盯 PDH 誤判方向</text>
@@ -72,7 +72,7 @@
 
   <!-- 禁區 3：被掃止損原地重進 -->
   <rect x="812" y="46" width="360" height="572" rx="6" fill="#23161D" fill-opacity="0.62" stroke="#F23645" stroke-width="1.2" stroke-opacity="0.58"/>
-  <text x="828" y="76" font-size="16" font-weight="800"><tspan fill="#FB7185">✕ 禁區 ③</tspan><tspan fill="#FB7185" dx="5">被掃原地重進</tspan></text>
+  <text x="828" y="76" font-size="20.0" font-weight="800"><tspan fill="#FB7185">✕ 禁區 ③</tspan><tspan fill="#FB7185" dx="5">被掃原地重進</tspan></text>
   <text x="828" y="98" fill="#FCA5A5" font-size="13.5" font-weight="700">報復重進連吞雙倍虧損</text>
   <line x1="828" y1="362.8" x2="1156" y2="362.8" stroke="#F23645" stroke-width="1.6"/>
   <text x="1148" y="354.8" fill="#FCA5A5" font-size="13.5" font-weight="800" text-anchor="end">止損掃掉仍原地再進</text>

@@ -102,6 +102,25 @@
     </marker>
   </defs>
   <rect
+     x="612"
+     y="48"
+     width="558"
+     height="568"
+     fill="#19202D"
+     fill-opacity="0.4"
+     stroke="#3B455B"
+     stroke-width="1"
+     stroke-opacity="0.42"
+     id="rect32" />
+  <polyline
+     points="642.0,465.4 674.8,455.0 707.6,443.9 740.4,434.7 773.2,425.3 806.0,418.4 838.8,413.1 871.6,407.4 904.4,403.9 937.2,401.8 970.0,399.4 1002.8,398.9 1035.6,399.7 1068.4,401.7 1101.2,402.4 1134.0,398.7"
+     fill="none"
+     stroke="#F23645"
+     stroke-width="2.0"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="polyline54" />
+  <rect
      x="30"
      y="48"
      width="558"
@@ -139,7 +158,7 @@
   <text
      x="48"
      y="78"
-     font-size="16"
+     font-size="20.0"
      font-weight="800"
      id="text13"><tspan
        fill="#38BDF8"
@@ -448,7 +467,8 @@
      font-size="13.5px"
      font-weight="800"
      text-anchor="end"
-     id="text31">長下影＝價格跌不下去了</text>
+     id="text31"
+     style="fill:#38bdf8;fill-opacity:1">長下影＝價格跌不下去了</text>
   <circle
      cx="518.9"
      cy="353.3"
@@ -465,21 +485,10 @@
      font-weight="900"
      text-anchor="middle"
      id="text32">1</text>
-  <rect
-     x="612"
-     y="48"
-     width="558"
-     height="568"
-     fill="#19202D"
-     fill-opacity="0.4"
-     stroke="#3B455B"
-     stroke-width="1"
-     stroke-opacity="0.42"
-     id="rect32" />
   <text
      x="630"
      y="78"
-     font-size="16"
+     font-size="20.0"
      font-weight="800"
      id="text37"><tspan
        fill="#34D399"
@@ -793,14 +802,6 @@
      stroke="#34D399"
      stroke-width="2.2"
      id="rect54" />
-  <polyline
-     points="642.0,465.4 674.8,455.0 707.6,443.9 740.4,434.7 773.2,425.3 806.0,418.4 838.8,413.1 871.6,407.4 904.4,403.9 937.2,401.8 970.0,399.4 1002.8,398.9 1035.6,399.7 1068.4,401.7 1101.2,402.4 1134.0,398.7"
-     fill="none"
-     stroke="#F23645"
-     stroke-width="2.0"
-     stroke-linecap="round"
-     stroke-linejoin="round"
-     id="polyline54" />
   <text
      x="630.0"
      y="489.4"

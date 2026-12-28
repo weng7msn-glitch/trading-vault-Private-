@@ -1,108 +1,744 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg class="tos-diag-svg" data-tos-v2="1" data-v2-titles='{"judge": "判｜掃蕩見六大微觀形態之一", "act": "做｜回調 38.2%~48% 右側進", "ban": "禁｜回調 > 50% 或大 K 走遠必棄"}' viewBox="0 0 1200 640"
-     font-family="'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif"
-     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-     xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-     xmlns="http://www.w3.org/2000/svg">
-  <sodipodi:namedview pagecolor="#333333" inkscape:deskcolor="#333333" inkscape:pageopacity="0.0" bordercolor="#000000" borderopacity="0.25" inkscape:pagecheckerboard="0" />
-  <defs>
-    <linearGradient id="obGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.26"/>
-      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.08"/>
+<svg
+   class="tos-diag-svg"
+   data-tos-v2="1"
+   data-v2-titles="{&quot;judge&quot;: &quot;判｜掃蕩見六大微觀形態之一&quot;, &quot;act&quot;: &quot;做｜回調 38.2%~48% 右側進&quot;, &quot;ban&quot;: &quot;禁｜回調 &gt; 50% 或大 K 走遠必棄&quot;}"
+   viewBox="0 0 1200 640"
+   font-family="'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif"
+   version="1.1"
+   id="svg45"
+   sodipodi:docname="LIQ-07_v7_sub_1.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     pagecolor="#333333"
+     inkscape:deskcolor="#333333"
+     inkscape:pageopacity="0.0"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:pagecheckerboard="0"
+     id="namedview1"
+     inkscape:showpageshadow="2"
+     inkscape:current-layer="svg45" />
+  <defs
+     id="defs7">
+    <linearGradient
+       id="obGrad"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#F59E0B"
+         stop-opacity="0.26"
+         id="stop1" />
+      <stop
+         offset="100%"
+         stop-color="#F59E0B"
+         stop-opacity="0.08"
+         id="stop2" />
     </linearGradient>
-    <linearGradient id="tpGrad" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#10B981" stop-opacity="0.15"/>
+    <linearGradient
+       id="tpGrad"
+       x1="0%"
+       y1="100%"
+       x2="0%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#10B981"
+         stop-opacity="0.05"
+         id="stop3" />
+      <stop
+         offset="100%"
+         stop-color="#10B981"
+         stop-opacity="0.15"
+         id="stop4" />
     </linearGradient>
-    <linearGradient id="slGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#F23645" stop-opacity="0.15"/>
-      <stop offset="100%" stop-color="#F23645" stop-opacity="0.05"/>
+    <linearGradient
+       id="slGrad"
+       x1="0%"
+       y1="0%"
+       x2="0%"
+       y2="100%">
+      <stop
+         offset="0%"
+         stop-color="#F23645"
+         stop-opacity="0.15"
+         id="stop5" />
+      <stop
+         offset="100%"
+         stop-color="#F23645"
+         stop-opacity="0.05"
+         id="stop6" />
     </linearGradient>
-    <marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <polygon points="0,1 7,4 0,7" fill="#F23645"/>
+    <marker
+       id="arrR"
+       markerWidth="8"
+       markerHeight="8"
+       refX="6"
+       refY="4"
+       orient="auto">
+      <polygon
+         points="0,1 7,4 0,7"
+         fill="#F23645"
+         id="polygon6" />
     </marker>
-    <marker id="arrG" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <polygon points="0,1 7,4 0,7" fill="#34D399"/>
+    <marker
+       id="arrG"
+       markerWidth="8"
+       markerHeight="8"
+       refX="6"
+       refY="4"
+       orient="auto">
+      <polygon
+         points="0,1 7,4 0,7"
+         fill="#34D399"
+         id="polygon7" />
     </marker>
   </defs>
-  <line x1="796" y1="22" x2="796" y2="618" stroke="#3B455B" stroke-width="1.2" stroke-opacity="0.42"/>
-  <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">LIQ-07</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">15M / 5M</tspan></text>
-  <text x="44" y="72" font-size="16.5" font-weight="800"><tspan fill="#38BDF8">① 掃蕩見六大微觀形態</tspan><tspan fill="#475569" dx="5">→</tspan><tspan fill="#34D399" dx="5">② 回調 38.2%～48% 右側進場</tspan></text>
-  <text x="44" y="94" fill="#94A3B8" font-size="13.5" font-weight="700">U 轉 / QM / W 掃 / 頭肩雙掃 / PO3 / 橫盤壓縮</text>
-
-  <line x1="44" y1="486.6" x2="448.3" y2="486.6" stroke="#60A5FA" stroke-width="1.6" stroke-dasharray="6,4"/>
-  <text x="48" y="504.6" fill="#60A5FA" font-size="13.5" font-weight="800">掃蕩 SSL 邊界</text>
-
-  <rect x="488.6" y="356.5" width="267.4" height="26.0" fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1" stroke-opacity="0.36"/>
-  <text x="748" y="400.5" fill="#FBBF24" font-size="14.5" font-weight="800" text-anchor="end">黃金壓縮回調 38.2%～48%</text>
-  <path d="M 651.4,235.5 L 736,148.4" fill="none" stroke="#34D399" stroke-width="2.2" stroke-dasharray="6,5" marker-end="url(#arrG)"/>
-
-  <line x1="62.0" y1="221.6" x2="62.0" y2="276.9" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="53.8" y="233.0" width="16.5" height="32.5" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="110.3" y1="247.3" x2="110.3" y2="348.7" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="102.0" y="265.5" width="16.5" height="65.0" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="158.6" y1="308.7" x2="158.6" y2="430.4" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="150.3" y="330.5" width="16.5" height="78.0" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="206.9" y1="402.0" x2="206.9" y2="493.1" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="198.6" y="408.5" width="16.5" height="65.0" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="255.1" y1="357.0" x2="255.1" y2="499.0" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="246.9" y="382.5" width="16.5" height="91.0" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="303.4" y1="364.3" x2="303.4" y2="465.7" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="295.2" y="382.5" width="16.5" height="65.0" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="351.7" y1="441.0" x2="351.7" y2="538.6" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="343.5" y="447.5" width="16.5" height="58.5" fill="#161A23" stroke="#38BDF8" stroke-width="2.2"/>
-  <line x1="400.0" y1="339.6" x2="400.0" y2="542.5" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="391.8" y="376.0" width="16.5" height="130.0" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="448.3" y1="265.5" x2="448.3" y2="382.5" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="440.0" y="278.5" width="16.5" height="97.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="496.6" y1="267.1" x2="496.6" y2="328.9" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="488.3" y="278.5" width="16.5" height="39.0" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="544.9" y1="306.1" x2="544.9" y2="354.9" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="536.6" y="317.5" width="16.5" height="26.0" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="593.1" y1="337.0" x2="593.1" y2="376.0" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="584.9" y="343.5" width="16.5" height="13.0" fill="#161A23" stroke="#34D399" stroke-width="2.2"/>
-  <line x1="641.4" y1="206.7" x2="641.4" y2="389.3" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="633.2" y="239.5" width="16.5" height="117.0" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <circle cx="351.7" cy="560.6" r="14.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
-  <text x="351.7" y="566.1" fill="#FFFFFF" font-size="16.0" font-weight="900" text-anchor="middle">1</text>
-  <circle cx="593.1" cy="313.0" r="14.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
-  <text x="593.1" y="318.5" fill="#FFFFFF" font-size="16.0" font-weight="900" text-anchor="middle">2</text>
-
-  <rect x="816.0" y="24.0" width="358.0" height="288.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
-  <text x="830.0" y="52.0" fill="#FB7185" font-size="16.5" font-weight="800">✕ 回調超過 50%</text>
-  <text x="1160.0" y="51.0" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">深回調動能喪失必棄</text>
-  <line x1="828.0" y1="63.0" x2="1162.0" y2="63.0" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>
-  <line x1="832" y1="188.0" x2="1158" y2="188.0" stroke="#F23645" stroke-width="1.5" stroke-dasharray="5,3"/>
-  <text x="1152" y="163.0" fill="#FCA5A5" font-size="13.5" font-weight="800" text-anchor="end">50% 中軸破位</text>
-  <line x1="848.0" y1="234.5" x2="848.0" y2="259.1" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="839.5" y="241.1" width="17.0" height="11.4" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="906.8" y1="163.4" x2="906.8" y2="258.1" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="898.3" y="180.4" width="17.0" height="60.7" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="965.6" y1="112.4" x2="965.6" y2="195.3" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="957.1" y="127.3" width="17.0" height="53.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="1024.4" y1="115.6" x2="1024.4" y2="180.7" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="1015.9" y="127.3" width="17.0" height="41.7" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="1083.2" y1="157.3" x2="1083.2" y2="222.5" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="1074.7" y="169.0" width="17.0" height="41.7" fill="#161A23" stroke="#F23645" stroke-width="2.2"/>
-  <line x1="1142.0" y1="203.3" x2="1142.0" y2="244.8" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="1133.5" y="210.8" width="17.0" height="26.6" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-
-  <rect x="816.0" y="328.0" width="358.0" height="288.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
-  <text x="830.0" y="356.0" fill="#FB7185" font-size="16.5" font-weight="800">✕ 大 K 走遠不追</text>
-  <text x="1160.0" y="355.0" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">錯過回調直接放棄</text>
-  <line x1="828.0" y1="367.0" x2="1162.0" y2="367.0" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>
-  <line x1="848.0" y1="547.2" x2="848.0" y2="565.4" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="839.5" y="552.1" width="17.0" height="8.4" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="906.8" y1="512.7" x2="906.8" y2="560.7" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="898.3" y="521.4" width="17.0" height="30.8" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="965.6" y1="457.0" x2="965.6" y2="524.2" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="957.1" y="462.6" width="17.0" height="58.7" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="1024.4" y1="416.1" x2="1024.4" y2="472.8" stroke="#CBD5E1" stroke-width="1.6"/>
-  <rect x="1015.9" y="426.3" width="17.0" height="36.3" fill="#8B9BB4" stroke="#F23645" stroke-width="2.2"/>
-  <line x1="1083.2" y1="419.2" x2="1083.2" y2="458.5" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="1074.7" y="426.3" width="17.0" height="25.2" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="1142.0" y1="442.1" x2="1142.0" y2="494.4" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="1133.5" y="451.5" width="17.0" height="33.6" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <circle cx="1024.4" cy="423.5" r="4.5" fill="#F23645"/>
-
+  <line
+     x1="796"
+     y1="22"
+     x2="796"
+     y2="618"
+     stroke="#3B455B"
+     stroke-width="1.2"
+     stroke-opacity="0.42"
+     id="line7" />
+  <text
+     x="20"
+     y="29"
+     font-size="13.5"
+     font-weight="700"
+     font-family="ui-monospace,monospace"
+     id="text9"><tspan
+       fill="#64748B"
+       opacity="0.82"
+       id="tspan7">LIQ-07</tspan><tspan
+       fill="#475569"
+       id="tspan8"> · </tspan><tspan
+       fill="#38BDF8"
+       font-weight="800"
+       id="tspan9">15M / 5M</tspan></text>
+  <text
+     x="44"
+     y="72"
+     font-size="20.0"
+     font-weight="800"
+     id="text12"><tspan
+       fill="#38BDF8"
+       id="tspan10">① 掃蕩見六大微觀形態</tspan><tspan
+       fill="#475569"
+       dx="5"
+       id="tspan11">→</tspan><tspan
+       fill="#34D399"
+       dx="5"
+       id="tspan12">② 回調 38.2%～48% 右側進場</tspan></text>
+  <text
+     x="44"
+     y="94"
+     fill="#94A3B8"
+     font-size="13.5"
+     font-weight="700"
+     id="text13">U 轉 / QM / W 掃 / 頭肩雙掃 / PO3 / 橫盤壓縮</text>
+  <line
+     x1="44"
+     y1="486.6"
+     x2="448.3"
+     y2="486.6"
+     stroke="#60A5FA"
+     stroke-width="1.6"
+     stroke-dasharray="6,4"
+     id="line13" />
+  <text
+     x="48"
+     y="504.6"
+     fill="#60A5FA"
+     font-size="13.5"
+     font-weight="800"
+     id="text14">掃蕩 SSL 邊界</text>
+  <rect
+     x="488.6"
+     y="356.5"
+     width="267.4"
+     height="26.0"
+     fill="url(#obGrad)"
+     stroke="#F59E0B"
+     stroke-width="1"
+     stroke-opacity="0.36"
+     id="rect14" />
+  <text
+     x="748"
+     y="400.5"
+     fill="#FBBF24"
+     font-size="14.5"
+     font-weight="800"
+     text-anchor="end"
+     id="text15">黃金壓縮回調 38.2%～48%</text>
+  <path
+     d="M 651.4,235.5 L 736,148.4"
+     fill="none"
+     stroke="#34D399"
+     stroke-width="2.2"
+     stroke-dasharray="6,5"
+     marker-end="url(#arrG)"
+     id="path15" />
+  <line
+     x1="62.0"
+     y1="221.6"
+     x2="62.0"
+     y2="276.9"
+     stroke="#64748B"
+     stroke-width="1.6"
+     id="line15" />
+  <rect
+     x="53.8"
+     y="233.0"
+     width="16.5"
+     height="32.5"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect15" />
+  <line
+     x1="110.3"
+     y1="247.3"
+     x2="110.3"
+     y2="348.7"
+     stroke="#64748B"
+     stroke-width="1.6"
+     id="line16" />
+  <rect
+     x="102.0"
+     y="265.5"
+     width="16.5"
+     height="65.0"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect16" />
+  <line
+     x1="158.6"
+     y1="308.7"
+     x2="158.6"
+     y2="430.4"
+     stroke="#64748B"
+     stroke-width="1.6"
+     id="line17" />
+  <rect
+     x="150.3"
+     y="330.5"
+     width="16.5"
+     height="78.0"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect17" />
+  <line
+     x1="206.9"
+     y1="402.0"
+     x2="206.9"
+     y2="493.1"
+     stroke="#64748B"
+     stroke-width="1.6"
+     id="line18" />
+  <rect
+     x="198.6"
+     y="408.5"
+     width="16.5"
+     height="65.0"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect18" />
+  <line
+     x1="255.1"
+     y1="357.0"
+     x2="255.1"
+     y2="499.0"
+     stroke="#CBD5E1"
+     stroke-width="1.6"
+     id="line19" />
+  <rect
+     x="246.9"
+     y="382.5"
+     width="16.5"
+     height="91.0"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect19" />
+  <line
+     x1="303.4"
+     y1="364.3"
+     x2="303.4"
+     y2="465.7"
+     stroke="#64748B"
+     stroke-width="1.6"
+     id="line20" />
+  <rect
+     x="295.2"
+     y="382.5"
+     width="16.5"
+     height="65.0"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect20" />
+  <line
+     x1="351.7"
+     y1="441.0"
+     x2="351.7"
+     y2="538.6"
+     stroke="#64748B"
+     stroke-width="1.6"
+     id="line21" />
+  <rect
+     x="343.5"
+     y="447.5"
+     width="16.5"
+     height="58.5"
+     fill="#161A23"
+     stroke="#38BDF8"
+     stroke-width="2.2"
+     id="rect21" />
+  <line
+     x1="400.0"
+     y1="339.6"
+     x2="400.0"
+     y2="542.5"
+     stroke="#CBD5E1"
+     stroke-width="1.6"
+     id="line22" />
+  <rect
+     x="391.8"
+     y="376.0"
+     width="16.5"
+     height="130.0"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect22" />
+  <line
+     x1="448.3"
+     y1="265.5"
+     x2="448.3"
+     y2="382.5"
+     stroke="#CBD5E1"
+     stroke-width="1.6"
+     id="line23" />
+  <rect
+     x="440.0"
+     y="278.5"
+     width="16.5"
+     height="97.5"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect23" />
+  <line
+     x1="496.6"
+     y1="267.1"
+     x2="496.6"
+     y2="328.9"
+     stroke="#64748B"
+     stroke-width="1.6"
+     id="line24" />
+  <rect
+     x="488.3"
+     y="278.5"
+     width="16.5"
+     height="39.0"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect24" />
+  <line
+     x1="544.9"
+     y1="306.1"
+     x2="544.9"
+     y2="354.9"
+     stroke="#64748B"
+     stroke-width="1.6"
+     id="line25" />
+  <rect
+     x="536.6"
+     y="317.5"
+     width="16.5"
+     height="26.0"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect25" />
+  <line
+     x1="593.1"
+     y1="337.0"
+     x2="593.1"
+     y2="376.0"
+     stroke="#64748B"
+     stroke-width="1.6"
+     id="line26" />
+  <rect
+     x="584.9"
+     y="343.5"
+     width="16.5"
+     height="13.0"
+     fill="#161A23"
+     stroke="#34D399"
+     stroke-width="2.2"
+     id="rect26" />
+  <line
+     x1="641.4"
+     y1="206.7"
+     x2="641.4"
+     y2="389.3"
+     stroke="#CBD5E1"
+     stroke-width="1.6"
+     id="line27" />
+  <rect
+     x="633.2"
+     y="239.5"
+     width="16.5"
+     height="117.0"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect27" />
+  <circle
+     cx="351.7"
+     cy="560.6"
+     r="14.5"
+     fill="#0284C7"
+     stroke="#E0F2FE"
+     stroke-width="1.6"
+     id="circle27" />
+  <text
+     x="351.7"
+     y="566.1"
+     fill="#FFFFFF"
+     font-size="16.0"
+     font-weight="900"
+     text-anchor="middle"
+     id="text27">1</text>
+  <circle
+     cx="593.1"
+     cy="313.0"
+     r="14.5"
+     fill="#059669"
+     stroke="#D1FAE5"
+     stroke-width="1.6"
+     id="circle28" />
+  <text
+     x="593.1"
+     y="318.5"
+     fill="#FFFFFF"
+     font-size="16.0"
+     font-weight="900"
+     text-anchor="middle"
+     id="text28">2</text>
+  <rect
+     x="816.0"
+     y="24.0"
+     width="358.0"
+     height="288.0"
+     rx="6"
+     fill="#23161D"
+     fill-opacity="0.38"
+     stroke="#F23645"
+     stroke-width="1"
+     stroke-opacity="0.30"
+     id="rect28" />
+  <text
+     x="830.0"
+     y="52.0"
+     fill="#FB7185"
+     font-size="16.5"
+     font-weight="800"
+     id="text29">✕ 回調超過 50%</text>
+  <text
+     x="1160.0"
+     y="51.0"
+     fill="#CBD5E1"
+     font-size="13.5"
+     font-weight="600"
+     text-anchor="end"
+     id="text30">深回調動能喪失必棄</text>
+  <line
+     x1="828.0"
+     y1="63.0"
+     x2="1162.0"
+     y2="63.0"
+     stroke="#F23645"
+     stroke-width="0.9"
+     stroke-opacity="0.22"
+     id="line30" />
+  <line
+     x1="832"
+     y1="188.0"
+     x2="1158"
+     y2="188.0"
+     stroke="#F23645"
+     stroke-width="1.5"
+     stroke-dasharray="5,3"
+     id="line31" />
+  <text
+     x="1152"
+     y="151"
+     fill="#fca5a5"
+     font-size="13.5px"
+     font-weight="800"
+     text-anchor="end"
+     id="text31">50% 中軸破位</text>
+  <line
+     x1="848.0"
+     y1="234.5"
+     x2="848.0"
+     y2="259.1"
+     stroke="#CBD5E1"
+     stroke-width="1.6"
+     id="line32" />
+  <rect
+     x="839.5"
+     y="241.1"
+     width="17.0"
+     height="11.4"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect32" />
+  <line
+     x1="906.8"
+     y1="163.4"
+     x2="906.8"
+     y2="258.1"
+     stroke="#CBD5E1"
+     stroke-width="1.6"
+     id="line33" />
+  <rect
+     x="898.3"
+     y="180.4"
+     width="17.0"
+     height="60.7"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect33" />
+  <line
+     x1="965.6"
+     y1="112.4"
+     x2="965.6"
+     y2="195.3"
+     stroke="#CBD5E1"
+     stroke-width="1.6"
+     id="line34" />
+  <rect
+     x="957.1"
+     y="127.3"
+     width="17.0"
+     height="53.1"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect34" />
+  <line
+     x1="1024.4"
+     y1="115.6"
+     x2="1024.4"
+     y2="180.7"
+     stroke="#64748B"
+     stroke-width="1.6"
+     id="line35" />
+  <rect
+     x="1015.9"
+     y="127.3"
+     width="17.0"
+     height="41.7"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect35" />
+  <line
+     x1="1083.2"
+     y1="157.3"
+     x2="1083.2"
+     y2="222.5"
+     stroke="#64748B"
+     stroke-width="1.6"
+     id="line36" />
+  <rect
+     x="1074.7"
+     y="169.0"
+     width="17.0"
+     height="41.7"
+     fill="#161A23"
+     stroke="#F23645"
+     stroke-width="2.2"
+     id="rect36" />
+  <line
+     x1="1142.0"
+     y1="203.3"
+     x2="1142.0"
+     y2="244.8"
+     stroke="#64748B"
+     stroke-width="1.6"
+     id="line37" />
+  <rect
+     x="1133.5"
+     y="210.8"
+     width="17.0"
+     height="26.6"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect37" />
+  <rect
+     x="816.0"
+     y="328.0"
+     width="358.0"
+     height="288.0"
+     rx="6"
+     fill="#23161D"
+     fill-opacity="0.38"
+     stroke="#F23645"
+     stroke-width="1"
+     stroke-opacity="0.30"
+     id="rect38"
+     style="fill:#32071e;fill-opacity:0.38000003" />
+  <text
+     x="830.0"
+     y="356.0"
+     fill="#FB7185"
+     font-size="16.5"
+     font-weight="800"
+     id="text38">✕ 大 K 走遠不追</text>
+  <text
+     x="1160.0"
+     y="355.0"
+     fill="#CBD5E1"
+     font-size="13.5"
+     font-weight="600"
+     text-anchor="end"
+     id="text39">錯過回調直接放棄</text>
+  <line
+     x1="828.0"
+     y1="367.0"
+     x2="1162.0"
+     y2="367.0"
+     stroke="#F23645"
+     stroke-width="0.9"
+     stroke-opacity="0.22"
+     id="line39" />
+  <line
+     x1="848.0"
+     y1="547.2"
+     x2="848.0"
+     y2="565.4"
+     stroke="#CBD5E1"
+     stroke-width="1.6"
+     id="line40" />
+  <rect
+     x="839.5"
+     y="552.1"
+     width="17.0"
+     height="8.4"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect40" />
+  <line
+     x1="906.8"
+     y1="512.7"
+     x2="906.8"
+     y2="560.7"
+     stroke="#CBD5E1"
+     stroke-width="1.6"
+     id="line41" />
+  <rect
+     x="898.3"
+     y="521.4"
+     width="17.0"
+     height="30.8"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect41" />
+  <line
+     x1="965.6"
+     y1="457.0"
+     x2="965.6"
+     y2="524.2"
+     stroke="#CBD5E1"
+     stroke-width="1.6"
+     id="line42" />
+  <rect
+     x="957.1"
+     y="462.6"
+     width="17.0"
+     height="58.7"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect42" />
+  <line
+     x1="1024.4"
+     y1="416.1"
+     x2="1024.4"
+     y2="472.8"
+     stroke="#CBD5E1"
+     stroke-width="1.6"
+     id="line43" />
+  <rect
+     x="1015.9"
+     y="426.3"
+     width="17.0"
+     height="36.3"
+     fill="#8B9BB4"
+     stroke="#F23645"
+     stroke-width="2.2"
+     id="rect43" />
+  <line
+     x1="1083.2"
+     y1="419.2"
+     x2="1083.2"
+     y2="458.5"
+     stroke="#64748B"
+     stroke-width="1.6"
+     id="line44" />
+  <rect
+     x="1074.7"
+     y="426.3"
+     width="17.0"
+     height="25.2"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect44" />
+  <line
+     x1="1142.0"
+     y1="442.1"
+     x2="1142.0"
+     y2="494.4"
+     stroke="#64748B"
+     stroke-width="1.6"
+     id="line45" />
+  <rect
+     x="1133.5"
+     y="451.5"
+     width="17.0"
+     height="33.6"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect45" />
+  <circle
+     cx="1024.4"
+     cy="423.5"
+     r="4.5"
+     fill="#F23645"
+     id="circle45" />
 </svg>

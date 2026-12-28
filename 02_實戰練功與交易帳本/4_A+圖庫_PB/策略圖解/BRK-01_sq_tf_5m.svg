@@ -28,7 +28,7 @@
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">BRK-01</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">5M / 15M / 1H / 4H / 1D</tspan></text>
   <!-- 面板 1：入場框（找窄箱壓縮） -->
   <rect x="28" y="46" width="360" height="572" rx="6" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
-  <text x="44" y="76" font-size="16" font-weight="800"><tspan fill="#38BDF8">① 入場</tspan><tspan fill="#38BDF8" dx="5">5M</tspan><tspan fill="#38BDF8" dx="5">找窄箱破位</tspan></text>
+  <text x="44" y="76" font-size="20.0" font-weight="800"><tspan fill="#38BDF8">① 入場</tspan><tspan fill="#38BDF8" dx="5">5M</tspan><tspan fill="#38BDF8" dx="5">找窄箱破位</tspan></text>
   <text x="44" y="98" fill="#94A3B8" font-size="13.5" font-weight="700">15～100 根蓄力＋阻力×3 觸碰</text>
   <rect x="127.8" y="289.6" width="183.6" height="53.5" fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1" stroke-opacity="0.36"/>
   <text x="219.6" y="279.6" fill="#FBBF24" font-size="13.5" font-weight="800" text-anchor="middle">窄箱壓縮區</text>
@@ -65,7 +65,7 @@
 
   <!-- 面板 2：第 1/2 框（HH/HL ＋ 四均線順排） -->
   <rect x="420" y="46" width="360" height="572" rx="6" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
-  <text x="436" y="76" font-size="16" font-weight="800"><tspan fill="#34D399">② 第 1/2 框</tspan><tspan fill="#34D399" dx="5">15M · 1H</tspan></text>
+  <text x="436" y="76" font-size="20.0" font-weight="800"><tspan fill="#34D399">② 第 1/2 框</tspan><tspan fill="#34D399" dx="5">15M · 1H</tspan></text>
   <text x="436" y="98" fill="#94A3B8" font-size="13.5" font-weight="700">HH/HL ＋ 四均線順排貼 8/21</text>
   <polyline points="448.0,539.4 475.3,538.6 502.5,537.6 529.8,536.7 557.1,535.5 584.4,534.2 611.6,532.9 638.9,531.4 666.2,529.8 693.5,528.2 720.7,526.3" fill="none" stroke="#22D3EE" stroke-width="1.6" stroke-opacity="0.78" stroke-linecap="round"/>
   <polyline points="448.0,484.3 475.3,481.2 502.5,476.6 529.8,473.0 557.1,467.5 584.4,460.6 611.6,455.0 638.9,447.4 666.2,438.7 693.5,431.2 720.7,421.6" fill="none" stroke="#F23645" stroke-width="1.8" stroke-opacity="0.88" stroke-linecap="round"/>
@@ -101,7 +101,7 @@
 
   <!-- 面板 3：第 3/4 框（定大空間與目標） -->
   <rect x="812" y="46" width="360" height="572" rx="6" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
-  <text x="828" y="76" font-size="16" font-weight="800"><tspan fill="#FBBF24">③ 第 3/4 框</tspan><tspan fill="#FBBF24" dx="5">4H · 1D</tspan></text>
+  <text x="828" y="76" font-size="20.0" font-weight="800"><tspan fill="#FBBF24">③ 第 3/4 框</tspan><tspan fill="#FBBF24" dx="5">4H · 1D</tspan></text>
   <text x="828" y="98" fill="#94A3B8" font-size="13.5" font-weight="700">確認無卡位障礙・鎖定目標</text>
   <rect x="828" y="173.4" width="328" height="83.5" fill="url(#tpGrad)" stroke="#10B981" stroke-width="1" stroke-opacity="0.34"/>
   <line x1="828" y1="173.4" x2="1156" y2="173.4" stroke="#34D399" stroke-width="1.6" stroke-dasharray="6,4"/>

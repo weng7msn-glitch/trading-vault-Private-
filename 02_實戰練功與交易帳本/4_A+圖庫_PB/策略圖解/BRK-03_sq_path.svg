@@ -1,138 +1,1026 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg class="tos-diag-svg" data-tos-v2="1" data-v2-titles='{"judge": "判｜確認屬三大合法路徑之一", "act": "做｜內縮直破／外側再縮／假破回內", "ban": "禁｜純卡昨高低內部震盪跳過"}' viewBox="0 0 1200 640"
-     font-family="'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif"
-     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-     xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-     xmlns="http://www.w3.org/2000/svg">
-  <sodipodi:namedview pagecolor="#333333" inkscape:deskcolor="#333333" inkscape:pageopacity="0.0" bordercolor="#000000" borderopacity="0.25" inkscape:pagecheckerboard="0" />
-  <defs>
-    <linearGradient id="obGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.26"/>
-      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.08"/>
+<svg
+   class="tos-diag-svg"
+   data-tos-v2="1"
+   data-v2-titles="{&quot;judge&quot;: &quot;判｜確認屬三大合法路徑之一&quot;, &quot;act&quot;: &quot;做｜內縮直破／外側再縮／假破回內&quot;, &quot;ban&quot;: &quot;禁｜純卡昨高低內部震盪跳過&quot;}"
+   viewBox="0 0 1200 640"
+   font-family="'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif"
+   version="1.1"
+   id="svg64"
+   sodipodi:docname="BRK-03_sq_path.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     pagecolor="#333333"
+     inkscape:deskcolor="#333333"
+     inkscape:pageopacity="0.0"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:pagecheckerboard="0"
+     id="namedview1"
+     inkscape:showpageshadow="2"
+     inkscape:current-layer="svg64" />
+  <defs
+     id="defs7">
+    <linearGradient
+       id="obGrad"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#F59E0B"
+         stop-opacity="0.26"
+         id="stop1" />
+      <stop
+         offset="100%"
+         stop-color="#F59E0B"
+         stop-opacity="0.08"
+         id="stop2" />
     </linearGradient>
-    <linearGradient id="tpGrad" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#10B981" stop-opacity="0.15"/>
+    <linearGradient
+       id="tpGrad"
+       x1="0%"
+       y1="100%"
+       x2="0%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#10B981"
+         stop-opacity="0.05"
+         id="stop3" />
+      <stop
+         offset="100%"
+         stop-color="#10B981"
+         stop-opacity="0.15"
+         id="stop4" />
     </linearGradient>
-    <linearGradient id="slGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#F23645" stop-opacity="0.15"/>
-      <stop offset="100%" stop-color="#F23645" stop-opacity="0.05"/>
+    <linearGradient
+       id="slGrad"
+       x1="0%"
+       y1="0%"
+       x2="0%"
+       y2="100%">
+      <stop
+         offset="0%"
+         stop-color="#F23645"
+         stop-opacity="0.15"
+         id="stop5" />
+      <stop
+         offset="100%"
+         stop-color="#F23645"
+         stop-opacity="0.05"
+         id="stop6" />
     </linearGradient>
-    <marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <polygon points="0,1 7,4 0,7" fill="#F23645"/>
+    <marker
+       id="arrR"
+       markerWidth="8"
+       markerHeight="8"
+       refX="6"
+       refY="4"
+       orient="auto">
+      <polygon
+         points="0,1 7,4 0,7"
+         fill="#F23645"
+         id="polygon6" />
     </marker>
-    <marker id="arrG" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <polygon points="0,1 7,4 0,7" fill="#34D399"/>
+    <marker
+       id="arrG"
+       markerWidth="8"
+       markerHeight="8"
+       refX="6"
+       refY="4"
+       orient="auto">
+      <polygon
+         points="0,1 7,4 0,7"
+         fill="#34D399"
+         id="polygon7" />
     </marker>
   </defs>
-  <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">BRK-03</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">5M / 15M</tspan></text>
+  <text
+     x="20"
+     y="29"
+     font-size="13.5"
+     font-weight="700"
+     font-family="ui-monospace,monospace"
+     id="text9"><tspan
+       fill="#64748B"
+       opacity="0.82"
+       id="tspan7">BRK-03</tspan><tspan
+       fill="#475569"
+       id="tspan8"> · </tspan><tspan
+       fill="#38BDF8"
+       font-weight="800"
+       id="tspan9">5M / 15M</tspan></text>
   <!-- 左上：① 內縮直破昨高低 -->
-  <rect x="28" y="46" width="556" height="278" rx="6" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
-  <text x="44" y="74" font-size="15.5" font-weight="800"><tspan fill="#38BDF8">路徑 ①</tspan><tspan fill="#38BDF8" dx="5">內縮直破昨高低</tspan><tspan fill="#38BDF8" dx="8" font-size="13.5">蓄力後直接破出</tspan></text>
-  <line x1="44" y1="194.0" x2="566" y2="194.0" stroke="#CCCCCC" stroke-width="1.5" stroke-dasharray="6,4"/>
-  <text x="560" y="187.0" fill="#CCCCCC" font-size="13.5" font-weight="700" text-anchor="end">PDH 昨日高</text>
-  <rect x="148.8" y="196.0" width="263.0" height="31.8" fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1" stroke-opacity="0.36"/>
-  <line x1="58.0" y1="250.1" x2="58.0" y2="275.3" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="50.5" y="256.0" width="15.0" height="13.4" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="107.4" y1="221.7" x2="107.4" y2="263.5" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="99.9" y="229.2" width="15.0" height="26.8" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="156.8" y1="199.1" x2="156.8" y2="235.7" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="149.3" y="205.7" width="15.0" height="23.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="206.2" y1="199.8" x2="206.2" y2="225.0" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="198.7" y="205.7" width="15.0" height="13.4" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="255.6" y1="198.2" x2="255.6" y2="225.0" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="248.1" y="204.0" width="15.0" height="15.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="305.0" y1="198.2" x2="305.0" y2="221.6" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="297.5" y="204.0" width="15.0" height="11.7" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="354.4" y1="196.5" x2="354.4" y2="221.6" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="346.9" y="202.4" width="15.0" height="13.4" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="403.8" y1="196.5" x2="403.8" y2="220.0" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="396.3" y="202.4" width="15.0" height="11.7" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="453.2" y1="148.7" x2="453.2" y2="217.4" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="445.7" y="155.4" width="15.0" height="58.7" fill="#8B9BB4" stroke="#34D399" stroke-width="2.2"/>
-  <line x1="502.6" y1="121.1" x2="502.6" y2="162.9" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="495.1" y="128.6" width="15.0" height="26.8" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-
+  <rect
+     x="28"
+     y="46"
+     width="556"
+     height="278"
+     rx="6"
+     fill="#19202D"
+     fill-opacity="0.42"
+     stroke="#3B455B"
+     stroke-width="1"
+     stroke-opacity="0.48"
+     id="rect9" />
+  <text
+     x="44"
+     y="74"
+     font-size="20.0"
+     font-weight="800"
+     id="text12"><tspan
+       fill="#38BDF8"
+       id="tspan10">路徑 ①</tspan><tspan
+       fill="#38BDF8"
+       dx="5"
+       id="tspan11">內縮直破昨高低</tspan><tspan
+       fill="#38BDF8"
+       dx="8"
+       font-size="13.5"
+       id="tspan12">蓄力後直接破出</tspan></text>
+  <line
+     x1="44"
+     y1="194.0"
+     x2="566"
+     y2="194.0"
+     stroke="#CCCCCC"
+     stroke-width="1.5"
+     stroke-dasharray="6,4"
+     id="line12" />
+  <text
+     x="560"
+     y="187.0"
+     fill="#CCCCCC"
+     font-size="13.5"
+     font-weight="700"
+     text-anchor="end"
+     id="text13">PDH 昨日高</text>
+  <rect
+     x="148.8"
+     y="196.0"
+     width="263.0"
+     height="31.8"
+     fill="url(#obGrad)"
+     stroke="#F59E0B"
+     stroke-width="1"
+     stroke-opacity="0.36"
+     id="rect13" />
+  <line
+     x1="58.0"
+     y1="250.1"
+     x2="58.0"
+     y2="275.3"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line13" />
+  <rect
+     x="50.5"
+     y="256.0"
+     width="15.0"
+     height="13.4"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect14" />
+  <line
+     x1="107.4"
+     y1="221.7"
+     x2="107.4"
+     y2="263.5"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line14" />
+  <rect
+     x="99.9"
+     y="229.2"
+     width="15.0"
+     height="26.8"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect15" />
+  <line
+     x1="156.8"
+     y1="199.1"
+     x2="156.8"
+     y2="235.7"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line15" />
+  <rect
+     x="149.3"
+     y="205.7"
+     width="15.0"
+     height="23.5"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect16" />
+  <line
+     x1="206.2"
+     y1="199.8"
+     x2="206.2"
+     y2="225.0"
+     stroke="#64748B"
+     stroke-width="1.5"
+     id="line16" />
+  <rect
+     x="198.7"
+     y="205.7"
+     width="15.0"
+     height="13.4"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect17" />
+  <line
+     x1="255.6"
+     y1="198.2"
+     x2="255.6"
+     y2="225.0"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line17" />
+  <rect
+     x="248.1"
+     y="204.0"
+     width="15.0"
+     height="15.1"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect18" />
+  <line
+     x1="305.0"
+     y1="198.2"
+     x2="305.0"
+     y2="221.6"
+     stroke="#64748B"
+     stroke-width="1.5"
+     id="line18" />
+  <rect
+     x="297.5"
+     y="204.0"
+     width="15.0"
+     height="11.7"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect19" />
+  <line
+     x1="354.4"
+     y1="196.5"
+     x2="354.4"
+     y2="221.6"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line19" />
+  <rect
+     x="346.9"
+     y="202.4"
+     width="15.0"
+     height="13.4"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect20" />
+  <line
+     x1="403.8"
+     y1="196.5"
+     x2="403.8"
+     y2="220.0"
+     stroke="#64748B"
+     stroke-width="1.5"
+     id="line20" />
+  <rect
+     x="396.3"
+     y="202.4"
+     width="15.0"
+     height="11.7"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect21" />
+  <line
+     x1="453.2"
+     y1="148.7"
+     x2="453.2"
+     y2="217.4"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line21" />
+  <rect
+     x="445.7"
+     y="155.4"
+     width="15.0"
+     height="58.7"
+     fill="#8B9BB4"
+     stroke="#34D399"
+     stroke-width="2.2"
+     id="rect22"
+     style="stroke:#38bdf8;stroke-opacity:1" />
+  <line
+     x1="502.6"
+     y1="121.1"
+     x2="502.6"
+     y2="162.9"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line22" />
+  <rect
+     x="495.1"
+     y="128.6"
+     width="15.0"
+     height="26.8"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect23" />
   <!-- 右上：② 外側二次壓縮 -->
-  <rect x="612" y="46" width="556" height="278" rx="6" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
-  <text x="628" y="74" font-size="15.5" font-weight="800"><tspan fill="#34D399">路徑 ②</tspan><tspan fill="#34D399" dx="5">外側二次壓縮</tspan><tspan fill="#34D399" dx="8" font-size="13.5">衝出後擠 3～5 根再破</tspan></text>
-  <line x1="628" y1="213.6" x2="1150" y2="213.6" stroke="#CCCCCC" stroke-width="1.5" stroke-dasharray="6,4"/>
-  <text x="1144" y="230.6" fill="#CCCCCC" font-size="13.5" font-weight="700" text-anchor="end">PDH 昨日高</text>
-  <rect x="782.2" y="177.1" width="213.6" height="21.9" fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1" stroke-opacity="0.36"/>
-  <line x1="642.0" y1="264.0" x2="642.0" y2="285.9" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="634.5" y="269.1" width="15.0" height="11.7" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="691.4" y1="224.2" x2="691.4" y2="278.9" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="683.9" y="234.0" width="15.0" height="35.0" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="740.8" y1="181.7" x2="740.8" y2="245.5" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="733.3" y="193.2" width="15.0" height="40.9" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="790.2" y1="176.4" x2="790.2" y2="198.3" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="782.7" y="181.5" width="15.0" height="11.7" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="839.6" y1="176.4" x2="839.6" y2="199.7" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="832.1" y="181.5" width="15.0" height="13.1" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="889.0" y1="177.8" x2="889.0" y2="199.7" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="881.5" y="182.9" width="15.0" height="11.7" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="938.4" y1="177.8" x2="938.4" y2="198.3" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="930.9" y="182.9" width="15.0" height="10.2" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="987.8" y1="176.4" x2="987.8" y2="198.3" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="980.3" y="181.5" width="15.0" height="11.7" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="1037.2" y1="134.8" x2="1037.2" y2="185.9" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="1029.7" y="140.6" width="15.0" height="40.9" fill="#8B9BB4" stroke="#34D399" stroke-width="2.2"/>
-  <line x1="1086.6" y1="118.0" x2="1086.6" y2="145.7" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="1079.1" y="123.1" width="15.0" height="17.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-
+  <rect
+     x="612"
+     y="46"
+     width="556"
+     height="278"
+     rx="6"
+     fill="#19202D"
+     fill-opacity="0.42"
+     stroke="#3B455B"
+     stroke-width="1"
+     stroke-opacity="0.48"
+     id="rect24" />
+  <text
+     x="628"
+     y="74"
+     font-size="20.0"
+     font-weight="800"
+     id="text26"><tspan
+       fill="#34D399"
+       id="tspan24">路徑 ②</tspan><tspan
+       fill="#34D399"
+       dx="5"
+       id="tspan25">外側二次壓縮</tspan><tspan
+       fill="#34D399"
+       dx="8"
+       font-size="13.5"
+       id="tspan26">衝出後擠 3～5 根再破</tspan></text>
+  <line
+     x1="628"
+     y1="213.6"
+     x2="1150"
+     y2="213.6"
+     stroke="#CCCCCC"
+     stroke-width="1.5"
+     stroke-dasharray="6,4"
+     id="line26" />
+  <text
+     x="1144"
+     y="230.6"
+     fill="#CCCCCC"
+     font-size="13.5"
+     font-weight="700"
+     text-anchor="end"
+     id="text27">PDH 昨日高</text>
+  <rect
+     x="782.2"
+     y="177.1"
+     width="213.6"
+     height="21.9"
+     fill="url(#obGrad)"
+     stroke="#F59E0B"
+     stroke-width="1"
+     stroke-opacity="0.36"
+     id="rect27" />
+  <line
+     x1="642.0"
+     y1="264.0"
+     x2="642.0"
+     y2="285.9"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line27" />
+  <rect
+     x="634.5"
+     y="269.1"
+     width="15.0"
+     height="11.7"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect28" />
+  <line
+     x1="691.4"
+     y1="224.2"
+     x2="691.4"
+     y2="278.9"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line28" />
+  <rect
+     x="683.9"
+     y="234.0"
+     width="15.0"
+     height="35.0"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect29" />
+  <line
+     x1="740.8"
+     y1="181.7"
+     x2="740.8"
+     y2="245.5"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line29" />
+  <rect
+     x="733.3"
+     y="193.2"
+     width="15.0"
+     height="40.9"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect30" />
+  <line
+     x1="790.2"
+     y1="176.4"
+     x2="790.2"
+     y2="198.3"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line30" />
+  <rect
+     x="782.7"
+     y="181.5"
+     width="15.0"
+     height="11.7"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect31" />
+  <line
+     x1="839.6"
+     y1="176.4"
+     x2="839.6"
+     y2="199.7"
+     stroke="#64748B"
+     stroke-width="1.5"
+     id="line31" />
+  <rect
+     x="832.1"
+     y="181.5"
+     width="15.0"
+     height="13.1"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect32" />
+  <line
+     x1="889.0"
+     y1="177.8"
+     x2="889.0"
+     y2="199.7"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line32" />
+  <rect
+     x="881.5"
+     y="182.9"
+     width="15.0"
+     height="11.7"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect33" />
+  <line
+     x1="938.4"
+     y1="177.8"
+     x2="938.4"
+     y2="198.3"
+     stroke="#64748B"
+     stroke-width="1.5"
+     id="line33" />
+  <rect
+     x="930.9"
+     y="182.9"
+     width="15.0"
+     height="10.2"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect34" />
+  <line
+     x1="987.8"
+     y1="176.4"
+     x2="987.8"
+     y2="198.3"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line34" />
+  <rect
+     x="980.3"
+     y="181.5"
+     width="15.0"
+     height="11.7"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect35" />
+  <line
+     x1="1037.2"
+     y1="134.8"
+     x2="1037.2"
+     y2="185.9"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line35" />
+  <rect
+     x="1029.7"
+     y="140.6"
+     width="15.0"
+     height="40.9"
+     fill="#8B9BB4"
+     stroke="#34D399"
+     stroke-width="2.2"
+     id="rect36" />
+  <line
+     x1="1086.6"
+     y1="118.0"
+     x2="1086.6"
+     y2="145.7"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line36" />
+  <rect
+     x="1079.1"
+     y="123.1"
+     width="15.0"
+     height="17.5"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect37" />
   <!-- 左下：③ 假破回內反轉 -->
-  <rect x="28" y="340" width="556" height="278" rx="6" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
-  <text x="44" y="368" font-size="15.5" font-weight="800"><tspan fill="#FBBF24">路徑 ③</tspan><tspan fill="#FBBF24" dx="5">假破回內反轉</tspan><tspan fill="#FBBF24" dx="8" font-size="13.5">拉回內部壓縮・可看 1:4R</tspan></text>
-  <line x1="44" y1="463.8" x2="566" y2="463.8" stroke="#CCCCCC" stroke-width="1.5" stroke-dasharray="6,4"/>
-  <text x="560" y="456.8" fill="#CCCCCC" font-size="13.5" font-weight="700" text-anchor="end">PDH 昨日高（假突破）</text>
-  <rect x="247.6" y="485.4" width="164.2" height="24.9" fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1" stroke-opacity="0.36"/>
-  <line x1="58.0" y1="497.8" x2="58.0" y2="522.7" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="50.5" y="503.6" width="15.0" height="13.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="107.4" y1="465.4" x2="107.4" y2="512.0" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="99.9" y="473.7" width="15.0" height="29.9" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="156.8" y1="417.2" x2="156.8" y2="480.4" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="149.3" y="430.5" width="15.0" height="43.2" fill="#8B9BB4" stroke="#F23645" stroke-width="2.2"/>
-  <line x1="206.2" y1="414.7" x2="206.2" y2="502.8" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="198.7" y="430.5" width="15.0" height="56.5" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="255.6" y1="481.2" x2="255.6" y2="509.4" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="248.1" y="487.0" width="15.0" height="16.6" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="305.0" y1="484.5" x2="305.0" y2="509.4" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="297.5" y="490.3" width="15.0" height="13.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="354.4" y1="484.5" x2="354.4" y2="511.1" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="346.9" y="490.3" width="15.0" height="15.0" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="403.8" y1="487.8" x2="403.8" y2="511.1" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="396.3" y="493.7" width="15.0" height="11.6" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="453.2" y1="490.3" x2="453.2" y2="556.8" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="445.7" y="493.7" width="15.0" height="56.5" fill="#161A23" stroke="#38BDF8" stroke-width="2.2"/>
-  <line x1="502.6" y1="544.3" x2="502.6" y2="575.9" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="495.1" y="550.2" width="15.0" height="19.9" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-
+  <rect
+     x="28"
+     y="340"
+     width="556"
+     height="278"
+     rx="6"
+     fill="#19202D"
+     fill-opacity="0.42"
+     stroke="#3B455B"
+     stroke-width="1"
+     stroke-opacity="0.48"
+     id="rect38" />
+  <text
+     x="44"
+     y="368"
+     font-size="20.0"
+     font-weight="800"
+     id="text40"><tspan
+       fill="#FBBF24"
+       id="tspan38">路徑 ③</tspan><tspan
+       fill="#FBBF24"
+       dx="5"
+       id="tspan39">假破回內反轉</tspan><tspan
+       fill="#FBBF24"
+       dx="8"
+       font-size="13.5"
+       id="tspan40">拉回內部壓縮・可看 1:4R</tspan></text>
+  <line
+     x1="44"
+     y1="463.8"
+     x2="566"
+     y2="463.8"
+     stroke="#CCCCCC"
+     stroke-width="1.5"
+     stroke-dasharray="6,4"
+     id="line40" />
+  <text
+     x="560"
+     y="456.8"
+     fill="#CCCCCC"
+     font-size="13.5"
+     font-weight="700"
+     text-anchor="end"
+     id="text41">PDH 昨日高（假突破）</text>
+  <rect
+     x="247.6"
+     y="485.4"
+     width="164.2"
+     height="24.9"
+     fill="url(#obGrad)"
+     stroke="#F59E0B"
+     stroke-width="1"
+     stroke-opacity="0.36"
+     id="rect41" />
+  <line
+     x1="58.0"
+     y1="497.8"
+     x2="58.0"
+     y2="522.7"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line41" />
+  <rect
+     x="50.5"
+     y="503.6"
+     width="15.0"
+     height="13.3"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect42" />
+  <line
+     x1="107.4"
+     y1="465.4"
+     x2="107.4"
+     y2="512.0"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line42" />
+  <rect
+     x="99.9"
+     y="473.7"
+     width="15.0"
+     height="29.9"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect43" />
+  <line
+     x1="156.8"
+     y1="417.2"
+     x2="156.8"
+     y2="480.4"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line43" />
+  <rect
+     x="149.3"
+     y="430.5"
+     width="15.0"
+     height="43.2"
+     fill="#8B9BB4"
+     stroke="#F23645"
+     stroke-width="2.2"
+     id="rect44"
+     style="stroke:#f23645;stroke-opacity:1" />
+  <line
+     x1="206.2"
+     y1="414.7"
+     x2="206.2"
+     y2="502.8"
+     stroke="#64748B"
+     stroke-width="1.5"
+     id="line44" />
+  <rect
+     x="198.7"
+     y="430.5"
+     width="15.0"
+     height="56.5"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect45" />
+  <line
+     x1="255.6"
+     y1="481.2"
+     x2="255.6"
+     y2="509.4"
+     stroke="#64748B"
+     stroke-width="1.5"
+     id="line45" />
+  <rect
+     x="248.1"
+     y="487.0"
+     width="15.0"
+     height="16.6"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect46" />
+  <line
+     x1="305.0"
+     y1="484.5"
+     x2="305.0"
+     y2="509.4"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line46" />
+  <rect
+     x="297.5"
+     y="490.3"
+     width="15.0"
+     height="13.3"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect47" />
+  <line
+     x1="354.4"
+     y1="484.5"
+     x2="354.4"
+     y2="511.1"
+     stroke="#64748B"
+     stroke-width="1.5"
+     id="line47" />
+  <rect
+     x="346.9"
+     y="490.3"
+     width="15.0"
+     height="15.0"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect48" />
+  <line
+     x1="403.8"
+     y1="487.8"
+     x2="403.8"
+     y2="511.1"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line48" />
+  <rect
+     x="396.3"
+     y="493.7"
+     width="15.0"
+     height="11.6"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect49" />
+  <line
+     x1="453.2"
+     y1="490.3"
+     x2="453.2"
+     y2="556.8"
+     stroke="#64748B"
+     stroke-width="1.5"
+     id="line49" />
+  <rect
+     x="445.7"
+     y="493.7"
+     width="15.0"
+     height="56.5"
+     fill="#161A23"
+     stroke="#38BDF8"
+     stroke-width="2.2"
+     id="rect50"
+     style="stroke:#fbbf24;stroke-opacity:1" />
+  <line
+     x1="502.6"
+     y1="544.3"
+     x2="502.6"
+     y2="575.9"
+     stroke="#64748B"
+     stroke-width="1.5"
+     id="line50" />
+  <rect
+     x="495.1"
+     y="550.2"
+     width="15.0"
+     height="19.9"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect51" />
   <!-- 右下：✕ 純內部震盪（100% 跳過） -->
-  <rect x="612" y="340" width="556" height="278" rx="6" fill="#23161D" fill-opacity="0.62" stroke="#F23645" stroke-width="1.2" stroke-opacity="0.58"/>
-  <text x="628" y="368" font-size="15.5" font-weight="800"><tspan fill="#FB7185">✕ 純內部震盪</tspan><tspan fill="#FB7185" dx="8" font-size="13.5">全程卡昨高低內・100% 跳過</tspan></text>
-  <line x1="628" y1="421.5" x2="1150" y2="421.5" stroke="#CCCCCC" stroke-width="1.5" stroke-dasharray="6,4"/>
-  <text x="1144" y="415.5" fill="#CCCCCC" font-size="13.5" font-weight="700" text-anchor="end">PDH 昨日高</text>
-  <line x1="628" y1="562.5" x2="1150" y2="562.5" stroke="#808080" stroke-width="1.5" stroke-dasharray="6,4"/>
-  <text x="1144" y="578.5" fill="#808080" font-size="13.5" font-weight="700" text-anchor="end">PDL 昨日低</text>
-  <line x1="642.0" y1="501.1" x2="642.0" y2="540.3" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="634.5" y="510.3" width="15.0" height="20.9" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="691.4" y1="443.4" x2="691.4" y2="524.9" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="683.9" y="458.1" width="15.0" height="52.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="740.8" y1="439.1" x2="740.8" y2="544.9" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="733.3" y="458.1" width="15.0" height="67.9" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="790.2" y1="432.4" x2="790.2" y2="546.4" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="782.7" y="452.8" width="15.0" height="73.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="839.6" y1="430.9" x2="839.6" y2="553.1" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="832.1" y="452.8" width="15.0" height="78.3" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="889.0" y1="444.3" x2="889.0" y2="550.2" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="881.5" y="463.3" width="15.0" height="67.9" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="938.4" y1="447.2" x2="938.4" y2="536.8" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="930.9" y="463.3" width="15.0" height="57.4" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="987.8" y1="453.9" x2="987.8" y2="535.3" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="980.3" y="468.5" width="15.0" height="52.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-  <line x1="1037.2" y1="452.4" x2="1037.2" y2="542.0" stroke="#64748B" stroke-width="1.5"/>
-  <rect x="1029.7" y="468.5" width="15.0" height="57.4" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
-  <line x1="1086.6" y1="472.5" x2="1086.6" y2="537.6" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="1079.1" y="484.2" width="15.0" height="41.8" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
-
+  <rect
+     x="612"
+     y="340"
+     width="556"
+     height="278"
+     rx="6"
+     fill="#23161D"
+     fill-opacity="0.62"
+     stroke="#F23645"
+     stroke-width="1.2"
+     stroke-opacity="0.58"
+     id="rect52" />
+  <text
+     x="628"
+     y="368"
+     font-size="20.0"
+     font-weight="800"
+     id="text53"><tspan
+       fill="#FB7185"
+       id="tspan52">✕ 純內部震盪</tspan><tspan
+       fill="#FB7185"
+       dx="8"
+       font-size="13.5"
+       id="tspan53">全程卡昨高低內・100% 跳過</tspan></text>
+  <line
+     x1="628"
+     y1="421.5"
+     x2="1150"
+     y2="421.5"
+     stroke="#CCCCCC"
+     stroke-width="1.5"
+     stroke-dasharray="6,4"
+     id="line53" />
+  <text
+     x="1144"
+     y="415.5"
+     fill="#CCCCCC"
+     font-size="13.5"
+     font-weight="700"
+     text-anchor="end"
+     id="text54">PDH 昨日高</text>
+  <line
+     x1="628"
+     y1="562.5"
+     x2="1150"
+     y2="562.5"
+     stroke="#808080"
+     stroke-width="1.5"
+     stroke-dasharray="6,4"
+     id="line54" />
+  <text
+     x="1144"
+     y="578.5"
+     fill="#808080"
+     font-size="13.5"
+     font-weight="700"
+     text-anchor="end"
+     id="text55">PDL 昨日低</text>
+  <line
+     x1="642.0"
+     y1="501.1"
+     x2="642.0"
+     y2="540.3"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line55" />
+  <rect
+     x="634.5"
+     y="510.3"
+     width="15.0"
+     height="20.9"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect55" />
+  <line
+     x1="691.4"
+     y1="443.4"
+     x2="691.4"
+     y2="524.9"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line56" />
+  <rect
+     x="683.9"
+     y="458.1"
+     width="15.0"
+     height="52.2"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect56" />
+  <line
+     x1="740.8"
+     y1="439.1"
+     x2="740.8"
+     y2="544.9"
+     stroke="#64748B"
+     stroke-width="1.5"
+     id="line57" />
+  <rect
+     x="733.3"
+     y="458.1"
+     width="15.0"
+     height="67.9"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect57" />
+  <line
+     x1="790.2"
+     y1="432.4"
+     x2="790.2"
+     y2="546.4"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line58" />
+  <rect
+     x="782.7"
+     y="452.8"
+     width="15.0"
+     height="73.1"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect58" />
+  <line
+     x1="839.6"
+     y1="430.9"
+     x2="839.6"
+     y2="553.1"
+     stroke="#64748B"
+     stroke-width="1.5"
+     id="line59" />
+  <rect
+     x="832.1"
+     y="452.8"
+     width="15.0"
+     height="78.3"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect59" />
+  <line
+     x1="889.0"
+     y1="444.3"
+     x2="889.0"
+     y2="550.2"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line60" />
+  <rect
+     x="881.5"
+     y="463.3"
+     width="15.0"
+     height="67.9"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect60" />
+  <line
+     x1="938.4"
+     y1="447.2"
+     x2="938.4"
+     y2="536.8"
+     stroke="#64748B"
+     stroke-width="1.5"
+     id="line61" />
+  <rect
+     x="930.9"
+     y="463.3"
+     width="15.0"
+     height="57.4"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect61" />
+  <line
+     x1="987.8"
+     y1="453.9"
+     x2="987.8"
+     y2="535.3"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line62" />
+  <rect
+     x="980.3"
+     y="468.5"
+     width="15.0"
+     height="52.2"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect62" />
+  <line
+     x1="1037.2"
+     y1="452.4"
+     x2="1037.2"
+     y2="542.0"
+     stroke="#64748B"
+     stroke-width="1.5"
+     id="line63" />
+  <rect
+     x="1029.7"
+     y="468.5"
+     width="15.0"
+     height="57.4"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.25"
+     id="rect63" />
+  <line
+     x1="1086.6"
+     y1="472.5"
+     x2="1086.6"
+     y2="537.6"
+     stroke="#CBD5E1"
+     stroke-width="1.5"
+     id="line64" />
+  <rect
+     x="1079.1"
+     y="484.2"
+     width="15.0"
+     height="41.8"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.25"
+     id="rect64" />
 </svg>
