@@ -1130,7 +1130,7 @@ def gen_env_01() -> str:
   <text x="{hx(20):.1f}" y="128" fill="{GREEN_TXT}" font-size="{FONT_L2}" font-weight="800" text-anchor="middle">黃金歐美重疊窗（17:00–23:00）</text>
 
   <line x1="{hx(21.5):.1f}" y1="142" x2="{hx(21.5):.1f}" y2="440" stroke="{PURPLE_PIVOT}" stroke-width="1.8" stroke-dasharray="5,4"/>
-  <text x="{hx(21.5) - 8:.1f}" y="170" fill="{PURPLE_PIVOT}" font-size="13.5" font-weight="800" text-anchor="end">21:30 美股開盤（美指必等）</text>
+  <text x="{hx(21.5) - 8:.1f}" y="170" fill="{PURPLE_PIVOT}" font-size="13.5" font-weight="800" text-anchor="end">09:30 NY 美股開盤（夏21:30 / 冬22:30）</text>
 
   <polygon points="{area_pts}" fill="{COLOR_TF}" fill-opacity="0.10"/>
   <polyline points="{pts}" fill="none" stroke="{COLOR_TF}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1138,13 +1138,13 @@ def gen_env_01() -> str:
 {ticks}
 
   <rect x="26" y="502" width="370" height="106" rx="6" fill="#19202D" fill-opacity="0.55" stroke="#3B455B" stroke-width="1"/>
-  <text x="44" y="530" fill="{COLOR_TF}" font-size="15.5" font-weight="800">外匯主流（EUR / GBP / JPY）</text>
-  <text x="44" y="556" fill="#CBD5E1" font-size="13.5" font-weight="600">15:00 倫敦開盤起篩選・17:00–23:00 最窄點差</text>
-  <text x="44" y="582" fill="#94A3B8" font-size="13.5" font-weight="600">亞盤多橫盤吸籌，切忌在低量區追突破</text>
+  <text x="44" y="530" fill="{COLOR_TF}" font-size="15.5" font-weight="800">29 課紐約基準 Killzones（自動切冬夏令）</text>
+  <text x="44" y="556" fill="#CBD5E1" font-size="13.5" font-weight="600">亞 19–23 NY ｜ 倫 01–05 NY ｜ 美 09:30–11:00 NY</text>
+  <text x="44" y="582" fill="#94A3B8" font-size="13.5" font-weight="600">夏令 EDT +12h ／ 冬令 EST +13h（台北晚 1 小時）</text>
 
   <rect x="414" y="502" width="372" height="106" rx="6" fill="#19202D" fill-opacity="0.55" stroke="{PURPLE_PIVOT}" stroke-width="1" stroke-opacity="0.45"/>
   <text x="432" y="530" fill="{PURPLE_PIVOT}" font-size="15.5" font-weight="800">美股指數（US100 / US30 / US500）</text>
-  <text x="432" y="556" fill="#CBD5E1" font-size="13.5" font-weight="600">嚴守 21:30 美股正式開盤後再出手</text>
+  <text x="432" y="556" fill="#CBD5E1" font-size="13.5" font-weight="600">嚴守 09:30 NY（夏 21:30 / 冬 22:30）開盤後出手</text>
   <text x="432" y="582" fill="#94A3B8" font-size="13.5" font-weight="600">開盤前流動性稀薄，易出現假動作掃損</text>
 
   <rect x="804" y="502" width="370" height="106" rx="6" fill="#23161D" fill-opacity="0.48" stroke="{EMA50_RED}" stroke-width="1" stroke-opacity="0.42"/>

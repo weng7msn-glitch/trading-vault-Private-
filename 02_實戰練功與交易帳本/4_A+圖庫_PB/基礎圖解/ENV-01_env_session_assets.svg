@@ -51,7 +51,7 @@
   <text x="960.0" y="128" fill="#34D399" font-size="16.0" font-weight="800" text-anchor="middle">黃金歐美重疊窗（17:00–23:00）</text>
 
   <line x1="1027.5" y1="142" x2="1027.5" y2="440" stroke="#C084FC" stroke-width="1.8" stroke-dasharray="5,4"/>
-  <text x="1019.5" y="170" fill="#C084FC" font-size="13.5" font-weight="800" text-anchor="end">21:30 美股開盤（美指必等）</text>
+  <text x="1019.5" y="170" fill="#C084FC" font-size="13.5" font-weight="800" text-anchor="end">09:30 NY 美股開盤（夏21:30 / 冬22:30）</text>
 
   <polygon points="60.0,440.0 60.0,250.0 150.0,320.0 240.0,370.0 285.0,415.0 330.0,425.0 375.0,405.0 420.0,340.0 510.0,315.0 600.0,325.0 690.0,310.0 735.0,235.0 780.0,215.0 825.0,195.0 915.0,180.0 960.0,158.0 1027.5,142.0 1072.5,155.0 1117.5,205.0 1140.0,245.0 1140.0,440.0" fill="#38BDF8" fill-opacity="0.10"/>
   <polyline points="60.0,250.0 150.0,320.0 240.0,370.0 285.0,415.0 330.0,425.0 375.0,405.0 420.0,340.0 510.0,315.0 600.0,325.0 690.0,310.0 735.0,235.0 780.0,215.0 825.0,195.0 915.0,180.0 960.0,158.0 1027.5,142.0 1072.5,155.0 1117.5,205.0 1140.0,245.0" fill="none" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -78,13 +78,13 @@
   <text x="1140.0" y="466" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">24:00</text>
 
   <rect x="26" y="502" width="370" height="106" rx="6" fill="#19202D" fill-opacity="0.55" stroke="#3B455B" stroke-width="1"/>
-  <text x="44" y="530" fill="#38BDF8" font-size="15.5" font-weight="800">外匯主流（EUR / GBP / JPY）</text>
-  <text x="44" y="556" fill="#CBD5E1" font-size="13.5" font-weight="600">15:00 倫敦開盤起篩選・17:00–23:00 最窄點差</text>
-  <text x="44" y="582" fill="#94A3B8" font-size="13.5" font-weight="600">亞盤多橫盤吸籌，切忌在低量區追突破</text>
+  <text x="44" y="530" fill="#38BDF8" font-size="15.5" font-weight="800">29 課紐約基準 Killzones（自動切冬夏令）</text>
+  <text x="44" y="556" fill="#CBD5E1" font-size="13.5" font-weight="600">亞 19–23 NY ｜ 倫 01–05 NY ｜ 美 09:30–11:00 NY</text>
+  <text x="44" y="582" fill="#94A3B8" font-size="13.5" font-weight="600">夏令 EDT +12h ／ 冬令 EST +13h（台北晚 1 小時）</text>
 
   <rect x="414" y="502" width="372" height="106" rx="6" fill="#19202D" fill-opacity="0.55" stroke="#C084FC" stroke-width="1" stroke-opacity="0.45"/>
   <text x="432" y="530" fill="#C084FC" font-size="15.5" font-weight="800">美股指數（US100 / US30 / US500）</text>
-  <text x="432" y="556" fill="#CBD5E1" font-size="13.5" font-weight="600">嚴守 21:30 美股正式開盤後再出手</text>
+  <text x="432" y="556" fill="#CBD5E1" font-size="13.5" font-weight="600">嚴守 09:30 NY（夏 21:30 / 冬 22:30）開盤後出手</text>
   <text x="432" y="582" fill="#94A3B8" font-size="13.5" font-weight="600">開盤前流動性稀薄，易出現假動作掃損</text>
 
   <rect x="804" y="502" width="370" height="106" rx="6" fill="#23161D" fill-opacity="0.48" stroke="#F23645" stroke-width="1" stroke-opacity="0.42"/>
