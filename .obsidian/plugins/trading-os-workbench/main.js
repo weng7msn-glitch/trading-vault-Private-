@@ -6180,18 +6180,39 @@ var BaseManualModal = class extends import_obsidian4.Modal {
 
     const outlineHdr = leftCol.createDiv({ cls: "tos-base-outline-hdr" });
     const allExpanded = this.expandedSecs.size >= BASE_MANUAL_SECTIONS.length;
-    const toggleAllBtn = outlineHdr.createEl("button", {
-      cls: "tos-base-outline-toggle",
-      text: allExpanded ? "僅展本章" : "全部展開",
-      title: allExpanded ? "收合其餘章節，僅保留目前章節" : "展開全部基礎章節"
+    const allCollapsed = this.expandedSecs.size === 0;
+    const isFocusSec = this.expandedSecs.size === 1 && this.expandedSecs.has(this.activeSecIdx);
+    const baseSeg = outlineHdr.createDiv({ cls: "tos-outline-lvl-seg" });
+    const bUp = baseSeg.createEl("button", {
+      cls: "tos-outline-lvl-btn",
+      text: "▲",
+      title: "收合全部章節"
     });
-    toggleAllBtn.type = "button";
-    toggleAllBtn.onclick = () => {
-      if (allExpanded) {
-        this.expandedSecs = new Set([this.activeSecIdx]);
-      } else {
-        this.expandedSecs = new Set(BASE_MANUAL_SECTIONS.map((_, i) => i));
-      }
+    bUp.type = "button";
+    bUp.disabled = allCollapsed;
+    bUp.onclick = () => {
+      this.expandedSecs = new Set();
+      this.render();
+    };
+    const bDn = baseSeg.createEl("button", {
+      cls: "tos-outline-lvl-btn",
+      text: "▼",
+      title: "展開全部章節"
+    });
+    bDn.type = "button";
+    bDn.disabled = allExpanded;
+    bDn.onclick = () => {
+      this.expandedSecs = new Set(BASE_MANUAL_SECTIONS.map((_, i) => i));
+      this.render();
+    };
+    const bCur = baseSeg.createEl("button", {
+      cls: `tos-outline-lvl-btn ${isFocusSec ? "is-active" : ""}`,
+      text: "◎",
+      title: "僅展本章（專注目前章節）"
+    });
+    bCur.type = "button";
+    bCur.onclick = () => {
+      this.expandedSecs = new Set([this.activeSecIdx]);
       this.render();
     };
 
@@ -7246,48 +7267,55 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
     } else {
       const outlineHdr = leftCol.createDiv({ cls: "tos-base-outline-hdr" });
       const totalStages = allPbs.reduce((s, p) => s + p.stages.length, 0);
-      const curLvl = this.expandedPlaybooks.size === 0
-        ? "1"
-        : (this.expandedPlaybooks.size >= allPbs.length && this.expandedStages.size === 0)
-          ? "2"
-          : (this.expandedPlaybooks.size >= allPbs.length && this.expandedStages.size >= totalStages)
-            ? "3"
-            : (this.expandedPlaybooks.size === 1 && this.expandedPlaybooks.has(pb.id))
-              ? "cur"
-              : "";
+      const isAllCollapsed = this.expandedPlaybooks.size === 0;
+      const isAllExpanded = this.expandedPlaybooks.size >= allPbs.length && this.expandedStages.size >= totalStages;
+      const isFocusPb = this.expandedPlaybooks.size === 1 && this.expandedPlaybooks.has(pb.id) && this.expandedStages.size > 0;
       const seg = outlineHdr.createDiv({ cls: "tos-outline-lvl-seg" });
-      const lvlDefs = [
-        ["1", "1", "第 1 級：僅顯示 5 招總覽"],
-        ["2", "2", "第 2 級：展開 5 招與各階段骨架"],
-        ["3", "3", "第 3 級：全部 3 層展開"],
-        ["cur", "本招", "專注模式：僅展開目前招式與階段"]
-      ];
-      for (const [key, label, tip] of lvlDefs) {
-        const b = seg.createEl("button", {
-          cls: `tos-outline-lvl-btn ${curLvl === key ? "is-active" : ""}`,
-          text: label,
-          title: tip
-        });
-        b.type = "button";
-        b.onclick = () => {
-          if (key === "1") {
-            this.expandedPlaybooks = new Set();
-            this.expandedStages = new Set();
-          } else if (key === "2") {
-            this.expandedPlaybooks = new Set(allPbs.map((p) => p.id));
-            this.expandedStages = new Set();
-          } else if (key === "3") {
-            this.expandedPlaybooks = new Set(allPbs.map((p) => p.id));
-            const allSk = new Set();
-            allPbs.forEach((p) => p.stages.forEach((_, i) => allSk.add(this.stageKey(p.id, i))));
-            this.expandedStages = allSk;
-          } else {
-            this.expandedPlaybooks = new Set([pb.id]);
-            this.expandedStages = new Set(pb.stages.map((_, i) => this.stageKey(pb.id, i)));
-          }
-          this.render();
-        };
-      }
+      const upBtn = seg.createEl("button", {
+        cls: "tos-outline-lvl-btn",
+        text: "▲",
+        title: "收合一級（條目 → 階段 → 5 招總覽）"
+      });
+      upBtn.type = "button";
+      upBtn.disabled = isAllCollapsed;
+      upBtn.onclick = () => {
+        if (this.expandedStages.size > 0) {
+          this.expandedStages = new Set();
+        } else {
+          this.expandedPlaybooks = new Set();
+        }
+        this.render();
+      };
+      const dnBtn = seg.createEl("button", {
+        cls: "tos-outline-lvl-btn",
+        text: "▼",
+        title: "展開一級（5 招 → 階段骨架 → 全部條目）"
+      });
+      dnBtn.type = "button";
+      dnBtn.disabled = isAllExpanded;
+      dnBtn.onclick = () => {
+        if (this.expandedPlaybooks.size === 0) {
+          this.expandedPlaybooks = new Set(allPbs.map((p) => p.id));
+          this.expandedStages = new Set();
+        } else {
+          this.expandedPlaybooks = new Set(allPbs.map((p) => p.id));
+          const allSk = new Set();
+          allPbs.forEach((p) => p.stages.forEach((_, i) => allSk.add(this.stageKey(p.id, i))));
+          this.expandedStages = allSk;
+        }
+        this.render();
+      };
+      const focusBtn = seg.createEl("button", {
+        cls: `tos-outline-lvl-btn ${isFocusPb ? "is-active" : ""}`,
+        text: "◎",
+        title: "僅展本招（專注目前招式與其階段）"
+      });
+      focusBtn.type = "button";
+      focusBtn.onclick = () => {
+        this.expandedPlaybooks = new Set([pb.id]);
+        this.expandedStages = new Set(pb.stages.map((_, i) => this.stageKey(pb.id, i)));
+        this.render();
+      };
 
       const outline = leftCol.createDiv({ cls: "tos-stepper-checklist tos-base-outline" });
       let activeRowEl = null;
