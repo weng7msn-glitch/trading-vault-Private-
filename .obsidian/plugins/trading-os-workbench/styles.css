@@ -11702,8 +11702,10 @@ body.tos-hide-win-btns .titlebar-button-container.mod-right {
   object-fit: contain;
 }
 .modal.tos-stepper-modal .tos-stepper-tri-bar {
+  order: -1;
   flex: 0 0 auto;
-  margin-top: 8px;
+  margin-top: 0;
+  margin-bottom: 8px;
   padding: 10px 14px;
 }
 .modal.tos-stepper-modal .tos-stepper-ssot-edit {
