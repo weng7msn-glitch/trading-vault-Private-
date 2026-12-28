@@ -28,7 +28,7 @@
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">LIQ-09</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">1H</tspan></text>
   <!-- 左框：1H Pin Bar 掃蕩邊界 -->
   <rect x="28" y="46" width="558" height="572" rx="6" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
-  <text x="46" y="76" font-size="16" font-weight="800"><tspan fill="#38BDF8">1H</tspan><tspan fill="#93C5FD" dx="5">Pin Bar（長下影掃蕩收回）</tspan></text>
+  <text x="46" y="76" font-size="16" font-weight="800"><tspan fill="#38BDF8">1H</tspan><tspan fill="#38BDF8" dx="5">Pin Bar（長下影掃蕩收回）</tspan></text>
   <line x1="46" y1="430.6" x2="568" y2="430.6" stroke="#60A5FA" stroke-width="1.6" stroke-dasharray="6,4"/>
   <text x="560" y="448.6" fill="#60A5FA" font-size="13.5" font-weight="800" text-anchor="end">SSL 外部邊界</text>
   <line x1="68.0" y1="197.2" x2="68.0" y2="252.7" stroke="#64748B" stroke-width="1.8"/>
@@ -40,7 +40,7 @@
   <line x1="272.9" y1="342.3" x2="272.9" y2="434.0" stroke="#64748B" stroke-width="1.8"/>
   <rect x="261.9" y="358.8" width="22.0" height="58.8" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
   <line x1="341.1" y1="352.3" x2="341.1" y2="528.6" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="330.1" y="365.3" width="22.0" height="52.2" fill="#8B9BB4" stroke="#34D399" stroke-width="2.2"/>
+  <rect x="330.1" y="365.3" width="22.0" height="52.2" fill="#8B9BB4" stroke="#38BDF8" stroke-width="2.2"/>
   <line x1="409.4" y1="231.6" x2="409.4" y2="394.6" stroke="#CBD5E1" stroke-width="1.8"/>
   <rect x="398.4" y="260.8" width="22.0" height="104.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
   <line x1="477.7" y1="168.9" x2="477.7" y2="281.0" stroke="#CBD5E1" stroke-width="1.8"/>

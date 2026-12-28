@@ -27,13 +27,13 @@
   </defs>
   <line x1="796" y1="22" x2="796" y2="618" stroke="#3B455B" stroke-width="1.2" stroke-opacity="0.42"/>
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">LIQ-10</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">15M</tspan></text>
-  <text x="44" y="72" font-size="17" font-weight="800"><tspan fill="#93C5FD">① 底倉推 BE 後</tspan><tspan fill="#38BDF8" dx="4">15M</tspan><tspan fill="#93C5FD" dx="4">10/20 EMA 壓縮</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 收盤破位獨立加倉</tspan></text>
+  <text x="44" y="72" font-size="17" font-weight="800"><tspan fill="#38BDF8">① 底倉推 BE 後</tspan><tspan fill="#38BDF8" dx="4">15M</tspan><tspan fill="#38BDF8" dx="4">10/20 EMA 壓縮</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 收盤破位獨立加倉</tspan></text>
 
   <line x1="44" y1="472.6" x2="478.0" y2="472.6" stroke="#34D399" stroke-width="1.6" stroke-dasharray="6,4"/>
-  <text x="48" y="464.6" fill="#34D399" font-size="13.5" font-weight="800">底倉已推 BE（無風險前提）</text>
+  <text x="48" y="530.6" fill="#34D399" font-size="13.5" font-weight="800">底倉已推 BE（無風險前提）</text>
 
   <rect x="262.0" y="319.4" width="224.0" height="43.8" fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1" stroke-opacity="0.36"/>
-  <text x="374.0" y="309.4" fill="#FBBF24" font-size="13.5" font-weight="800" text-anchor="middle">10/20 EMA 壓縮區</text>
+  <text x="374.0" y="312.4" fill="#FBBF24" font-size="13.5" font-weight="800" text-anchor="middle">10/20 EMA 壓縮區</text>
 
   <polyline points="62.0,513.6 114.0,506.0 166.0,493.5 218.0,478.4 270.0,466.4 322.0,453.5 374.0,443.3 426.0,432.3 478.0,423.6 530.0,407.4 582.0,388.1 634.0,366.5" fill="none" stroke="#3B82F6" stroke-width="2.0"/>
   <polyline points="62.0,499.5 114.0,487.6 166.0,467.0 218.0,443.1 270.0,426.6 322.0,409.1 374.0,397.8 426.0,385.0 478.0,377.1 530.0,354.6 582.0,327.3 634.0,297.0" fill="none" stroke="#94A3B8" stroke-width="1.8"/>

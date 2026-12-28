@@ -28,7 +28,7 @@
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">LIQ-15</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">100 TRADES</tspan></text>
   <!-- 左區：百筆小真倉機率權益曲線 -->
   <rect x="28" y="46" width="558" height="572" rx="6" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
-  <text x="46" y="76" font-size="16.5" font-weight="800"><tspan fill="#93C5FD">① 小真倉固定風險（1%）打滿 100 筆</tspan></text>
+  <text x="46" y="76" font-size="16.5" font-weight="800"><tspan fill="#38BDF8">① 小真倉固定風險（1%）打滿 100 筆</tspan></text>
   <text x="46" y="100" fill="#94A3B8" font-size="13.5" font-weight="700">重塑機率大腦・滿百筆再做 EV 期望值分級</text>
 
   <line x1="56" y1="501" x2="560" y2="501" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,4"/>

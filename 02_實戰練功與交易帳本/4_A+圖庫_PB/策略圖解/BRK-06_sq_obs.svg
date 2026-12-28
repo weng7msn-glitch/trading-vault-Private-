@@ -27,7 +27,7 @@
   </defs>
   <line x1="796" y1="22" x2="796" y2="618" stroke="#3B455B" stroke-width="1.2" stroke-opacity="0.42"/>
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">BRK-06</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">4H / 1D</tspan></text>
-  <text x="44" y="72" font-size="17" font-weight="800"><tspan fill="#93C5FD">① 進場後 0.5～1h 無大數據</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 確認大框開闊空間 <tspan font-family="Arial,sans-serif">&#8805;</tspan> 2R～3R</tspan></text>
+  <text x="44" y="72" font-size="17" font-weight="800"><tspan fill="#38BDF8">① 進場後 0.5～1h 無大數據</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 確認大框開闊空間 <tspan font-family="Arial,sans-serif">&#8805;</tspan> 2R～3R</tspan></text>
 
   <rect x="544.9" y="175.7" width="211.1" height="213.2" fill="url(#tpGrad)" stroke="#10B981" stroke-width="1" stroke-opacity="0.34"/>
   <rect x="544.9" y="389.0" width="211.1" height="71.1" fill="url(#slGrad)" stroke="#F23645" stroke-width="1" stroke-opacity="0.4"/>

@@ -41,7 +41,7 @@
 
   <!-- 交叉全平標記 -->
   <circle cx="878.5" cy="342.5" r="8" fill="#F59E0B" fill-opacity="0.28" stroke="#FBBF24" stroke-width="2.0"/>
-  <text x="878.5" y="366.9" fill="#FBBF24" font-size="16.0" font-weight="800" text-anchor="middle">10/20 交叉 → 全部平倉落袋</text>
+  <text x="878.5" y="375.9" fill="#FBBF24" font-size="16.0" font-weight="800" text-anchor="middle">10/20 交叉 → 全部平倉落袋</text>
 
   <line x1="74.0" y1="484.6" x2="74.0" y2="526.8" stroke="#CBD5E1" stroke-width="1.7"/>
   <rect x="65.2" y="494.4" width="17.5" height="22.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
@@ -70,7 +70,7 @@
   <line x1="816.6" y1="200.2" x2="816.6" y2="270.5" stroke="#64748B" stroke-width="1.7"/>
   <rect x="807.8" y="212.8" width="17.5" height="45.1" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
   <line x1="878.5" y1="245.3" x2="878.5" y2="315.6" stroke="#64748B" stroke-width="1.7"/>
-  <rect x="869.7" y="257.9" width="17.5" height="45.1" fill="#161A23" stroke="#F59E0B" stroke-width="2.2"/>
+  <rect x="869.7" y="257.9" width="17.5" height="45.1" fill="#161A23" stroke="#34D399" stroke-width="2.2"/>
   <line x1="940.4" y1="288.8" x2="940.4" y2="367.8" stroke="#64748B" stroke-width="1.7"/>
   <rect x="931.6" y="302.9" width="17.5" height="50.7" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
   <line x1="1002.2" y1="342.6" x2="1002.2" y2="404.1" stroke="#64748B" stroke-width="1.7"/>

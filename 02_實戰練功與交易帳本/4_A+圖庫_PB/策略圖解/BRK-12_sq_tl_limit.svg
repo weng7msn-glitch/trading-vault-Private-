@@ -27,7 +27,7 @@
   </defs>
   <line x1="796" y1="22" x2="796" y2="618" stroke="#3B455B" stroke-width="1.2" stroke-opacity="0.42"/>
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">BRK-12</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">5M / 15M</tspan></text>
-  <text x="44" y="72" font-size="17" font-weight="800"><tspan fill="#93C5FD">① 4 倍手數（0.04/0.4/4）結構掛 Limit</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 2 根 K 內成交</tspan></text>
+  <text x="44" y="72" font-size="17" font-weight="800"><tspan fill="#38BDF8">① 4 倍手數（0.04/0.4/4）結構掛 Limit</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 2 根 K 內成交</tspan></text>
 
   <rect x="478.0" y="158.3" width="278.0" height="269.2" fill="url(#tpGrad)" stroke="#10B981" stroke-width="1" stroke-opacity="0.34"/>
   <rect x="478.0" y="427.5" width="278.0" height="89.7" fill="url(#slGrad)" stroke="#F23645" stroke-width="1" stroke-opacity="0.4"/>
@@ -35,7 +35,7 @@
   <text x="748" y="446.5" fill="#34D399" font-size="14.5" font-weight="800" text-anchor="end">Limit 成交（市價進收 Pinbar 秒平）</text>
   <line x1="322.0" y1="517.2" x2="756" y2="517.2" stroke="#F23645" stroke-width="1.6"/>
   <text x="748" y="509.2" fill="#FB7185" font-size="13.5" font-weight="800" text-anchor="end">SL = 1.0R</text>
-  <text x="426.0" y="359.7" fill="#94A3B8" font-size="13.5" font-weight="800" text-anchor="middle">1K</text>
+  <text x="426.0" y="389.7" fill="#94A3B8" font-size="13.5" font-weight="800" text-anchor="middle">1K</text>
   <text x="478.0" y="465.5" fill="#34D399" font-size="13.5" font-weight="800" text-anchor="middle">2K 內成交</text>
   <text x="748" y="184.3" fill="#34D399" font-size="14.5" font-weight="800" text-anchor="end">4 倍手數方便平 25%</text>
 

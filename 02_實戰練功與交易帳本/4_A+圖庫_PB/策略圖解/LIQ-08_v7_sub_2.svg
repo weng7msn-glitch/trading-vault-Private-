@@ -27,7 +27,7 @@
   </defs>
   <line x1="796" y1="22" x2="796" y2="618" stroke="#3B455B" stroke-width="1.2" stroke-opacity="0.42"/>
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">LIQ-08</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">15M / 5M</tspan></text>
-  <text x="44" y="72" font-size="17" font-weight="800"><tspan fill="#93C5FD">① 單根強動能大實體衝出站穩</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 順勢瞄準下個未測流動性池</tspan></text>
+  <text x="44" y="72" font-size="17" font-weight="800"><tspan fill="#38BDF8">① 單根強動能大實體衝出站穩</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 順勢瞄準下個未測流動性池</tspan></text>
 
   <line x1="44" y1="159.3" x2="756" y2="159.3" stroke="#34D399" stroke-width="1.8" stroke-dasharray="6,4"/>
   <text x="748" y="151.3" fill="#34D399" font-size="14.5" font-weight="800" text-anchor="end">下個未測流動性池（TP <tspan font-family="Arial,sans-serif">&#8805;</tspan> 2.0R）</text>
@@ -49,7 +49,7 @@
   <line x1="369.6" y1="443.6" x2="369.6" y2="489.6" stroke="#CBD5E1" stroke-width="1.8"/>
   <rect x="359.1" y="454.3" width="21.0" height="24.6" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
   <line x1="430.4" y1="313.0" x2="430.4" y2="460.5" stroke="#CBD5E1" stroke-width="1.8"/>
-  <rect x="419.9" y="325.2" width="21.0" height="129.1" fill="#8B9BB4" stroke="#34D399" stroke-width="2.2"/>
+  <rect x="419.9" y="325.2" width="21.0" height="129.1" fill="#8B9BB4" stroke="#38BDF8" stroke-width="2.2"/>
   <line x1="491.1" y1="277.6" x2="491.1" y2="336.0" stroke="#CBD5E1" stroke-width="1.8"/>
   <rect x="480.6" y="288.4" width="21.0" height="36.9" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.25"/>
   <line x1="551.8" y1="209.7" x2="551.8" y2="305.6" stroke="#CBD5E1" stroke-width="1.8"/>

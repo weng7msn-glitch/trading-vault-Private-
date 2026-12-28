@@ -27,7 +27,7 @@
   </defs>
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">BRK-14</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">5M / 15M</tspan></text>
   <rect x="28" y="46" width="742" height="572" rx="6" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="44" y="76" font-size="16.5" font-weight="800"><tspan fill="#93C5FD">① 拉鎖利斐波（0/0.25/0.6/0.75/1）</tspan><tspan fill="#475569" dx="5">→</tspan><tspan fill="#34D399" dx="5">② >4R 鎖 75%</tspan></text>
+  <text x="44" y="76" font-size="16.5" font-weight="800"><tspan fill="#38BDF8">① 拉鎖利斐波（0/0.25/0.6/0.75/1）</tspan><tspan fill="#475569" dx="5">→</tspan><tspan fill="#34D399" dx="5">② >4R 鎖 75%</tspan></text>
   <line x1="44" y1="172.3" x2="754" y2="172.3" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,4" stroke-opacity="0.82"/>
   <text x="750" y="166.3" fill="#94A3B8" font-size="13.5" font-weight="800" text-anchor="end">1.00（高點 > 4R）</text>
   <line x1="44" y1="261.3" x2="754" y2="261.3" stroke="#34D399" stroke-width="1.5" stroke-dasharray="7,4" stroke-opacity="0.82"/>

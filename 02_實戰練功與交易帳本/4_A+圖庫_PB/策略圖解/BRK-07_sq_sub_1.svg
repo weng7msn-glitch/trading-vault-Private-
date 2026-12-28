@@ -27,7 +27,7 @@
   </defs>
   <line x1="796" y1="22" x2="796" y2="618" stroke="#3B455B" stroke-width="1.2" stroke-opacity="0.42"/>
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">BRK-07</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">5M / 15M</tspan></text>
-  <text x="44" y="72" font-size="17" font-weight="800"><tspan fill="#93C5FD">① 昨高低內縮蓄力直破 PDH</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 收盤於結構掛 Limit 順勢做</tspan></text>
+  <text x="44" y="72" font-size="17" font-weight="800"><tspan fill="#38BDF8">① 昨高低內縮蓄力直破 PDH</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 收盤於結構掛 Limit 順勢做</tspan></text>
 
   <rect x="144.1" y="396.1" width="286.4" height="71.5" fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1" stroke-opacity="0.36"/>
   <line x1="44" y1="394.1" x2="756" y2="394.1" stroke="#CCCCCC" stroke-width="1.6" stroke-dasharray="6,4"/>

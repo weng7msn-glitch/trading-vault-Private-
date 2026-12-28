@@ -20,7 +20,7 @@
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">REV-13</tspan><tspan fill="#475569" dx="4">·</tspan><tspan fill="#38BDF8" font-weight="800" dx="4">1H</tspan></text>
   <!-- 左框：情境 ① 橫盤滿 8 根 1H 無動能 -->
   <rect x="30" y="48" width="558" height="568" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="48" y="78" font-size="16.5" font-weight="800"><tspan fill="#93C5FD">情境 ①</tspan><tspan fill="#E2E8F0" dx="6">連走 8 根</tspan><tspan fill="#38BDF8" dx="4">1H</tspan><tspan fill="#E2E8F0" dx="4">橫盤無動能</tspan></text>
+  <text x="48" y="78" font-size="16.5" font-weight="800"><tspan fill="#38BDF8">情境 ①</tspan><tspan fill="#E2E8F0" dx="6">連走 8 根</tspan><tspan fill="#38BDF8" dx="4">1H</tspan><tspan fill="#E2E8F0" dx="4">橫盤無動能</tspan></text>
 
   <rect x="138.4" y="241.9" width="337.3" height="167.6" fill="#F59E0B" fill-opacity="0.11" stroke="#F59E0B" stroke-width="1.4" stroke-dasharray="6,4"/>
   <text x="307.0" y="229.9" fill="#FBBF24" font-size="14.5" font-weight="800" text-anchor="middle">8 小時橫盤不推（時間止損觸發）</text>

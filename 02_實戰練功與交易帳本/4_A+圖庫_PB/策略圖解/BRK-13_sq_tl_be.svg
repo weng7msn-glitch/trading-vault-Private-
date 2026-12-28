@@ -27,7 +27,7 @@
   </defs>
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">BRK-13</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">5M / 15M</tspan></text>
   <rect x="28" y="46" width="1144" height="572" rx="6" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="50" y="76" font-size="16.5" font-weight="800"><tspan fill="#93C5FD">① 觸及 +1.2R 零風險點</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 先平 25%（鎖 +0.3R）＋ 止損拉至破位前低附近</tspan></text>
+  <text x="50" y="76" font-size="16.5" font-weight="800"><tspan fill="#38BDF8">① 觸及 +1.2R 零風險點</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 先平 25%（鎖 +0.3R）＋ 止損拉至破位前低附近</tspan></text>
   <text x="1146" y="76" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="end">三目標：1.移風險 → 2.最大化 → 3.鎖利潤</text>
 
   <!-- 壓縮箱體（破位前低支撐區） -->
@@ -93,7 +93,7 @@
   <line x1="658.9" y1="341.3" x2="658.9" y2="375.2" stroke="#64748B" stroke-width="1.5"/>
   <rect x="652.1" y="352.1" width="13.5" height="12.3" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
   <line x1="698.1" y1="315.1" x2="698.1" y2="370.6" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="691.4" y="321.3" width="13.5" height="43.1" fill="#8B9BB4" stroke="#34D399" stroke-width="2.2"/>
+  <rect x="691.4" y="321.3" width="13.5" height="43.1" fill="#8B9BB4" stroke="#38BDF8" stroke-width="2.2"/>
   <line x1="737.4" y1="310.5" x2="737.4" y2="350.5" stroke="#64748B" stroke-width="1.5"/>
   <rect x="730.7" y="321.3" width="13.5" height="18.5" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
   <line x1="776.7" y1="333.6" x2="776.7" y2="389.1" stroke="#64748B" stroke-width="1.5"/>

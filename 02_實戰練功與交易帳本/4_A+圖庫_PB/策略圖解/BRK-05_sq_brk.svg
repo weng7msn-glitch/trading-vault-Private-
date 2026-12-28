@@ -27,7 +27,7 @@
   </defs>
   <line x1="796" y1="22" x2="796" y2="618" stroke="#3B455B" stroke-width="1.2" stroke-opacity="0.42"/>
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">BRK-05</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">5M / 15M</tspan></text>
-  <text x="44" y="72" font-size="17" font-weight="800"><tspan fill="#93C5FD">① 大實體收盤撕裂最長影線</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 結構處掛 Limit 不追價</tspan></text>
+  <text x="44" y="72" font-size="17" font-weight="800"><tspan fill="#38BDF8">① 大實體收盤撕裂最長影線</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 結構處掛 Limit 不追價</tspan></text>
 
   <!-- 最長影線水平參考線 -->
   <line x1="44" y1="387.3" x2="524.7" y2="387.3" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="6,4"/>

@@ -86,6 +86,6 @@
   <line x1="1085.0" y1="396.4" x2="1085.0" y2="465.1" stroke="#64748B" stroke-width="1.6"/>
   <rect x="1076.5" y="408.7" width="17.0" height="44.0" fill="#161A23" stroke="#64748B" stroke-width="1.25"/>
   <circle cx="889.0" cy="188.6" r="5.5" fill="#F23645"/>
-  <text x="903.0" y="270.4" fill="#FCA5A5" font-size="14.5" font-weight="800">撞大均線直接反殺</text>
+  <text x="915.0" y="150.0" fill="#FCA5A5" font-size="14.5" font-weight="800">撞大均線直接反殺</text>
 
 </svg>

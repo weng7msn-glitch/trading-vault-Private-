@@ -27,10 +27,10 @@
   </defs>
   <line x1="796" y1="22" x2="796" y2="618" stroke="#3B455B" stroke-width="1.2" stroke-opacity="0.42"/>
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">LIQ-03</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">1D / 1H</tspan></text>
-  <text x="44" y="72" font-size="17" font-weight="800"><tspan fill="#93C5FD">①</tspan><tspan fill="#38BDF8" dx="4">1D</tspan><tspan fill="#93C5FD" dx="4">鎖定上下兩點區間</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">②</tspan><tspan fill="#38BDF8" dx="4">1H</tspan><tspan fill="#34D399" dx="4">訂單流單一方向推進</tspan></text>
+  <text x="44" y="72" font-size="17" font-weight="800"><tspan fill="#38BDF8">①</tspan><tspan fill="#38BDF8" dx="4">1D</tspan><tspan fill="#38BDF8" dx="4">鎖定上下兩點區間</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">②</tspan><tspan fill="#38BDF8" dx="4">1H</tspan><tspan fill="#34D399" dx="4">訂單流單一方向推進</tspan></text>
 
   <line x1="44" y1="154.5" x2="756" y2="154.5" stroke="#C084FC" stroke-width="1.8" stroke-dasharray="6,4"/>
-  <text x="748" y="146.5" fill="#C084FC" font-size="14.5" font-weight="800" text-anchor="end">1D 外部高點 BSL / PMH</text>
+  <text x="748" y="140.5" fill="#C084FC" font-size="14.5" font-weight="800" text-anchor="end">1D 外部高點 BSL / PMH</text>
   <line x1="44" y1="544.4" x2="756" y2="544.4" stroke="#808080" stroke-width="1.8" stroke-dasharray="6,4"/>
   <text x="748" y="536.4" fill="#CCCCCC" font-size="14.5" font-weight="800" text-anchor="end">1D 外部低點 SSL / PML</text>
 
