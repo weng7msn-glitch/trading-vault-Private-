@@ -11702,7 +11702,7 @@ body.tos-hide-win-btns .titlebar-button-container.mod-right {
   object-fit: contain;
 }
 .modal.tos-stepper-modal .tos-stepper-tri-bar {
-  order: -1;
+  order: 2;
   flex: 0 0 auto;
   margin-top: 0;
   margin-bottom: 8px;
