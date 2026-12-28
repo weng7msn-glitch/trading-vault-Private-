@@ -1,121 +1,839 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg class="tos-diag-svg" data-tos-v2="1" data-v2-titles='{"judge": "判｜內含線破母線與三K晨星", "act": "做｜等破箱或第 3 根強K確認", "ban": "禁｜禁箱內賭邊與單星抄底"}' viewBox="0 0 1200 640"
-     font-family="'HarmonyOS Sans TC','MiSans TC','PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif"
-     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-     xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-     xmlns="http://www.w3.org/2000/svg">
-  <sodipodi:namedview pagecolor="#333333" inkscape:deskcolor="#333333" inkscape:pageopacity="0.0" bordercolor="#000000" borderopacity="0.25" inkscape:pagecheckerboard="0" />
-  <defs>
-    <linearGradient id="obGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.24"/>
-      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.08"/>
+<svg
+   class="tos-diag-svg"
+   data-tos-v2="1"
+   data-v2-titles="{&quot;judge&quot;: &quot;判｜內含線破母線與三K晨星&quot;, &quot;act&quot;: &quot;做｜等破箱或第 3 根強K確認&quot;, &quot;ban&quot;: &quot;禁｜禁箱內賭邊與單星抄底&quot;}"
+   viewBox="0 0 1200 640"
+   font-family="'HarmonyOS Sans TC','MiSans TC','PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif"
+   version="1.1"
+   id="svg47"
+   sodipodi:docname="CDL-02_cdl_ib_star.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     pagecolor="#333333"
+     inkscape:deskcolor="#333333"
+     inkscape:pageopacity="0.0"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:pagecheckerboard="0"
+     id="namedview1"
+     inkscape:showpageshadow="2"
+     inkscape:current-layer="svg47" />
+  <defs
+     id="defs9">
+    <linearGradient
+       id="obGrad"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#F59E0B"
+         stop-opacity="0.24"
+         id="stop1" />
+      <stop
+         offset="100%"
+         stop-color="#F59E0B"
+         stop-opacity="0.08"
+         id="stop2" />
     </linearGradient>
-    <linearGradient id="tpGrad" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#10B981" stop-opacity="0.16"/>
+    <linearGradient
+       id="tpGrad"
+       x1="0%"
+       y1="100%"
+       x2="0%"
+       y2="0%">
+      <stop
+         offset="0%"
+         stop-color="#10B981"
+         stop-opacity="0.06"
+         id="stop3" />
+      <stop
+         offset="100%"
+         stop-color="#10B981"
+         stop-opacity="0.16"
+         id="stop4" />
     </linearGradient>
-    <linearGradient id="slGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#F23645" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#F23645" stop-opacity="0.05"/>
+    <linearGradient
+       id="slGrad"
+       x1="0%"
+       y1="0%"
+       x2="0%"
+       y2="100%">
+      <stop
+         offset="0%"
+         stop-color="#F23645"
+         stop-opacity="0.16"
+         id="stop5" />
+      <stop
+         offset="100%"
+         stop-color="#F23645"
+         stop-opacity="0.05"
+         id="stop6" />
     </linearGradient>
-    <marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <polygon points="0,1 7,4 0,7" fill="#F23645"/>
+    <marker
+       id="arrR"
+       markerWidth="8"
+       markerHeight="8"
+       refX="6"
+       refY="4"
+       orient="auto">
+      <polygon
+         points="0,1 7,4 0,7"
+         fill="#F23645"
+         id="polygon6" />
     </marker>
-    <marker id="arrG" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <polygon points="0,1 7,4 0,7" fill="#34D399"/>
+    <marker
+       id="arrG"
+       markerWidth="8"
+       markerHeight="8"
+       refX="6"
+       refY="4"
+       orient="auto">
+      <polygon
+         points="0,1 7,4 0,7"
+         fill="#34D399"
+         id="polygon7" />
     </marker>
-    <marker id="arrC" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <polygon points="0,1 7,4 0,7" fill="#38BDF8"/>
+    <marker
+       id="arrC"
+       markerWidth="8"
+       markerHeight="8"
+       refX="6"
+       refY="4"
+       orient="auto">
+      <polygon
+         points="0,1 7,4 0,7"
+         fill="#38BDF8"
+         id="polygon8" />
     </marker>
-    <marker id="arrA" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <polygon points="0,1 7,4 0,7" fill="#FBBF24"/>
+    <marker
+       id="arrA"
+       markerWidth="8"
+       markerHeight="8"
+       refX="6"
+       refY="4"
+       orient="auto">
+      <polygon
+         points="0,1 7,4 0,7"
+         fill="#FBBF24"
+         id="polygon9" />
     </marker>
   </defs>
-  <line x1="796" y1="22" x2="796" y2="618" stroke="#3B455B" stroke-width="1.2" stroke-opacity="0.42"/>
-  <text x="22" y="28" fill="#64748B" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace">CDL-02 · <tspan fill="#38BDF8">4H / 1H</tspan></text>
-  <text x="42" y="68" fill="#E2E8F0" font-size="20.0" font-weight="800"><tspan fill="#FBBF24">① 內含線等破母線高低</tspan> ＋ <tspan fill="#34D399">② 晨星／夜星三 K 反轉確認</tspan></text>
-
-  <rect x="34" y="88" width="738" height="256" fill="#19202D" fill-opacity="0.38" stroke="#3B455B" stroke-width="1" stroke-opacity="0.45"/>
-  <text x="50" y="112" fill="#E2E8F0" font-size="16.0" font-weight="800">內含線 Inside Bar（母子箱蓄力 → 破箱順跟）</text>
-  <rect x="343.4" y="190.5" width="216.3" height="57.8" fill="#F59E0B" fill-opacity="0.16" stroke="#F59E0B" stroke-width="1.1" stroke-opacity="0.65"/>
-  <line x1="70.0" y1="290.2" x2="70.0" y2="313.5" stroke="#CBD5E1" stroke-width="1.9"/>
-  <rect x="59.0" y="295.0" width="22.0" height="13.8" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
-  <line x1="165.1" y1="263.3" x2="165.1" y2="301.9" stroke="#CBD5E1" stroke-width="1.9"/>
-  <rect x="154.1" y="270.2" width="22.0" height="24.8" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
-  <line x1="260.3" y1="231.5" x2="260.3" y2="278.7" stroke="#CBD5E1" stroke-width="1.9"/>
-  <rect x="249.3" y="240.0" width="22.0" height="30.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
-  <line x1="355.4" y1="190.5" x2="355.4" y2="248.2" stroke="#CBD5E1" stroke-width="1.9"/>
-  <rect x="344.4" y="198.7" width="22.0" height="41.3" fill="#8B9BB4" stroke="#FBBF24" stroke-width="2.2"/>
-  <line x1="450.6" y1="200.1" x2="450.6" y2="229.0" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="439.6" y="204.2" width="22.0" height="16.5" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="545.7" y1="201.5" x2="545.7" y2="226.2" stroke="#CBD5E1" stroke-width="1.9"/>
-  <rect x="534.7" y="209.7" width="22.0" height="11.0" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
-  <line x1="640.9" y1="157.5" x2="640.9" y2="213.8" stroke="#CBD5E1" stroke-width="1.9"/>
-  <rect x="629.9" y="165.7" width="22.0" height="44.0" fill="#8B9BB4" stroke="#34D399" stroke-width="2.2"/>
-  <line x1="736.0" y1="123.5" x2="736.0" y2="175.0" stroke="#CBD5E1" stroke-width="1.9"/>
-  <rect x="725.0" y="132.7" width="22.0" height="33.0" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
-  <circle cx="640.9" cy="137.5" r="14.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
-  <text x="640.9" y="143.0" fill="#FFFFFF" font-size="16" font-weight="900" text-anchor="middle">1</text>
-  <text x="618.9" y="143.5" fill="#34D399" font-size="13.5" font-weight="800" text-anchor="end">實體破母線高點 ✓</text>
-
-  <rect x="34" y="360" width="738" height="256" fill="#19202D" fill-opacity="0.38" stroke="#3B455B" stroke-width="1" stroke-opacity="0.45"/>
-  <text x="50" y="384" fill="#E2E8F0" font-size="16.0" font-weight="800">晨星 Morning Star（強陰 → 小星體 → 反向強陽）</text>
-  <rect x="44.0" y="554.3" width="718.0" height="28.5" fill="#F59E0B" fill-opacity="0.15" stroke="#F59E0B" stroke-width="1.1" stroke-opacity="0.55"/>
-  <line x1="70.0" y1="418.8" x2="70.0" y2="445.7" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="59.0" y="424.3" width="22.0" height="15.8" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="165.1" y1="431.3" x2="165.1" y2="480.7" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="154.1" y="440.2" width="22.0" height="31.7" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="260.3" y1="461.2" x2="260.3" y2="520.5" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="249.3" y="471.9" width="22.0" height="38.0" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="355.4" y1="503.5" x2="355.4" y2="566.9" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="344.4" y="509.9" width="22.0" height="50.7" fill="#161A23" stroke="#FB7185" stroke-width="2.2"/>
-  <line x1="450.6" y1="547.9" x2="450.6" y2="579.6" stroke="#CBD5E1" stroke-width="1.9"/>
-  <rect x="439.6" y="557.4" width="22.0" height="6.3" fill="#8B9BB4" stroke="#FBBF24" stroke-width="2.2"/>
-  <line x1="545.7" y1="481.4" x2="545.7" y2="559.0" stroke="#CBD5E1" stroke-width="1.9"/>
-  <rect x="534.7" y="487.7" width="22.0" height="66.6" fill="#8B9BB4" stroke="#34D399" stroke-width="2.2"/>
-  <line x1="640.9" y1="435.0" x2="640.9" y2="499.2" stroke="#CBD5E1" stroke-width="1.9"/>
-  <rect x="629.9" y="446.5" width="22.0" height="41.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
-  <line x1="736.0" y1="401.9" x2="736.0" y2="456.3" stroke="#CBD5E1" stroke-width="1.9"/>
-  <rect x="725.0" y="411.6" width="22.0" height="34.9" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
-  <circle cx="545.7" cy="459.4" r="14.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
-  <text x="545.7" y="464.9" fill="#FFFFFF" font-size="16" font-weight="900" text-anchor="middle">2</text>
-  <text x="545.7" y="408" fill="#34D399" font-size="13.5" font-weight="800" text-anchor="middle">第 3 根強陽完成反轉 ✓</text>
-
-  <rect x="816.0" y="30.0" width="358.0" height="282.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
-  <text x="830.0" y="58.0" fill="#FB7185" font-size="16.5" font-weight="800">× 母子箱內提前賭邊</text>
-  <text x="1160.0" y="57.0" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">箱內多空未分易反掃</text>
-  <line x1="828.0" y1="69.0" x2="1162.0" y2="69.0" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>
-  <rect x="901.6" y="122.9" width="188.8" height="93.3" fill="#F59E0B" fill-opacity="0.15" stroke="#F59E0B" stroke-width="1.1" stroke-opacity="0.55"/>
-  <line x1="856.0" y1="200.3" x2="856.0" y2="236.4" stroke="#CBD5E1" stroke-width="1.9"/>
-  <rect x="847.0" y="207.8" width="18.0" height="21.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
-  <line x1="911.6" y1="122.9" x2="911.6" y2="216.3" stroke="#CBD5E1" stroke-width="1.9"/>
-  <rect x="902.6" y="131.4" width="18.0" height="76.4" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
-  <line x1="967.2" y1="119.5" x2="967.2" y2="185.7" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="958.2" y="131.4" width="18.0" height="42.4" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="1022.8" y1="140.9" x2="1022.8" y2="181.2" stroke="#CBD5E1" stroke-width="1.9"/>
-  <rect x="1013.8" y="148.4" width="18.0" height="25.5" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
-  <line x1="1078.4" y1="138.9" x2="1078.4" y2="191.8" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="1069.4" y="148.4" width="18.0" height="33.9" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="1134.0" y1="160.9" x2="1134.0" y2="280.1" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="1125.0" y="182.3" width="18.0" height="76.4" fill="#161A23" stroke="#F23645" stroke-width="2.2"/>
-  <text x="1152" y="122" fill="#FB7185" font-size="13.5" font-weight="700" text-anchor="end">向下破箱秒掃多單</text>
-
-  <rect x="816.0" y="330.0" width="358.0" height="282.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
-  <text x="830.0" y="358.0" fill="#FB7185" font-size="16.5" font-weight="800">× 見十字星不等第 3 根</text>
-  <text x="1160.0" y="357.0" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">僅猶豫未反轉續跌</text>
-  <line x1="828.0" y1="369.0" x2="1162.0" y2="369.0" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>
-  <line x1="856.0" y1="411.7" x2="856.0" y2="433.5" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="847.0" y="416.2" width="18.0" height="12.8" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="911.6" y1="418.9" x2="911.6" y2="474.9" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="902.6" y="429.0" width="18.0" height="35.9" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="967.2" y1="453.4" x2="967.2" y2="517.3" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="958.2" y="464.8" width="18.0" height="41.0" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <line x1="1022.8" y1="493.0" x2="1022.8" y2="516.0" stroke="#CBD5E1" stroke-width="1.9"/>
-  <rect x="1013.8" y="503.2" width="18.0" height="2.6" fill="#8B9BB4" stroke="#FBBF24" stroke-width="2.2"/>
-  <line x1="1078.4" y1="492.5" x2="1078.4" y2="552.4" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="1069.4" y="503.2" width="18.0" height="38.4" fill="#161A23" stroke="#F23645" stroke-width="2.2"/>
-  <line x1="1134.0" y1="533.8" x2="1134.0" y2="577.7" stroke="#64748B" stroke-width="1.9"/>
-  <rect x="1125.0" y="541.7" width="18.0" height="28.2" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <text x="1152" y="439.2" fill="#FB7185" font-size="13.5" font-weight="700" text-anchor="end">缺少反向強陽確認</text>
-
+  <line
+     x1="796"
+     y1="22"
+     x2="796"
+     y2="618"
+     stroke="#3B455B"
+     stroke-width="1.2"
+     stroke-opacity="0.42"
+     id="line9" />
+  <text
+     x="22"
+     y="28"
+     fill="#64748B"
+     font-size="13.5"
+     font-weight="700"
+     font-family="ui-monospace,monospace"
+     id="text9">CDL-02 · <tspan
+   fill="#38BDF8"
+   id="tspan9">4H / 1H</tspan></text>
+  <text
+     x="42"
+     y="68"
+     fill="#E2E8F0"
+     font-size="20.0"
+     font-weight="800"
+     id="text11"><tspan
+   fill="#FBBF24"
+   id="tspan10">① 內含線等破母線高低</tspan> ＋ <tspan
+   fill="#34D399"
+   id="tspan11">② 晨星／夜星三 K 反轉確認</tspan></text>
+  <rect
+     x="34"
+     y="88"
+     width="738"
+     height="256"
+     fill="#19202D"
+     fill-opacity="0.38"
+     stroke="#3B455B"
+     stroke-width="1"
+     stroke-opacity="0.45"
+     id="rect11" />
+  <text
+     x="50"
+     y="112"
+     fill="#E2E8F0"
+     font-size="16.0"
+     font-weight="800"
+     id="text12">內含線 Inside Bar（母子箱蓄力 → 破箱順跟）</text>
+  <rect
+     x="343.4"
+     y="190.5"
+     width="216.3"
+     height="57.8"
+     fill="#F59E0B"
+     fill-opacity="0.16"
+     stroke="#F59E0B"
+     stroke-width="1.1"
+     stroke-opacity="0.65"
+     id="rect12" />
+  <line
+     x1="70.0"
+     y1="290.2"
+     x2="70.0"
+     y2="313.5"
+     stroke="#CBD5E1"
+     stroke-width="1.9"
+     id="line12" />
+  <rect
+     x="59.0"
+     y="295.0"
+     width="22.0"
+     height="13.8"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.35"
+     id="rect13" />
+  <line
+     x1="165.1"
+     y1="263.3"
+     x2="165.1"
+     y2="301.9"
+     stroke="#CBD5E1"
+     stroke-width="1.9"
+     id="line13" />
+  <rect
+     x="154.1"
+     y="270.2"
+     width="22.0"
+     height="24.8"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.35"
+     id="rect14" />
+  <line
+     x1="260.3"
+     y1="231.5"
+     x2="260.3"
+     y2="278.7"
+     stroke="#CBD5E1"
+     stroke-width="1.9"
+     id="line14" />
+  <rect
+     x="249.3"
+     y="240.0"
+     width="22.0"
+     height="30.3"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.35"
+     id="rect15" />
+  <line
+     x1="355.4"
+     y1="190.5"
+     x2="355.4"
+     y2="248.2"
+     stroke="#CBD5E1"
+     stroke-width="1.9"
+     id="line15" />
+  <rect
+     x="344.4"
+     y="198.7"
+     width="22.0"
+     height="41.3"
+     fill="#8B9BB4"
+     stroke="#FBBF24"
+     stroke-width="2.2"
+     id="rect16" />
+  <line
+     x1="450.6"
+     y1="200.1"
+     x2="450.6"
+     y2="229.0"
+     stroke="#64748B"
+     stroke-width="1.9"
+     id="line16" />
+  <rect
+     x="439.6"
+     y="204.2"
+     width="22.0"
+     height="16.5"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.35"
+     id="rect17" />
+  <line
+     x1="545.7"
+     y1="201.5"
+     x2="545.7"
+     y2="226.2"
+     stroke="#CBD5E1"
+     stroke-width="1.9"
+     id="line17" />
+  <rect
+     x="534.7"
+     y="209.7"
+     width="22.0"
+     height="11.0"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.35"
+     id="rect18" />
+  <line
+     x1="640.9"
+     y1="157.5"
+     x2="640.9"
+     y2="213.8"
+     stroke="#CBD5E1"
+     stroke-width="1.9"
+     id="line18" />
+  <rect
+     x="629.9"
+     y="165.7"
+     width="22.0"
+     height="44.0"
+     fill="#8B9BB4"
+     stroke="#34D399"
+     stroke-width="2.2"
+     id="rect19" />
+  <line
+     x1="736.0"
+     y1="123.5"
+     x2="736.0"
+     y2="175.0"
+     stroke="#CBD5E1"
+     stroke-width="1.9"
+     id="line19" />
+  <rect
+     x="725.0"
+     y="132.7"
+     width="22.0"
+     height="33.0"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.35"
+     id="rect20" />
+  <circle
+     cx="640.9"
+     cy="137.5"
+     r="14.5"
+     fill="#D97706"
+     stroke="#FEF3C7"
+     stroke-width="1.6"
+     id="circle20" />
+  <text
+     x="640.9"
+     y="143.0"
+     fill="#FFFFFF"
+     font-size="16"
+     font-weight="900"
+     text-anchor="middle"
+     id="text20">1</text>
+  <text
+     x="618.9"
+     y="143.5"
+     fill="#34D399"
+     font-size="13.5"
+     font-weight="800"
+     text-anchor="end"
+     id="text21">實體破母線高點 ✓</text>
+  <rect
+     x="34"
+     y="360"
+     width="738"
+     height="256"
+     fill="#19202D"
+     fill-opacity="0.38"
+     stroke="#3B455B"
+     stroke-width="1"
+     stroke-opacity="0.45"
+     id="rect21" />
+  <text
+     x="50"
+     y="384"
+     fill="#E2E8F0"
+     font-size="16.0"
+     font-weight="800"
+     id="text22">晨星 Morning Star（強陰 → 小星體 → 反向強陽）</text>
+  <rect
+     x="44.0"
+     y="554.3"
+     width="718.0"
+     height="28.5"
+     fill="#F59E0B"
+     fill-opacity="0.15"
+     stroke="#F59E0B"
+     stroke-width="1.1"
+     stroke-opacity="0.55"
+     id="rect22" />
+  <line
+     x1="70.0"
+     y1="418.8"
+     x2="70.0"
+     y2="445.7"
+     stroke="#64748B"
+     stroke-width="1.9"
+     id="line22" />
+  <rect
+     x="59.0"
+     y="424.3"
+     width="22.0"
+     height="15.8"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.35"
+     id="rect23" />
+  <line
+     x1="165.1"
+     y1="431.3"
+     x2="165.1"
+     y2="480.7"
+     stroke="#64748B"
+     stroke-width="1.9"
+     id="line23" />
+  <rect
+     x="154.1"
+     y="440.2"
+     width="22.0"
+     height="31.7"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.35"
+     id="rect24" />
+  <line
+     x1="260.3"
+     y1="461.2"
+     x2="260.3"
+     y2="520.5"
+     stroke="#64748B"
+     stroke-width="1.9"
+     id="line24" />
+  <rect
+     x="249.3"
+     y="471.9"
+     width="22.0"
+     height="38.0"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.35"
+     id="rect25" />
+  <line
+     x1="355.4"
+     y1="503.5"
+     x2="355.4"
+     y2="566.9"
+     stroke="#64748B"
+     stroke-width="1.9"
+     id="line25" />
+  <rect
+     x="344.4"
+     y="509.9"
+     width="22.0"
+     height="50.7"
+     fill="#161A23"
+     stroke="#FB7185"
+     stroke-width="2.2"
+     id="rect26" />
+  <line
+     x1="450.6"
+     y1="547.9"
+     x2="450.6"
+     y2="579.6"
+     stroke="#CBD5E1"
+     stroke-width="1.9"
+     id="line26" />
+  <rect
+     x="439.6"
+     y="557.4"
+     width="22.0"
+     height="6.3"
+     fill="#8B9BB4"
+     stroke="#FBBF24"
+     stroke-width="2.2"
+     id="rect27" />
+  <line
+     x1="545.7"
+     y1="481.4"
+     x2="545.7"
+     y2="559.0"
+     stroke="#CBD5E1"
+     stroke-width="1.9"
+     id="line27" />
+  <rect
+     x="534.7"
+     y="487.7"
+     width="22.0"
+     height="66.6"
+     fill="#8B9BB4"
+     stroke="#34D399"
+     stroke-width="2.2"
+     id="rect28" />
+  <line
+     x1="640.9"
+     y1="435.0"
+     x2="640.9"
+     y2="499.2"
+     stroke="#CBD5E1"
+     stroke-width="1.9"
+     id="line28" />
+  <rect
+     x="629.9"
+     y="446.5"
+     width="22.0"
+     height="41.2"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.35"
+     id="rect29" />
+  <line
+     x1="736.0"
+     y1="401.9"
+     x2="736.0"
+     y2="456.3"
+     stroke="#CBD5E1"
+     stroke-width="1.9"
+     id="line29" />
+  <rect
+     x="725.0"
+     y="411.6"
+     width="22.0"
+     height="34.9"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.35"
+     id="rect30" />
+  <circle
+     cx="545.7"
+     cy="459.4"
+     r="14.5"
+     fill="#059669"
+     stroke="#D1FAE5"
+     stroke-width="1.6"
+     id="circle30" />
+  <text
+     x="545.7"
+     y="464.9"
+     fill="#FFFFFF"
+     font-size="16"
+     font-weight="900"
+     text-anchor="middle"
+     id="text30">2</text>
+  <text
+     x="545.70001"
+     y="426.15042"
+     fill="#34d399"
+     font-size="13.5px"
+     font-weight="800"
+     text-anchor="middle"
+     id="text31">第 3 根強陽完成反轉 ✓</text>
+  <rect
+     x="816.0"
+     y="30.0"
+     width="358.0"
+     height="282.0"
+     rx="6"
+     fill="#23161D"
+     fill-opacity="0.38"
+     stroke="#F23645"
+     stroke-width="1"
+     stroke-opacity="0.30"
+     id="rect31" />
+  <text
+     x="830.0"
+     y="58.0"
+     fill="#FB7185"
+     font-size="16.5"
+     font-weight="800"
+     id="text32">× 母子箱內提前賭邊</text>
+  <text
+     x="1160.0"
+     y="57.0"
+     fill="#CBD5E1"
+     font-size="13.5"
+     font-weight="600"
+     text-anchor="end"
+     id="text33">箱內多空未分易反掃</text>
+  <line
+     x1="828.0"
+     y1="69.0"
+     x2="1162.0"
+     y2="69.0"
+     stroke="#F23645"
+     stroke-width="0.9"
+     stroke-opacity="0.22"
+     id="line33" />
+  <rect
+     x="901.6"
+     y="122.9"
+     width="188.8"
+     height="93.3"
+     fill="#F59E0B"
+     fill-opacity="0.15"
+     stroke="#F59E0B"
+     stroke-width="1.1"
+     stroke-opacity="0.55"
+     id="rect33" />
+  <line
+     x1="856.0"
+     y1="200.3"
+     x2="856.0"
+     y2="236.4"
+     stroke="#CBD5E1"
+     stroke-width="1.9"
+     id="line34" />
+  <rect
+     x="847.0"
+     y="207.8"
+     width="18.0"
+     height="21.2"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.35"
+     id="rect34" />
+  <line
+     x1="911.6"
+     y1="122.9"
+     x2="911.6"
+     y2="216.3"
+     stroke="#CBD5E1"
+     stroke-width="1.9"
+     id="line35" />
+  <rect
+     x="902.6"
+     y="131.4"
+     width="18.0"
+     height="76.4"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.35"
+     id="rect35" />
+  <line
+     x1="967.2"
+     y1="119.5"
+     x2="967.2"
+     y2="185.7"
+     stroke="#64748B"
+     stroke-width="1.9"
+     id="line36" />
+  <rect
+     x="958.2"
+     y="131.4"
+     width="18.0"
+     height="42.4"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.35"
+     id="rect36" />
+  <line
+     x1="1022.8"
+     y1="140.9"
+     x2="1022.8"
+     y2="181.2"
+     stroke="#CBD5E1"
+     stroke-width="1.9"
+     id="line37" />
+  <rect
+     x="1013.8"
+     y="148.4"
+     width="18.0"
+     height="25.5"
+     fill="#8B9BB4"
+     stroke="#CBD5E1"
+     stroke-width="1.35"
+     id="rect37" />
+  <line
+     x1="1078.4"
+     y1="138.9"
+     x2="1078.4"
+     y2="191.8"
+     stroke="#64748B"
+     stroke-width="1.9"
+     id="line38" />
+  <rect
+     x="1069.4"
+     y="148.4"
+     width="18.0"
+     height="33.9"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.35"
+     id="rect38" />
+  <line
+     x1="1134.0"
+     y1="160.9"
+     x2="1134.0"
+     y2="280.1"
+     stroke="#64748B"
+     stroke-width="1.9"
+     id="line39" />
+  <rect
+     x="1125.0"
+     y="182.3"
+     width="18.0"
+     height="76.4"
+     fill="#161A23"
+     stroke="#F23645"
+     stroke-width="2.2"
+     id="rect39" />
+  <text
+     x="1112.5425"
+     y="255.36621"
+     fill="#fb7185"
+     font-size="13.5px"
+     font-weight="700"
+     text-anchor="end"
+     id="text39">向下破箱秒掃多單</text>
+  <rect
+     x="816.0"
+     y="330.0"
+     width="358.0"
+     height="282.0"
+     rx="6"
+     fill="#23161D"
+     fill-opacity="0.38"
+     stroke="#F23645"
+     stroke-width="1"
+     stroke-opacity="0.30"
+     id="rect40" />
+  <text
+     x="830.0"
+     y="358.0"
+     fill="#FB7185"
+     font-size="16.5"
+     font-weight="800"
+     id="text40">× 見十字星不等第 3 根</text>
+  <text
+     x="1160.0"
+     y="357.0"
+     fill="#CBD5E1"
+     font-size="13.5"
+     font-weight="600"
+     text-anchor="end"
+     id="text41">僅猶豫未反轉續跌</text>
+  <line
+     x1="828.0"
+     y1="369.0"
+     x2="1162.0"
+     y2="369.0"
+     stroke="#F23645"
+     stroke-width="0.9"
+     stroke-opacity="0.22"
+     id="line41" />
+  <line
+     x1="856.0"
+     y1="411.7"
+     x2="856.0"
+     y2="433.5"
+     stroke="#64748B"
+     stroke-width="1.9"
+     id="line42" />
+  <rect
+     x="847.0"
+     y="416.2"
+     width="18.0"
+     height="12.8"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.35"
+     id="rect42" />
+  <line
+     x1="911.6"
+     y1="418.9"
+     x2="911.6"
+     y2="474.9"
+     stroke="#64748B"
+     stroke-width="1.9"
+     id="line43" />
+  <rect
+     x="902.6"
+     y="429.0"
+     width="18.0"
+     height="35.9"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.35"
+     id="rect43" />
+  <line
+     x1="967.2"
+     y1="453.4"
+     x2="967.2"
+     y2="517.3"
+     stroke="#64748B"
+     stroke-width="1.9"
+     id="line44" />
+  <rect
+     x="958.2"
+     y="464.8"
+     width="18.0"
+     height="41.0"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.35"
+     id="rect44" />
+  <line
+     x1="1022.8"
+     y1="493.0"
+     x2="1022.8"
+     y2="516.0"
+     stroke="#CBD5E1"
+     stroke-width="1.9"
+     id="line45" />
+  <rect
+     x="1013.8"
+     y="503.2"
+     width="18.0"
+     height="2.6"
+     fill="#8B9BB4"
+     stroke="#FBBF24"
+     stroke-width="2.2"
+     id="rect45" />
+  <line
+     x1="1078.4"
+     y1="492.5"
+     x2="1078.4"
+     y2="552.4"
+     stroke="#64748B"
+     stroke-width="1.9"
+     id="line46" />
+  <rect
+     x="1069.4"
+     y="503.2"
+     width="18.0"
+     height="38.4"
+     fill="#161A23"
+     stroke="#F23645"
+     stroke-width="2.2"
+     id="rect46" />
+  <line
+     x1="1134.0"
+     y1="533.8"
+     x2="1134.0"
+     y2="577.7"
+     stroke="#64748B"
+     stroke-width="1.9"
+     id="line47" />
+  <rect
+     x="1125.0"
+     y="541.7"
+     width="18.0"
+     height="28.2"
+     fill="#161A23"
+     stroke="#64748B"
+     stroke-width="1.35"
+     id="rect47" />
+  <text
+     x="1148.8434"
+     y="474.71173"
+     fill="#fb7185"
+     font-size="13.5px"
+     font-weight="700"
+     text-anchor="end"
+     id="text47">缺少反向強陽確認</text>
 </svg>
