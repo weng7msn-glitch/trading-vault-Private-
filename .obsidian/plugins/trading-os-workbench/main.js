@@ -7245,25 +7245,49 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
       this.renderDiagramEditor(leftCol, stage);
     } else {
       const outlineHdr = leftCol.createDiv({ cls: "tos-base-outline-hdr" });
-      const allPbExpanded = this.expandedPlaybooks.size >= allPbs.length;
-      const toggleAllBtn = outlineHdr.createEl("button", {
-        cls: "tos-base-outline-toggle",
-        text: allPbExpanded ? "僅展本招" : "全部展開",
-        title: allPbExpanded ? "收合其餘招式，僅保留目前招式" : "展開全部 5 招與各階段"
-      });
-      toggleAllBtn.type = "button";
-      toggleAllBtn.onclick = () => {
-        if (allPbExpanded) {
-          this.expandedPlaybooks = new Set([pb.id]);
-          this.expandedStages = new Set(pb.stages.map((_, i) => this.stageKey(pb.id, i)));
-        } else {
-          this.expandedPlaybooks = new Set(allPbs.map((p) => p.id));
-          const allSk = new Set();
-          allPbs.forEach((p) => p.stages.forEach((_, i) => allSk.add(this.stageKey(p.id, i))));
-          this.expandedStages = allSk;
-        }
-        this.render();
-      };
+      const totalStages = allPbs.reduce((s, p) => s + p.stages.length, 0);
+      const curLvl = this.expandedPlaybooks.size === 0
+        ? "1"
+        : (this.expandedPlaybooks.size >= allPbs.length && this.expandedStages.size === 0)
+          ? "2"
+          : (this.expandedPlaybooks.size >= allPbs.length && this.expandedStages.size >= totalStages)
+            ? "3"
+            : (this.expandedPlaybooks.size === 1 && this.expandedPlaybooks.has(pb.id))
+              ? "cur"
+              : "";
+      const seg = outlineHdr.createDiv({ cls: "tos-outline-lvl-seg" });
+      const lvlDefs = [
+        ["1", "1", "第 1 級：僅顯示 5 招總覽"],
+        ["2", "2", "第 2 級：展開 5 招與各階段骨架"],
+        ["3", "3", "第 3 級：全部 3 層展開"],
+        ["cur", "本招", "專注模式：僅展開目前招式與階段"]
+      ];
+      for (const [key, label, tip] of lvlDefs) {
+        const b = seg.createEl("button", {
+          cls: `tos-outline-lvl-btn ${curLvl === key ? "is-active" : ""}`,
+          text: label,
+          title: tip
+        });
+        b.type = "button";
+        b.onclick = () => {
+          if (key === "1") {
+            this.expandedPlaybooks = new Set();
+            this.expandedStages = new Set();
+          } else if (key === "2") {
+            this.expandedPlaybooks = new Set(allPbs.map((p) => p.id));
+            this.expandedStages = new Set();
+          } else if (key === "3") {
+            this.expandedPlaybooks = new Set(allPbs.map((p) => p.id));
+            const allSk = new Set();
+            allPbs.forEach((p) => p.stages.forEach((_, i) => allSk.add(this.stageKey(p.id, i))));
+            this.expandedStages = allSk;
+          } else {
+            this.expandedPlaybooks = new Set([pb.id]);
+            this.expandedStages = new Set(pb.stages.map((_, i) => this.stageKey(pb.id, i)));
+          }
+          this.render();
+        };
+      }
 
       const outline = leftCol.createDiv({ cls: "tos-stepper-checklist tos-base-outline" });
       let activeRowEl = null;
