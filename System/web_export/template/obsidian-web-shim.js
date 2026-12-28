@@ -202,6 +202,14 @@
       this.app = (leaf && leaf.app) || window.__TOS_APP__;
       this.contentEl = document.getElementById("tos-root") || document.body;
     }
+    register() {}
+    registerEvent() {}
+    registerInterval(id) { return id; }
+    registerDomEvent(el, type, callback, options) {
+      if (el && el.addEventListener) {
+        el.addEventListener(type, callback, options);
+      }
+    }
   }
 
   class Plugin {
@@ -209,6 +217,7 @@
       this.app = app;
       this.manifest = manifest || {};
       this._commands = [];
+      this._viewFactories = {};
     }
     async loadData() {
       try {
@@ -221,9 +230,20 @@
     async saveData(data) {
       localStorage.setItem("tos_web_settings_v1", JSON.stringify(data || {}));
     }
-    registerView(_type, factory) {
-      this._viewFactory = factory;
+    registerView(type, factory) {
+      this._viewFactories[type] = factory;
+      if (!this._viewFactory) this._viewFactory = factory;
     }
+    registerExtensions() {}
+    register() {}
+    registerEvent() {}
+    registerInterval(id) { return id; }
+    registerDomEvent(el, type, callback, options) {
+      if (el && el.addEventListener) {
+        el.addEventListener(type, callback, options);
+      }
+    }
+    addSettingTab() {}
     addRibbonIcon() {}
     addCommand(cmd) {
       this._commands.push(cmd);
@@ -1152,7 +1172,10 @@
     const PluginClass = (rawExp && typeof rawExp === "object" && rawExp.default) ? rawExp.default : rawExp;
     const plugin = new PluginClass(app, { id: "trading-os-workbench", name: "Trading OS Workbench" });
     await plugin.onload();
-    const view = plugin._viewFactory({ app });
+    const mainFactory =
+      (plugin._viewFactories && (plugin._viewFactories["trading-os-workbench-view"] || Object.values(plugin._viewFactories)[0])) ||
+      plugin._viewFactory;
+    const view = mainFactory({ app });
     window.__TOS_VIEW__ = view;
     await view.onOpen();
   };
