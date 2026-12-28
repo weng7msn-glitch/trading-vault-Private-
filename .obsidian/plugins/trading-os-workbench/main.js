@@ -3769,8 +3769,8 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
         this.modalEl.style.maxWidth = "";
         this.modalEl.style.height = "";
       }
-      fsBtn.textContent = on ? "\u{1F5D7} \u9084\u539F" : "⛶ 全放大";
-      fsBtn.title = on ? "\u9084\u539F\u8996\u7A97\u5927\u5C0F\uFF08F\uFF09" : "展開全放大檢視（F）";
+      fsBtn.textContent = on ? "\u{1F5D7} \u9084\u539F" : "⛶ 放大";
+      fsBtn.title = on ? "\u9084\u539F\u8996\u7A97\u5927\u5C0F\uFF08F\uFF09" : "展開放大檢視（F）";
       if (persist) {
         try {
           window.localStorage?.setItem(fsStorageKey, on ? "1" : "0");
@@ -6051,8 +6051,8 @@ var BaseManualModal = class extends import_obsidian4.Modal {
     }
     const zoomBtn = rightGrp.createEl("button", {
       cls: "tos-stepper-edit-btn",
-      text: "⛶ 全放大",
-      title: "全放大檢視 (Z)"
+      text: "⛶ 放大",
+      title: "放大檢視 (Z)"
     });
     zoomBtn.type = "button";
     zoomBtn.onclick = (ev) => {
@@ -6989,8 +6989,8 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
     const editGrp = topBar.createDiv({ cls: "tos-stepper-edit-grp" });
     const stepperZoomBtn = editGrp.createEl("button", {
       cls: "tos-stepper-edit-btn",
-      text: "⛶ 全放大",
-      title: "全放大檢視 (Z)"
+      text: "⛶ 放大",
+      title: "放大檢視 (Z)"
     });
     stepperZoomBtn.type = "button";
     stepperZoomBtn.onclick = (ev) => {
