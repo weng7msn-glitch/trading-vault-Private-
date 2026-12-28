@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg class="tos-diag-svg" data-tos-v2="1" data-v2-titles='{"judge": "判｜15:00放量與17:00–23:00黃金窗", "act": "做｜美指必等21:30・順活躍時段", "ban": "禁｜禁05:00–07:00展期扛窄損"}' viewBox="0 0 1200 640"
+<svg class="tos-diag-svg" data-tos-v2="1" data-v2-titles='{"judge": "判｜台北 GMT+8 黃金窗（圖表統一 NY 時區）", "act": "做｜美指等 09:30 NY（夏21:30/冬22:30 台北）", "ban": "禁｜禁 05:00–07:00 台北（17:00 NY 展期）扛窄損"}' viewBox="0 0 1200 640"
      font-family="'HarmonyOS Sans TC','MiSans TC','PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif"
      xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
      xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
@@ -31,8 +31,8 @@
       <polygon points="0,1 7,4 0,7" fill="#FBBF24"/>
     </marker>
   </defs>
-  <text x="22" y="28" fill="#64748B" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace">ENV-01 · <tspan fill="#38BDF8">GMT+8 全天</tspan></text>
-  <text x="26" y="66" fill="#E2E8F0" font-size="20.0" font-weight="800"><tspan fill="#38BDF8">① 重兵押 15:00 倫敦起勢 ＆ 17:00–23:00 歐美重疊</tspan> ｜ <tspan fill="#FB7185">② 避開 05:00–07:00 Rollover 展期</tspan></text>
+  <text x="22" y="28" fill="#64748B" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace">ENV-01 · <tspan fill="#38BDF8">台北 GMT+8（對照 NY 時區）</tspan></text>
+  <text x="26" y="66" fill="#E2E8F0" font-size="20.0" font-weight="800"><tspan fill="#38BDF8">① 台北 15:00 倫敦起勢 ＆ 17:00–23:00 歐美重疊（GMT+8）</tspan> ｜ <tspan fill="#FB7185">② 避開 05:00–07:00 展期（17:00 NY）</tspan></text>
 
   <rect x="26" y="88" width="1148" height="398" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.45"/>
 
@@ -76,6 +76,7 @@
   <text x="1095.0" y="466" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">23:00</text>
   <line x1="1140.0" y1="440" x2="1140.0" y2="448" stroke="#64748B" stroke-width="1.2"/>
   <text x="1140.0" y="466" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">24:00</text>
+  <text x="1162.0" y="482" fill="#38BDF8" font-size="13.5" font-weight="700" text-anchor="end">▲ 時間軸基準：台北 GMT+8（夏令基準・冬令 +1h）</text>
 
   <rect x="26" y="502" width="370" height="106" rx="6" fill="#19202D" fill-opacity="0.55" stroke="#3B455B" stroke-width="1"/>
   <text x="44" y="530" fill="#38BDF8" font-size="15.5" font-weight="800">29 課紐約基準 Killzones（自動切冬夏令）</text>
