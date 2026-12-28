@@ -2512,17 +2512,157 @@ function toObsidianLocalUrl(filePath) {
   const normalized = filePath.replace(/\\/g, "/");
   return `app://local/${encodeURI(normalized).replace(/#/g, "%23")}`;
 }
+const TOS_VIDEO_DEFAULT_CHUNK = 8 * 1024 * 1024;
+const TOS_VIDEO_PREWARM_BYTES = 1024 * 1024;
+const TOS_VIDEO_CACHE_MAX_BYTES = 96 * 1024 * 1024;
+const _tosVideoMemCache = new Map();
+let _tosVideoMemCacheBytes = 0;
+const _tosVideoPrewarmedAt = new Map();
+const _tosVideoInflightRead = new Set();
+let _tosSharedRangeServer = null;
+let _tosSharedRangeServerPromise = null;
+let _tosPrewarmTimer = null;
+
+function _tosVideoCacheSet(key, buf) {
+  if (!buf || !buf.length || buf.length > 16 * 1024 * 1024) return;
+  if (_tosVideoMemCache.has(key)) {
+    const old = _tosVideoMemCache.get(key);
+    _tosVideoMemCacheBytes -= old.length;
+    _tosVideoMemCache.delete(key);
+  }
+  while (_tosVideoMemCacheBytes + buf.length > TOS_VIDEO_CACHE_MAX_BYTES && _tosVideoMemCache.size > 0) {
+    const firstKey = _tosVideoMemCache.keys().next().value;
+    const oldBuf = _tosVideoMemCache.get(firstKey);
+    _tosVideoMemCache.delete(firstKey);
+    _tosVideoMemCacheBytes -= oldBuf.length;
+  }
+  _tosVideoMemCache.set(key, buf);
+  _tosVideoMemCacheBytes += buf.length;
+}
+
+function _tosVideoCacheGetExact(key) {
+  if (!_tosVideoMemCache.has(key)) return null;
+  const buf = _tosVideoMemCache.get(key);
+  _tosVideoMemCache.delete(key);
+  _tosVideoMemCache.set(key, buf);
+  return buf;
+}
+
+function _tosReadChunkToCache(fs, winPath, fileSize, start, end, etag) {
+  const safeStart = Math.max(0, start);
+  const safeEnd = Math.min(fileSize - 1, end);
+  if (safeStart > safeEnd) return;
+  const cacheKey = `${winPath}|${etag}|${safeStart}-${safeEnd}`;
+  if (_tosVideoMemCache.has(cacheKey) || _tosVideoInflightRead.has(cacheKey)) return;
+  _tosVideoInflightRead.add(cacheKey);
+  const len = safeEnd - safeStart + 1;
+  fs.open(winPath, "r", (err, fd) => {
+    if (err) {
+      _tosVideoInflightRead.delete(cacheKey);
+      return;
+    }
+    const buf = Buffer.allocUnsafe(len);
+    fs.read(fd, buf, 0, len, safeStart, (rErr, bytesRead) => {
+      fs.close(fd, () => {});
+      _tosVideoInflightRead.delete(cacheKey);
+      if (!rErr && bytesRead > 0) {
+        _tosVideoCacheSet(cacheKey, bytesRead === len ? buf : buf.subarray(0, bytesRead));
+      }
+    });
+  });
+}
+
+function prewarmVideoFile(filePath) {
+  try {
+    if (!filePath || !isAllowedVideoPath(filePath)) return;
+    const req = window.require;
+    if (!req) return;
+    const fs = req("fs");
+    if (!fs) return;
+    const winPath = filePath.replace(/\//g, "\\");
+    const now = Date.now();
+    const last = _tosVideoPrewarmedAt.get(winPath) || 0;
+    if (now - last < 5 * 60 * 1000) return;
+    _tosVideoPrewarmedAt.set(winPath, now);
+    void startLocalRangeServer();
+    fs.stat(winPath, (err, stat) => {
+      if (err || !stat || !stat.size) return;
+      const fileSize = stat.size;
+      const etag = `${fileSize}-${Math.floor(stat.mtimeMs || 0)}`;
+      const headEnd = Math.min(TOS_VIDEO_PREWARM_BYTES - 1, fileSize - 1);
+      _tosReadChunkToCache(fs, winPath, fileSize, 0, headEnd, etag);
+      if (fileSize > TOS_VIDEO_PREWARM_BYTES * 2) {
+        const tailStart = Math.max(headEnd + 1, fileSize - TOS_VIDEO_PREWARM_BYTES);
+        _tosReadChunkToCache(fs, winPath, fileSize, tailStart, fileSize - 1, etag);
+      }
+    });
+  } catch {
+  }
+}
+
+function schedulePrewarmVideoJumps(jumps, delayMs = 260) {
+  if (_tosPrewarmTimer) {
+    clearTimeout(_tosPrewarmTimer);
+    _tosPrewarmTimer = null;
+  }
+  if (!Array.isArray(jumps) || jumps.length === 0) return;
+  const targets = [];
+  const seen = new Set();
+  for (const j of jumps) {
+    if (j?.videoPath && !seen.has(j.videoPath)) {
+      seen.add(j.videoPath);
+      targets.push(j.videoPath);
+      if (targets.length >= 2) break;
+    }
+  }
+  if (!targets.length) return;
+  if (delayMs <= 0) {
+    targets.forEach((p) => prewarmVideoFile(p));
+    return;
+  }
+  _tosPrewarmTimer = setTimeout(() => {
+    _tosPrewarmTimer = null;
+    targets.forEach((p) => prewarmVideoFile(p));
+  }, delayMs);
+}
+
+function stopLocalRangeServer() {
+  if (_tosPrewarmTimer) {
+    clearTimeout(_tosPrewarmTimer);
+    _tosPrewarmTimer = null;
+  }
+  if (_tosSharedRangeServer?.server) {
+    try {
+      _tosSharedRangeServer.server.close();
+    } catch {
+    }
+  }
+  _tosSharedRangeServer = null;
+  _tosSharedRangeServerPromise = null;
+  _tosVideoMemCache.clear();
+  _tosVideoMemCacheBytes = 0;
+}
+
 function startLocalRangeServer() {
-  return new Promise((resolve) => {
+  if (_tosSharedRangeServer) {
+    return Promise.resolve({
+      port: _tosSharedRangeServer.port,
+      close: () => {}
+    });
+  }
+  if (_tosSharedRangeServerPromise) return _tosSharedRangeServerPromise;
+  _tosSharedRangeServerPromise = new Promise((resolve) => {
     try {
       const req = window.require;
       if (!req) {
+        _tosSharedRangeServerPromise = null;
         resolve(null);
         return;
       }
       const http = req("http");
       const fs = req("fs");
       if (!http || !fs) {
+        _tosSharedRangeServerPromise = null;
         resolve(null);
         return;
       }
@@ -2548,28 +2688,58 @@ function startLocalRangeServer() {
           }
           const stat = fs.statSync(winPath);
           const fileSize = stat.size;
+          const etagVal = `${fileSize}-${Math.floor(stat.mtimeMs || 0)}`;
+          const etagHeader = `"${etagVal}"`;
           const range = request.headers?.range;
           const baseHeaders = {
             "Accept-Ranges": "bytes",
             "Content-Type": "video/mp4",
-            "Cache-Control": "no-store"
+            "Cache-Control": "private, max-age=3600",
+            "ETag": etagHeader,
+            "Last-Modified": stat.mtime.toUTCString()
           };
+          if (!range && request.headers?.["if-none-match"] === etagHeader) {
+            response.writeHead(304, baseHeaders);
+            response.end();
+            return;
+          }
           if (range) {
             const parts = String(range).replace(/bytes=/, "").split("-");
             const start = parseInt(parts[0], 10);
-            const end = parts[1] ? parseInt(parts[1], 10) : Math.min(start + 2 * 1024 * 1024 - 1, fileSize - 1);
+            const end = parts[1] ? parseInt(parts[1], 10) : Math.min(start + TOS_VIDEO_DEFAULT_CHUNK - 1, fileSize - 1);
             if (!Number.isFinite(start) || start >= fileSize || end >= fileSize || start > end) {
               response.writeHead(416, { "Content-Range": `bytes */${fileSize}` });
               response.end();
               return;
             }
             const chunkSize = end - start + 1;
+            const exactKey = `${winPath}|${etagVal}|${start}-${end}`;
+            const cached = _tosVideoCacheGetExact(exactKey);
             response.writeHead(206, {
               ...baseHeaders,
               "Content-Range": `bytes ${start}-${end}/${fileSize}`,
               "Content-Length": chunkSize
             });
+            if (end + 1 < fileSize) {
+              const aheadStart = end + 1;
+              const aheadEnd = Math.min(aheadStart + TOS_VIDEO_DEFAULT_CHUNK - 1, fileSize - 1);
+              setTimeout(() => _tosReadChunkToCache(fs, winPath, fileSize, aheadStart, aheadEnd, etagVal), 0);
+            }
+            if (cached) {
+              response.end(cached);
+              return;
+            }
+            const chunks = chunkSize <= 8 * 1024 * 1024 ? [] : null;
             const stream = fs.createReadStream(winPath, { start, end });
+            if (chunks) {
+              stream.on("data", (c) => chunks.push(c));
+              stream.on("end", () => {
+                try {
+                  _tosVideoCacheSet(exactKey, Buffer.concat(chunks));
+                } catch {
+                }
+              });
+            }
             stream.on("error", () => response.destroy());
             request.on("close", () => stream.destroy());
             stream.pipe(response);
@@ -2591,31 +2761,33 @@ function startLocalRangeServer() {
           }
         }
       });
-      server.on("error", () => resolve(null));
+      server.on("error", () => {
+        _tosSharedRangeServerPromise = null;
+        resolve(null);
+      });
       server.listen(0, "127.0.0.1", () => {
         const addr = server.address();
         if (addr && typeof addr === "object" && addr.port) {
+          _tosSharedRangeServer = { port: addr.port, server };
           resolve({
             port: addr.port,
-            close: () => {
-              try {
-                server.close();
-              } catch {
-              }
-            }
+            close: () => {}
           });
         } else {
           try {
             server.close();
           } catch {
           }
+          _tosSharedRangeServerPromise = null;
           resolve(null);
         }
       });
     } catch {
+      _tosSharedRangeServerPromise = null;
       resolve(null);
     }
   });
+  return _tosSharedRangeServerPromise;
 }
 function openExternalVideo(filePath) {
   const winPath = filePath.replace(/\//g, "\\");
@@ -3096,6 +3268,7 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
       return;
     }
     loadTarget(this.activeIdx);
+    schedulePrewarmVideoJumps(this.jumps, 120);
   }
   onClose() {
     this.isClosed = true;
@@ -6130,6 +6303,8 @@ var BaseManualModal = class extends import_obsidian4.Modal {
           title: `直跳原課影片定位：\n${navJumps.map((j) => `• ${j.courseLabel} ${j.timeLabel}：${j.topic}`).join("\n")}`
         });
         playBtn.type = "button";
+        schedulePrewarmVideoJumps(navJumps, 260);
+        playBtn.onmouseenter = () => schedulePrewarmVideoJumps(navJumps, 0);
         playBtn.onclick = (ev) => {
           ev.stopPropagation();
           new VideoJumpModal(this.app, navTitle, navJumps, 0, this.options.onOpenNote).open();
@@ -7166,6 +7341,8 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
             title: `\u76F4\u8DF3\u539F\u8AB2\u5F71\u7247\u5B9A\u4F4D\uFF1A\n${navJumps.map((j) => `\u2022 ${j.courseLabel} ${j.timeLabel}\uFF1A${j.topic}`).join("\n")}`
           });
           playBtn.type = "button";
+          schedulePrewarmVideoJumps(navJumps, 260);
+          playBtn.onmouseenter = () => schedulePrewarmVideoJumps(navJumps, 0);
           playBtn.onclick = (ev) => {
             ev.stopPropagation();
             new VideoJumpModal(this.app, navTitle, navJumps, 0, this.options.onOpenNote).open();
@@ -17028,6 +17205,7 @@ var TradingOSWorkbenchPlugin = class extends import_obsidian9.Plugin {
     }
   }
   onunload() {
+    stopLocalRangeServer();
   }
   async loadSettings() {
     const raw = await this.loadData() || {};
