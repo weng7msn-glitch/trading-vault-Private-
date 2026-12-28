@@ -5853,12 +5853,9 @@ var BaseManualModal = class extends import_obsidian4.Modal {
       flat.findIndex((e) => e.secIdx === this.activeSecIdx && e.itemIdx === this.activeItemIdx)
     );
     const nxt = flat[(cur + delta + flat.length) % flat.length];
-    const keepAll = this.expandedSecs.size >= BASE_MANUAL_SECTIONS.length;
     this.activeSecIdx = nxt.secIdx;
     this.activeItemIdx = nxt.itemIdx;
-    this.expandedSecs = keepAll
-      ? new Set(BASE_MANUAL_SECTIONS.map((_, i) => i))
-      : new Set([nxt.secIdx]);
+    this.expandedSecs.add(nxt.secIdx);
     this.render();
   }
   switchSection(idx) {
@@ -5867,7 +5864,7 @@ var BaseManualModal = class extends import_obsidian4.Modal {
     const target = ((idx % n) + n) % n;
     this.activeSecIdx = target;
     this.activeItemIdx = 0;
-    this.expandedSecs = new Set([target]);
+    this.expandedSecs.add(target);
     this.render();
   }
   setCheck(id, val, autoAdvance = false) {
@@ -5878,12 +5875,9 @@ var BaseManualModal = class extends import_obsidian4.Modal {
       if (sec && this.activeItemIdx < sec.items.length - 1) {
         this.activeItemIdx += 1;
       } else if (this.activeSecIdx < BASE_MANUAL_SECTIONS.length - 1) {
-        const keepAll = this.expandedSecs.size >= BASE_MANUAL_SECTIONS.length;
         this.activeSecIdx += 1;
         this.activeItemIdx = 0;
-        this.expandedSecs = keepAll
-          ? new Set(BASE_MANUAL_SECTIONS.map((_, i) => i))
-          : new Set([this.activeSecIdx]);
+        this.expandedSecs.add(this.activeSecIdx);
       }
     }
     this.render();
@@ -6098,15 +6092,10 @@ var BaseManualModal = class extends import_obsidian4.Modal {
         text: secVeto > 0 ? "紅線" : `${secPass}/${s.items.length}`
       });
       secBtn.onclick = () => {
-        const isOnlyThisOpen = this.expandedSecs.size === 1 && this.expandedSecs.has(sIdx);
-        if (isOnlyThisOpen) {
-          this.expandedSecs = new Set();
+        if (this.expandedSecs.has(sIdx)) {
+          this.expandedSecs.delete(sIdx);
         } else {
-          this.expandedSecs = new Set([sIdx]);
-          if (this.activeSecIdx !== sIdx) {
-            this.activeSecIdx = sIdx;
-            this.activeItemIdx = 0;
-          }
+          this.expandedSecs.add(sIdx);
         }
         this.render();
       };
