@@ -755,17 +755,308 @@ def gen_sys_02() -> str:
     return svg_shell("SYS-02", "4H/1H → 5M", {"judge": "判｜Gate 1 地圖與 Gate 2 扳機", "act": "做｜先畫地圖再切實戰手冊", "ban": "禁｜禁跳過地圖直接進場"}, body, split=False)
 
 
+# ==============================================================================
+# 13. CDL-01：釘型 Pin Bar 與吞噬 Engulfing 雙核心反轉訊號（工具篇 02）
+# ==============================================================================
+def gen_cdl_01() -> str:
+    # 左主圖上下雙景：上「關鍵位釘型 Pin Bar」／下「關鍵位看漲吞噬 Engulfing」
+    # 上景：下跌踩支撐緩衝區 → 長下影釘型收盤確認 → 順勢反彈
+    c_pin = build_continuous_candles(
+        [103.6, 101.8, 100.0, 98.4, 97.6, 99.8, 102.2, 104.2], open0=104.6,
+        overrides={
+            4: (98.4, 99.0, 94.2, 98.8),    # 經典長下影釘型 Pin Bar（推土機撞水泥牆）
+            5: (98.8, 101.4, 98.5, 100.8),
+        },
+    )
+    bp = auto_bounds(46, 760, 104, 336, c_pin, extra_prices=[93.2, 105.4], pad_x=24, pad_top_ratio=0.06, pad_bot_ratio=0.08)
+
+    # 下景：下跌踩支撐緩衝區 → 右大陽完全吞噬左陰實體 → 4H 吞噬 = 8H 釘型
+    c_eng = build_continuous_candles(
+        [103.4, 101.6, 99.8, 98.2, 96.4, 100.2, 102.4, 104.4], open0=104.4,
+        overrides={
+            4: (98.2, 98.5, 96.0, 96.4),    # 左陰棒
+            5: (96.2, 100.8, 95.8, 100.2),  # 右大陽實體吃光左陰（看漲吞噬）
+        },
+    )
+    be = auto_bounds(46, 760, 384, 608, c_eng, extra_prices=[94.8, 105.4], pad_x=24, pad_top_ratio=0.06, pad_bot_ratio=0.08)
+
+    # 右上紅卡：未收盤搶跑（收盤變長陰）
+    rc1 = build_continuous_candles([102.4, 100.8, 99.2, 95.2, 93.4, 92.2], open0=103.2,
+                                   overrides={3: (99.2, 99.6, 94.6, 95.2)})
+    rb1 = auto_bounds(832, 1158, 92, 294, rc1, extra_prices=[91.4, 104.2], pad_x=24)
+
+    # 右下紅卡：空中孤立無支撐位
+    rc2 = build_continuous_candles([104.2, 102.4, 100.8, 101.0, 98.6, 96.4], open0=105.0,
+                                   overrides={3: (100.8, 101.4, 98.2, 101.1)})
+    rb2 = auto_bounds(832, 1158, 392, 594, rc2, extra_prices=[95.4, 105.8], pad_x=24)
+
+    body = f'''  <text x="42" y="68" fill="#E2E8F0" font-size="{FONT_L1}" font-weight="800"><tspan fill="{COLOR_TF}">① 關鍵位收出釘型／吞噬</tspan> → <tspan fill="{GREEN_TXT}">② 等收盤切小圖破結構進</tspan></text>
+
+  <rect x="34" y="88" width="738" height="256" fill="#19202D" fill-opacity="0.38" stroke="#3B455B" stroke-width="1" stroke-opacity="0.45"/>
+  <text x="50" y="112" fill="#E2E8F0" font-size="{FONT_L2}" font-weight="800">釘型 Pin Bar（短實體 ＋ 長下影拒絕）</text>
+{h_zone(44, 762, bp.py(96.6), bp.py(94.0), COLOR_OB, 0.16, 0.58)}
+  <text x="752" y="{bp.py(94.0) - 6:.1f}" fill="{AMBER_TXT}" font-size="13.5" font-weight="700" text-anchor="end">關鍵支撐位</text>
+{draw_candles(bp, c_pin, width=22.0, hl={4: CYAN_BOS, 5: GREEN_TXT})}
+{badge(bp.bx(4), bp.py(99.0) - 24, "1", "judge")}
+  <text x="{bp.bx(4) + 22:.1f}" y="{bp.py(99.0) - 18:.1f}" fill="{COLOR_TF}" font-size="13.5" font-weight="800">長影線拒絕・必等收盤 ✓</text>
+
+  <rect x="34" y="360" width="738" height="256" fill="#19202D" fill-opacity="0.38" stroke="#3B455B" stroke-width="1" stroke-opacity="0.45"/>
+  <text x="50" y="384" fill="#E2E8F0" font-size="{FONT_L2}" font-weight="800">看漲吞噬 Engulfing（<tspan fill="{COLOR_TF}">4H</tspan> 吞噬 ＝ <tspan fill="{COLOR_TF}">8H</tspan> 釘型）</text>
+{h_zone(44, 762, be.py(97.2), be.py(95.4), COLOR_OB, 0.16, 0.58)}
+{draw_candles(be, c_eng, width=22.0, hl={4: AMBER_TXT, 5: GREEN_TXT})}
+{badge(be.bx(5), be.py(100.8) - 22, "2", "act")}
+  <text x="{be.bx(5) + 22:.1f}" y="{be.py(100.8) - 16:.1f}" fill="{GREEN_TXT}" font-size="13.5" font-weight="800">右陽吃光左陰實體 ✓</text>
+
+{veto_card_shell(30, 282, "× K 線未收盤搶跑", "盤中插針收盤變長陰")}
+{h_zone(830, 1160, rb1.py(99.4), rb1.py(97.8), COLOR_OB, 0.14, 0.5)}
+{draw_candles(rb1, rc1, width=18.0, hl={3: EMA50_RED})}
+  <text x="1152" y="{rb1.py(102.6):.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="end">未收盤搶進直接砸穿</text>
+
+{veto_card_shell(330, 282, "× 半空中孤立形態", "左側無支撐阻力位")}
+{draw_candles(rb2, rc2, width=18.0, hl={3: EMA50_RED})}
+  <text x="1152" y="{rb2.py(104.2):.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="end">無位支撐・假反轉續跌</text>
+'''
+    return svg_shell("CDL-01", "4H / 1H", {"judge": "判｜關鍵位收出釘型或吞噬", "act": "做｜等收盤切小圖破結構回踩", "ban": "禁｜禁未收盤搶跑與空中孤立"}, body, split=True)
+
+
+# ==============================================================================
+# 14. CDL-02：內含線 Inside Bar 與晨星／夜星動能反轉（工具篇 02）
+# ==============================================================================
+def gen_cdl_02() -> str:
+    # 上景：內含線母子箱（子 K 全包在母 K 內 → 等實體破母線高點順跟）
+    c_ib = build_continuous_candles(
+        [96.6, 98.4, 100.6, 103.6, 102.0, 102.8, 106.0, 108.4], open0=95.6,
+        overrides={
+            3: (100.6, 104.2, 100.0, 103.6),  # 母線 Mother Bar
+            4: (103.2, 103.5, 101.4, 102.0),  # 子 K 1 完全在母線內
+            5: (102.0, 103.4, 101.6, 102.8),  # 子 K 2 壓縮蓄力
+            6: (102.8, 106.6, 102.5, 106.0),  # 實體強勢破母線高點
+        },
+    )
+    bi = auto_bounds(46, 760, 104, 336, c_ib, extra_prices=[94.8, 109.6], pad_x=24, pad_top_ratio=0.06, pad_bot_ratio=0.08)
+
+    # 下景：三 K 晨星 Morning Star（長陰 → 極小星體 → 反向長陽）
+    c_ms = build_continuous_candles(
+        [104.0, 102.0, 99.6, 96.4, 96.6, 101.0, 103.6, 105.8], open0=105.0,
+        overrides={
+            3: (99.6, 100.0, 96.0, 96.4),    # 1. 強陰線
+            4: (96.2, 97.2, 95.2, 96.6),     # 2. 極小星體（猶豫煞車）
+            5: (96.8, 101.4, 96.5, 101.0),   # 3. 反向強陽線（徹底反轉）
+        },
+    )
+    bm = auto_bounds(46, 760, 384, 608, c_ms, extra_prices=[94.4, 106.8], pad_x=24, pad_top_ratio=0.06, pad_bot_ratio=0.08)
+
+    # 右上：母子箱內部猜邊賭方向
+    rc1 = build_continuous_candles([100.0, 103.6, 101.6, 102.8, 101.2, 97.6], open0=99.0,
+                                   overrides={1: (100.0, 104.0, 99.6, 103.6)})
+    rb1 = auto_bounds(832, 1158, 92, 294, rc1, extra_prices=[96.8, 104.8], pad_x=24)
+
+    # 右下：無第 3 根確認單憑十字星抄底
+    rc2 = build_continuous_candles([104.4, 101.6, 98.4, 98.6, 95.6, 93.4], open0=105.4,
+                                   overrides={3: (98.4, 99.4, 97.6, 98.6)})
+    rb2 = auto_bounds(832, 1158, 392, 594, rc2, extra_prices=[92.6, 106.2], pad_x=24)
+
+    body = f'''  <text x="42" y="68" fill="#E2E8F0" font-size="{FONT_L1}" font-weight="800"><tspan fill="{AMBER_TXT}">① 內含線等破母線高低</tspan> ＋ <tspan fill="{GREEN_TXT}">② 晨星／夜星三 K 反轉確認</tspan></text>
+
+  <rect x="34" y="88" width="738" height="256" fill="#19202D" fill-opacity="0.38" stroke="#3B455B" stroke-width="1" stroke-opacity="0.45"/>
+  <text x="50" y="112" fill="#E2E8F0" font-size="{FONT_L2}" font-weight="800">內含線 Inside Bar（母子箱蓄力 → 破箱順跟）</text>
+{h_zone(bi.bx(3) - 12, bi.bx(5) + 14, bi.py(104.2), bi.py(100.0), COLOR_OB, 0.16, 0.65)}
+{draw_candles(bi, c_ib, width=22.0, hl={3: AMBER_TXT, 6: GREEN_TXT})}
+{badge(bi.bx(6), bi.py(106.6) - 20, "1", "judge")}
+  <text x="{bi.bx(6) + 22:.1f}" y="{bi.py(106.6) - 14:.1f}" fill="{GREEN_TXT}" font-size="13.5" font-weight="800">實體破母線高點 ✓</text>
+
+  <rect x="34" y="360" width="738" height="256" fill="#19202D" fill-opacity="0.38" stroke="#3B455B" stroke-width="1" stroke-opacity="0.45"/>
+  <text x="50" y="384" fill="#E2E8F0" font-size="{FONT_L2}" font-weight="800">晨星 Morning Star（強陰 → 小星體 → 反向強陽）</text>
+{h_zone(44, 762, bm.py(96.8), bm.py(95.0), COLOR_OB, 0.15, 0.55)}
+{draw_candles(bm, c_ms, width=22.0, hl={3: RED_TXT, 4: AMBER_TXT, 5: GREEN_TXT})}
+{badge(bm.bx(5), bm.py(101.4) - 22, "2", "act")}
+  <text x="{bm.bx(5) + 22:.1f}" y="{bm.py(101.4) - 16:.1f}" fill="{GREEN_TXT}" font-size="13.5" font-weight="800">第 3 根強陽完成反轉 ✓</text>
+
+{veto_card_shell(30, 282, "× 母子箱內提前賭邊", "箱內多空未分易反掃")}
+{h_zone(rb1.bx(1) - 10, rb1.bx(4) + 12, rb1.py(104.0), rb1.py(99.6), COLOR_OB, 0.15, 0.55)}
+{draw_candles(rb1, rc1, width=18.0, hl={5: EMA50_RED})}
+  <text x="1152" y="{rb1.py(97.2):.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="end">向下破箱秒掃多單</text>
+
+{veto_card_shell(330, 282, "× 見十字星不等第 3 根", "僅猶豫未反轉續跌")}
+{draw_candles(rb2, rc2, width=18.0, hl={3: AMBER_TXT, 4: EMA50_RED})}
+  <text x="1152" y="{rb2.py(103.6):.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="end">缺少反向強陽確認</text>
+'''
+    return svg_shell("CDL-02", "4H / 1H", {"judge": "判｜內含線破母線與三K晨星", "act": "做｜等破箱或第 3 根強K確認", "ban": "禁｜禁箱內賭邊與單星抄底"}, body, split=True)
+
+
+# ==============================================================================
+# 15. STR-01：道氏理論 HH/HL 順逆勢結構與 BOS / CHoCH（清單 05）
+# ==============================================================================
+def gen_str_01() -> str:
+    closes = [95.6, 98.2, 100.8, 99.4, 98.2, 101.2, 104.4, 106.8, 105.0, 103.2, 106.0, 108.8, 107.0, 104.2, 101.4, 99.2]
+    candles = build_continuous_candles(
+        closes, open0=94.6,
+        overrides={
+            2: (98.2, 101.4, 97.8, 100.8),   # H1
+            4: (99.4, 99.8, 97.6, 98.2),     # HL1
+            7: (104.4, 107.4, 104.0, 106.8), # HH1 (BOS)
+            9: (105.0, 105.4, 102.6, 103.2), # HL2 (關鍵防線)
+            11: (106.0, 109.4, 105.6, 108.8),# HH2
+            14: (104.2, 104.6, 100.8, 101.4),# 實體打破 HL2 → CHoCH 結構反轉
+        },
+    )
+    b = auto_bounds(42, 764, 100, 592, candles, extra_prices=[93.6, 111.0], pad_top_ratio=0.06, pad_bot_ratio=0.06)
+
+    # 右上：未破關鍵 HL 誤把小回調當反轉
+    rc1 = build_continuous_candles([97.2, 100.4, 103.6, 102.0, 101.2, 104.0, 106.8], open0=96.0)
+    rb1 = auto_bounds(832, 1158, 92, 294, rc1, extra_prices=[95.2, 107.8], pad_x=22)
+
+    # 右下：上升 HH/HL 中途盲目摸頂做空
+    rc2 = build_continuous_candles([96.4, 99.2, 101.6, 100.4, 103.2, 106.0, 108.4], open0=95.4)
+    rb2 = auto_bounds(832, 1158, 392, 594, rc2, extra_prices=[94.6, 109.4], pad_x=22)
+
+    body = f'''  <text x="42" y="68" fill="#E2E8F0" font-size="{FONT_L1}" font-weight="800"><tspan fill="{COLOR_TF}">① 創高 HH ＋ 墊高 HL ＝ 多頭順勢</tspan> → <tspan fill="{RED_TXT}">② 實體破前低 HL 才轉勢</tspan></text>
+
+  <line x1="{b.bx(2):.1f}" y1="{b.py(101.4):.1f}" x2="{b.bx(7):.1f}" y2="{b.py(101.4):.1f}" stroke="{COLOR_TF}" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="{b.bx(5):.1f}" y="{b.py(101.4) - 6:.1f}" fill="{COLOR_TF}" font-size="13.5" font-weight="800" text-anchor="middle">BOS 破前高</text>
+
+  <line x1="{b.bx(9):.1f}" y1="{b.py(102.6):.1f}" x2="{b.bx(15) + 12:.1f}" y2="{b.py(102.6):.1f}" stroke="{EMA50_RED}" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="{b.bx(14) + 16:.1f}" y="{b.py(102.6) - 8:.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="800">CHoCH 結構破壞</text>
+
+{draw_candles(b, candles, width=19.5, hl={7: CYAN_BOS, 9: AMBER_TXT, 14: EMA50_RED})}
+  <text x="{b.bx(4):.1f}" y="{b.py(97.6) + 18:.1f}" fill="{GREEN_TXT}" font-size="13.5" font-weight="800" text-anchor="middle">HL1</text>
+  <text x="{b.bx(7):.1f}" y="{b.py(107.4) - 8:.1f}" fill="{COLOR_TF}" font-size="13.5" font-weight="800" text-anchor="middle">HH1</text>
+  <text x="{b.bx(9):.1f}" y="{b.py(102.6) + 20:.1f}" fill="{AMBER_TXT}" font-size="13.5" font-weight="800" text-anchor="middle">關鍵 HL2</text>
+  <text x="{b.bx(11):.1f}" y="{b.py(109.4) - 8:.1f}" fill="{COLOR_TF}" font-size="13.5" font-weight="800" text-anchor="middle">HH2</text>
+{badge(b.bx(7), b.py(107.4) - 34, "1", "judge")}
+{badge(b.bx(14), b.py(100.8) + 24, "2", "ban")}
+
+{veto_card_shell(30, 282, "× 小回調當結構反轉", "未破關鍵 HL 仍屬多頭")}
+  <line x1="830" y1="{rb1.py(96.6):.1f}" x2="1160" y2="{rb1.py(96.6):.1f}" stroke="{GREEN_OB}" stroke-width="1.4" stroke-dasharray="5,4"/>
+{draw_candles(rb1, rc1, width=17.0, hl={4: AMBER_TXT})}
+  <text x="1152" y="{rb1.py(97.4):.1f}" fill="{GREEN_TXT}" font-size="13.5" font-weight="700" text-anchor="end">關鍵 HL 未破續創高</text>
+
+{veto_card_shell(330, 282, "× HH/HL 順勢盲目摸頂", "未見 CHoCH 嚴禁逆勢")}
+{draw_candles(rb2, rc2, width=17.0, hl={2: EMA50_RED})}
+  <text x="1152" y="{rb2.py(97.2):.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="end">逆勢摸頂連遭拉爆</text>
+'''
+    return svg_shell("STR-01", "1D / 4H", {"judge": "判｜HH/HL 順勢與關鍵 HL 防線", "act": "做｜順結構操作破 HL 才轉向", "ban": "禁｜禁小回調亂反手與盲摸頂"}, body, split=True)
+
+
+# ==============================================================================
+# 16. MTF-01：1D → 4H → 1H 多時框由上而下共識對齊（清單 01 + 02・全寬三框）
+# ==============================================================================
+def gen_mtf_01() -> str:
+    def col_pane(x, y, w, h, tf_code, title, tag, closes, open0, ema_p, extra_fn):
+        candles = build_continuous_candles(closes, open0=open0)
+        ema = calc_ema(closes, ema_p, warmup_closes=[open0 - 1.5 + i * 0.08 for i in range(16)])
+        b = auto_bounds(x + 14, x + w - 14, y + 66, y + h - 22, candles, extra_prices=ema, pad_x=14, pad_top_ratio=0.10, pad_bot_ratio=0.10)
+        return f'''  <rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#19202D" fill-opacity="0.48" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
+  <text x="{x + 16}" y="{y + 30}" fill="#E2E8F0" font-size="17.5" font-weight="800"><tspan fill="{COLOR_TF}">{tf_code}</tspan> {title}</text>
+  <text x="{x + 16}" y="{y + 52}" fill="#94A3B8" font-size="13.5" font-weight="600">{tag}</text>
+{extra_fn(b)}
+{draw_ema(b, ema, opacity=0.88)}
+{draw_candles(b, candles, width=16.0)}'''
+
+    p1 = col_pane(
+        26, 86, 366, 524, "1D", "日線定偏向", "看訊號日與左側空間・不數浪",
+        [96.0, 97.6, 99.4, 98.6, 100.8, 103.0, 102.2, 104.8, 107.2, 109.4], 95.2, 12,
+        lambda b: (
+            f'  <line x1="36" y1="{b.py(110.2):.1f}" x2="382" y2="{b.py(110.2):.1f}" stroke="{COLOR_MONTH}" stroke-width="1.4" stroke-dasharray="6,4"/>\n'
+            f'  <text x="376" y="{b.py(110.2) - 6:.1f}" fill="{COLOR_MONTH}" font-size="13.5" font-weight="700" text-anchor="end">上方空間充裕 ✓</text>'
+        ),
+    )
+    p2 = col_pane(
+        416, 86, 366, 524, "4H", "結構濾橫盤", "確認非橫盤陷阱・方向與 1D 同向",
+        [96.8, 99.0, 101.6, 103.4, 102.2, 101.0, 100.4, 102.8, 105.4, 107.8], 96.0, 12,
+        lambda b: (
+            h_zone(426, 772, b.py(101.2), b.py(99.8), COLOR_OB, 0.16, 0.58) + "\n" +
+            f'  <text x="766" y="{b.py(99.8) + 18:.1f}" fill="{AMBER_TXT}" font-size="13.5" font-weight="700" text-anchor="end">4H 回調踩穩結構 ✓</text>'
+        ),
+    )
+    p3 = col_pane(
+        806, 86, 368, 524, "1H / 5M", "小圖找進場", "同向共振 → 輕鬆博 1:3～1:10",
+        [100.8, 100.2, 99.6, 99.2, 101.0, 103.2, 102.4, 101.8, 104.6, 108.0], 101.4, 12,
+        lambda b: (
+            f'  <line x1="{b.bx(4):.1f}" y1="{b.py(101.2):.1f}" x2="{b.bx(9) + 10:.1f}" y2="{b.py(108.4):.1f}" stroke="{GREEN_TXT}" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrG)"/>\n'
+            f'  <text x="1162" y="{b.py(108.4) + 16:.1f}" fill="{GREEN_TXT}" font-size="13.5" font-weight="800" text-anchor="end">三層共振順勢 ✓</text>'
+        ),
+    )
+    body = f'''  <text x="26" y="66" fill="#E2E8F0" font-size="{FONT_L1}" font-weight="800"><tspan fill="{COLOR_TF}">① 1D 定大局偏向</tspan> → <tspan fill="{AMBER_TXT}">② 4H 過濾橫盤雜訊</tspan> → <tspan fill="{GREEN_TXT}">③ 1H/5M 順勢精準進場</tspan></text>
+{p1}
+{p2}
+{p3}
+{badge(404, 348, "1", "judge")}
+{badge(794, 348, "2", "act")}
+'''
+    return svg_shell("MTF-01", "1D → 4H → 1H", {"judge": "判｜1D 偏向與 4H/1H 三層共識", "act": "做｜由上而下對齊濾掉橫盤", "ban": "禁｜禁單週期衝動與逆大勢重倉"}, body, split=False)
+
+
+# ==============================================================================
+# 17. MMX-01：MMXM 趨勢判斷模型（吸籌 → 操縱掃單 → 派發擴張・清單 03）
+# ==============================================================================
+def gen_mmx_01() -> str:
+    # MMBM 買方模型：原盤整 → 賣方曲線下殺掃低 → 底部吸籌反轉 → 買方曲線強拉直指原高流動性
+    closes = [104.2, 103.6, 104.4, 103.8, 101.6, 99.4, 97.6, 96.0, 96.6, 95.8, 98.4, 101.0, 103.4, 105.6, 107.2]
+    candles = build_continuous_candles(
+        closes, open0=103.8,
+        overrides={
+            9: (96.6, 97.0, 94.6, 95.8),     # 底部掃低操縱（智慧資金吸籌）
+            10: (95.8, 99.0, 95.6, 98.4),    # 破結構反轉進入買方曲線
+        },
+    )
+    b = auto_bounds(42, 764, 100, 592, candles, extra_prices=[93.6, 108.8], pad_top_ratio=0.06, pad_bot_ratio=0.06)
+
+    # 右上：賣方曲線急殺途中盲目接多
+    rc1 = build_continuous_candles([104.2, 101.8, 99.4, 97.2, 95.0, 93.2], open0=105.0)
+    rb1 = auto_bounds(832, 1158, 92, 294, rc1, extra_prices=[92.4, 105.8], pad_x=24)
+
+    # 右下：買方曲線抵達原高派發尾端才追高
+    rc2 = build_continuous_candles([98.4, 101.2, 103.8, 106.2, 104.0, 101.4], open0=97.4)
+    rb2 = auto_bounds(832, 1158, 392, 594, rc2, extra_prices=[96.6, 107.2], pad_x=24)
+
+    body = f'''  <text x="42" y="68" fill="#E2E8F0" font-size="{FONT_L1}" font-weight="800"><tspan fill="{AMBER_TXT}">① 賣方曲線急跌掃低吸籌</tspan> → <tspan fill="{GREEN_TXT}">② 轉入買方曲線直攻原高流動性</tspan></text>
+
+{h_zone(42, b.bx(3) + 14, b.py(104.8), b.py(103.2), "#64748B", 0.16, 0.55)}
+  <text x="{b.bx(1.5):.1f}" y="{b.py(104.8) - 8:.1f}" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle">原盤整區（流動性目標）</text>
+  <line x1="{b.bx(3) + 14:.1f}" y1="{b.py(104.8):.1f}" x2="764" y2="{b.py(104.8):.1f}" stroke="{COLOR_PDH}" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+{h_zone(b.bx(7) - 10, b.bx(10) + 10, b.py(96.8), b.py(94.6), COLOR_OB, 0.18, 0.65)}
+  <text x="{b.bx(8.5):.1f}" y="{b.py(94.6) + 20:.1f}" fill="{AMBER_TXT}" font-size="13.5" font-weight="800" text-anchor="middle">底部吸籌掃低（轉折引擎）</text>
+
+{draw_candles(b, candles, width=19.5, hl={9: AMBER_TXT, 10: GREEN_TXT, 13: CYAN_BOS})}
+  <path d="M {b.bx(4):.1f} {b.py(102.6):.1f} Q {b.bx(6):.1f} {b.py(99.6):.1f} {b.bx(8):.1f} {b.py(97.2):.1f}" fill="none" stroke="{EMA50_RED}" stroke-width="2.0" stroke-dasharray="5,4" marker-end="url(#arrR)"/>
+  <text x="{b.bx(5.6) - 14:.1f}" y="{b.py(98.4):.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="end">賣方曲線</text>
+
+  <path d="M {b.bx(10.5):.1f} {b.py(98.4):.1f} Q {b.bx(12.2):.1f} {b.py(102.0):.1f} {b.bx(14):.1f} {b.py(106.8):.1f}" fill="none" stroke="{GREEN_TXT}" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrG)"/>
+  <text x="{b.bx(12.5) + 18:.1f}" y="{b.py(101.0):.1f}" fill="{GREEN_TXT}" font-size="13.5" font-weight="800">買方曲線 ✓</text>
+
+{badge(b.bx(9), b.py(97.0) - 24, "1", "judge")}
+{badge(b.bx(13), b.py(105.6) - 26, "2", "act")}
+
+{veto_card_shell(30, 282, "× 賣方曲線半路接刀", "尚未完成底部吸籌")}
+{draw_candles(rb1, rc1, width=18.0, hl={2: EMA50_RED})}
+  <text x="1152" y="{rb1.py(103.6):.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="end">左側接多連遭砸穿</text>
+
+{veto_card_shell(330, 282, "× 原高派發尾端追多", "流動性已掃完易反轉")}
+  <line x1="830" y1="{rb2.py(105.4):.1f}" x2="1160" y2="{rb2.py(105.4):.1f}" stroke="{COLOR_PDH}" stroke-width="1.4" stroke-dasharray="5,4"/>
+{draw_candles(rb2, rc2, width=18.0, hl={3: EMA50_RED})}
+  <text x="1152" y="{rb2.py(97.8):.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="end">掃完原高反手砸盤</text>
+'''
+    return svg_shell("MMX-01", "4H / 1H", {"judge": "判｜MMXM 賣方掃低轉買方曲線", "act": "做｜等底部反轉順買方直攻原高", "ban": "禁｜禁賣方接刀與原高尾端追多"}, body, split=True)
+
+
 GENERATORS = [
+    ("CDL-01_cdl_pin_engulf.svg", gen_cdl_01),
+    ("CDL-02_cdl_ib_star.svg", gen_cdl_02),
+    ("TL-01_tl_body.svg", gen_tl_01),
+    ("TL-02_tl_3rd.svg", gen_tl_02),
     ("SNR-01_snr_2plus2.svg", gen_snr_01),
     ("SNR-02_snr_second_test.svg", gen_snr_02),
     ("SNR-03_snr_buffer.svg", gen_snr_03),
     ("SNR-04_snr_break.svg", gen_snr_04),
-    ("TL-01_tl_body.svg", gen_tl_01),
-    ("TL-02_tl_3rd.svg", gen_tl_02),
     ("SD-01_sd_origin.svg", gen_sd_01),
     ("SD-02_sd_fresh.svg", gen_sd_02),
     ("WV-01_wv_start.svg", gen_wv_01),
     ("WV-02_wv_env.svg", gen_wv_02),
+    ("STR-01_str_dow_bos.svg", gen_str_01),
+    ("MTF-01_mtf_align.svg", gen_mtf_01),
+    ("MMX-01_mmxm_cycle.svg", gen_mmx_01),
     ("SYS-01_sys_ui.svg", gen_sys_01),
     ("SYS-02_sys_bridge.svg", gen_sys_02),
 ]

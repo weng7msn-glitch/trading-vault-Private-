@@ -11,7 +11,7 @@ STEPPER_PATH = os.path.join(VAULT, "System", "stepper-config.json")
 MAIN_JS_PATH = os.path.join(VAULT, ".obsidian", "plugins", "trading-os-workbench", "main.js")
 SVG_DIR = os.path.join(VAULT, "02_實戰練功與交易帳本", "4_A+圖庫_PB", "策略圖解")
 BASE_SVG_DIR = os.path.join(VAULT, "02_實戰練功與交易帳本", "4_A+圖庫_PB", "基礎圖解")
-BASE_CODE_PREFIXES = ("SNR-", "TL-", "SD-", "WV-", "SYS-")
+BASE_CODE_PREFIXES = ("CDL-", "SNR-", "TL-", "SD-", "WV-", "STR-", "MTF-", "MMX-", "ENV-", "RSK-", "SYS-")
 
 TS_RE = re.compile(r"\b\d{1,2}:\d{2}(?::\d{2})?\b")
 

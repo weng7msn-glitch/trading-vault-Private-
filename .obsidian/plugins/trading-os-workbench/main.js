@@ -1322,21 +1322,41 @@ var NOTE_V7_D3 = "Allen/Allen_\u6B63\u8AB2/v7.0/v7.0_day3_\u4EA4\u6613\u578B\u61
 var NOTE_V7_D4 = "Allen/Allen_\u6B63\u8AB2/v7.0/v7.0_day4_\u6982\u7387\u7CFB\u7D71\u6846\u67B6\uFF08\u6574\u7406\uFF09.md";
 var NOTE_V7_D5 = "Allen/Allen_正課/v7.0/v7.0_day5_流動性簡化（整理）.md";
 var NOTE_1030_Q4 = "Allen/\u56DE\u653E\u300A\u76F4\u64AD\u4EA4\u6613\u300B+ \u300A\u4EA4\u6613\u89E3\u5256\u300B/2026 \u7B2C\u56DB\u5B63\u5EA6/\u300A\u4EA4\u6613\u89E3\u5256\u300B1030 - \u5927\u5BB6\u90FD\u6709\u5404\u81EA\u7684\u89C0\u9EDE(\u6574\u7406).md";
+var NOTE_CDL_02 = "Allen/交易倫_工具篇/2_蠟燭圖101（整理）.md";
 var NOTE_TL_03 = "Allen/交易倫_工具篇/3_趨勢線（整理）.md";
 var NOTE_SNR_04 = "Allen/交易倫_工具篇/4_支撐與阻力（整理）.md";
 var NOTE_SD_05 = "Allen/交易倫_工具篇/5_供應需求（整理）.md";
 var NOTE_SD_06 = "Allen/交易倫_工具篇/6_供需例子（整理）.md";
 var NOTE_WV_07 = "Allen/交易倫_工具篇/7_趨勢解析（整理）.md";
 var NOTE_WV_08 = "Allen/交易倫_工具篇/8_趨勢解析深入（整理）.md";
+var NOTE_LIST_01 = "Allen/交易倫_交易清單/1_日線圖交易訊號（整理）.md";
+var NOTE_LIST_02 = "Allen/交易倫_交易清單/2_多時框確認趨勢（整理）.md";
+var NOTE_LIST_03 = "Allen/交易倫_交易清單/3_MMXM_趨勢判斷模型（整理）.md";
+var NOTE_LIST_04 = "Allen/交易倫_交易清單/4_V_型態（整理）.md";
+var NOTE_LIST_05 = "Allen/交易倫_交易清單/5_道氏理論+波浪理論（整理）.md";
+var NOTE_LIST_09 = "Allen/交易倫_交易清單/9_交易品種（整理）.md";
+var NOTE_NOV_17 = "Allen/交易倫_基礎班(新手村)/1.7_交易的風險（整理）.md";
+var NOTE_NOV_23 = "Allen/交易倫_基礎班(新手村)/2.3_什麼時候可以做外匯交易（整理）.md";
+var NOTE_NOV_31 = "Allen/交易倫_基礎班(新手村)/3.1_期望值（整理）.md";
 var NOTE_SOP_3 = "01_我的交易憲法與SOP/3_頂級交易員養成SOP.md";
 var NOTE_CONST_ALLEN = "System/00_AI_最新規則憲法_Allen.md";
 var NOTE_VIDEO_MAP = {
+  [NOTE_CDL_02]: "G:/我的雲端硬碟/交易倫_課程影音備份/01_Allen_工具篇/12_蠟燭圖101.mp4",
   [NOTE_TL_03]: "G:/我的雲端硬碟/交易倫_課程影音備份/01_Allen_工具篇/13_趨勢線.mp4",
   [NOTE_SNR_04]: "G:/我的雲端硬碟/交易倫_課程影音備份/01_Allen_工具篇/14_支撐與阻力.mp4",
   [NOTE_SD_05]: "G:/我的雲端硬碟/交易倫_課程影音備份/01_Allen_工具篇/15_供應需求.mp4",
   [NOTE_SD_06]: "G:/我的雲端硬碟/交易倫_課程影音備份/01_Allen_工具篇/16_供需例子.mp4",
   [NOTE_WV_07]: "G:/我的雲端硬碟/交易倫_課程影音備份/01_Allen_工具篇/17_趨勢解析.mp4",
   [NOTE_WV_08]: "G:/我的雲端硬碟/交易倫_課程影音備份/01_Allen_工具篇/18_趨勢解析深入.mp4",
+  [NOTE_LIST_01]: "G:/我的雲端硬碟/交易倫_課程影音備份/03_Allen_交易清單/111_日線圖交易訊號.mp4",
+  [NOTE_LIST_02]: "G:/我的雲端硬碟/交易倫_課程影音備份/03_Allen_交易清單/112_多時框確認趨勢.mp4",
+  [NOTE_LIST_03]: "G:/我的雲端硬碟/交易倫_課程影音備份/03_Allen_交易清單/113_MMXM_趨勢判斷模型.mp4",
+  [NOTE_LIST_04]: "G:/我的雲端硬碟/交易倫_課程影音備份/03_Allen_交易清單/114_V 型態.mp4",
+  [NOTE_LIST_05]: "G:/我的雲端硬碟/交易倫_課程影音備份/03_Allen_交易清單/115_道氏理論+波浪理論.mp4",
+  [NOTE_LIST_09]: "G:/我的雲端硬碟/交易倫_課程影音備份/03_Allen_交易清單/119_交易品種.mp4",
+  [NOTE_NOV_17]: "G:/我的雲端硬碟/交易倫_課程影音備份/02_Allen_基礎班(新手村)/17_交易的風險.mp4",
+  [NOTE_NOV_23]: "G:/我的雲端硬碟/交易倫_課程影音備份/02_Allen_基礎班(新手村)/23_什麼時候可以做外匯交易.mp4",
+  [NOTE_NOV_31]: "G:/我的雲端硬碟/交易倫_課程影音備份/02_Allen_基礎班(新手村)/31_期望值.mp4",
   [NOTE_29]: "G:/\u6211\u7684\u96F2\u7AEF\u786C\u789F/\u4EA4\u6613\u502B_\u8AB2\u7A0B\u5F71\u97F3\u5099\u4EFD/03_Allen_\u4EA4\u6613\u6E05\u55AE/139_\u52D5\u80FD\u56DE\u6D41_\u6700\u65B0\u66F4\u65B0.mp4",
   [NOTE_V5_D1]: "G:/我的雲端硬碟/交易倫_課程影音備份/08_v5.0_動能回流/第一天- 交易想法萌芽 & 圖表設置.mp4",
   [NOTE_V5_D2]: "G:/\u6211\u7684\u96F2\u7AEF\u786C\u789F/\u4EA4\u6613\u502B_\u8AB2\u7A0B\u5F71\u97F3\u5099\u4EFD/08_v5.0_\u52D5\u80FD\u56DE\u6D41/\u7B2C\u4E8C\u5929 - \u52D5\u80FD\u56DE\u6D41 \uFF08\u5B8C\u6574\u7248\uFF09.mp4",
@@ -1357,12 +1377,22 @@ var NOTE_VIDEO_MAP = {
   ["Allen/回放《直播交易》+ 《交易解剖》/2025/《交易直播》1117 - 動能回流 完整流程(整理).md"]: "G:/我的雲端硬碟/交易倫_課程影音備份/11_回放直播交易/01_2025/《交易直播》1117 - 動能回流 完整流程.mp4"
 };
 var SEGMENT_NOTE_HINTS = [
+  { kw: "工具篇02", notePath: NOTE_CDL_02, short: "工具篇02" },
   { kw: "工具篇03", notePath: NOTE_TL_03, short: "工具篇03" },
   { kw: "工具篇04", notePath: NOTE_SNR_04, short: "工具篇04" },
   { kw: "工具篇05", notePath: NOTE_SD_05, short: "工具篇05" },
   { kw: "工具篇06", notePath: NOTE_SD_06, short: "工具篇06" },
   { kw: "工具篇07", notePath: NOTE_WV_07, short: "工具篇07" },
   { kw: "工具篇08", notePath: NOTE_WV_08, short: "工具篇08" },
+  { kw: "清單01", notePath: NOTE_LIST_01, short: "清單01" },
+  { kw: "清單02", notePath: NOTE_LIST_02, short: "清單02" },
+  { kw: "清單03", notePath: NOTE_LIST_03, short: "清單03" },
+  { kw: "清單04", notePath: NOTE_LIST_04, short: "清單04" },
+  { kw: "清單05", notePath: NOTE_LIST_05, short: "清單05" },
+  { kw: "清單09", notePath: NOTE_LIST_09, short: "清單09" },
+  { kw: "新手村1.7", notePath: NOTE_NOV_17, short: "新手村1.7" },
+  { kw: "新手村2.3", notePath: NOTE_NOV_23, short: "新手村2.3" },
+  { kw: "新手村3.1", notePath: NOTE_NOV_31, short: "新手村3.1" },
   { kw: "養成SOP", notePath: NOTE_SOP_3, short: "養成SOP" },
   { kw: "L0憲法", notePath: NOTE_CONST_ALLEN, short: "L0憲法" },
   { kw: "29\u8AB2", notePath: NOTE_29, short: "29\u8AB2" },
@@ -2406,7 +2436,7 @@ function countCoveredDiagrams(app) {
 function resolveSvgDirs(spec, dirOverride = "") {
   if (dirOverride) return [dirOverride];
   const code = String(spec?.imgCode || "").trim();
-  if (/^(?:SNR|TL|SD|WV|SYS)-/i.test(code)) return [BASE_IMG_DIR, AUTO_IMG_DIR];
+  if (/^(?:CDL|SNR|TL|SD|WV|STR|MTF|MMX|ENV|RSK|SYS)-/i.test(code)) return [BASE_IMG_DIR, AUTO_IMG_DIR];
   return [AUTO_IMG_DIR, BASE_IMG_DIR];
 }
 function findAutoSvgFile(app, item, spec, dirOverride = "") {
@@ -5272,8 +5302,38 @@ function baseBar(x, bodyTop, bodyH, isUp, wickTop, wickBot, w = 24) {
 
 var BASE_MANUAL_SECTIONS = [
   {
+    id: "candle",
+    tab: "🕯️ 01 K 線語言（工具篇02）",
+    title: "四大核心 K 線形態與收盤確認",
+    sub: "工具篇 02｜釘型、吞噬、內含線、晨星夜星",
+    items: [
+      {
+        id: "cdl_pin_engulf",
+        code: "CDL-01",
+        title: "釘型 Pin Bar 與吞噬 Engulfing 雙核心反轉",
+        badge: "核心訊號",
+        judge: "關鍵支撐阻力位收出長影釘型或右陽吃光左陰吞噬（4H 吞噬等同 8H 釘型）",
+        action: "等該時框完全收盤確認後，切 15M/5M 等破微觀結構並站穩 EMA50 回踩進場",
+        ban: "禁止 K 線尚未收盤提前搶跑，禁止在半空中無關鍵位時交易孤立形態",
+        source: { label: "📺 工具篇02 · 03:09 | 釘型 Pin Bar / 07:42 | 吞噬 Engulfing", notePath: NOTE_CDL_02 },
+        svg: ""
+      },
+      {
+        id: "cdl_ib_star",
+        code: "CDL-02",
+        title: "內含線母子箱與晨星／夜星反轉確認",
+        badge: "蓄力反轉",
+        judge: "內含線代表多空蓄力母子箱，晨星／夜星為強 K → 小星體 → 反向強 K 三步動能反轉",
+        action: "內含線切小圖等實體破母線高低順跟，晨星必等第 3 根反向強 K 收盤確認",
+        ban: "禁止在內含線母子箱內部猜邊賭方向，禁止只見單根十字星不等第 3 根就抄底",
+        source: { label: "📺 工具篇02 · 10:55 | 內含線 Inside Bar / 12:52 | 晨星與夜星", notePath: NOTE_CDL_02 },
+        svg: ""
+      }
+    ]
+  },
+  {
     id: "trendline",
-    tab: "📈 01 趨勢線（工具篇03）",
+    tab: "📈 02 趨勢線（工具篇03）",
     title: "趨勢線畫法鐵律（嚴禁切實體）",
     sub: "工具篇 03｜對齊 U/M 轉拐點，前兩點拉開・第 3 次觸碰高價值",
     items: [
@@ -5360,7 +5420,7 @@ var BASE_MANUAL_SECTIONS = [
   },
   {
     id: "snr",
-    tab: "📐 02 支撐阻力（工具篇04）",
+    tab: "📐 03 支撐阻力（工具篇04）",
     title: "水平支撐與阻力（SNR）四大鐵律",
     sub: "工具篇 04｜先畫近場 2+2 戰場邊界，再談進場策略",
     items: [
@@ -5530,7 +5590,7 @@ var BASE_MANUAL_SECTIONS = [
   },
   {
     id: "sd",
-    tab: "🧱 03 供需區 SD（工具篇05-06）",
+    tab: "🧱 04 供需區 SD（工具篇05-06）",
     title: "供應與需求區（只做首次新鮮回測）",
     sub: "工具篇 05 / 06｜抓強動能爆發底座，破前結構才算有效",
     items: [
@@ -5608,7 +5668,7 @@ var BASE_MANUAL_SECTIONS = [
   },
   {
     id: "wave",
-    tab: "🌊 04 衝動修正（工具篇07-08）",
+    tab: "🌊 05 波浪與道氏結構（工具篇07-08＋清單05）",
     title: "衝動波 vs 修正波（黃金環境篩選）",
     sub: "工具篇 07 / 08｜只做「強動能＋低波動」，避開飛刀與噪音",
     items: [
@@ -5680,12 +5740,53 @@ var BASE_MANUAL_SECTIONS = [
           baseBar(900, 380, 140, false, 340, 560, 24) +
           `<text x="840" y="558" fill="#f23645" font-size="18" font-weight="700" text-anchor="middle">上下長影線雙向掃損 → 100% 觀望換品種</text>`
         )
+      },
+      {
+        id: "str_dow_bos",
+        code: "STR-01",
+        title: "道氏結構 HH/HL 順勢與 BOS / CHoCH 轉向",
+        badge: "結構轉折",
+        judge: "持續創高 HH 與墊高 HL 為多頭順勢，最後一個有效低點 HL 是多頭核心防線",
+        action: "順著 HH/HL 結構操作，唯有實體收盤打破關鍵 HL（CHoCH）才確認結構反轉",
+        ban: "禁止把未破關鍵 HL 的小幅回調誤判為反轉，禁止在上升結構中盲目猜頂摸空",
+        source: { label: "📺 清單05 · 02:14 | 道氏理論順逆勢劃分與日線 U 轉高地", notePath: NOTE_LIST_05 },
+        svg: ""
+      }
+    ]
+  },
+  {
+    id: "mtf_model",
+    tab: "🔭 06 多時框與趨勢模型（清單01-03）",
+    title: "由上而下多時框共識 ＆ MMXM 做市商模型",
+    sub: "清單 01-03｜1D 定偏向、4H 濾橫盤、MMXM 辨識買賣曲線",
+    items: [
+      {
+        id: "mtf_align",
+        code: "MTF-01",
+        title: "1D → 4H → 1H 多時框由上而下共識對齊",
+        badge: "三層共識",
+        judge: "日線 1D 定大局偏向與左側空間，4H 過濾橫盤陷阱，1H/5M 順大局找精準進場",
+        action: "由上而下確認三層方向一致才出手，借日線偏向在小圖博取 1:3～1:10 盈虧比",
+        ban: "禁止只看單一小時框衝動開單，禁止忽略 4H 橫盤區間而在震盪中心硬做",
+        source: { label: "📺 清單01 · 00:05 | 日線訊號與左側空間 / 清單02 · 00:01 | 多時框共識與橫盤過濾", notePath: NOTE_LIST_02 },
+        svg: ""
+      },
+      {
+        id: "mmxm_cycle",
+        code: "MMX-01",
+        title: "MMXM 做市商模型（吸籌 → 操縱 → 擴張）",
+        badge: "籌碼循環",
+        judge: "源自威科夫籌碼循環，價格由原盤整走賣方曲線下殺掃低吸籌，反轉後走買方曲線直攻原高流動性",
+        action: "於底部掃低反轉確認進入買方曲線後順勢進場，目標鎖定原盤整高點",
+        ban: "禁止在賣方曲線急跌中途左側接刀，禁止等價格抵達原高派發尾端才追高",
+        source: { label: "📺 清單03 · 00:01 | MMXM 威科夫籌碼循環 / 00:46 | MMBM 與 MMSM 辨識轉換", notePath: NOTE_LIST_03 },
+        svg: ""
       }
     ]
   },
   {
     id: "bridge",
-    tab: "🧭 05 介面與實戰銜接（29課）",
+    tab: "🧭 07 介面與實戰銜接（29課）",
     title: "29 課看盤標準 ＆ 基礎裸 K × 三大策略分工",
     sub: "L0 憲法總綱｜對齊實戰手冊：為什麼 44 張圖不重畫 2+2 SNR？",
     items: [

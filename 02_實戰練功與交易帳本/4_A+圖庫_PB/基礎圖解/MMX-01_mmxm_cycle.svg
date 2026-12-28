@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg class="tos-diag-svg" data-tos-v2="1" data-v2-titles='{"judge": "判｜MMXM 賣方掃低轉買方曲線", "act": "做｜等底部反轉順買方直攻原高", "ban": "禁｜禁賣方接刀與原高尾端追多"}' viewBox="0 0 1200 640"
+     font-family="'HarmonyOS Sans TC','MiSans TC','PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif"
+     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+     xmlns="http://www.w3.org/2000/svg">
+  <sodipodi:namedview pagecolor="#333333" inkscape:deskcolor="#333333" inkscape:pageopacity="0.0" bordercolor="#000000" borderopacity="0.25" inkscape:pagecheckerboard="0" />
+  <defs>
+    <linearGradient id="obGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="tpGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="slGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F23645" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#F23645" stop-opacity="0.05"/>
+    </linearGradient>
+    <marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#F23645"/>
+    </marker>
+    <marker id="arrG" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#34D399"/>
+    </marker>
+    <marker id="arrC" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrA" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#FBBF24"/>
+    </marker>
+  </defs>
+  <line x1="796" y1="22" x2="796" y2="618" stroke="#3B455B" stroke-width="1.2" stroke-opacity="0.42"/>
+  <text x="22" y="28" fill="#64748B" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace">MMX-01 · <tspan fill="#38BDF8">4H / 1H</tspan></text>
+  <text x="42" y="68" fill="#E2E8F0" font-size="20.0" font-weight="800"><tspan fill="#FBBF24">① 賣方曲線急跌掃低吸籌</tspan> → <tspan fill="#34D399">② 轉入買方曲線直攻原高流動性</tspan></text>
+
+  <rect x="42.0" y="242.0" width="180.1" height="46.2" fill="#64748B" fill-opacity="0.16" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55"/>
+  <text x="135.1" y="234.0" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle">原盤整區（流動性目標）</text>
+  <line x1="222.1" y1="242.0" x2="764" y2="242.0" stroke="#CCCCCC" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+  <rect x="393.0" y="473.2" width="166.1" height="63.6" fill="#F59E0B" fill-opacity="0.18" stroke="#F59E0B" stroke-width="1.1" stroke-opacity="0.65"/>
+  <text x="476.1" y="556.7" fill="#FBBF24" font-size="13.5" font-weight="800" text-anchor="middle">底部吸籌掃低（轉折引擎）</text>
+
+  <line x1="62.0" y1="249.2" x2="62.0" y2="281.0" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="52.2" y="259.3" width="19.5" height="11.6" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="110.7" y1="249.2" x2="110.7" y2="286.8" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="101.0" y="259.3" width="19.5" height="17.3" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="159.4" y1="243.4" x2="159.4" y2="286.8" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="149.7" y="253.5" width="19.5" height="23.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="208.1" y1="243.4" x2="208.1" y2="281.0" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="198.4" y="253.5" width="19.5" height="17.3" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="256.9" y1="253.1" x2="256.9" y2="352.2" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="247.1" y="270.9" width="19.5" height="63.6" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="305.6" y1="316.6" x2="305.6" y2="415.8" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="295.8" y="334.4" width="19.5" height="63.6" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="354.3" y1="383.5" x2="354.3" y2="464.6" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="344.5" y="398.0" width="19.5" height="52.0" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="403.0" y1="437.1" x2="403.0" y2="509.2" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="393.2" y="450.0" width="19.5" height="46.2" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="451.7" y1="468.8" x2="451.7" y2="506.4" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="442.0" y="478.9" width="19.5" height="17.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="500.4" y1="467.4" x2="500.4" y2="536.7" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="490.7" y="478.9" width="19.5" height="23.1" fill="#161A23" stroke="#FBBF24" stroke-width="2.2"/>
+  <line x1="549.1" y1="409.6" x2="549.1" y2="507.8" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="539.4" y="426.9" width="19.5" height="75.1" fill="#8B9BB4" stroke="#34D399" stroke-width="2.2"/>
+  <line x1="597.9" y1="330.7" x2="597.9" y2="448.0" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="588.1" y="351.8" width="19.5" height="75.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="646.6" y1="263.0" x2="646.6" y2="371.2" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="636.8" y="282.4" width="19.5" height="69.4" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="695.3" y1="201.0" x2="695.3" y2="300.2" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="685.5" y="218.8" width="19.5" height="63.6" fill="#8B9BB4" stroke="#38BDF8" stroke-width="2.2"/>
+  <line x1="744.0" y1="159.7" x2="744.0" y2="231.8" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="734.2" y="172.6" width="19.5" height="46.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <path d="M 256.9 305.5 Q 354.3 392.2 451.7 461.6" fill="none" stroke="#F23645" stroke-width="2.0" stroke-dasharray="5,4" marker-end="url(#arrR)"/>
+  <text x="320.8" y="426.9" fill="#FB7185" font-size="13.5" font-weight="700" text-anchor="end">賣方曲線</text>
+
+  <path d="M 573.5 426.9 Q 656.3 322.9 744.0 184.2" fill="none" stroke="#34D399" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrG)"/>
+  <text x="688.9" y="351.8" fill="#34D399" font-size="13.5" font-weight="800">買方曲線 ✓</text>
+
+  <circle cx="500.4" cy="443.4" r="14.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
+  <text x="500.4" y="448.9" fill="#FFFFFF" font-size="16" font-weight="900" text-anchor="middle">1</text>
+  <circle cx="695.3" cy="192.8" r="14.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
+  <text x="695.3" y="198.3" fill="#FFFFFF" font-size="16" font-weight="900" text-anchor="middle">2</text>
+
+  <rect x="816.0" y="30.0" width="358.0" height="282.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
+  <text x="830.0" y="58.0" fill="#FB7185" font-size="16.5" font-weight="800">× 賣方曲線半路接刀</text>
+  <text x="1160.0" y="57.0" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">尚未完成底部吸籌</text>
+  <line x1="828.0" y1="69.0" x2="1162.0" y2="69.0" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>
+  <line x1="856.0" y1="111.8" x2="856.0" y2="131.3" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="847.0" y="116.3" width="18.0" height="10.4" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="911.6" y1="118.0" x2="911.6" y2="166.6" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="902.6" y="126.7" width="18.0" height="31.2" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="967.2" y1="149.2" x2="967.2" y2="197.8" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="958.2" y="157.9" width="18.0" height="31.2" fill="#161A23" stroke="#F23645" stroke-width="2.2"/>
+  <line x1="1022.8" y1="181.1" x2="1022.8" y2="225.7" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="1013.8" y="189.1" width="18.0" height="28.6" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="1078.4" y1="209.7" x2="1078.4" y2="254.3" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="1069.4" y="217.7" width="18.0" height="28.6" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="1134.0" y1="239.7" x2="1134.0" y2="276.2" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="1125.0" y="246.3" width="18.0" height="23.4" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <text x="1152" y="134.5" fill="#FB7185" font-size="13.5" font-weight="700" text-anchor="end">左側接多連遭砸穿</text>
+
+  <rect x="816.0" y="330.0" width="358.0" height="282.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
+  <text x="830.0" y="358.0" fill="#FB7185" font-size="16.5" font-weight="800">× 原高派發尾端追多</text>
+  <text x="1160.0" y="357.0" fill="#CBD5E1" font-size="13.5" font-weight="600" text-anchor="end">流動性已掃完易反轉</text>
+  <line x1="828.0" y1="369.0" x2="1162.0" y2="369.0" stroke="#F23645" stroke-width="0.9" stroke-opacity="0.22"/>
+  <line x1="830" y1="435.5" x2="1160" y2="435.5" stroke="#CCCCCC" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <line x1="856.0" y1="544.7" x2="856.0" y2="572.7" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="847.0" y="550.5" width="18.0" height="16.4" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="911.6" y1="491.6" x2="911.6" y2="563.4" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="902.6" y="504.5" width="18.0" height="46.0" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="967.2" y1="449.8" x2="967.2" y2="516.5" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="958.2" y="461.8" width="18.0" height="42.7" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
+  <line x1="1022.8" y1="411.3" x2="1022.8" y2="472.8" stroke="#CBD5E1" stroke-width="1.9"/>
+  <rect x="1013.8" y="422.4" width="18.0" height="39.4" fill="#8B9BB4" stroke="#F23645" stroke-width="2.2"/>
+  <line x1="1078.4" y1="412.2" x2="1078.4" y2="468.6" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="1069.4" y="422.4" width="18.0" height="36.1" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <line x1="1134.0" y1="446.5" x2="1134.0" y2="513.2" stroke="#64748B" stroke-width="1.9"/>
+  <rect x="1125.0" y="458.5" width="18.0" height="42.7" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
+  <text x="1152" y="560.4" fill="#FB7185" font-size="13.5" font-weight="700" text-anchor="end">掃完原高反手砸盤</text>
+
+</svg>
