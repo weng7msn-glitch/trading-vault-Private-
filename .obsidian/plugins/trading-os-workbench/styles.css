@@ -13619,3 +13619,20 @@ body.theme-light .tos-outline-lvl-btn.is-active {
   background: rgba(15, 23, 42, 0.1);
   color: #0284c7;
 }
+
+/* 全系統三欄圖說（判/做/禁）禁用所有滑過藍框、變暗與放大效果 */
+.tos-stepper-tri-bar:has(> .tos-diag-cap-pair:hover) > .tos-diag-cap-pair:not(:hover),
+.tos-stepper-tri-bar > .tos-diag-cap-pair,
+.tos-stepper-tri-bar > .tos-diag-cap-pair:hover,
+.tos-stepper-tri-bar > div,
+.tos-stepper-tri-bar > div:hover {
+  opacity: 1 !important;
+  transform: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+  outline: none !important;
+  background: transparent !important;
+  transition: none !important;
+  cursor: default !important;
+  z-index: auto !important;
+}
