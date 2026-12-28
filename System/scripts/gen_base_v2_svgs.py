@@ -28,7 +28,7 @@ from svg_chart_kit import (
 )
 
 VAULT = Path(r"C:\Trading Vault")
-OUT_DIR = VAULT / "02_實戰練功與交易帳本/4_A+圖庫_PB/策略圖解"
+OUT_DIR = VAULT / "02_實戰練功與交易帳本/4_A+圖庫_PB/基礎圖解"
 
 
 def svg_shell(

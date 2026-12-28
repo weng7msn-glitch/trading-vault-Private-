@@ -10,6 +10,8 @@ CONFIG_PATH = os.path.join(VAULT, "System", "trading-os-config.json")
 STEPPER_PATH = os.path.join(VAULT, "System", "stepper-config.json")
 MAIN_JS_PATH = os.path.join(VAULT, ".obsidian", "plugins", "trading-os-workbench", "main.js")
 SVG_DIR = os.path.join(VAULT, "02_實戰練功與交易帳本", "4_A+圖庫_PB", "策略圖解")
+BASE_SVG_DIR = os.path.join(VAULT, "02_實戰練功與交易帳本", "4_A+圖庫_PB", "基礎圖解")
+BASE_CODE_PREFIXES = ("SNR-", "TL-", "SD-", "WV-", "SYS-")
 
 TS_RE = re.compile(r"\b\d{1,2}:\d{2}(?::\d{2})?\b")
 
@@ -17,7 +19,7 @@ TS_RE = re.compile(r"\b\d{1,2}:\d{2}(?::\d{2})?\b")
 def main():
     errors = []
 
-    # 1. JSON & diagrams <-> SVG 1:1 check
+    # 1. JSON & diagrams <-> SVG 1:1 check (策略圖解 vs 基礎圖解分離驗證)
     with open(CONFIG_PATH, "r", encoding="utf-8") as f:
         cfg = json.load(f)
 
@@ -26,18 +28,27 @@ def main():
         errors.append("trading-os-config.json 缺少 diagrams 區塊")
     else:
         svg_files = sorted(os.listdir(SVG_DIR)) if os.path.isdir(SVG_DIR) else []
+        base_svg_files = sorted(os.listdir(BASE_SVG_DIR)) if os.path.isdir(BASE_SVG_DIR) else []
         svg_set = set(svg_files)
+        base_svg_set = set(base_svg_files)
         expected_svgs = set()
+        expected_base_svgs = set()
         for k, meta in diagrams.items():
             code = str(meta.get("imgCode") or "").strip()
             if not code:
                 errors.append(f"diagrams.{k} 缺少 imgCode")
                 continue
             expected_name = f"{code}_{k}.svg"
-            if expected_name not in svg_set:
-                errors.append(f"缺少對應實體 SVG: {expected_name}")
+            if code.startswith(BASE_CODE_PREFIXES):
+                if expected_name not in base_svg_set:
+                    errors.append(f"基礎圖解缺少對應實體 SVG: {expected_name}")
+                else:
+                    expected_base_svgs.add(expected_name)
             else:
-                expected_svgs.add(expected_name)
+                if expected_name not in svg_set:
+                    errors.append(f"策略圖解缺少對應實體 SVG: {expected_name}")
+                else:
+                    expected_svgs.add(expected_name)
 
             # 2. Timestamp format check in source.label
             src_label = str((meta.get("source") or {}).get("label") or "").strip()
@@ -72,7 +83,10 @@ def main():
                     errors.append(f"diagrams.{k} ({code}) 跳轉分段缺少時間戳: {seg}")
         orphans = sorted(f for f in svg_files if f.endswith(".svg") and f not in expected_svgs)
         if orphans:
-            errors.append(f"發現未被引用的孤兒 SVG: {orphans}")
+            errors.append(f"策略圖解發現未被引用的孤兒 SVG: {orphans}")
+        base_orphans = sorted(f for f in base_svg_files if f.endswith(".svg") and f not in expected_base_svgs)
+        if base_orphans:
+            errors.append(f"基礎圖解發現未被引用的孤兒 SVG: {base_orphans}")
 
     # 2b. Check checks[].videoSource timestamps
     for s in cfg.get("strategies", []):

@@ -1287,6 +1287,7 @@ var import_obsidian3 = require("obsidian");
 
 // src/view/strategy-diagram-data.ts
 var AUTO_IMG_DIR = "02_\u5BE6\u6230\u7DF4\u529F\u8207\u4EA4\u6613\u5E33\u672C/4_A+\u5716\u5EAB_PB/\u7B56\u7565\u5716\u89E3";
+var BASE_IMG_DIR = "02_實戰練功與交易帳本/4_A+圖庫_PB/基礎圖解";
 var AUTO_IMG_EXTS = [".png", ".jpg", ".jpeg", ".webp"];
 var SVG_FONT = `"Microsoft JhengHei", "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
 function wrapSvg16x9(inner) {
@@ -2402,8 +2403,9 @@ function countCoveredDiagrams(app) {
   }
   return { covered, total };
 }
-function findAutoSvgFile(app, item, spec) {
+function findAutoSvgFile(app, item, spec, dirOverride = "") {
   if (!app?.vault) return null;
+  const dir = dirOverride || AUTO_IMG_DIR;
   const diagKey = String(item?.diagramKey || item?.key || "").trim();
   const names = [
     spec.imgCode,
@@ -2411,13 +2413,13 @@ function findAutoSvgFile(app, item, spec) {
     diagKey
   ].filter(Boolean);
   for (const name of names) {
-    const f = app.vault.getAbstractFileByPath(`${AUTO_IMG_DIR}/${name}.svg`);
+    const f = app.vault.getAbstractFileByPath(`${dir}/${name}.svg`);
     if (isVaultFile(f)) return f;
   }
   return null;
 }
-function resolveAutoSvgContent(app, item, spec) {
-  const f = findAutoSvgFile(app, item, spec);
+function resolveAutoSvgContent(app, item, spec, dirOverride = "") {
+  const f = findAutoSvgFile(app, item, spec, dirOverride);
   if (!f) return "";
   if (typeof f.content === "string" && f.content.includes("<svg")) {
     return f.content;
@@ -2441,7 +2443,8 @@ function resolveAutoSvgContent(app, item, spec) {
   }
   return "";
 }
-function resolveAutoImagePath(app, item, spec) {
+function resolveAutoImagePath(app, item, spec, dirOverride = "") {
+  const dir = dirOverride || AUTO_IMG_DIR;
   const manual = String(item?.image || "").trim();
   if (manual && app?.vault) {
     const f = app.vault.getAbstractFileByPath(manual);
@@ -2452,7 +2455,7 @@ function resolveAutoImagePath(app, item, spec) {
   const codes = [spec.imgCode, diagKey].filter(Boolean);
   for (const code of codes) {
     for (const ext of AUTO_IMG_EXTS) {
-      const f = app.vault.getAbstractFileByPath(`${AUTO_IMG_DIR}/${code}${ext}`);
+      const f = app.vault.getAbstractFileByPath(`${dir}/${code}${ext}`);
       if (isVaultFile(f)) return app.vault.getResourcePath(f);
     }
   }
@@ -5258,8 +5261,95 @@ function baseBar(x, bodyTop, bodyH, isUp, wickTop, wickBot, w = 24) {
 
 var BASE_MANUAL_SECTIONS = [
   {
+    id: "trendline",
+    tab: "📈 01 趨勢線（工具篇03）",
+    title: "趨勢線畫法鐵律（嚴禁切實體）",
+    sub: "工具篇 03｜對齊 U/M 轉拐點，前兩點拉開・第 3 次觸碰高價值",
+    items: [
+      {
+        id: "tl_body",
+        code: "TL-01",
+        title: "可穿影線・嚴禁切過 K 線實體",
+        badge: "絕對紅線",
+        judge: "趨勢線連結兩個以上明顯 U 轉／M 轉拐點，貼合波段主要斜率結構",
+        action: "優先連影線極點，必要時可略微穿過尖刺影線以貼合多數波段起點",
+        ban: "絕對禁止斜線從任何 K 線實體中間切過去，禁止為了湊點位強行微調斜率",
+        source: { label: "📺 工具篇03 · 00:07 | U/M 轉趨勢線畫法（嚴禁切實體）", notePath: NOTE_TL_03 },
+        svg: wrapSvg16x9(
+          `<text x="600" y="50" fill="#E2E8F0" font-size="30" font-weight="800" text-anchor="middle">趨勢線鐵律：可穿影線・絕對禁止切過 K 線實體</text>` +
+          `<line x1="600" y1="86" x2="600" y2="630" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.45" stroke-dasharray="8 6"/>` +
+          badgeOk(110, 120, 16) +
+          `<text x="138" y="128" fill="#089981" font-size="22" font-weight="800">正確：貼合 U 轉低點・僅碰影線</text>` +
+          baseBar(110, 420, 74, false, 404, 528, 24) +
+          baseBar(150, 360, 62, true, 344, 438, 24) +
+          baseBar(190, 330, 54, true, 314, 402, 24) +
+          baseBar(230, 342, 68, false, 326, 444, 24) +
+          baseBar(270, 290, 64, true, 274, 370, 24) +
+          baseBar(310, 240, 68, true, 224, 322, 24) +
+          baseBar(350, 252, 66, false, 238, 358, 24) +
+          baseBar(390, 184, 84, true, 166, 282, 24) +
+          `<line x1="80" y1="548" x2="480" y2="288" stroke="#089981" stroke-width="3.2"/>` +
+          `<circle cx="122" cy="521" r="10" fill="#089981" fill-opacity="0.28" stroke="#089981" stroke-width="2.2"/>` +
+          `<circle cx="242" cy="442" r="10" fill="#089981" fill-opacity="0.28" stroke="#089981" stroke-width="2.2"/>` +
+          `<circle cx="362" cy="364" r="11" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-width="2.4"/>` +
+          badgeNo(680, 120, 16) +
+          `<text x="708" y="128" fill="#f23645" font-size="22" font-weight="800">違規：趨勢線穿過 K 線實體</text>` +
+          baseBar(700, 410, 82, false, 394, 514, 24) +
+          baseBar(745, 350, 64, true, 336, 430, 24) +
+          baseBar(790, 320, 96, false, 304, 436, 24) +
+          baseBar(835, 310, 74, true, 294, 400, 24) +
+          baseBar(880, 260, 84, true, 244, 360, 24) +
+          baseBar(925, 224, 90, false, 208, 334, 24) +
+          `<line x1="660" y1="510" x2="1060" y2="250" stroke="#f23645" stroke-width="3.2"/>` +
+          `<circle cx="802" cy="416" r="24" fill="none" stroke="#f23645" stroke-width="2.4" stroke-dasharray="6 4"/>` +
+          `<text x="802" y="478" fill="#f23645" font-size="18" font-weight="700" text-anchor="middle">切穿實體＝無效斜線！</text>`
+        )
+      },
+      {
+        id: "tl_3rd",
+        code: "TL-02",
+        title: "前兩點拉開距離・第 3 觸碰才具價值",
+        badge: "節奏過濾",
+        judge: "兩點決定一條線（畫線用），第 3 點回踩反應才是市場共識驗證，破線若未破水平不算真反轉",
+        action: "確認 1、2 點間距充分拉開後，於第 3 次觸碰搭配反轉訊號進場，假突破後動態調整斜率",
+        ban: "禁止拿緊鄰幾根 K 線連出一條陡峭短線，禁止只因斜線微破就盲目反手",
+        source: { label: "📺 工具篇03 · 01:51 | 第 3 次有效觸碰 / 03:08 | 假突破與斜率調整", notePath: NOTE_TL_03 },
+        svg: wrapSvg16x9(
+          `<text x="600" y="50" fill="#E2E8F0" font-size="30" font-weight="800" text-anchor="middle">前兩點拉開距離 → 第 3 次觸碰才是高價值進場點</text>` +
+          `<line x1="90" y1="540" x2="1080" y2="175" stroke="#089981" stroke-width="3"/>` +
+          baseBar(140, 440, 68, false, 422, 520, 24) +
+          baseBar(180, 386, 62, true, 368, 464, 24) +
+          baseBar(220, 356, 56, true, 340, 428, 24) +
+          baseBar(260, 336, 52, true, 320, 404, 24) +
+          baseBar(300, 346, 70, false, 330, 434, 24) +
+          baseBar(340, 376, 66, false, 360, 448, 24) +
+          baseBar(380, 320, 64, true, 304, 398, 24) +
+          baseBar(420, 286, 66, true, 270, 368, 24) +
+          baseBar(460, 250, 68, true, 234, 334, 24) +
+          baseBar(500, 260, 66, false, 246, 344, 24) +
+          baseBar(540, 302, 74, false, 288, 392, 24) +
+          baseBar(580, 326, 62, false, 312, 396, 24) +
+          baseBar(620, 268, 66, true, 252, 350, 24) +
+          baseBar(660, 224, 68, true, 208, 308, 24) +
+          baseBar(700, 186, 64, true, 170, 266, 24) +
+          baseBar(740, 198, 68, false, 182, 284, 24) +
+          baseBar(780, 232, 64, false, 218, 304, 24) +
+          baseBar(820, 188, 72, true, 170, 276, 24) +
+          baseBar(860, 132, 78, true, 112, 226, 24) +
+          `<circle cx="152" cy="517" r="12" fill="#94a3b8" fill-opacity="0.25" stroke="#ffffff" stroke-width="2"/>` +
+          `<text x="152" y="575" fill="#E2E8F0" font-size="18" font-weight="700" text-anchor="middle">① 起點</text>` +
+          `<circle cx="592" cy="355" r="12" fill="#94a3b8" fill-opacity="0.25" stroke="#ffffff" stroke-width="2"/>` +
+          `<text x="592" y="438" fill="#E2E8F0" font-size="18" font-weight="700" text-anchor="middle">② 確認斜率（間距拉開）</text>` +
+          `<circle cx="792" cy="281" r="15" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-width="2.5"/>` +
+          badgeOk(792, 344, 15) +
+          `<text x="820" y="352" fill="#38bdf8" font-size="20" font-weight="800">③ 第 3 觸碰見反轉訊號：高勝率順勢</text>`
+        )
+      }
+    ]
+  },
+  {
     id: "snr",
-    tab: "📐 2+2 支撐阻力",
+    tab: "📐 02 支撐阻力（工具篇04）",
     title: "水平支撐與阻力（SNR）四大鐵律",
     sub: "工具篇 04｜先畫近場 2+2 戰場邊界，再談進場策略",
     items: [
@@ -5428,95 +5518,8 @@ var BASE_MANUAL_SECTIONS = [
     ]
   },
   {
-    id: "trendline",
-    tab: "📈 趨勢線",
-    title: "趨勢線畫法鐵律（嚴禁切實體）",
-    sub: "工具篇 03｜對齊 U/M 轉拐點，前兩點拉開・第 3 次觸碰高價值",
-    items: [
-      {
-        id: "tl_body",
-        code: "TL-01",
-        title: "可穿影線・嚴禁切過 K 線實體",
-        badge: "絕對紅線",
-        judge: "趨勢線連結兩個以上明顯 U 轉／M 轉拐點，貼合波段主要斜率結構",
-        action: "優先連影線極點，必要時可略微穿過尖刺影線以貼合多數波段起點",
-        ban: "絕對禁止斜線從任何 K 線實體中間切過去，禁止為了湊點位強行微調斜率",
-        source: { label: "📺 工具篇03 · 00:07 | U/M 轉趨勢線畫法（嚴禁切實體）", notePath: NOTE_TL_03 },
-        svg: wrapSvg16x9(
-          `<text x="600" y="50" fill="#E2E8F0" font-size="30" font-weight="800" text-anchor="middle">趨勢線鐵律：可穿影線・絕對禁止切過 K 線實體</text>` +
-          `<line x1="600" y1="86" x2="600" y2="630" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.45" stroke-dasharray="8 6"/>` +
-          badgeOk(110, 120, 16) +
-          `<text x="138" y="128" fill="#089981" font-size="22" font-weight="800">正確：貼合 U 轉低點・僅碰影線</text>` +
-          baseBar(110, 420, 74, false, 404, 528, 24) +
-          baseBar(150, 360, 62, true, 344, 438, 24) +
-          baseBar(190, 330, 54, true, 314, 402, 24) +
-          baseBar(230, 342, 68, false, 326, 444, 24) +
-          baseBar(270, 290, 64, true, 274, 370, 24) +
-          baseBar(310, 240, 68, true, 224, 322, 24) +
-          baseBar(350, 252, 66, false, 238, 358, 24) +
-          baseBar(390, 184, 84, true, 166, 282, 24) +
-          `<line x1="80" y1="548" x2="480" y2="288" stroke="#089981" stroke-width="3.2"/>` +
-          `<circle cx="122" cy="521" r="10" fill="#089981" fill-opacity="0.28" stroke="#089981" stroke-width="2.2"/>` +
-          `<circle cx="242" cy="442" r="10" fill="#089981" fill-opacity="0.28" stroke="#089981" stroke-width="2.2"/>` +
-          `<circle cx="362" cy="364" r="11" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-width="2.4"/>` +
-          badgeNo(680, 120, 16) +
-          `<text x="708" y="128" fill="#f23645" font-size="22" font-weight="800">違規：趨勢線穿過 K 線實體</text>` +
-          baseBar(700, 410, 82, false, 394, 514, 24) +
-          baseBar(745, 350, 64, true, 336, 430, 24) +
-          baseBar(790, 320, 96, false, 304, 436, 24) +
-          baseBar(835, 310, 74, true, 294, 400, 24) +
-          baseBar(880, 260, 84, true, 244, 360, 24) +
-          baseBar(925, 224, 90, false, 208, 334, 24) +
-          `<line x1="660" y1="510" x2="1060" y2="250" stroke="#f23645" stroke-width="3.2"/>` +
-          `<circle cx="802" cy="416" r="24" fill="none" stroke="#f23645" stroke-width="2.4" stroke-dasharray="6 4"/>` +
-          `<text x="802" y="478" fill="#f23645" font-size="18" font-weight="700" text-anchor="middle">切穿實體＝無效斜線！</text>`
-        )
-      },
-      {
-        id: "tl_3rd",
-        code: "TL-02",
-        title: "前兩點拉開距離・第 3 觸碰才具價值",
-        badge: "節奏過濾",
-        judge: "兩點決定一條線（畫線用），第 3 點回踩反應才是市場共識驗證，破線若未破水平不算真反轉",
-        action: "確認 1、2 點間距充分拉開後，於第 3 次觸碰搭配反轉訊號進場，假突破後動態調整斜率",
-        ban: "禁止拿緊鄰幾根 K 線連出一條陡峭短線，禁止只因斜線微破就盲目反手",
-        source: { label: "📺 工具篇03 · 01:51 | 第 3 次有效觸碰 / 03:08 | 假突破與斜率調整", notePath: NOTE_TL_03 },
-        svg: wrapSvg16x9(
-          `<text x="600" y="50" fill="#E2E8F0" font-size="30" font-weight="800" text-anchor="middle">前兩點拉開距離 → 第 3 次觸碰才是高價值進場點</text>` +
-          `<line x1="90" y1="540" x2="1080" y2="175" stroke="#089981" stroke-width="3"/>` +
-          baseBar(140, 440, 68, false, 422, 520, 24) +
-          baseBar(180, 386, 62, true, 368, 464, 24) +
-          baseBar(220, 356, 56, true, 340, 428, 24) +
-          baseBar(260, 336, 52, true, 320, 404, 24) +
-          baseBar(300, 346, 70, false, 330, 434, 24) +
-          baseBar(340, 376, 66, false, 360, 448, 24) +
-          baseBar(380, 320, 64, true, 304, 398, 24) +
-          baseBar(420, 286, 66, true, 270, 368, 24) +
-          baseBar(460, 250, 68, true, 234, 334, 24) +
-          baseBar(500, 260, 66, false, 246, 344, 24) +
-          baseBar(540, 302, 74, false, 288, 392, 24) +
-          baseBar(580, 326, 62, false, 312, 396, 24) +
-          baseBar(620, 268, 66, true, 252, 350, 24) +
-          baseBar(660, 224, 68, true, 208, 308, 24) +
-          baseBar(700, 186, 64, true, 170, 266, 24) +
-          baseBar(740, 198, 68, false, 182, 284, 24) +
-          baseBar(780, 232, 64, false, 218, 304, 24) +
-          baseBar(820, 188, 72, true, 170, 276, 24) +
-          baseBar(860, 132, 78, true, 112, 226, 24) +
-          `<circle cx="152" cy="517" r="12" fill="#94a3b8" fill-opacity="0.25" stroke="#ffffff" stroke-width="2"/>` +
-          `<text x="152" y="575" fill="#E2E8F0" font-size="18" font-weight="700" text-anchor="middle">① 起點</text>` +
-          `<circle cx="592" cy="355" r="12" fill="#94a3b8" fill-opacity="0.25" stroke="#ffffff" stroke-width="2"/>` +
-          `<text x="592" y="438" fill="#E2E8F0" font-size="18" font-weight="700" text-anchor="middle">② 確認斜率（間距拉開）</text>` +
-          `<circle cx="792" cy="281" r="15" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-width="2.5"/>` +
-          badgeOk(792, 344, 15) +
-          `<text x="820" y="352" fill="#38bdf8" font-size="20" font-weight="800">③ 第 3 觸碰見反轉訊號：高勝率順勢</text>`
-        )
-      }
-    ]
-  },
-  {
     id: "sd",
-    tab: "🧱 供需區 SD",
+    tab: "🧱 03 供需區 SD（工具篇05-06）",
     title: "供應與需求區（只做首次新鮮回測）",
     sub: "工具篇 05 / 06｜抓強動能爆發底座，破前結構才算有效",
     items: [
@@ -5594,7 +5597,7 @@ var BASE_MANUAL_SECTIONS = [
   },
   {
     id: "wave",
-    tab: "🌊 衝動修正",
+    tab: "🌊 04 衝動修正（工具篇07-08）",
     title: "衝動波 vs 修正波（黃金環境篩選）",
     sub: "工具篇 07 / 08｜只做「強動能＋低波動」，避開飛刀與噪音",
     items: [
@@ -5671,7 +5674,7 @@ var BASE_MANUAL_SECTIONS = [
   },
   {
     id: "bridge",
-    tab: "🧭 介面與策略銜接",
+    tab: "🧭 05 介面與實戰銜接（29課）",
     title: "29 課看盤標準 ＆ 基礎裸 K × 三大策略分工",
     sub: "L0 憲法總綱｜對齊實戰手冊：為什麼 44 張圖不重畫 2+2 SNR？",
     items: [
@@ -5793,8 +5796,8 @@ var BaseManualModal = class extends import_obsidian4.Modal {
       source
     };
     const diagRef = { diagramKey: item.id };
-    const imgSrc = resolveAutoImagePath(this.app, diagRef, baseSpec);
-    const extSvg = !imgSrc ? resolveAutoSvgContent(this.app, diagRef, baseSpec) : "";
+    const imgSrc = resolveAutoImagePath(this.app, diagRef, baseSpec, BASE_IMG_DIR);
+    const extSvg = !imgSrc ? resolveAutoSvgContent(this.app, diagRef, baseSpec, BASE_IMG_DIR) : "";
     const svg = extSvg || item.svg;
     return {
       ...item,
