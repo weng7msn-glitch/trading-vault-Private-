@@ -13387,20 +13387,11 @@ body.theme-light .tos-base-sec-hdr:hover {
   border-color: rgba(0, 0, 0, 0.14);
 }
 .tos-base-sec-hdr.is-active {
-  border-color: rgba(148, 163, 184, 0.28);
-  background: rgba(255, 255, 255, 0.065);
-  color: var(--text-normal);
-}
-body.theme-light .tos-base-sec-hdr.is-active {
-  border-color: rgba(15, 23, 42, 0.18);
-  background: rgba(15, 23, 42, 0.055);
-}
-.tos-base-sec-hdr.is-active:not(.tos-pb-hdr) {
   border-color: rgba(52, 211, 153, 0.55);
   background: rgba(16, 185, 129, 0.08);
   color: #34d399;
 }
-body.theme-light .tos-base-sec-hdr.is-active:not(.tos-pb-hdr) {
+body.theme-light .tos-base-sec-hdr.is-active {
   border-color: rgba(5, 150, 105, 0.48);
   background: rgba(5, 150, 105, 0.08);
   color: #059669;
