@@ -5744,6 +5744,7 @@ var BaseManualModal = class extends import_obsidian4.Modal {
     this.options = options;
     this.activeSecIdx = 0;
     this.activeItemIdx = 0;
+    this.expandedSecs = /* @__PURE__ */ new Set([0]);
     this.checkMap = this.loadChecks();
     this._keyHandler = null;
   }
@@ -5765,6 +5766,37 @@ var BaseManualModal = class extends import_obsidian4.Modal {
   getCheck(id) {
     return this.checkMap[id] || "none";
   }
+  getFlatEntries() {
+    const out = [];
+    BASE_MANUAL_SECTIONS.forEach((s, secIdx) => {
+      s.items.forEach((it, itemIdx) => {
+        out.push({ secIdx, itemIdx, sec: s, item: it });
+      });
+    });
+    return out;
+  }
+  stepFlat(delta) {
+    const flat = this.getFlatEntries();
+    if (flat.length === 0) return;
+    const cur = Math.max(
+      0,
+      flat.findIndex((e) => e.secIdx === this.activeSecIdx && e.itemIdx === this.activeItemIdx)
+    );
+    const nxt = flat[(cur + delta + flat.length) % flat.length];
+    this.activeSecIdx = nxt.secIdx;
+    this.activeItemIdx = nxt.itemIdx;
+    this.expandedSecs.add(nxt.secIdx);
+    this.render();
+  }
+  switchSection(idx) {
+    const n = BASE_MANUAL_SECTIONS.length;
+    if (n === 0) return;
+    const target = ((idx % n) + n) % n;
+    this.activeSecIdx = target;
+    this.activeItemIdx = 0;
+    this.expandedSecs.add(target);
+    this.render();
+  }
   setCheck(id, val, autoAdvance = false) {
     this.checkMap[id] = val;
     this.saveChecks();
@@ -5775,6 +5807,7 @@ var BaseManualModal = class extends import_obsidian4.Modal {
       } else if (this.activeSecIdx < BASE_MANUAL_SECTIONS.length - 1) {
         this.activeSecIdx += 1;
         this.activeItemIdx = 0;
+        this.expandedSecs.add(this.activeSecIdx);
       }
     }
     this.render();
@@ -5824,26 +5857,16 @@ var BaseManualModal = class extends import_obsidian4.Modal {
       const item = sec?.items?.[this.activeItemIdx];
       if (ev.key === "ArrowDown") {
         ev.preventDefault();
-        if (sec && sec.items.length > 0) {
-          this.activeItemIdx = (this.activeItemIdx + 1) % sec.items.length;
-          this.render();
-        }
+        this.stepFlat(1);
       } else if (ev.key === "ArrowUp") {
         ev.preventDefault();
-        if (sec && sec.items.length > 0) {
-          this.activeItemIdx = (this.activeItemIdx - 1 + sec.items.length) % sec.items.length;
-          this.render();
-        }
+        this.stepFlat(-1);
       } else if (ev.key === "ArrowRight") {
         ev.preventDefault();
-        this.activeSecIdx = (this.activeSecIdx + 1) % BASE_MANUAL_SECTIONS.length;
-        this.activeItemIdx = 0;
-        this.render();
+        this.switchSection(this.activeSecIdx + 1);
       } else if (ev.key === "ArrowLeft") {
         ev.preventDefault();
-        this.activeSecIdx = (this.activeSecIdx - 1 + BASE_MANUAL_SECTIONS.length) % BASE_MANUAL_SECTIONS.length;
-        this.activeItemIdx = 0;
-        this.render();
+        this.switchSection(this.activeSecIdx - 1);
       } else if ((ev.key === " " || ev.key === "Enter") && item) {
         ev.preventDefault();
         this.setCheck(item.id, "pass", true);
@@ -5861,13 +5884,11 @@ var BaseManualModal = class extends import_obsidian4.Modal {
         this.checkMap = {};
         this.saveChecks();
         this.render();
-      } else if (["1", "2", "3", "4", "5"].includes(ev.key)) {
+      } else if (/^[1-9]$/.test(ev.key)) {
         const idx = Number(ev.key) - 1;
         if (idx >= 0 && idx < BASE_MANUAL_SECTIONS.length) {
           ev.preventDefault();
-          this.activeSecIdx = idx;
-          this.activeItemIdx = 0;
-          this.render();
+          this.switchSection(idx);
         }
       }
     };
@@ -5888,83 +5909,34 @@ var BaseManualModal = class extends import_obsidian4.Modal {
     const sec = BASE_MANUAL_SECTIONS[this.activeSecIdx] || BASE_MANUAL_SECTIONS[0];
     const safeIdx = Math.max(0, Math.min(sec.items.length - 1, this.activeItemIdx));
     const item = sec.items[safeIdx] || sec.items[0];
+    this.expandedSecs.add(this.activeSecIdx);
 
     const allItems = BASE_MANUAL_SECTIONS.flatMap((s) => s.items);
     const passCount = allItems.filter((x) => this.getCheck(x.id) === "pass").length;
 
     const shell = contentEl.createDiv({ cls: "tos-stepper-shell" });
-    const topBar = shell.createDiv({ cls: "tos-stepper-top" });
-    const tabs = topBar.createDiv({ cls: "tos-stepper-tabs" });
-    BASE_MANUAL_SECTIONS.forEach((s, idx) => {
-      const secPass = s.items.filter((x) => this.getCheck(x.id) === "pass").length;
-      const btn = tabs.createEl("button", {
-        cls: `tos-stepper-tab ${idx === this.activeSecIdx ? "is-active" : ""}`,
-        text: `${s.tab} (${secPass}/${s.items.length})`
-      });
-      btn.type = "button";
-      btn.onclick = () => {
-        this.activeSecIdx = idx;
-        this.activeItemIdx = 0;
-        this.render();
-      };
+
+    // 頂部單列極簡工具列（左：麵包屑與進度；右：影片/筆記/放大/配色/關閉）
+    const topBar = shell.createDiv({ cls: "tos-stepper-top tos-base-top" });
+    const crumb = topBar.createDiv({ cls: "tos-base-crumb" });
+    crumb.createSpan({ cls: "tos-base-brand", text: "📘 基礎手冊" });
+    crumb.createSpan({ cls: "tos-base-sep", text: "›" });
+    crumb.createSpan({ cls: "tos-base-sec-crumb", text: sec.tab });
+    crumb.createSpan({ cls: "tos-base-sep", text: "›" });
+    crumb.createSpan({ cls: "tos-base-item-crumb", text: `${item.code}｜${item.title}` });
+    crumb.createSpan({
+      cls: "tos-base-progress-pill",
+      text: `${passCount}/${allItems.length}`
     });
 
     const rightGrp = topBar.createDiv({ cls: "tos-stepper-edit-grp" });
-    rightGrp.createSpan({
-      cls: "tos-base-progress-pill",
-      text: `Gate 1 基礎核對 ${passCount}/${allItems.length}`
-    });
-    const themeBtn = rightGrp.createEl("button", { cls: "tos-stepper-edit-btn tos-chart-theme-btn" });
-    themeBtn.type = "button";
-    themeBtn.onclick = () => cycleChartThemeMode();
-    applyChartThemeMode(getChartThemeMode(), false);
-
-    const resetBtn = rightGrp.createEl("button", {
-      cls: "tos-stepper-edit-btn",
-      text: "↺ 重置",
-      title: "清空基礎手冊全部打勾狀態 (R)"
-    });
-    resetBtn.type = "button";
-    resetBtn.onclick = () => {
-      this.checkMap = {};
-      this.saveChecks();
-      this.render();
-    };
-    const closeBtn = rightGrp.createEl("button", {
-      cls: "tos-stepper-edit-btn",
-      text: "✕ 關閉",
-      title: "關閉視窗 (Esc)"
-    });
-    closeBtn.type = "button";
-    closeBtn.onclick = () => this.close();
-
-    const navBar = shell.createDiv({ cls: "tos-stepper-nav" });
-    const steps = navBar.createDiv({ cls: "tos-stepper-steps" });
-    sec.items.forEach((it, idx) => {
-      const st = this.getCheck(it.id);
-      const stepBtn = steps.createEl("button", {
-        cls: `tos-stepper-step ${idx === safeIdx ? "is-active" : ""}${st === "pass" ? " is-done" : ""}${st === "veto" ? " is-veto" : ""}`
-      });
-      stepBtn.type = "button";
-      stepBtn.createSpan({
-        cls: "tos-stepper-step-num",
-        text: st === "veto" ? "✕" : st === "pass" ? "✓" : String(idx + 1)
-      });
-      stepBtn.createSpan({ text: it.code });
-      stepBtn.onclick = () => {
-        this.activeItemIdx = idx;
-        this.render();
-      };
-    });
-
-    const navActions = navBar.createDiv({ cls: "tos-stepper-nav-actions" });
     if (item.source) {
       const navTitle = `${item.code}｜${item.title}`;
       const navJumps = resolveDiagramVideoJumps(item.source);
       const navNotes = this.options.onOpenNote ? resolveDiagramNotes(item.source) : [];
       if (navJumps.length > 0) {
         const first = navJumps[0];
-        const playBtn = navActions.createEl("button", {
+        const playBtn = rightGrp.createEl("button", {
           cls: "tos-diag-action-btn is-primary",
           text: navJumps.length > 1 ? `▶ ${first.timeLabel} (+${navJumps.length - 1})` : `▶ ${first.timeLabel}`,
           title: `直跳原課影片定位：\n${navJumps.map((j) => `• ${j.courseLabel} ${j.timeLabel}：${j.topic}`).join("\n")}`
@@ -5976,7 +5948,7 @@ var BaseManualModal = class extends import_obsidian4.Modal {
         };
       }
       renderNotesActionBtn(
-        navActions,
+        rightGrp,
         navNotes,
         (p, hints) => {
           this.close();
@@ -5986,50 +5958,113 @@ var BaseManualModal = class extends import_obsidian4.Modal {
         navTitle
       );
     }
-    const zoomBtn = navActions.createEl("button", {
-      cls: "tos-diag-action-btn",
-      text: "⛶ 放大 (Z)",
-      title: "全螢幕放大檢視（支援 T 切換四模式配色）"
+    const zoomBtn = rightGrp.createEl("button", {
+      cls: "tos-stepper-edit-btn",
+      text: "⛶ 放大",
+      title: "全螢幕放大檢視 (Z)"
     });
     zoomBtn.type = "button";
     zoomBtn.onclick = (ev) => {
       ev.stopPropagation();
       this.openCurrentZoom(item);
     };
+    const themeBtn = rightGrp.createEl("button", { cls: "tos-stepper-edit-btn tos-chart-theme-btn" });
+    themeBtn.type = "button";
+    themeBtn.onclick = () => cycleChartThemeMode();
+    applyChartThemeMode(getChartThemeMode(), false);
 
+    // 主體兩欄（完全複用實戰手冊 .tos-stepper-main / left / right）
     const main = shell.createDiv({ cls: "tos-stepper-main" });
     const leftCol = main.createDiv({ cls: "tos-stepper-left" });
-    const brief = leftCol.createDiv({
-      cls: "tos-stepper-step-brief",
-      text: `${sec.title}｜${sec.sub}`
-    });
-    highlightPlainTextNodes(brief);
 
-    const list = leftCol.createDiv({ cls: "tos-stepper-checklist" });
-    sec.items.forEach((it, idx) => {
-      const st = this.getCheck(it.id);
-      const btn = list.createEl("button", {
-        cls: `tos-stepper-check-item ${idx === safeIdx ? "is-active" : ""}${st === "pass" ? " is-pass" : ""}${st === "veto" ? " is-veto" : ""}`
+    const outlineHdr = leftCol.createDiv({ cls: "tos-base-outline-hdr" });
+    outlineHdr.createSpan({
+      cls: "tos-base-outline-title",
+      text: `大綱目錄 · ${BASE_MANUAL_SECTIONS.length} 章 ${allItems.length} 條`
+    });
+    const allExpanded = this.expandedSecs.size >= BASE_MANUAL_SECTIONS.length;
+    const toggleAllBtn = outlineHdr.createEl("button", {
+      cls: "tos-base-outline-toggle",
+      text: allExpanded ? "僅展本章" : "全部展開",
+      title: allExpanded ? "收合其餘章節，僅保留目前章節" : "展開全部基礎章節"
+    });
+    toggleAllBtn.type = "button";
+    toggleAllBtn.onclick = () => {
+      if (allExpanded) {
+        this.expandedSecs = new Set([this.activeSecIdx]);
+      } else {
+        this.expandedSecs = new Set(BASE_MANUAL_SECTIONS.map((_, i) => i));
+      }
+      this.render();
+    };
+
+    const outline = leftCol.createDiv({ cls: "tos-stepper-checklist tos-base-outline" });
+    let activeRowEl = null;
+    BASE_MANUAL_SECTIONS.forEach((s, sIdx) => {
+      const isExpanded = this.expandedSecs.has(sIdx);
+      const isActiveSec = sIdx === this.activeSecIdx;
+      const secPass = s.items.filter((x) => this.getCheck(x.id) === "pass").length;
+      const secVeto = s.items.filter((x) => this.getCheck(x.id) === "veto").length;
+      const isAllPass = s.items.length > 0 && secPass === s.items.length && secVeto === 0;
+
+      const grp = outline.createDiv({
+        cls: `tos-base-sec-group ${isActiveSec ? "is-active-sec" : ""}`
       });
-      btn.type = "button";
-      const dot = btn.createSpan({
-        cls: `tos-stepper-check-state${st ? " is-" + st : ""}`,
-        text: st === "pass" ? "✓" : st === "veto" ? "✕" : "○",
-        title: "點擊切換通過 / 犯規 / 未驗"
+      const secBtn = grp.createEl("button", {
+        cls: `tos-base-sec-hdr ${isExpanded ? "is-open" : ""}${isActiveSec ? " is-active" : ""}`
       });
-      dot.onclick = (ev) => {
-        ev.stopPropagation();
-        const nxt = st === "none" ? "pass" : st === "pass" ? "veto" : "none";
-        this.activeItemIdx = idx;
-        this.setCheck(it.id, nxt, false);
-      };
-      btn.createSpan({ cls: "tos-stepper-check-title", text: `${it.code}｜${it.title}` });
-      btn.createSpan({ cls: "tos-base-badge", text: it.badge });
-      btn.onclick = () => {
-        this.activeItemIdx = idx;
+      secBtn.type = "button";
+      secBtn.createSpan({ cls: "tos-base-sec-caret", text: isExpanded ? "▾" : "▸" });
+      secBtn.createSpan({ cls: "tos-base-sec-name", text: s.tab });
+      secBtn.createSpan({
+        cls: `tos-base-sec-prog${isAllPass ? " is-done" : ""}${secVeto > 0 ? " is-veto" : ""}`,
+        text: secVeto > 0 ? "紅線" : `${secPass}/${s.items.length}`
+      });
+      secBtn.onclick = () => {
+        if (this.expandedSecs.has(sIdx)) {
+          this.expandedSecs.delete(sIdx);
+        } else {
+          this.expandedSecs.add(sIdx);
+        }
         this.render();
       };
+
+      if (isExpanded) {
+        const itemsWrap = grp.createDiv({ cls: "tos-base-sec-items" });
+        s.items.forEach((it, iIdx) => {
+          const st = this.getCheck(it.id);
+          const isCur = isActiveSec && iIdx === safeIdx;
+          const row = itemsWrap.createEl("button", {
+            cls: `tos-stepper-check-item tos-base-outline-item ${isCur ? "is-active" : ""}${st === "pass" ? " is-pass" : ""}${st === "veto" ? " is-veto" : ""}`
+          });
+          row.type = "button";
+          const dot = row.createSpan({
+            cls: `tos-stepper-check-state${st ? " is-" + st : ""}`,
+            text: st === "pass" ? "✓" : st === "veto" ? "✕" : "○",
+            title: "點擊切換通過 / 犯規 / 未驗"
+          });
+          dot.onclick = (ev) => {
+            ev.stopPropagation();
+            const nxt = st === "none" ? "pass" : st === "pass" ? "veto" : "none";
+            this.activeSecIdx = sIdx;
+            this.activeItemIdx = iIdx;
+            this.setCheck(it.id, nxt, false);
+          };
+          row.createSpan({ cls: "tos-stepper-check-title", text: it.title });
+          row.onclick = () => {
+            this.activeSecIdx = sIdx;
+            this.activeItemIdx = iIdx;
+            this.render();
+          };
+          if (isCur) activeRowEl = row;
+        });
+      }
     });
+    if (activeRowEl) {
+      requestAnimationFrame(() => {
+        activeRowEl?.scrollIntoView({ block: "nearest" });
+      });
+    }
 
     const actBar = leftCol.createDiv({ cls: "tos-stepper-act-bar" });
     const passBtn = actBar.createEl("button", {
@@ -6060,23 +6095,21 @@ var BaseManualModal = class extends import_obsidian4.Modal {
     const body = rightCol.createDiv({ cls: "tos-stepper-vis-body" });
     body.innerHTML = item.svg;
     body.title = "點擊放大檢視結構圖解 (Z)";
-    if (sec.items.length > 1) {
+    if (allItems.length > 1) {
       body.style.position = "relative";
       const prevBtn = body.createEl("button", { cls: "tos-diag-nav-btn is-prev", text: "‹" });
       prevBtn.type = "button";
       prevBtn.title = "上一條標準 (↑)";
       prevBtn.onclick = (ev) => {
         ev.stopPropagation();
-        this.activeItemIdx = (safeIdx - 1 + sec.items.length) % sec.items.length;
-        this.render();
+        this.stepFlat(-1);
       };
       const nextBtn = body.createEl("button", { cls: "tos-diag-nav-btn is-next", text: "›" });
       nextBtn.type = "button";
       nextBtn.title = "下一條標準 (↓)";
       nextBtn.onclick = (ev) => {
         ev.stopPropagation();
-        this.activeItemIdx = (safeIdx + 1) % sec.items.length;
-        this.render();
+        this.stepFlat(1);
       };
     }
     body.onclick = (ev) => {
