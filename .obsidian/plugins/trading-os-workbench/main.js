@@ -6410,11 +6410,34 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
     __publicField(this, "saveTimer", null);
     __publicField(this, "checkMap", {});
     __publicField(this, "calcState", { entry: "", sl: "" });
-    __publicField(this, "expandedStages", new Set([0, 1, 2, 3]));
+    __publicField(this, "expandedPlaybooks", new Set());
+    __publicField(this, "expandedStages", new Set());
     this.options = options;
     this.state = loadSavedState();
     this.checkMap = this.loadManualChecks();
     this.calcState = this.loadCalcPrices();
+    const initPb = this.getPlaybook();
+    if (initPb) {
+      this.expandedPlaybooks.add(initPb.id);
+      initPb.stages.forEach((_, i) => this.expandedStages.add(`${initPb.id}::${i}`));
+    }
+  }
+  stageKey(pbId, sIdx) {
+    return `${pbId}::${sIdx}`;
+  }
+  ensureExpanded(pbId, sIdx) {
+    this.expandedPlaybooks.add(pbId);
+    if (typeof sIdx === "number") this.expandedStages.add(this.stageKey(pbId, sIdx));
+  }
+  getPlaybookStats(pb) {
+    let pass = 0, veto = 0, total = 0;
+    for (const st of pb.stages) {
+      const s = this.getStageStats(pb, st);
+      pass += s.pass;
+      veto += s.veto;
+      total += s.total;
+    }
+    return { pass, veto, total };
   }
   loadManualChecks() {
     try {
@@ -6526,6 +6549,7 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
       } else if (this.state.activeStage < pb.stages.length - 1) {
         this.state.activeStage += 1;
         this.activeDiagramIdx = 0;
+        this.ensureExpanded(pb.id, this.state.activeStage);
         saveState(this.state);
       }
     }
@@ -6739,9 +6763,12 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
   switchPlaybook(id) {
     const target = buildLiveStepperPlaybooks().find((p) => p.id === id);
     if (!target) return;
+    if (this.editMode && typeof this._commitSsotEdit === "function") { void this._commitSsotEdit(); this._commitSsotEdit = null; }
     this.state.playbookId = target.id;
     this.state.activeStage = Math.max(0, Math.min(target.stages.length - 1, this.state.activeStage));
     this.activeDiagramIdx = 0;
+    this.expandedPlaybooks.add(target.id);
+    target.stages.forEach((_, i) => this.expandedStages.add(this.stageKey(target.id, i)));
     saveState(this.state);
     this.render();
   }
@@ -6757,14 +6784,14 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
     const nxt = flat[(cur + delta + flat.length) % flat.length];
     this.state.activeStage = nxt.sIdx;
     this.activeDiagramIdx = nxt.dIdx;
-    this.expandedStages.add(nxt.sIdx);
+    this.ensureExpanded(pb.id, nxt.sIdx);
     saveState(this.state);
     this.render();
   }
   switchStage(idx) {
     const pb = this.getPlaybook();
     const clamped = Math.max(0, Math.min(pb.stages.length - 1, idx));
-    this.expandedStages.add(clamped);
+    this.ensureExpanded(pb.id, clamped);
     if (this.editMode && typeof this._commitSsotEdit === "function") { void this._commitSsotEdit(); this._commitSsotEdit = null; }
     this.state.activeStage = clamped;
     this.activeDiagramIdx = 0;
@@ -7082,15 +7109,23 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
     const rawStage = this.getRawStage();
     const stage = this.getEffectiveStage(pb, rawStage);
     const hasOverride = Boolean(this.overrides[this.overrideKey(pb, rawStage)]) || Boolean(this.overrides[`pbTab::${pb.id}`]);
+    const allPbs = buildLiveStepperPlaybooks();
     const shell = contentEl.createDiv({ cls: "tos-stepper-shell" });
-    const topBar = shell.createDiv({ cls: "tos-stepper-top" });
-    const tabs = topBar.createDiv({ cls: "tos-stepper-tabs" });
-    for (const item of buildLiveStepperPlaybooks()) {
-      const btn = tabs.createEl("button", {
-        cls: `tos-stepper-tab ${item.id === pb.id ? "is-active" : ""}`,
-        text: this.getTabLabel(item)
-      });
-      btn.onclick = () => this.switchPlaybook(item.id);
+    const topBar = shell.createDiv({ cls: "tos-stepper-top tos-base-top" });
+    const crumb = topBar.createDiv({ cls: "tos-base-crumb" });
+    crumb.createSpan({ cls: "tos-base-brand", text: "📖 實戰手冊" });
+    crumb.createSpan({ cls: "tos-base-sep", text: "›" });
+    crumb.createSpan({ cls: "tos-base-sec-crumb", text: this.getTabLabel(pb) });
+    crumb.createSpan({ cls: "tos-base-sep", text: "›" });
+    crumb.createSpan({ cls: "tos-base-sec-crumb", text: `0${this.state.activeStage + 1} ${stage.pill}` });
+    if (stage.diagrams && stage.diagrams.length > 0) {
+      const cIdx = Math.max(0, Math.min(stage.diagrams.length - 1, this.activeDiagramIdx));
+      const cRef = stage.diagrams[cIdx];
+      const { spec: cSpec, extra: cExtra, usingFallback: cFb } = this.resolveRef(cRef.id);
+      const rawT = (cFb && cSpec?.title) ? cSpec.title : (cExtra?.title || cSpec?.title || cRef.label || cRef.id);
+      const cleanT = String(rawT).replace(/^(?:REV|BRK|LIQ)-\d+\s*/i, "").trim();
+      crumb.createSpan({ cls: "tos-base-sep", text: "›" });
+      crumb.createSpan({ cls: "tos-base-item-crumb", text: cleanT });
     }
     const editGrp = topBar.createDiv({ cls: "tos-stepper-edit-grp" });
     if (stage.diagrams && stage.diagrams.length > 0) {
@@ -7188,6 +7223,14 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
     const main = shell.createDiv({ cls: "tos-stepper-main" });
     const leftCol = main.createDiv({ cls: "tos-stepper-left" });
     if (this.editMode) {
+      const pbSel = leftCol.createEl("select", { cls: "tos-stepper-edit-select" });
+      pbSel.style.width = "100%";
+      pbSel.style.marginBottom = "6px";
+      for (const item of allPbs) {
+        const opt = pbSel.createEl("option", { value: item.id, text: this.getTabLabel(item) });
+        if (item.id === pb.id) opt.selected = true;
+      }
+      pbSel.onchange = () => this.switchPlaybook(pbSel.value);
       const edStages = leftCol.createDiv({ cls: "tos-stepper-steps" });
       edStages.style.marginBottom = "6px";
       pb.stages.forEach((stRaw, sIdx) => {
@@ -7202,86 +7245,132 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
       this.renderDiagramEditor(leftCol, stage);
     } else {
       const outlineHdr = leftCol.createDiv({ cls: "tos-base-outline-hdr" });
-      const allExpanded = this.expandedStages.size >= pb.stages.length;
+      const allPbExpanded = this.expandedPlaybooks.size >= allPbs.length;
       const toggleAllBtn = outlineHdr.createEl("button", {
         cls: "tos-base-outline-toggle",
-        text: allExpanded ? "僅展本階" : "全部展開",
-        title: allExpanded ? "收合其餘階段，僅保留目前階段" : "展開本招全部 4 個階段"
+        text: allPbExpanded ? "僅展本招" : "全部展開",
+        title: allPbExpanded ? "收合其餘招式，僅保留目前招式" : "展開全部 5 招與各階段"
       });
       toggleAllBtn.type = "button";
       toggleAllBtn.onclick = () => {
-        if (allExpanded) {
-          this.expandedStages = new Set([this.state.activeStage]);
+        if (allPbExpanded) {
+          this.expandedPlaybooks = new Set([pb.id]);
+          this.expandedStages = new Set(pb.stages.map((_, i) => this.stageKey(pb.id, i)));
         } else {
-          this.expandedStages = new Set(pb.stages.map((_, i) => i));
+          this.expandedPlaybooks = new Set(allPbs.map((p) => p.id));
+          const allSk = new Set();
+          allPbs.forEach((p) => p.stages.forEach((_, i) => allSk.add(this.stageKey(p.id, i))));
+          this.expandedStages = allSk;
         }
         this.render();
       };
 
       const outline = leftCol.createDiv({ cls: "tos-stepper-checklist tos-base-outline" });
       let activeRowEl = null;
-      pb.stages.forEach((stRaw, sIdx) => {
-        const effSt = this.getEffectiveStage(pb, stRaw);
-        const stats = this.getStageStats(pb, stRaw);
-        const isExpanded = this.expandedStages.has(sIdx);
-        const isActiveSec = sIdx === this.state.activeStage;
-        const isAllPass = stats.total > 0 && stats.pass === stats.total && stats.veto === 0;
-        const isVeto = stats.veto > 0;
+      allPbs.forEach((pbItem) => {
+        const isActivePb = pbItem.id === pb.id;
+        const isPbOpen = this.expandedPlaybooks.has(pbItem.id);
+        const pbStats = this.getPlaybookStats(pbItem);
+        const isPbDone = pbStats.total > 0 && pbStats.pass === pbStats.total && pbStats.veto === 0;
+        const isPbVeto = pbStats.veto > 0;
 
-        const grp = outline.createDiv({ cls: `tos-base-sec-group ${isActiveSec ? "is-active-sec" : ""}` });
-        const secBtn = grp.createEl("button", {
-          cls: `tos-base-sec-hdr ${isExpanded ? "is-open" : ""}${isActiveSec ? " is-active" : ""}`
+        const pbGrp = outline.createDiv({ cls: `tos-pb-group ${isActivePb ? "is-active-pb" : ""}` });
+        const pbBtn = pbGrp.createEl("button", {
+          cls: `tos-base-sec-hdr tos-pb-hdr ${isPbOpen ? "is-open" : ""}${isActivePb ? " is-active" : ""}`
         });
-        secBtn.type = "button";
-        secBtn.createSpan({ cls: "tos-base-sec-caret", text: isExpanded ? "▾" : "▸" });
-        secBtn.createSpan({ cls: "tos-base-sec-name", text: `0${sIdx + 1} ${effSt.pill}` });
-        if (stats.total > 0) {
-          secBtn.createSpan({
-            cls: `tos-base-sec-prog${isAllPass ? " is-done" : ""}${isVeto ? " is-veto" : ""}`,
-            text: isVeto ? "紅線" : `${stats.pass}/${stats.total}`
+        pbBtn.type = "button";
+        pbBtn.createSpan({ cls: "tos-base-sec-caret", text: isPbOpen ? "▾" : "▸" });
+        pbBtn.createSpan({ cls: "tos-base-sec-name", text: this.getTabLabel(pbItem) });
+        if (pbStats.total > 0) {
+          pbBtn.createSpan({
+            cls: `tos-base-sec-prog${isPbDone ? " is-done" : ""}${isPbVeto ? " is-veto" : ""}`,
+            text: isPbVeto ? "紅線" : `${pbStats.pass}/${pbStats.total}`
           });
         }
-        secBtn.onclick = () => {
-          if (this.expandedStages.has(sIdx)) this.expandedStages.delete(sIdx);
-          else this.expandedStages.add(sIdx);
+        pbBtn.onclick = () => {
+          if (this.expandedPlaybooks.has(pbItem.id)) {
+            this.expandedPlaybooks.delete(pbItem.id);
+          } else {
+            this.expandedPlaybooks.add(pbItem.id);
+            const hasAnyStageOpen = pbItem.stages.some((_, i) => this.expandedStages.has(this.stageKey(pbItem.id, i)));
+            if (!hasAnyStageOpen) {
+              pbItem.stages.forEach((_, i) => this.expandedStages.add(this.stageKey(pbItem.id, i)));
+            }
+          }
           this.render();
         };
 
-        if (isExpanded) {
-          const itemsWrap = grp.createDiv({ cls: "tos-base-sec-items" });
-          const safeIdx = Math.max(0, Math.min(effSt.diagrams.length - 1, this.activeDiagramIdx));
-          effSt.diagrams.forEach((ref, idx) => {
-            const { spec } = this.resolveRef(ref.id);
-            const st = this.getItemStatus(pb, effSt, ref);
-            const isCur = isActiveSec && idx === safeIdx;
-            const btn = itemsWrap.createEl("button", {
-              cls: `tos-stepper-check-item tos-base-outline-item ${isCur ? "is-active" : ""}${st === "pass" ? " is-pass" : ""}${st === "veto" ? " is-veto" : ""}`
+        if (isPbOpen) {
+          const pbBody = pbGrp.createDiv({ cls: "tos-pb-body" });
+          pbItem.stages.forEach((stRaw, sIdx) => {
+            const effSt = this.getEffectiveStage(pbItem, stRaw);
+            const stats = this.getStageStats(pbItem, stRaw);
+            const sk = this.stageKey(pbItem.id, sIdx);
+            const isExpanded = this.expandedStages.has(sk);
+            const isActiveSec = isActivePb && sIdx === this.state.activeStage;
+            const isAllPass = stats.total > 0 && stats.pass === stats.total && stats.veto === 0;
+            const isVeto = stats.veto > 0;
+
+            const stGrp = pbBody.createDiv({ cls: `tos-pb-stage-group ${isActiveSec ? "is-active-sec" : ""}` });
+            const secBtn = stGrp.createEl("button", {
+              cls: `tos-pb-stage-hdr ${isExpanded ? "is-open" : ""}${isActiveSec ? " is-active" : ""}`
             });
-            btn.type = "button";
-            const dot = btn.createSpan({
-              cls: `tos-stepper-check-state${st ? " is-" + st : ""}`,
-              text: st === "pass" ? "\u2713" : st === "veto" ? "\u2715" : "\u25CB",
-              title: "\u9EDE\u64CA\u5207\u63DB\u901A\u904E / \u672A\u9A57"
-            });
-            dot.onclick = (ev) => {
-              ev.stopPropagation();
-              this.state.activeStage = sIdx;
-              this.activeDiagramIdx = idx;
-              saveState(this.state);
-              this.setItemStatus(pb, effSt, ref, st === "pass" ? "" : "pass");
+            secBtn.type = "button";
+            secBtn.createSpan({ cls: "tos-base-sec-caret", text: isExpanded ? "▾" : "▸" });
+            secBtn.createSpan({ cls: "tos-base-sec-name", text: `0${sIdx + 1} ${effSt.pill}` });
+            if (stats.total > 0) {
+              secBtn.createSpan({
+                cls: `tos-base-sec-prog${isAllPass ? " is-done" : ""}${isVeto ? " is-veto" : ""}`,
+                text: isVeto ? "紅線" : `${stats.pass}/${stats.total}`
+              });
+            }
+            secBtn.onclick = () => {
+              if (this.expandedStages.has(sk)) this.expandedStages.delete(sk);
+              else this.expandedStages.add(sk);
               this.render();
             };
-            const shortTitle = String(spec?.title || ref.label || ref.id)
-              .replace(/^(?:REV|BRK|LIQ)-\d+\s*/i, "")
-              .trim();
-            btn.createSpan({ cls: "tos-stepper-check-title", text: shortTitle });
-            btn.onclick = () => {
-              this.state.activeStage = sIdx;
-              this.activeDiagramIdx = idx;
-              saveState(this.state);
-              this.render();
-            };
-            if (isCur) activeRowEl = btn;
+
+            if (isExpanded) {
+              const itemsWrap = stGrp.createDiv({ cls: "tos-pb-stage-items" });
+              const safeIdx = Math.max(0, Math.min(effSt.diagrams.length - 1, this.activeDiagramIdx));
+              effSt.diagrams.forEach((ref, idx) => {
+                const { spec } = this.resolveRef(ref.id);
+                const st = this.getItemStatus(pbItem, effSt, ref);
+                const isCur = isActiveSec && idx === safeIdx;
+                const btn = itemsWrap.createEl("button", {
+                  cls: `tos-stepper-check-item tos-base-outline-item ${isCur ? "is-active" : ""}${st === "pass" ? " is-pass" : ""}${st === "veto" ? " is-veto" : ""}`
+                });
+                btn.type = "button";
+                const dot = btn.createSpan({
+                  cls: `tos-stepper-check-state${st ? " is-" + st : ""}`,
+                  text: st === "pass" ? "\u2713" : st === "veto" ? "\u2715" : "\u25CB",
+                  title: "\u9EDE\u64CA\u5207\u63DB\u901A\u904E / \u672A\u9A57"
+                });
+                dot.onclick = (ev) => {
+                  ev.stopPropagation();
+                  this.state.playbookId = pbItem.id;
+                  this.state.activeStage = sIdx;
+                  this.activeDiagramIdx = idx;
+                  this.ensureExpanded(pbItem.id, sIdx);
+                  saveState(this.state);
+                  this.setItemStatus(pbItem, effSt, ref, st === "pass" ? "" : "pass");
+                  this.render();
+                };
+                const shortTitle = String(spec?.title || ref.label || ref.id)
+                  .replace(/^(?:REV|BRK|LIQ)-\d+\s*/i, "")
+                  .trim();
+                btn.createSpan({ cls: "tos-stepper-check-title", text: shortTitle });
+                btn.onclick = () => {
+                  this.state.playbookId = pbItem.id;
+                  this.state.activeStage = sIdx;
+                  this.activeDiagramIdx = idx;
+                  this.ensureExpanded(pbItem.id, sIdx);
+                  saveState(this.state);
+                  this.render();
+                };
+                if (isCur) activeRowEl = btn;
+              });
+            }
           });
         }
       });

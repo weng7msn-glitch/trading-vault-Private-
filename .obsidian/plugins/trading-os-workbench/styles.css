@@ -13434,3 +13434,68 @@ body.theme-light .tos-base-sec-hdr:hover {
   font-weight: 700;
   color: var(--text-normal);
 }
+
+/* 實戰手冊 3 層折疊大綱（招式 → 階段 → 條目） */
+.tos-pb-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 5px;
+}
+.tos-pb-hdr {
+  padding: 8px 10px;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+.tos-pb-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 2px 0 2px 6px;
+  margin-left: 8px;
+  border-left: 2px solid color-mix(in srgb, var(--tos-accent-green, #089981) 26%, var(--background-modifier-border));
+}
+.tos-pb-stage-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tos-pb-stage-hdr {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.tos-pb-stage-hdr:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-normal);
+}
+body.theme-light .tos-pb-stage-hdr:hover {
+  background: rgba(0, 0, 0, 0.045);
+}
+.tos-pb-stage-hdr.is-active {
+  color: var(--text-normal);
+  background: color-mix(in srgb, var(--tos-accent-green, #089981) 9%, transparent);
+  border-color: color-mix(in srgb, var(--tos-accent-green, #089981) 30%, transparent);
+}
+.tos-pb-stage-hdr.is-active .tos-base-sec-caret {
+  color: var(--tos-accent-green, #089981);
+}
+.tos-pb-stage-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 0 3px 6px;
+  margin-left: 8px;
+  border-left: 1px solid var(--background-modifier-border);
+}
