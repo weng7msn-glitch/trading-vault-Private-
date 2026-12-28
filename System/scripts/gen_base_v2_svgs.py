@@ -1092,67 +1092,78 @@ def gen_mmx_02() -> str:
 
 
 # ==============================================================================
-# 19. ENV-01：全球四大交易時段（GMT+8）與品種活躍紅線（新手村 2.3 ＋ 清單 09・全寬）
+# 19. ENV-01：紐約交易日（17:00→17:00 NY）三大 Killzones 與展期紅線（全寬）
 # ==============================================================================
 def gen_env_01() -> str:
-    # 24H GMT+8 流動性與波動能量曲線 (x: 60..1140 對應 00:00..24:00)
-    def hx(hr: float) -> float:
-        return 60.0 + (hr / 24.0) * 1080.0
+    # 唯一主軸：紐約交易日 24H（offset 0 = 17:00 NY 換日 → offset 24 = 次日 17:00 NY）
+    def ox(offset_h: float) -> float:
+        return 56.0 + (offset_h / 24.0) * 1088.0
 
-    # 流動性曲線高度 (y: 440 低 .. 150 高)
-    curve_hrs = [0, 2, 4, 5, 6, 7, 8, 10, 12, 14, 15, 16, 17, 19, 20, 21.5, 22.5, 23.5, 24]
-    curve_vol = [250, 320, 370, 415, 425, 405, 340, 315, 325, 310, 235, 215, 195, 180, 158, 142, 155, 205, 245]
-    pts = " ".join(f"{hx(h):.1f},{v:.1f}" for h, v in zip(curve_hrs, curve_vol))
-    area_pts = f"{hx(0):.1f},440.0 " + pts + f" {hx(24):.1f},440.0"
+    # 流動性曲線高度限定在 y=185..432（確保與頂部標籤 y=126..152 保持 >= 33px 乾淨留白，零壓線！）
+    pts_data = [
+        (0.0, 424), (1.0, 430), (2.0, 408),   # 17:00-19:00 NY 展期低量
+        (3.0, 355), (4.5, 340), (6.0, 348),   # 19:00-23:00 NY 亞盤 KZ
+        (7.0, 352), (8.0, 265), (9.5, 222), (11.0, 208), (12.0, 232),  # 01:00-05:00 NY 倫敦 KZ
+        (14.0, 270), (15.5, 225), (16.5, 186), (17.5, 194), (18.0, 212),  # 09:30-11:00 NY 美指 KZ
+        (20.0, 290), (22.0, 355), (24.0, 424),
+    ]
+    pts = " ".join(f"{ox(h):.1f},{v:.1f}" for h, v in pts_data)
+    area_pts = f"{ox(0):.1f},440.0 " + pts + f" {ox(24):.1f},440.0"
 
+    # 刻度：(offset_from_17NY, NY_label)
+    tick_specs = [
+        (0.0, "17:00"), (2.0, "19:00"), (6.0, "23:00"),
+        (8.0, "01:00"), (12.0, "05:00"), (16.5, "09:30"),
+        (18.0, "11:00"), (24.0, "17:00"),
+    ]
     ticks = "\n".join(
-        f'  <line x1="{hx(h):.1f}" y1="440" x2="{hx(h):.1f}" y2="448" stroke="#64748B" stroke-width="1.2"/>\n'
-        f'  <text x="{hx(h):.1f}" y="466" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">{h:02d}:00</text>'
-        for h in [0, 5, 7, 8, 15, 17, 20, 21, 23, 24]
+        f'  <line x1="{ox(off):.1f}" y1="440" x2="{ox(off):.1f}" y2="448" stroke="#64748B" stroke-width="1.2"/>\n'
+        f'  <text x="{ox(off):.1f}" y="466" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">{lbl}</text>'
+        for off, lbl in tick_specs
     )
 
-    body = f'''  <text x="26" y="66" fill="#E2E8F0" font-size="{FONT_L1}" font-weight="800"><tspan fill="{GREEN_TXT}">① 重兵押 15:00 倫敦起勢 ＆ 17:00–23:00 歐美重疊</tspan> ｜ <tspan fill="{RED_TXT}">② 避開 05:00–07:00 Rollover 展期</tspan></text>
+    body = f'''  <text x="26" y="66" fill="#E2E8F0" font-size="{FONT_L1}" font-weight="800"><tspan fill="{COLOR_TF}">① 鎖定紐約基準三大 Killzones（NY 時區）</tspan> ｜ <tspan fill="{RED_TXT}">② 避開 17:00–19:00 NY 換日展期</tspan></text>
 
   <rect x="26" y="88" width="1148" height="398" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.45"/>
 
-  <rect x="{hx(5):.1f}" y="106" width="{hx(7) - hx(5):.1f}" height="334" fill="{EMA50_RED}" fill-opacity="0.14" stroke="{EMA50_RED}" stroke-width="1.1" stroke-opacity="0.45"/>
-  <text x="{hx(6):.1f}" y="128" fill="{RED_TXT}" font-size="13.5" font-weight="800" text-anchor="middle">展期禁區</text>
-  <text x="{hx(6):.1f}" y="146" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="middle">點差暴寬</text>
+  <rect x="{ox(0):.1f}" y="106" width="{ox(2) - ox(0):.1f}" height="334" fill="{EMA50_RED}" fill-opacity="0.14" stroke="{EMA50_RED}" stroke-width="1.1" stroke-opacity="0.45"/>
+  <text x="{ox(1):.1f}" y="128" fill="{RED_TXT}" font-size="13.5" font-weight="800" text-anchor="middle">換日展期</text>
+  <text x="{ox(1):.1f}" y="148" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="middle">點差暴寬</text>
 
-  <rect x="{hx(8):.1f}" y="106" width="{hx(15) - hx(8):.1f}" height="334" fill="{COLOR_ASIA}" fill-opacity="0.07"/>
-  <text x="{hx(11.5):.1f}" y="128" fill="{COLOR_ASIA}" font-size="14" font-weight="800" text-anchor="middle">東京亞盤（08:00–17:00）</text>
-  <text x="{hx(11.5):.1f}" y="148" fill="#94A3B8" font-size="13.5" font-weight="600" text-anchor="middle">日圓・澳紐相對活躍</text>
+  <rect x="{ox(2):.1f}" y="106" width="{ox(6) - ox(2):.1f}" height="334" fill="{COLOR_ASIA}" fill-opacity="0.10" stroke="{COLOR_ASIA}" stroke-width="1.0" stroke-opacity="0.38"/>
+  <text x="{ox(4):.1f}" y="128" fill="{COLOR_ASIA}" font-size="14.5" font-weight="800" text-anchor="middle">亞洲盤 KZ（19–23）</text>
+  <text x="{ox(4):.1f}" y="148" fill="#94A3B8" font-size="13.5" font-weight="600" text-anchor="middle">定 ASH / ASL 區間</text>
 
-  <rect x="{hx(15):.1f}" y="106" width="{hx(17) - hx(15):.1f}" height="334" fill="{COLOR_OB}" fill-opacity="0.09"/>
-  <text x="{hx(16):.1f}" y="128" fill="{AMBER_TXT}" font-size="13.5" font-weight="800" text-anchor="middle">倫敦起勢</text>
+  <rect x="{ox(8):.1f}" y="106" width="{ox(12) - ox(8):.1f}" height="334" fill="{GREEN_OB}" fill-opacity="0.13" stroke="{GREEN_OB}" stroke-width="1.1" stroke-opacity="0.45"/>
+  <text x="{ox(10):.1f}" y="128" fill="{GREEN_TXT}" font-size="14.5" font-weight="800" text-anchor="middle">倫敦盤 KZ（01–05）</text>
+  <text x="{ox(10):.1f}" y="148" fill="#94A3B8" font-size="13.5" font-weight="600" text-anchor="middle">外匯放量・掃亞盤</text>
 
-  <rect x="{hx(17):.1f}" y="106" width="{hx(23) - hx(17):.1f}" height="334" fill="{GREEN_OB}" fill-opacity="0.14" stroke="{GREEN_OB}" stroke-width="1.2" stroke-opacity="0.48"/>
-  <text x="{hx(20):.1f}" y="128" fill="{GREEN_TXT}" font-size="{FONT_L2}" font-weight="800" text-anchor="middle">黃金歐美重疊窗（17:00–23:00）</text>
-
-  <line x1="{hx(21.5):.1f}" y1="142" x2="{hx(21.5):.1f}" y2="440" stroke="{PURPLE_PIVOT}" stroke-width="1.8" stroke-dasharray="5,4"/>
-  <text x="{hx(21.5) - 8:.1f}" y="170" fill="{PURPLE_PIVOT}" font-size="13.5" font-weight="800" text-anchor="end">09:30 NY 美股開盤（夏21:30 / 冬22:30）</text>
+  <rect x="{ox(16.5):.1f}" y="106" width="{ox(18) - ox(16.5):.1f}" height="334" fill="{PURPLE_PIVOT}" fill-opacity="0.16" stroke="{PURPLE_PIVOT}" stroke-width="1.2" stroke-opacity="0.55"/>
+  <text x="{ox(17.25):.1f}" y="128" fill="{PURPLE_PIVOT}" font-size="14.5" font-weight="800" text-anchor="middle">美指 KZ</text>
+  <text x="{ox(17.25):.1f}" y="148" fill="{PURPLE_PIVOT}" font-size="13.5" font-weight="700" text-anchor="middle">09:30–11:00</text>
 
   <polygon points="{area_pts}" fill="{COLOR_TF}" fill-opacity="0.10"/>
   <polyline points="{pts}" fill="none" stroke="{COLOR_TF}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="60" y1="440" x2="1140" y2="440" stroke="#64748B" stroke-width="1.4"/>
+  <line x1="56" y1="440" x2="1144" y2="440" stroke="#64748B" stroke-width="1.4"/>
 {ticks}
+  <text x="1158" y="482" fill="{COLOR_TF}" font-size="13.5" font-weight="700" text-anchor="end">▲ 全軸統一：紐約交易日時間（America/New_York・17:00 換日）</text>
 
-  <rect x="26" y="502" width="370" height="106" rx="6" fill="#19202D" fill-opacity="0.55" stroke="#3B455B" stroke-width="1"/>
-  <text x="44" y="530" fill="{COLOR_TF}" font-size="15.5" font-weight="800">29 課紐約基準 Killzones（自動切冬夏令）</text>
-  <text x="44" y="556" fill="#CBD5E1" font-size="13.5" font-weight="600">亞 19–23 NY ｜ 倫 01–05 NY ｜ 美 09:30–11:00 NY</text>
-  <text x="44" y="582" fill="#94A3B8" font-size="13.5" font-weight="600">夏令 EDT +12h ／ 冬令 EST +13h（台北晚 1 小時）</text>
+  <rect x="26" y="502" width="370" height="106" rx="6" fill="#19202D" fill-opacity="0.55" stroke="{COLOR_ASIA}" stroke-width="1" stroke-opacity="0.42"/>
+  <text x="44" y="530" fill="{COLOR_ASIA}" font-size="15.5" font-weight="800">AS 亞洲盤｜19:00–23:00 NY</text>
+  <text x="44" y="556" fill="#CBD5E1" font-size="13.5" font-weight="600">台北換算：夏令 07:00–11:00 ／ 冬令 08:00–12:00</text>
+  <text x="44" y="582" fill="#94A3B8" font-size="13.5" font-weight="600">標記 ASH / ASL 流動性區間，少追突破</text>
 
-  <rect x="414" y="502" width="372" height="106" rx="6" fill="#19202D" fill-opacity="0.55" stroke="{PURPLE_PIVOT}" stroke-width="1" stroke-opacity="0.45"/>
-  <text x="432" y="530" fill="{PURPLE_PIVOT}" font-size="15.5" font-weight="800">美股指數（US100 / US30 / US500）</text>
-  <text x="432" y="556" fill="#CBD5E1" font-size="13.5" font-weight="600">嚴守 09:30 NY（夏 21:30 / 冬 22:30）開盤後出手</text>
-  <text x="432" y="582" fill="#94A3B8" font-size="13.5" font-weight="600">開盤前流動性稀薄，易出現假動作掃損</text>
+  <rect x="414" y="502" width="372" height="106" rx="6" fill="#19202D" fill-opacity="0.55" stroke="{GREEN_OB}" stroke-width="1" stroke-opacity="0.45"/>
+  <text x="432" y="530" fill="{GREEN_TXT}" font-size="15.5" font-weight="800">GB 倫敦盤｜01:00–05:00 NY</text>
+  <text x="432" y="556" fill="#CBD5E1" font-size="13.5" font-weight="600">台北換算：夏令 13:00–17:00 ／ 冬令 14:00–18:00</text>
+  <text x="432" y="582" fill="#94A3B8" font-size="13.5" font-weight="600">外匯主力放量起點，優先觀察掃亞盤假突破</text>
 
-  <rect x="804" y="502" width="370" height="106" rx="6" fill="#23161D" fill-opacity="0.48" stroke="{EMA50_RED}" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="822" y="530" fill="{RED_TXT}" font-size="15.5" font-weight="800">× 清晨 05:00–07:00 Rollover 展期</text>
-  <text x="822" y="556" fill="#CBD5E1" font-size="13.5" font-weight="600">銀行結算點差驟增・極易無故掃穿止損</text>
-  <text x="822" y="582" fill="#94A3B8" font-size="13.5" font-weight="600">短線單睡前主動評估減倉或避開展期窗口</text>
+  <rect x="804" y="502" width="370" height="106" rx="6" fill="#19202D" fill-opacity="0.55" stroke="{PURPLE_PIVOT}" stroke-width="1" stroke-opacity="0.48"/>
+  <text x="822" y="530" fill="{PURPLE_PIVOT}" font-size="15.5" font-weight="800">US 美指盤｜09:30–11:00 NY</text>
+  <text x="822" y="556" fill="#CBD5E1" font-size="13.5" font-weight="600">台北換算：夏令 21:30–23:00 ／ 冬令 22:30–00:00</text>
+  <text x="822" y="582" fill="#94A3B8" font-size="13.5" font-weight="600">US100/US30 必等 09:30 NY 開盤・禁扛 17:00 展期</text>
 '''
-    return svg_shell("ENV-01", "GMT+8 全天", {"judge": "判｜15:00放量與17:00–23:00黃金窗", "act": "做｜美指必等21:30・順活躍時段", "ban": "禁｜禁05:00–07:00展期扛窄損"}, body, split=False)
+    return svg_shell("ENV-01", "NY 基準時區", {"judge": "判｜全軸統一 NY 三大 Killzones", "act": "做｜順亞/倫/美 NY 窗口出擊", "ban": "禁｜禁美指搶跑與 17:00 NY 展期"}, body, split=False)
 
 
 # ==============================================================================
