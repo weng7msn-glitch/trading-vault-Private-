@@ -13393,6 +13393,16 @@ body.theme-light .tos-base-sec-hdr.is-active {
   border-color: rgba(15, 23, 42, 0.18);
   background: rgba(15, 23, 42, 0.055);
 }
+.tos-base-sec-hdr.is-active:not(.tos-pb-hdr) {
+  border-color: rgba(52, 211, 153, 0.55);
+  background: rgba(16, 185, 129, 0.08);
+  color: #34d399;
+}
+body.theme-light .tos-base-sec-hdr.is-active:not(.tos-pb-hdr) {
+  border-color: rgba(5, 150, 105, 0.48);
+  background: rgba(5, 150, 105, 0.08);
+  color: #059669;
+}
 .tos-base-sec-caret {
   width: 12px;
   font-size: 11px;
