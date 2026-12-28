@@ -1041,6 +1041,222 @@ def gen_mmx_01() -> str:
     return svg_shell("MMX-01", "4H / 1H", {"judge": "判｜MMXM 賣方掃低轉買方曲線", "act": "做｜等底部反轉順買方直攻原高", "ban": "禁｜禁賣方接刀與原高尾端追多"}, body, split=True)
 
 
+# ==============================================================================
+# 18. MMX-02：V 型態極端加速鎖利與起跌原點止盈（清單 04）
+# ==============================================================================
+def gen_mmx_02() -> str:
+    # V 型態：起跌原點急殺 → 底部無橫盤直接強動能 V 反拉回起跌原點
+    closes = [107.6, 105.0, 102.2, 99.2, 96.4, 94.8, 97.6, 100.8, 104.0, 107.2, 108.0, 106.2]
+    candles = build_continuous_candles(
+        closes, open0=108.4,
+        overrides={
+            0: (108.4, 108.8, 107.0, 107.6),  # 起跌原點
+            5: (96.4, 96.8, 94.2, 94.8),      # V 尖底
+            6: (94.8, 98.2, 94.6, 97.6),      # 強動能直接 V 反
+            9: (104.0, 107.8, 103.6, 107.2),  # 直達起跌原點（止盈鎖利）
+        },
+    )
+    b = auto_bounds(42, 764, 100, 592, candles, extra_prices=[93.2, 109.8], pad_top_ratio=0.06, pad_bot_ratio=0.06)
+
+    # 右上：V 反強動能中途逆勢空單被拉爆
+    rc1 = build_continuous_candles([103.0, 99.6, 96.6, 99.8, 103.2, 106.4], open0=104.2)
+    rb1 = auto_bounds(832, 1158, 92, 294, rc1, extra_prices=[95.8, 107.4], pad_x=24)
+
+    # 右下：抵達起跌原點不鎖利，利潤全吐回
+    rc2 = build_continuous_candles([97.4, 101.0, 104.6, 107.4, 103.6, 99.8], open0=96.4)
+    rb2 = auto_bounds(832, 1158, 392, 594, rc2, extra_prices=[95.6, 108.4], pad_x=24)
+
+    body = f'''  <text x="42" y="68" fill="#E2E8F0" font-size="{FONT_L1}" font-weight="800"><tspan fill="{AMBER_TXT}">① 識別 V 型強動能釋放</tspan> → <tspan fill="{GREEN_TXT}">② 極端加速鎖利・起跌原點止盈</tspan></text>
+
+{h_zone(42, 764, b.py(108.8), b.py(107.0), COLOR_OB, 0.16, 0.62)}
+  <text x="756" y="{b.py(108.8) - 8:.1f}" fill="{AMBER_TXT}" font-size="{FONT_L3}" font-weight="800" text-anchor="end">起跌原點（V 型態核心止盈目標 ✓）</text>
+
+{draw_candles(b, candles, width=22.0, hl={5: CYAN_BOS, 6: GREEN_TXT, 9: AMBER_TXT})}
+  <path d="M {b.bx(1):.1f} {b.py(105.6):.1f} L {b.bx(5):.1f} {b.py(94.4):.1f} L {b.bx(9):.1f} {b.py(107.0):.1f}" fill="none" stroke="{COLOR_TF}" stroke-width="2.0" stroke-dasharray="6,4"/>
+{badge(b.bx(5), b.py(94.2) + 24, "1", "judge")}
+  <text x="{b.bx(5) + 22:.1f}" y="{b.py(94.2) + 29:.1f}" fill="{COLOR_TF}" font-size="13.5" font-weight="800">無橫盤直接 V 反急拉</text>
+{badge(b.bx(9), b.py(107.8) - 24, "2", "act")}
+  <text x="{b.bx(9) - 20:.1f}" y="{b.py(107.8) - 18:.1f}" fill="{GREEN_TXT}" font-size="13.5" font-weight="800" text-anchor="end">極端加速・果斷鎖利</text>
+
+{veto_card_shell(30, 282, "× V 反中途逆勢硬空", "強動能釋放直接碾壓")}
+{draw_candles(rb1, rc1, width=18.0, hl={3: EMA50_RED})}
+  <text x="1152" y="{rb1.py(97.2):.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="end">擋火車逆空秒掃損</text>
+
+{veto_card_shell(330, 282, "× 到起跌原點不鎖利", "急拉後反殺利潤回吐")}
+{h_zone(830, 1160, rb2.py(107.8), rb2.py(106.4), COLOR_OB, 0.15, 0.55)}
+{draw_candles(rb2, rc2, width=18.0, hl={4: EMA50_RED})}
+  <text x="1152" y="{rb2.py(97.2):.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="end">貪心不平全數吐回</text>
+'''
+    return svg_shell("MMX-02", "4H / 1H", {"judge": "判｜V型強動能釋放與起跌原點", "act": "做｜持倉加速即鎖利原點止盈", "ban": "禁｜禁逆V反硬空與原點不鎖利"}, body, split=True)
+
+
+# ==============================================================================
+# 19. ENV-01：全球四大交易時段（GMT+8）與品種活躍紅線（新手村 2.3 ＋ 清單 09・全寬）
+# ==============================================================================
+def gen_env_01() -> str:
+    # 24H GMT+8 流動性與波動能量曲線 (x: 60..1140 對應 00:00..24:00)
+    def hx(hr: float) -> float:
+        return 60.0 + (hr / 24.0) * 1080.0
+
+    # 流動性曲線高度 (y: 440 低 .. 150 高)
+    curve_hrs = [0, 2, 4, 5, 6, 7, 8, 10, 12, 14, 15, 16, 17, 19, 20, 21.5, 22.5, 23.5, 24]
+    curve_vol = [250, 320, 370, 415, 425, 405, 340, 315, 325, 310, 235, 215, 195, 180, 158, 142, 155, 205, 245]
+    pts = " ".join(f"{hx(h):.1f},{v:.1f}" for h, v in zip(curve_hrs, curve_vol))
+    area_pts = f"{hx(0):.1f},440.0 " + pts + f" {hx(24):.1f},440.0"
+
+    ticks = "\n".join(
+        f'  <line x1="{hx(h):.1f}" y1="440" x2="{hx(h):.1f}" y2="448" stroke="#64748B" stroke-width="1.2"/>\n'
+        f'  <text x="{hx(h):.1f}" y="466" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">{h:02d}:00</text>'
+        for h in [0, 5, 7, 8, 15, 17, 20, 21, 23, 24]
+    )
+
+    body = f'''  <text x="26" y="66" fill="#E2E8F0" font-size="{FONT_L1}" font-weight="800"><tspan fill="{GREEN_TXT}">① 重兵押 15:00 倫敦起勢 ＆ 17:00–23:00 歐美重疊</tspan> ｜ <tspan fill="{RED_TXT}">② 避開 05:00–07:00 Rollover 展期</tspan></text>
+
+  <rect x="26" y="88" width="1148" height="398" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.45"/>
+
+  <rect x="{hx(5):.1f}" y="106" width="{hx(7) - hx(5):.1f}" height="334" fill="{EMA50_RED}" fill-opacity="0.14" stroke="{EMA50_RED}" stroke-width="1.1" stroke-opacity="0.45"/>
+  <text x="{hx(6):.1f}" y="128" fill="{RED_TXT}" font-size="13.5" font-weight="800" text-anchor="middle">展期禁區</text>
+  <text x="{hx(6):.1f}" y="146" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="middle">點差暴寬</text>
+
+  <rect x="{hx(8):.1f}" y="106" width="{hx(15) - hx(8):.1f}" height="334" fill="{COLOR_ASIA}" fill-opacity="0.07"/>
+  <text x="{hx(11.5):.1f}" y="128" fill="{COLOR_ASIA}" font-size="14" font-weight="800" text-anchor="middle">東京亞盤（08:00–17:00）</text>
+  <text x="{hx(11.5):.1f}" y="148" fill="#94A3B8" font-size="13.5" font-weight="600" text-anchor="middle">日圓・澳紐相對活躍</text>
+
+  <rect x="{hx(15):.1f}" y="106" width="{hx(17) - hx(15):.1f}" height="334" fill="{COLOR_OB}" fill-opacity="0.09"/>
+  <text x="{hx(16):.1f}" y="128" fill="{AMBER_TXT}" font-size="13.5" font-weight="800" text-anchor="middle">倫敦起勢</text>
+
+  <rect x="{hx(17):.1f}" y="106" width="{hx(23) - hx(17):.1f}" height="334" fill="{GREEN_OB}" fill-opacity="0.14" stroke="{GREEN_OB}" stroke-width="1.2" stroke-opacity="0.48"/>
+  <text x="{hx(20):.1f}" y="128" fill="{GREEN_TXT}" font-size="{FONT_L2}" font-weight="800" text-anchor="middle">黃金歐美重疊窗（17:00–23:00）</text>
+
+  <line x1="{hx(21.5):.1f}" y1="142" x2="{hx(21.5):.1f}" y2="440" stroke="{PURPLE_PIVOT}" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <text x="{hx(21.5) - 8:.1f}" y="170" fill="{PURPLE_PIVOT}" font-size="13.5" font-weight="800" text-anchor="end">21:30 美股開盤（美指必等）</text>
+
+  <polygon points="{area_pts}" fill="{COLOR_TF}" fill-opacity="0.10"/>
+  <polyline points="{pts}" fill="none" stroke="{COLOR_TF}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="60" y1="440" x2="1140" y2="440" stroke="#64748B" stroke-width="1.4"/>
+{ticks}
+
+  <rect x="26" y="502" width="370" height="106" rx="6" fill="#19202D" fill-opacity="0.55" stroke="#3B455B" stroke-width="1"/>
+  <text x="44" y="530" fill="{COLOR_TF}" font-size="15.5" font-weight="800">外匯主流（EUR / GBP / JPY）</text>
+  <text x="44" y="556" fill="#CBD5E1" font-size="13.5" font-weight="600">15:00 倫敦開盤起篩選・17:00–23:00 最窄點差</text>
+  <text x="44" y="582" fill="#94A3B8" font-size="13.5" font-weight="600">亞盤多橫盤吸籌，切忌在低量區追突破</text>
+
+  <rect x="414" y="502" width="372" height="106" rx="6" fill="#19202D" fill-opacity="0.55" stroke="{PURPLE_PIVOT}" stroke-width="1" stroke-opacity="0.45"/>
+  <text x="432" y="530" fill="{PURPLE_PIVOT}" font-size="15.5" font-weight="800">美股指數（US100 / US30 / US500）</text>
+  <text x="432" y="556" fill="#CBD5E1" font-size="13.5" font-weight="600">嚴守 21:30 美股正式開盤後再出手</text>
+  <text x="432" y="582" fill="#94A3B8" font-size="13.5" font-weight="600">開盤前流動性稀薄，易出現假動作掃損</text>
+
+  <rect x="804" y="502" width="370" height="106" rx="6" fill="#23161D" fill-opacity="0.48" stroke="{EMA50_RED}" stroke-width="1" stroke-opacity="0.42"/>
+  <text x="822" y="530" fill="{RED_TXT}" font-size="15.5" font-weight="800">× 清晨 05:00–07:00 Rollover 展期</text>
+  <text x="822" y="556" fill="#CBD5E1" font-size="13.5" font-weight="600">銀行結算點差驟增・極易無故掃穿止損</text>
+  <text x="822" y="582" fill="#94A3B8" font-size="13.5" font-weight="600">短線單睡前主動評估減倉或避開展期窗口</text>
+'''
+    return svg_shell("ENV-01", "GMT+8 全天", {"judge": "判｜15:00放量與17:00–23:00黃金窗", "act": "做｜美指必等21:30・順活躍時段", "ban": "禁｜禁05:00–07:00展期扛窄損"}, body, split=False)
+
+
+# ==============================================================================
+# 20. RSK-01：期望值與 R 倍數爆發數學（新手村 3.1 ＋ v5 Day 4・全寬雙區）
+# ==============================================================================
+def gen_rsk_01() -> str:
+    # 左框：R 倍數階梯對比（常規 -1R 累積 20R vs 1:1 主動砍半 -0.5R 躍升 70R）
+    # x: 70..540 (0..100 筆), y: 540..150 (0R..80R)
+    def lx(n: float) -> float: return 74.0 + (n / 100.0) * 468.0
+    def ly(r: float) -> float: return 536.0 - (r / 80.0) * 370.0
+
+    pts_norm = " ".join(f"{lx(n):.1f},{ly(r):.1f}" for n, r in [(0, 0), (20, 4), (40, 8), (60, 11), (80, 16), (100, 20)])
+    pts_half = " ".join(f"{lx(n):.1f},{ly(r):.1f}" for n, r in [(0, 0), (20, 12), (40, 25), (60, 40), (80, 56), (100, 70)])
+
+    # 右框：新手期望落差曲線（線性幻想 vs 現實指數複利：前期慢磨 → 破千圖爆發）
+    def rx(t: float) -> float: return 662.0 + (t / 6.0) * 474.0
+    def ry(v: float) -> float: return 536.0 - (v / 100.0) * 370.0
+
+    pts_dream = f"{rx(0):.1f},{ry(0):.1f} {rx(6):.1f},{ry(88):.1f}"
+    pts_real = " ".join(f"{rx(t):.1f},{ry(v):.1f}" for t, v in [(0, 0), (1, 4), (2, 10), (3, 20), (4, 38), (5, 65), (6, 96)])
+
+    body = f'''  <text x="26" y="66" fill="#E2E8F0" font-size="{FONT_L1}" font-weight="800"><tspan fill="{GREEN_TXT}">① 1:3R 正期望值 ＋ 1:1 砍半至 -0.5R（20R → 70R）</tspan> ｜ <tspan fill="{AMBER_TXT}">② 拒絕高估短期・低估長期</tspan></text>
+
+  <rect x="26" y="88" width="562" height="522" fill="#19202D" fill-opacity="0.45" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
+  <text x="48" y="120" fill="#E2E8F0" font-size="17.5" font-weight="800">R 倍數爆發引擎（勝率 50%～60% × 目標 ≥ 3R）</text>
+  <line x1="74" y1="536" x2="546" y2="536" stroke="#64748B" stroke-width="1.4"/>
+  <line x1="74" y1="160" x2="74" y2="536" stroke="#64748B" stroke-width="1.4"/>
+  <polyline points="{pts_norm}" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-dasharray="6,4"/>
+  <text x="542" y="{ly(20) - 10:.1f}" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="end">硬扛滿損 -1R：約 +20R</text>
+  <polyline points="{pts_half}" fill="none" stroke="{GREEN_TXT}" stroke-width="3.0" stroke-linecap="round"/>
+  <circle cx="{lx(100):.1f}" cy="{ly(70):.1f}" r="5.5" fill="{GREEN_TXT}"/>
+  <text x="542" y="{ly(70) - 12:.1f}" fill="{GREEN_TXT}" font-size="{FONT_L2}" font-weight="800" text-anchor="end">主動砍半 -0.5R：躍升 +70R ✓</text>
+  <text x="310" y="564" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle">大數樣本（100 筆嚴格執行交易）</text>
+  <text x="48" y="592" fill="{COLOR_TF}" font-size="13.5" font-weight="700">核心公式：期望值 EV ＝（勝率 × 平均獲利 R）－（敗率 × 平均虧損 R）＞ 0</text>
+{badge(562, 114, "1", "act")}
+
+  <rect x="612" y="88" width="562" height="522" fill="#19202D" fill-opacity="0.45" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
+  <text x="634" y="120" fill="#E2E8F0" font-size="17.5" font-weight="800">期望落差陷阱（6 年磨礪・1,000 張圖的指數爆發）</text>
+  <line x1="662" y1="536" x2="1138" y2="536" stroke="#64748B" stroke-width="1.4"/>
+  <line x1="662" y1="160" x2="662" y2="536" stroke="#64748B" stroke-width="1.4"/>
+  <polyline points="{pts_dream}" fill="none" stroke="{RED_TXT}" stroke-width="2.0" stroke-dasharray="6,4" stroke-opacity="0.8"/>
+  <text x="860" y="{ry(56):.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="middle">新手幻想：短期線性暴富</text>
+  <polyline points="{pts_real}" fill="none" stroke="{AMBER_TXT}" stroke-width="3.0" stroke-linecap="round"/>
+  <circle cx="{rx(6):.1f}" cy="{ry(96):.1f}" r="5.5" fill="{AMBER_TXT}"/>
+  <text x="1132" y="{ry(96) + 22:.1f}" fill="{AMBER_TXT}" font-size="14" font-weight="800" text-anchor="end">真實成長：指數爆發 ✓</text>
+  <text x="{rx(2):.1f}" y="{ry(10) - 16:.1f}" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle">失望低谷（多數人在此放棄）</text>
+  <text x="900" y="564" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle">時間複利與實戰圖庫累積（0 → 1,000+ 張覆盤）</text>
+  <text x="634" y="592" fill="{AMBER_TXT}" font-size="13.5" font-weight="700">紀律：不看單筆輸贏，只用百筆 R 倍數與盈利因子 PF 驗收系統</text>
+{badge(1148, 114, "2", "judge")}
+'''
+    return svg_shell("RSK-01", "系統數學", {"judge": "判｜正期望值EV與非線性成長", "act": "做｜拿滿3R並主動砍半至-0.5R", "ban": "禁｜禁看單筆輸贏與過早平倉"}, body, split=False)
+
+
+# ==============================================================================
+# 21. RSK-02：單筆風險鎖死 0.3%–1% 與連虧防守底線（新手村 1.7 ＋ v5 Day 4・全寬雙區）
+# ==============================================================================
+def gen_rsk_02() -> str:
+    # 左框：連虧 10 單資金存活曲線（1% 風控剩 90.4% vs 10% 重倉剩 34.9% 瀕死）
+    def lx(k: float) -> float: return 74.0 + (k / 10.0) * 468.0
+    def ly(eq: float) -> float: return 536.0 - (eq / 100.0) * 366.0
+
+    eq_1 = [100 * (0.99 ** k) for k in range(11)]
+    eq_10 = [100 * (0.90 ** k) for k in range(11)]
+    pts_safe = " ".join(f"{lx(k):.1f},{ly(v):.1f}" for k, v in enumerate(eq_1))
+    pts_dead = " ".join(f"{lx(k):.1f},{ly(v):.1f}" for k, v in enumerate(eq_10))
+
+    body = f'''  <text x="26" y="66" fill="#E2E8F0" font-size="{FONT_L1}" font-weight="800"><tspan fill="{GREEN_TXT}">① 單筆風險鎖死 0.3%～1%（活著才有複利）</tspan> ｜ <tspan fill="{AMBER_TXT}">② 用利潤墊拉風險・連虧即降倉</tspan></text>
+
+  <rect x="26" y="88" width="562" height="522" fill="#19202D" fill-opacity="0.45" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
+  <text x="48" y="120" fill="#E2E8F0" font-size="17.5" font-weight="800">極端連虧 10 單壓力測試（剩餘本金對比）</text>
+  <line x1="74" y1="536" x2="546" y2="536" stroke="#64748B" stroke-width="1.4"/>
+  <line x1="74" y1="164" x2="74" y2="536" stroke="#64748B" stroke-width="1.4"/>
+  <polyline points="{pts_safe}" fill="none" stroke="{GREEN_TXT}" stroke-width="3.0" stroke-linecap="round"/>
+  <circle cx="{lx(10):.1f}" cy="{ly(eq_1[-1]):.1f}" r="5.5" fill="{GREEN_TXT}"/>
+  <text x="542" y="{ly(eq_1[-1]) - 14:.1f}" fill="{GREEN_TXT}" font-size="14.5" font-weight="800" text-anchor="end">單筆 1%：連虧 10 單仍剩 90.4% ✓</text>
+
+  <polyline points="{pts_dead}" fill="none" stroke="{EMA50_RED}" stroke-width="2.8" stroke-dasharray="6,4"/>
+  <circle cx="{lx(10):.1f}" cy="{ly(eq_10[-1]):.1f}" r="5.5" fill="{EMA50_RED}"/>
+  <text x="542" y="{ly(eq_10[-1]) - 14:.1f}" fill="{RED_TXT}" font-size="14.5" font-weight="800" text-anchor="end">重倉 10%：剩 34.9%（需翻倍回本）</text>
+  <text x="310" y="564" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle">連續止損次數（0 → 10 連虧極端測試）</text>
+  <text x="48" y="592" fill="{COLOR_TF}" font-size="13.5" font-weight="700">底線：只用虧得起的閒置資金・槓桿 1:30～1:100 足矣（1:500 壓至 0.3%）</text>
+{badge(562, 114, "1", "act")}
+
+  <rect x="612" y="88" width="562" height="522" fill="#19202D" fill-opacity="0.45" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
+  <text x="634" y="120" fill="#E2E8F0" font-size="17.5" font-weight="800">倉位攻守三階紀律（安全帽風控引擎）</text>
+
+  <rect x="638" y="148" width="510" height="122" rx="8" fill="#10B981" fill-opacity="0.10" stroke="{GREEN_OB}" stroke-width="1.1" stroke-opacity="0.48"/>
+  <text x="658" y="180" fill="{GREEN_TXT}" font-size="{FONT_L2}" font-weight="800">階段 A｜常態開倉：固定 0.5%～1.0% 風險</text>
+  <text x="658" y="210" fill="#CBD5E1" font-size="14" font-weight="600">每筆依止損距離反推手數（嚴禁固定下相同手數）</text>
+  <text x="658" y="238" fill="#94A3B8" font-size="13.5" font-weight="600">達不到 1:3 盈虧比空間直接跳過，不為開單而開單</text>
+
+  <rect x="638" y="294" width="510" height="122" rx="8" fill="#F59E0B" fill-opacity="0.10" stroke="{COLOR_OB}" stroke-width="1.1" stroke-opacity="0.48"/>
+  <text x="658" y="326" fill="{AMBER_TXT}" font-size="{FONT_L2}" font-weight="800">階段 B｜主動防守：走壞即 -0.5R 砍半／連虧降倉</text>
+  <text x="658" y="356" fill="#CBD5E1" font-size="14" font-weight="600">形態失效不等掃滿 -1R，主動減半風險鎖定小虧</text>
+  <text x="658" y="384" fill="#94A3B8" font-size="13.5" font-weight="600">連虧達標自動風險減半，絕不報復性加倍攤平</text>
+
+  <rect x="638" y="440" width="510" height="122" rx="8" fill="#38BDF8" fill-opacity="0.10" stroke="{COLOR_TF}" stroke-width="1.1" stroke-opacity="0.48"/>
+  <text x="658" y="472" fill="{COLOR_TF}" font-size="{FONT_L2}" font-weight="800">階段 C｜利潤墊進攻：用已賺利潤適度放大倉位</text>
+  <text x="658" y="502" fill="#CBD5E1" font-size="14" font-weight="600">本金始終安全隔離，僅在累積充裕利潤墊後適度提檔</text>
+  <text x="658" y="530" fill="#94A3B8" font-size="13.5" font-weight="600">回撤觸及保護線立即退回常態 1% 風險</text>
+{badge(1148, 114, "2", "judge")}
+'''
+    return svg_shell("RSK-02", "風控紀律", {"judge": "判｜單筆0.3%–1%與利潤墊攻守", "act": "做｜依止損算手數・連虧即降倉", "ban": "禁｜禁重倉滿槓桿與借錢報復"}, body, split=False)
+
+
 GENERATORS = [
     ("CDL-01_cdl_pin_engulf.svg", gen_cdl_01),
     ("CDL-02_cdl_ib_star.svg", gen_cdl_02),
@@ -1057,7 +1273,11 @@ GENERATORS = [
     ("STR-01_str_dow_bos.svg", gen_str_01),
     ("MTF-01_mtf_align.svg", gen_mtf_01),
     ("MMX-01_mmxm_cycle.svg", gen_mmx_01),
+    ("MMX-02_mmx_v_pattern.svg", gen_mmx_02),
+    ("ENV-01_env_session_assets.svg", gen_env_01),
     ("SYS-01_sys_ui.svg", gen_sys_01),
+    ("RSK-01_rsk_ev_r_multiple.svg", gen_rsk_01),
+    ("RSK-02_rsk_position_guard.svg", gen_rsk_02),
     ("SYS-02_sys_bridge.svg", gen_sys_02),
 ]
 

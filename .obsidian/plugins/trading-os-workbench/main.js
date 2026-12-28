@@ -5756,9 +5756,9 @@ var BASE_MANUAL_SECTIONS = [
   },
   {
     id: "mtf_model",
-    tab: "🔭 06 多時框與趨勢模型（清單01-03）",
-    title: "由上而下多時框共識 ＆ MMXM 做市商模型",
-    sub: "清單 01-03｜1D 定偏向、4H 濾橫盤、MMXM 辨識買賣曲線",
+    tab: "🔭 06 多時框與趨勢模型（清單01-04）",
+    title: "由上而下多時框共識、MMXM ＆ V 型態",
+    sub: "清單 01-04｜1D 定偏向、4H 濾橫盤、MMXM 籌碼循環、V 反鎖利",
     items: [
       {
         id: "mtf_align",
@@ -5781,15 +5781,37 @@ var BASE_MANUAL_SECTIONS = [
         ban: "禁止在賣方曲線急跌中途左側接刀，禁止等價格抵達原高派發尾端才追高",
         source: { label: "📺 清單03 · 00:01 | MMXM 威科夫籌碼循環 / 00:46 | MMBM 與 MMSM 辨識轉換", notePath: NOTE_LIST_03 },
         svg: ""
+      },
+      {
+        id: "mmx_v_pattern",
+        code: "MMX-02",
+        title: "V 型態極端加速鎖利與起跌原點止盈",
+        badge: "動能釋放",
+        judge: "V 型態本質是極端強動能釋放，價格無橫盤築底直接急拉直指起跌原點",
+        action: "持倉若遇極端 V 型加速立即積極鎖緊利潤，抵達起跌原點果斷止盈收割",
+        ban: "禁止在 V 型強勢急拉中途擋火車逆勢做空，禁止抵達起跌原點不鎖利導致利潤全吐回",
+        source: { label: "📺 清單04 · 00:01 | V 型態強動能釋放 / 02:41 | 極端加速鎖利與起跌原點止盈", notePath: NOTE_LIST_04 },
+        svg: ""
       }
     ]
   },
   {
-    id: "bridge",
-    tab: "🧭 07 介面與實戰銜接（29課）",
-    title: "29 課看盤標準 ＆ 基礎裸 K × 三大策略分工",
-    sub: "L0 憲法總綱｜對齊實戰手冊：為什麼 44 張圖不重畫 2+2 SNR？",
+    id: "env_setup",
+    tab: "🧭 07 時段選品與盤面設置（清單09＋29課）",
+    title: "全球交易時段、品種紅線 ＆ 29 課四分屏",
+    sub: "新手村 2.3 ＋ 清單 09 ＋ 29 課｜選對黃金窗口與唯一看盤標準",
     items: [
+      {
+        id: "env_session_assets",
+        code: "ENV-01",
+        title: "全球四大時段（GMT+8）與品種活躍紅線",
+        badge: "時段選品",
+        judge: "15:00 倫敦開盤為放量起點，17:00–23:00（尤其 20:00 後）歐美重疊流動性登頂，美指必等 21:30 開盤",
+        action: "日內重兵押注 15:00～23:00 黃金窗口，睡前主動評估是否將跨越清晨 05:00–07:00 Rollover 展期",
+        ban: "禁止美指於 21:30 前搶跑開單，禁止在清晨 05:00–07:00 展期點差暴寬時扛窄止損",
+        source: { label: "📺 清單09 · 00:01 | 核心品種與美指優勢 / 02:32 | 清晨展期與美指 21:30 鐵律", notePath: NOTE_LIST_09 },
+        svg: ""
+      },
       {
         id: "sys_ui",
         code: "SYS-01",
@@ -5799,29 +5821,37 @@ var BASE_MANUAL_SECTIONS = [
         action: "全圖唯一紅 EMA50，5M 掛三層 Traditional Pivot 純 P 軸（月紫/週深綠/日淺綠）＋ Weekly Open ＋ Killzones",
         ban: "嚴禁再掛已廢止的 EMA20 / 200 / 六分屏，先於 4H/1H 畫完 2+2 基礎地圖再切策略",
         source: { label: "📺 29課 · 01:11 | 精簡四分屏介面（對齊 L0 憲法）", notePath: NOTE_29 },
-        svg: wrapSvg16x9(
-          `<text x="600" y="50" fill="#E2E8F0" font-size="30" font-weight="800" text-anchor="middle">29 課唯一標準四分屏｜紐約時區・唯一紅 EMA50</text>` +
-          `<line x1="600" y1="84" x2="600" y2="594" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.6"/>` +
-          `<line x1="40" y1="338" x2="1160" y2="338" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.6"/>` +
-          `<text x="66" y="126" fill="#E2E8F0" font-size="24" font-weight="800">1D（兼看 W1 / MN）</text>` +
-          `<text x="66" y="158" fill="#cbd5e1" font-size="18">FX365：上月 / 去年高低｜定大空間</text>` +
-          `<path d="M70 288 Q300 258 550 214" fill="none" stroke="#f23645" stroke-width="4"/>` +
-          baseBar(140, 210, 48, true, 194, 274, 22) + baseBar(178, 174, 42, true, 158, 232, 22) + baseBar(216, 180, 36, false, 166, 230, 22) +
-          `<text x="630" y="126" fill="#E2E8F0" font-size="24" font-weight="800">4H</text>` +
-          `<text x="630" y="158" fill="#cbd5e1" font-size="18">FX365：上週高低｜畫 2+2 SNR 與定招</text>` +
-          `<path d="M634 288 Q890 258 1136 214" fill="none" stroke="#f23645" stroke-width="4"/>` +
-          baseBar(700, 210, 46, true, 194, 270, 22) + baseBar(738, 174, 40, true, 160, 228, 22) + baseBar(776, 182, 46, false, 168, 242, 22) +
-          `<text x="66" y="382" fill="#E2E8F0" font-size="24" font-weight="800">1H</text>` +
-          `<text x="66" y="414" fill="#cbd5e1" font-size="18">FX365：昨日高低 PDH/PDL｜等回調 EMA50</text>` +
-          `<path d="M70 538 Q300 510 550 466" fill="none" stroke="#f23645" stroke-width="4"/>` +
-          baseBar(140, 460, 46, true, 444, 520, 22) + baseBar(178, 424, 42, true, 410, 480, 22) + baseBar(216, 434, 48, false, 420, 496, 22) +
-          `<text x="630" y="382" fill="#E2E8F0" font-size="24" font-weight="800">5M 執行圖</text>` +
-          `<text x="630" y="414" fill="#089981" font-size="18" font-weight="700">月週日 Pivot 純 P 線 ＋ Weekly Open ＋ Killzones</text>` +
-          `<path d="M634 538 Q890 510 1136 466" fill="none" stroke="#f23645" stroke-width="4"/>` +
-          baseBar(700, 460, 44, true, 446, 518, 22) + baseBar(738, 438, 38, false, 424, 490, 22) + baseBar(776, 420, 48, true, 404, 484, 22) +
-          badgeNo(340, 632, 15) +
-          `<text x="366" y="640" fill="#f23645" font-size="20" font-weight="800">嚴禁再掛已廢止之 EMA20 / 200 / 六分屏</text>`
-        )
+        svg: ""
+      }
+    ]
+  },
+  {
+    id: "risk_bridge",
+    tab: "🛡️ 08 期望值、風控與實戰銜接（新手村＋v5＋SOP）",
+    title: "正期望值數學、倉位防守 ＆ Gate 1→Gate 2 閉環",
+    sub: "新手村 1.7/3.1 ＋ v5 Day 4 ＋ 養成 SOP｜光看攻略就能獨立執行",
+    items: [
+      {
+        id: "rsk_ev_r_multiple",
+        code: "RSK-01",
+        title: "期望值公式、R 倍數爆發與非線性成長",
+        badge: "數學底層",
+        judge: "正期望值來自高盈虧比（≥ 3R）搭配主動風控（1:1 砍半至 -0.5R 可把 20R 推升至 70R），成長呈指數型而非線性",
+        action: "以百筆大數樣本與盈利因子 PF 驗收系統，堅守 1:3R 目標不提前亂平並持續累積 1,000+ 張實戰圖庫",
+        ban: "禁止以單筆輸贏否定系統，禁止高估短期暴富而在前期失望低谷放棄",
+        source: { label: "📺 新手村3.1 · 00:10 | 期望落差陷阱 / v5_day4 · 41:47 | -0.5R 砍半爆發 70R", notePath: NOTE_V5_D4 },
+        svg: ""
+      },
+      {
+        id: "rsk_position_guard",
+        code: "RSK-02",
+        title: "單筆風險鎖死 0.3%–1% 與利潤墊攻守紀律",
+        badge: "生死底線",
+        judge: "只用虧得起的閒置資金操作，單筆風險鎖死 0.3%～1%（連虧 10 單仍剩 90% 本金），槓桿 1:30～1:100 已充裕",
+        action: "每筆嚴格依止損距離反推手數，走壞即 -0.5R 砍半與連虧降倉，僅在累積利潤墊後適度提檔",
+        ban: "禁止重倉滿槓桿（10% 風險連虧即瀕死），禁止借錢交易或虧損後報復性加倍攤平",
+        source: { label: "📺 新手村1.7 · 00:00 | 風險本質與閒錢底線 / v5_day4 · 1:04:23 | 利潤墊拉風險鐵律", notePath: NOTE_NOV_17 },
+        svg: ""
       },
       {
         id: "sys_bridge",
@@ -5832,28 +5862,7 @@ var BASE_MANUAL_SECTIONS = [
         action: "① 先用 2+2 SNR / 趨勢線 / 供需區定空間與障礙 → ② 確認有 1:1.2R 空間 → ③ 套用 REV / BRK / LIQ",
         ban: "切勿把兩層混為一談，也切勿跳過地圖與 1:1.2R 障礙檢查直接切 5M 下單",
         source: { label: "📺 工具篇04 · 09:27 | 交易倫體系地位 / 29課 · 02:47 | 新三大招改動總覽", notePath: NOTE_SOP_3 },
-        svg: wrapSvg16x9(
-          `<text x="600" y="50" fill="#E2E8F0" font-size="30" font-weight="800" text-anchor="middle">雙層工作流：📘 基礎手冊（畫地圖）→ 📖 實戰手冊（扣扳機）</text>` +
-          baseZone(64, 108, 486, 464, "#38bdf8", 0.10) +
-          `<text x="96" y="156" fill="#38bdf8" font-size="24" font-weight="800">Layer 1｜📘 基礎手冊（Gate 1 地圖）</text>` +
-          `<text x="96" y="212" fill="#E2E8F0" font-size="20">• 2+2 支撐阻力（必等二次測試確認）</text>` +
-          `<text x="96" y="258" fill="#E2E8F0" font-size="20">• 趨勢線（對齊 U/M 轉・嚴禁切實體）</text>` +
-          `<text x="96" y="304" fill="#E2E8F0" font-size="20">• 供需區（破高破低・僅做首次回測）</text>` +
-          `<text x="96" y="350" fill="#E2E8F0" font-size="20">• 衝動修正（只做強動能＋低波動）</text>` +
-          `<text x="96" y="396" fill="#E2E8F0" font-size="20">• 29 課四分屏 ＋ 唯一紅 EMA50</text>` +
-          `<text x="96" y="476" fill="#fbbf24" font-size="21" font-weight="800">→ 輸出：前方障礙 ＆ 1:1.2R 開闊空間</text>` +
-          `<line x1="564" y1="340" x2="628" y2="340" stroke="#ffffff" stroke-width="4"/>` +
-          `<polygon points="622,328 644,340 622,352" fill="#E2E8F0"/>` +
-          baseZone(650, 108, 486, 464, "#089981", 0.10) +
-          `<text x="682" y="156" fill="#089981" font-size="24" font-weight="800">Layer 2｜📖 實戰手冊（44 張標準圖）</text>` +
-          `<text x="682" y="212" fill="#E2E8F0" font-size="20">• REV 動能回流（1H EMA50 新三招）</text>` +
-          `<text x="682" y="258" fill="#E2E8F0" font-size="20">• BRK 壓縮破位（四均線突破路徑）</text>` +
-          `<text x="682" y="304" fill="#E2E8F0" font-size="20">• LIQ 流動性獵殺（內外流動性清掃）</text>` +
-          `<text x="682" y="350" fill="#E2E8F0" font-size="20">• 5M OB 精準進場 ＋ -0.5R 動態壓損</text>` +
-          `<text x="682" y="396" fill="#E2E8F0" font-size="20">• 三階移動鎖利 ＋ 8H 時間止損</text>` +
-          `<text x="682" y="476" fill="#089981" font-size="21" font-weight="800">→ 輸出：A+ 授權進場 ＋ R 倍數算倉</text>` +
-          `<text x="600" y="632" fill="#cbd5e1" font-size="19" text-anchor="middle">雙層配合：先確認「地基沒問題」，再交給三大策略精準狙擊</text>`
-        )
+        svg: ""
       }
     ]
   }

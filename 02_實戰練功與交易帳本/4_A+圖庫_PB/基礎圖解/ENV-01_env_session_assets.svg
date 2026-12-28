@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg class="tos-diag-svg" data-tos-v2="1" data-v2-titles='{"judge": "判｜15:00放量與17:00–23:00黃金窗", "act": "做｜美指必等21:30・順活躍時段", "ban": "禁｜禁05:00–07:00展期扛窄損"}' viewBox="0 0 1200 640"
+     font-family="'HarmonyOS Sans TC','MiSans TC','PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif"
+     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+     xmlns="http://www.w3.org/2000/svg">
+  <sodipodi:namedview pagecolor="#333333" inkscape:deskcolor="#333333" inkscape:pageopacity="0.0" bordercolor="#000000" borderopacity="0.25" inkscape:pagecheckerboard="0" />
+  <defs>
+    <linearGradient id="obGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="tpGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="slGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F23645" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#F23645" stop-opacity="0.05"/>
+    </linearGradient>
+    <marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#F23645"/>
+    </marker>
+    <marker id="arrG" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#34D399"/>
+    </marker>
+    <marker id="arrC" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrA" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <polygon points="0,1 7,4 0,7" fill="#FBBF24"/>
+    </marker>
+  </defs>
+  <text x="22" y="28" fill="#64748B" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace">ENV-01 · <tspan fill="#38BDF8">GMT+8 全天</tspan></text>
+  <text x="26" y="66" fill="#E2E8F0" font-size="20.0" font-weight="800"><tspan fill="#34D399">① 重兵押 15:00 倫敦起勢 ＆ 17:00–23:00 歐美重疊</tspan> ｜ <tspan fill="#FB7185">② 避開 05:00–07:00 Rollover 展期</tspan></text>
+
+  <rect x="26" y="88" width="1148" height="398" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.45"/>
+
+  <rect x="285.0" y="106" width="90.0" height="334" fill="#F23645" fill-opacity="0.14" stroke="#F23645" stroke-width="1.1" stroke-opacity="0.45"/>
+  <text x="330.0" y="128" fill="#FB7185" font-size="13.5" font-weight="800" text-anchor="middle">展期禁區</text>
+  <text x="330.0" y="146" fill="#FB7185" font-size="13.5" font-weight="700" text-anchor="middle">點差暴寬</text>
+
+  <rect x="420.0" y="106" width="315.0" height="334" fill="#60A5FA" fill-opacity="0.07"/>
+  <text x="577.5" y="128" fill="#60A5FA" font-size="14" font-weight="800" text-anchor="middle">東京亞盤（08:00–17:00）</text>
+  <text x="577.5" y="148" fill="#94A3B8" font-size="13.5" font-weight="600" text-anchor="middle">日圓・澳紐相對活躍</text>
+
+  <rect x="735.0" y="106" width="90.0" height="334" fill="#F59E0B" fill-opacity="0.09"/>
+  <text x="780.0" y="128" fill="#FBBF24" font-size="13.5" font-weight="800" text-anchor="middle">倫敦起勢</text>
+
+  <rect x="825.0" y="106" width="270.0" height="334" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-width="1.2" stroke-opacity="0.48"/>
+  <text x="960.0" y="128" fill="#34D399" font-size="16.0" font-weight="800" text-anchor="middle">黃金歐美重疊窗（17:00–23:00）</text>
+
+  <line x1="1027.5" y1="142" x2="1027.5" y2="440" stroke="#C084FC" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <text x="1019.5" y="170" fill="#C084FC" font-size="13.5" font-weight="800" text-anchor="end">21:30 美股開盤（美指必等）</text>
+
+  <polygon points="60.0,440.0 60.0,250.0 150.0,320.0 240.0,370.0 285.0,415.0 330.0,425.0 375.0,405.0 420.0,340.0 510.0,315.0 600.0,325.0 690.0,310.0 735.0,235.0 780.0,215.0 825.0,195.0 915.0,180.0 960.0,158.0 1027.5,142.0 1072.5,155.0 1117.5,205.0 1140.0,245.0 1140.0,440.0" fill="#38BDF8" fill-opacity="0.10"/>
+  <polyline points="60.0,250.0 150.0,320.0 240.0,370.0 285.0,415.0 330.0,425.0 375.0,405.0 420.0,340.0 510.0,315.0 600.0,325.0 690.0,310.0 735.0,235.0 780.0,215.0 825.0,195.0 915.0,180.0 960.0,158.0 1027.5,142.0 1072.5,155.0 1117.5,205.0 1140.0,245.0" fill="none" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="60" y1="440" x2="1140" y2="440" stroke="#64748B" stroke-width="1.4"/>
+  <line x1="60.0" y1="440" x2="60.0" y2="448" stroke="#64748B" stroke-width="1.2"/>
+  <text x="60.0" y="466" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">00:00</text>
+  <line x1="285.0" y1="440" x2="285.0" y2="448" stroke="#64748B" stroke-width="1.2"/>
+  <text x="285.0" y="466" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">05:00</text>
+  <line x1="375.0" y1="440" x2="375.0" y2="448" stroke="#64748B" stroke-width="1.2"/>
+  <text x="375.0" y="466" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">07:00</text>
+  <line x1="420.0" y1="440" x2="420.0" y2="448" stroke="#64748B" stroke-width="1.2"/>
+  <text x="420.0" y="466" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">08:00</text>
+  <line x1="735.0" y1="440" x2="735.0" y2="448" stroke="#64748B" stroke-width="1.2"/>
+  <text x="735.0" y="466" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">15:00</text>
+  <line x1="825.0" y1="440" x2="825.0" y2="448" stroke="#64748B" stroke-width="1.2"/>
+  <text x="825.0" y="466" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">17:00</text>
+  <line x1="960.0" y1="440" x2="960.0" y2="448" stroke="#64748B" stroke-width="1.2"/>
+  <text x="960.0" y="466" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">20:00</text>
+  <line x1="1005.0" y1="440" x2="1005.0" y2="448" stroke="#64748B" stroke-width="1.2"/>
+  <text x="1005.0" y="466" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">21:00</text>
+  <line x1="1095.0" y1="440" x2="1095.0" y2="448" stroke="#64748B" stroke-width="1.2"/>
+  <text x="1095.0" y="466" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">23:00</text>
+  <line x1="1140.0" y1="440" x2="1140.0" y2="448" stroke="#64748B" stroke-width="1.2"/>
+  <text x="1140.0" y="466" fill="#94A3B8" font-size="13.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">24:00</text>
+
+  <rect x="26" y="502" width="370" height="106" rx="6" fill="#19202D" fill-opacity="0.55" stroke="#3B455B" stroke-width="1"/>
+  <text x="44" y="530" fill="#38BDF8" font-size="15.5" font-weight="800">外匯主流（EUR / GBP / JPY）</text>
+  <text x="44" y="556" fill="#CBD5E1" font-size="13.5" font-weight="600">15:00 倫敦開盤起篩選・17:00–23:00 最窄點差</text>
+  <text x="44" y="582" fill="#94A3B8" font-size="13.5" font-weight="600">亞盤多橫盤吸籌，切忌在低量區追突破</text>
+
+  <rect x="414" y="502" width="372" height="106" rx="6" fill="#19202D" fill-opacity="0.55" stroke="#C084FC" stroke-width="1" stroke-opacity="0.45"/>
+  <text x="432" y="530" fill="#C084FC" font-size="15.5" font-weight="800">美股指數（US100 / US30 / US500）</text>
+  <text x="432" y="556" fill="#CBD5E1" font-size="13.5" font-weight="600">嚴守 21:30 美股正式開盤後再出手</text>
+  <text x="432" y="582" fill="#94A3B8" font-size="13.5" font-weight="600">開盤前流動性稀薄，易出現假動作掃損</text>
+
+  <rect x="804" y="502" width="370" height="106" rx="6" fill="#23161D" fill-opacity="0.48" stroke="#F23645" stroke-width="1" stroke-opacity="0.42"/>
+  <text x="822" y="530" fill="#FB7185" font-size="15.5" font-weight="800">× 清晨 05:00–07:00 Rollover 展期</text>
+  <text x="822" y="556" fill="#CBD5E1" font-size="13.5" font-weight="600">銀行結算點差驟增・極易無故掃穿止損</text>
+  <text x="822" y="582" fill="#94A3B8" font-size="13.5" font-weight="600">短線單睡前主動評估減倉或避開展期窗口</text>
+
+</svg>
