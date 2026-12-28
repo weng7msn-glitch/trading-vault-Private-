@@ -6440,7 +6440,8 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
     const initPb = this.getPlaybook();
     if (initPb) {
       this.expandedPlaybooks.add(initPb.id);
-      initPb.stages.forEach((_, i) => this.expandedStages.add(`${initPb.id}::${i}`));
+      const initStage = Math.max(0, Math.min(initPb.stages.length - 1, this.state.activeStage || 0));
+      this.expandedStages.add(`${initPb.id}::${initStage}`);
     }
   }
   stageKey(pbId, sIdx) {
@@ -7269,7 +7270,8 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
       const totalStages = allPbs.reduce((s, p) => s + p.stages.length, 0);
       const isAllCollapsed = this.expandedPlaybooks.size === 0;
       const isAllExpanded = this.expandedPlaybooks.size >= allPbs.length && this.expandedStages.size >= totalStages;
-      const isFocusPb = this.expandedPlaybooks.size === 1 && this.expandedPlaybooks.has(pb.id) && this.expandedStages.size > 0;
+      const curSk = this.stageKey(pb.id, this.state.activeStage);
+      const isFocusPb = this.expandedPlaybooks.size === 1 && this.expandedPlaybooks.has(pb.id) && this.expandedStages.size === 1 && this.expandedStages.has(curSk);
       const seg = outlineHdr.createDiv({ cls: "tos-outline-lvl-seg" });
       const upBtn = seg.createEl("button", {
         cls: "tos-outline-lvl-btn",
@@ -7308,12 +7310,12 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
       const focusBtn = seg.createEl("button", {
         cls: `tos-outline-lvl-btn ${isFocusPb ? "is-active" : ""}`,
         text: "◎",
-        title: "僅展本招（專注目前招式與其階段）"
+        title: "專注目前（僅展目前招式與目前階段）"
       });
       focusBtn.type = "button";
       focusBtn.onclick = () => {
         this.expandedPlaybooks = new Set([pb.id]);
-        this.expandedStages = new Set(pb.stages.map((_, i) => this.stageKey(pb.id, i)));
+        this.expandedStages = new Set([curSk]);
         this.render();
       };
 
