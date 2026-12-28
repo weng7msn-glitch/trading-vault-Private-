@@ -80,7 +80,7 @@
   <text x="1007.7" y="208.7" fill="#34D399" font-size="16.0" font-weight="800">TP ≥ 3.0R</text>
   <text x="1138.0" y="529.2" fill="#FB7185" font-size="13.5" font-weight="800" text-anchor="end">SL = 1.0R</text>
   <polyline points="652.0,359.6 686.6,364.6 721.1,377.8 755.7,395.9 790.3,400.5 824.9,391.0 859.4,372.7 894.0,361.4 928.6,358.2 963.1,363.3 997.7,374.5 1032.3,380.8" fill="none" stroke="#F23645" stroke-width="2.0" stroke-opacity="0.92" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="638.0" y="377.6" fill="#F23645" font-size="13.5" font-weight="800">5M EMA50</text>
+  <text x="642" y="596" fill="#F23645" font-size="13.5" font-weight="800">5M EMA50</text>
   <line x1="652.0" y1="289.5" x2="652.0" y2="352.5" stroke="#64748B" stroke-width="1.9"/>
   <rect x="643.2" y="304.2" width="17.5" height="33.6" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
   <line x1="686.6" y1="321.4" x2="686.6" y2="413.0" stroke="#64748B" stroke-width="1.9"/>

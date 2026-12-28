@@ -101,7 +101,7 @@
   <line x1="1140.0" y1="115.0" x2="1140.0" y2="156.0" stroke="#CBD5E1" stroke-width="1.9"/>
   <rect x="1132.0" y="122.4" width="16.0" height="26.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
   <line x1="850.0" y1="263.6" x2="1140.0" y2="148.6" stroke="#F23645" stroke-width="2.4" stroke-dasharray="6,4"/>
-  <text x="1031.7" y="259.2" fill="#FB7185" font-size="13.5" font-weight="700">切穿實體即無效</text>
+  <text x="1152" y="294" fill="#FB7185" font-size="13.5" font-weight="700" text-anchor="end">切穿實體即無效</text>
 
   <rect x="816.0" y="330.0" width="358.0" height="282.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
   <text x="830.0" y="358.0" fill="#FB7185" font-size="16.5" font-weight="800">× 強行湊點歪扭斜率</text>

@@ -145,6 +145,6 @@
   <line x1="1144.0" y1="471.9" x2="1144.0" y2="514.1" stroke="#64748B" stroke-width="1.9"/>
   <rect x="1136.5" y="479.5" width="15.0" height="27.1" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
   <line x1="836" y1="421.4" x2="1152" y2="491.1" stroke="#F23645" stroke-width="2.4" stroke-dasharray="6,4"/>
-  <text x="1148" y="481.1" fill="#FB7185" font-size="13.5" font-weight="700" text-anchor="end">歪斜失去價格共識</text>
+  <text x="1152" y="420" fill="#FB7185" font-size="13.5" font-weight="700" text-anchor="end">歪斜失去價格共識</text>
 
 </svg>

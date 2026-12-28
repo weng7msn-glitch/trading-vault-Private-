@@ -56,7 +56,7 @@
   <rect x="725.0" y="132.7" width="22.0" height="33.0" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
   <circle cx="640.9" cy="137.5" r="14.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
   <text x="640.9" y="143.0" fill="#FFFFFF" font-size="16" font-weight="900" text-anchor="middle">1</text>
-  <text x="662.9" y="143.5" fill="#34D399" font-size="13.5" font-weight="800">實體破母線高點 ✓</text>
+  <text x="618.9" y="143.5" fill="#34D399" font-size="13.5" font-weight="800" text-anchor="end">實體破母線高點 ✓</text>
 
   <rect x="34" y="360" width="738" height="256" fill="#19202D" fill-opacity="0.38" stroke="#3B455B" stroke-width="1" stroke-opacity="0.45"/>
   <text x="50" y="384" fill="#E2E8F0" font-size="16.0" font-weight="800">晨星 Morning Star（強陰 → 小星體 → 反向強陽）</text>
@@ -79,7 +79,7 @@
   <rect x="725.0" y="411.6" width="22.0" height="34.9" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
   <circle cx="545.7" cy="459.4" r="14.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
   <text x="545.7" y="464.9" fill="#FFFFFF" font-size="16" font-weight="900" text-anchor="middle">2</text>
-  <text x="567.7" y="465.4" fill="#34D399" font-size="13.5" font-weight="800">第 3 根強陽完成反轉 ✓</text>
+  <text x="545.7" y="408" fill="#34D399" font-size="13.5" font-weight="800" text-anchor="middle">第 3 根強陽完成反轉 ✓</text>
 
   <rect x="816.0" y="30.0" width="358.0" height="282.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
   <text x="830.0" y="58.0" fill="#FB7185" font-size="16.5" font-weight="800">× 母子箱內提前賭邊</text>
@@ -98,7 +98,7 @@
   <rect x="1069.4" y="148.4" width="18.0" height="33.9" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
   <line x1="1134.0" y1="160.9" x2="1134.0" y2="280.1" stroke="#64748B" stroke-width="1.9"/>
   <rect x="1125.0" y="182.3" width="18.0" height="76.4" fill="#161A23" stroke="#F23645" stroke-width="2.2"/>
-  <text x="1152" y="267.2" fill="#FB7185" font-size="13.5" font-weight="700" text-anchor="end">向下破箱秒掃多單</text>
+  <text x="1152" y="122" fill="#FB7185" font-size="13.5" font-weight="700" text-anchor="end">向下破箱秒掃多單</text>
 
   <rect x="816.0" y="330.0" width="358.0" height="282.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
   <text x="830.0" y="358.0" fill="#FB7185" font-size="16.5" font-weight="800">× 見十字星不等第 3 根</text>

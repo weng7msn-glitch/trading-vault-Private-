@@ -57,7 +57,7 @@
   <rect x="725.0" y="136.2" width="22.0" height="33.4" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
   <circle cx="450.6" cy="199.0" r="14.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
   <text x="450.6" y="204.5" fill="#FFFFFF" font-size="16" font-weight="900" text-anchor="middle">1</text>
-  <text x="472.6" y="205.0" fill="#38BDF8" font-size="13.5" font-weight="800">長影線拒絕・必等收盤 ✓</text>
+  <text x="450.6" y="134" fill="#38BDF8" font-size="13.5" font-weight="800" text-anchor="middle">長影線拒絕・必等收盤 ✓</text>
 
   <rect x="34" y="360" width="738" height="256" fill="#19202D" fill-opacity="0.38" stroke="#3B455B" stroke-width="1" stroke-opacity="0.45"/>
   <text x="50" y="384" fill="#E2E8F0" font-size="16.0" font-weight="800">看漲吞噬 Engulfing（<tspan fill="#38BDF8">4H</tspan> 吞噬 ＝ <tspan fill="#38BDF8">8H</tspan> 釘型）</text>
@@ -80,7 +80,7 @@
   <rect x="725.0" y="414.3" width="22.0" height="37.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
   <circle cx="545.7" cy="459.1" r="14.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
   <text x="545.7" y="464.6" fill="#FFFFFF" font-size="16" font-weight="900" text-anchor="middle">2</text>
-  <text x="567.7" y="465.1" fill="#34D399" font-size="13.5" font-weight="800">右陽吃光左陰實體 ✓</text>
+  <text x="545.7" y="408" fill="#34D399" font-size="13.5" font-weight="800" text-anchor="middle">右陽吃光左陰實體 ✓</text>
 
   <rect x="816.0" y="30.0" width="358.0" height="282.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
   <text x="830.0" y="58.0" fill="#FB7185" font-size="16.5" font-weight="800">× K 線未收盤搶跑</text>

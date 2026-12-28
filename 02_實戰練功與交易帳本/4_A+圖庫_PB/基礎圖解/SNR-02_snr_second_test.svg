@@ -108,7 +108,7 @@
   <line x1="1140.0" y1="113.7" x2="1140.0" y2="141.4" stroke="#CBD5E1" stroke-width="1.9"/>
   <rect x="1132.0" y="118.6" width="16.0" height="17.8" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
   <circle cx="974.3" cy="229.2" r="5" fill="#F23645"/>
-  <text x="986.3" y="233.2" fill="#FB7185" font-size="13.5" font-weight="700">盲接空單被拉爆</text>
+  <text x="1152" y="294" fill="#FB7185" font-size="13.5" font-weight="700" text-anchor="end">盲接空單被拉爆</text>
 
   <rect x="816.0" y="330.0" width="358.0" height="282.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
   <text x="830.0" y="358.0" fill="#FB7185" font-size="16.5" font-weight="800">× 測試過多越碰越弱</text>

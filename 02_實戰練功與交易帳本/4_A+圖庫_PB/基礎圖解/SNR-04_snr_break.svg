@@ -117,6 +117,6 @@
   <line x1="1138.0" y1="444.6" x2="1138.0" y2="502.8" stroke="#CBD5E1" stroke-width="1.9"/>
   <rect x="1129.5" y="455.0" width="17.0" height="37.3" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
   <circle cx="947.3" cy="421.5" r="4.5" fill="#F23645"/>
-  <text x="961.3" y="425.2" fill="#FB7185" font-size="13.5" font-weight="700">追頂立刻回踩洗出</text>
+  <text x="1152" y="592" fill="#FB7185" font-size="13.5" font-weight="700" text-anchor="end">追頂立刻回踩洗出</text>
 
 </svg>

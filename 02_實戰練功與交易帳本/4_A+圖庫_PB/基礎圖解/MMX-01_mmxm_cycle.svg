@@ -73,7 +73,7 @@
   <line x1="744.0" y1="159.7" x2="744.0" y2="231.8" stroke="#CBD5E1" stroke-width="1.9"/>
   <rect x="734.2" y="172.6" width="19.5" height="46.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
   <path d="M 256.9 305.5 Q 354.3 392.2 451.7 461.6" fill="none" stroke="#F23645" stroke-width="2.0" stroke-dasharray="5,4" marker-end="url(#arrR)"/>
-  <text x="320.8" y="426.9" fill="#FB7185" font-size="13.5" font-weight="700" text-anchor="end">賣方曲線</text>
+  <text x="217.9" y="444.3" fill="#FB7185" font-size="13.5" font-weight="700" text-anchor="end">賣方曲線</text>
 
   <path d="M 573.5 426.9 Q 656.3 322.9 744.0 184.2" fill="none" stroke="#34D399" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrG)"/>
   <text x="688.9" y="351.8" fill="#34D399" font-size="13.5" font-weight="800">買方曲線 ✓</text>

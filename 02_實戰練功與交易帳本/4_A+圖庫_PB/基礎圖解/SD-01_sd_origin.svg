@@ -36,7 +36,7 @@
   <text x="42" y="68" fill="#E2E8F0" font-size="20.0" font-weight="800"><tspan fill="#FBBF24">① 窄基地（＜10 根）</tspan> ＋ <tspan fill="#34D399">② 強動能打破前高 BOS</tspan></text>
 
   <line x1="62.0" y1="286.6" x2="562.1" y2="286.6" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="6,4"/>
-  <text x="483.2" y="278.6" fill="#38BDF8" font-size="14.5" font-weight="800">BOS 打破前高 ✓</text>
+  <text x="266.6" y="276.6" fill="#38BDF8" font-size="14.5" font-weight="800" text-anchor="middle">BOS 打破前高 ✓</text>
 
   <rect x="188.4" y="470.7" width="571.6" height="53.4" fill="#F59E0B" fill-opacity="0.20" stroke="#F59E0B" stroke-width="1.1" stroke-opacity="0.75"/>
   <text x="752" y="544.1" fill="#FBBF24" font-size="14.5" font-weight="800" text-anchor="end">有效需求區（3 根窄基地・大單起漲源頭）</text>

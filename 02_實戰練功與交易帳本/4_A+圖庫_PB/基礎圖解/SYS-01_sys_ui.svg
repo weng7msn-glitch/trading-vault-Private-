@@ -144,7 +144,7 @@
   <rect x="836" y="388" width="196" height="212" fill="#10B981" fill-opacity="0.08"/>
   <text x="934" y="406" fill="#34D399" font-size="13.5" font-weight="700" text-anchor="middle">倫敦 KZ 01-05</text>
   <line x1="620" y1="430.0" x2="1164" y2="430.0" stroke="#10B981" stroke-width="1.4" stroke-dasharray="5,4"/>
-  <text x="1158" y="424.0" fill="#34D399" font-size="13.5" font-weight="700" text-anchor="end">Pivot 純 P 軸</text>
+  <text x="1158" y="406" fill="#34D399" font-size="13.5" font-weight="700" text-anchor="end">Pivot 純 P 軸</text>
   <polyline points="638.0,579.8 677.1,574.6 716.2,571.1 755.2,566.0 794.3,563.1 833.4,561.7 872.5,558.4 911.5,548.9 950.6,536.3 989.7,527.6 1028.8,522.2 1067.8,519.2 1106.9,511.1 1146.0,499.2" fill="none" stroke="#F23645" stroke-width="2.0" stroke-opacity="0.88" stroke-linecap="round" stroke-linejoin="round"/>
   <line x1="638.0" y1="549.7" x2="638.0" y2="572.2" stroke="#CBD5E1" stroke-width="1.9"/>
   <rect x="631.0" y="556.9" width="14.0" height="8.2" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>

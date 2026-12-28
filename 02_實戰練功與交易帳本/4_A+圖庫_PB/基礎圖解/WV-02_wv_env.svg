@@ -93,7 +93,7 @@
   <line x1="1134.0" y1="241.1" x2="1134.0" y2="276.9" stroke="#64748B" stroke-width="1.9"/>
   <rect x="1125.0" y="247.5" width="18.0" height="23.0" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
   <circle cx="1022.8" cy="216.9" r="4.5" fill="#F23645"/>
-  <text x="1036.8" y="220.9" fill="#FB7185" font-size="13.5" font-weight="700">逆勢接多秒穿</text>
+  <text x="1152" y="122" fill="#FB7185" font-size="13.5" font-weight="700" text-anchor="end">逆勢接多秒穿</text>
 
   <rect x="816.0" y="330.0" width="358.0" height="282.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
   <text x="830.0" y="358.0" fill="#FB7185" font-size="16.5" font-weight="800">× 高波動洗盤期</text>

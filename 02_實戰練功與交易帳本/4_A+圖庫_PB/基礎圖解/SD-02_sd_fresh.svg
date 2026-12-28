@@ -38,7 +38,7 @@
   <rect x="42.0" y="415.2" width="461.3" height="66.2" fill="#F59E0B" fill-opacity="0.20" stroke="#F59E0B" stroke-width="1.1" stroke-opacity="0.72"/>
   <rect x="503.3" y="415.2" width="256.7" height="66.2" fill="#64748B" fill-opacity="0.12" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.45"/>
   <text x="222.5" y="501.4" fill="#FBBF24" font-size="14.5" font-weight="800" text-anchor="middle">新鮮未測區（限做 1 次）</text>
-  <text x="643.7" y="501.4" fill="#94A3B8" font-size="14.5" font-weight="700" text-anchor="middle">已測封存（訂單枯竭）</text>
+  <text x="603.6" y="569.6" fill="#94A3B8" font-size="14.5" font-weight="700" text-anchor="middle">已測封存（訂單枯竭）</text>
 
   <line x1="62.0" y1="427.2" x2="62.0" y2="487.4" stroke="#CBD5E1" stroke-width="1.9"/>
   <rect x="52.8" y="463.3" width="18.5" height="18.1" fill="#8B9BB4" stroke="#CBD5E1" stroke-width="1.35"/>
@@ -78,7 +78,7 @@
   <rect x="734.8" y="469.4" width="18.5" height="60.2" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
   <circle cx="382.9" cy="343.1" r="14.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
   <text x="382.9" y="348.6" fill="#FFFFFF" font-size="16" font-weight="900" text-anchor="middle">1</text>
-  <text x="404.9" y="349.1" fill="#34D399" font-size="14.5" font-weight="800">首測減速彈升 ✓</text>
+  <text x="382.9" y="156.4" fill="#34D399" font-size="14.5" font-weight="800" text-anchor="middle">首測減速彈升 ✓</text>
   <circle cx="703.9" cy="351.1" r="14.5" fill="#DC2626" stroke="#FFE4E6" stroke-width="1.6"/>
   <text x="703.9" y="356.6" fill="#FFFFFF" font-size="16" font-weight="900" text-anchor="middle">2</text>
   <text x="703.9" y="547.5" fill="#FB7185" font-size="14.5" font-weight="800" text-anchor="middle">二測後砸穿</text>
@@ -123,6 +123,6 @@
   <rect x="1069.4" y="523.7" width="18.0" height="29.4" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
   <line x1="1134.0" y1="548.3" x2="1134.0" y2="575.1" stroke="#64748B" stroke-width="1.9"/>
   <rect x="1125.0" y="553.1" width="18.0" height="17.2" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
-  <text x="1040.8" y="523.7" fill="#FB7185" font-size="13.5" font-weight="700">瀑布穿區秒掃損</text>
+  <text x="1152" y="422" fill="#FB7185" font-size="13.5" font-weight="700" text-anchor="end">瀑布穿區秒掃損</text>
 
 </svg>
