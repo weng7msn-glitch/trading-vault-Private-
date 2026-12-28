@@ -2403,18 +2403,26 @@ function countCoveredDiagrams(app) {
   }
   return { covered, total };
 }
+function resolveSvgDirs(spec, dirOverride = "") {
+  if (dirOverride) return [dirOverride];
+  const code = String(spec?.imgCode || "").trim();
+  if (/^(?:SNR|TL|SD|WV|SYS)-/i.test(code)) return [BASE_IMG_DIR, AUTO_IMG_DIR];
+  return [AUTO_IMG_DIR, BASE_IMG_DIR];
+}
 function findAutoSvgFile(app, item, spec, dirOverride = "") {
   if (!app?.vault) return null;
-  const dir = dirOverride || AUTO_IMG_DIR;
+  const dirs = resolveSvgDirs(spec, dirOverride);
   const diagKey = String(item?.diagramKey || item?.key || "").trim();
   const names = [
     spec.imgCode,
     spec.imgCode && diagKey ? `${spec.imgCode}_${diagKey}` : "",
     diagKey
   ].filter(Boolean);
-  for (const name of names) {
-    const f = app.vault.getAbstractFileByPath(`${dir}/${name}.svg`);
-    if (isVaultFile(f)) return f;
+  for (const dir of dirs) {
+    for (const name of names) {
+      const f = app.vault.getAbstractFileByPath(`${dir}/${name}.svg`);
+      if (isVaultFile(f)) return f;
+    }
   }
   return null;
 }
@@ -2444,7 +2452,7 @@ function resolveAutoSvgContent(app, item, spec, dirOverride = "") {
   return "";
 }
 function resolveAutoImagePath(app, item, spec, dirOverride = "") {
-  const dir = dirOverride || AUTO_IMG_DIR;
+  const dirs = resolveSvgDirs(spec, dirOverride);
   const manual = String(item?.image || "").trim();
   if (manual && app?.vault) {
     const f = app.vault.getAbstractFileByPath(manual);
@@ -2453,10 +2461,12 @@ function resolveAutoImagePath(app, item, spec, dirOverride = "") {
   if (!app?.vault) return "";
   const diagKey = String(item?.diagramKey || item?.key || "").trim();
   const codes = [spec.imgCode, diagKey].filter(Boolean);
-  for (const code of codes) {
-    for (const ext of AUTO_IMG_EXTS) {
-      const f = app.vault.getAbstractFileByPath(`${dir}/${code}${ext}`);
-      if (isVaultFile(f)) return app.vault.getResourcePath(f);
+  for (const dir of dirs) {
+    for (const code of codes) {
+      for (const ext of AUTO_IMG_EXTS) {
+        const f = app.vault.getAbstractFileByPath(`${dir}/${code}${ext}`);
+        if (isVaultFile(f)) return app.vault.getResourcePath(f);
+      }
     }
   }
   return "";
@@ -5746,6 +5756,21 @@ var BASE_MANUAL_SECTIONS = [
     ]
   }
 ];
+
+for (const _bSec of BASE_MANUAL_SECTIONS) {
+  for (const _bIt of _bSec.items) {
+    if (!STRATEGY_DIAGRAMS[_bIt.id]) {
+      STRATEGY_DIAGRAMS[_bIt.id] = {
+        imgCode: _bIt.code,
+        title: `${_bIt.code} ${_bIt.title}`,
+        caption: `判：${String(_bIt.judge || "").replace(/；/g, "，")}；做：${String(_bIt.action || "").replace(/；/g, "，")}`,
+        guardrail: String(_bIt.ban || "").replace(/；/g, "，"),
+        source: _bIt.source ? { ..._bIt.source } : { label: "", notePath: "" },
+        svg: _bIt.svg
+      };
+    }
+  }
+}
 
 var BaseManualModal = class extends import_obsidian4.Modal {
   constructor(app, options = {}) {

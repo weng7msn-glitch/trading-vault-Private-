@@ -73,7 +73,7 @@
   <circle cx="607.6" cy="375.4" r="6.5" fill="#34D399"/>
   <circle cx="62.0" cy="562.5" r="14.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.6"/>
   <text x="62.0" y="568.0" fill="#FFFFFF" font-size="16" font-weight="900" text-anchor="middle">1</text>
-  <text x="334.8" y="483.0" fill="#38BDF8" font-size="14.5" font-weight="800" text-anchor="middle">第 2 點（拉開距離）</text>
+  <text x="334.8" y="491.0" fill="#38BDF8" font-size="14.5" font-weight="800" text-anchor="middle">第 2 點（拉開距離）</text>
   <circle cx="607.6" cy="401.4" r="14.5" fill="#059669" stroke="#D1FAE5" stroke-width="1.6"/>
   <text x="607.6" y="406.9" fill="#FFFFFF" font-size="16" font-weight="900" text-anchor="middle">2</text>
   <text x="631.6" y="406.4" fill="#34D399" font-size="14.5" font-weight="800">第 3 點回踩進場 ✓</text>
@@ -98,7 +98,7 @@
   <line x1="1138.0" y1="207.5" x2="1138.0" y2="244.5" stroke="#64748B" stroke-width="1.9"/>
   <rect x="1129.5" y="214.1" width="17.0" height="23.7" fill="#161A23" stroke="#64748B" stroke-width="1.35"/>
   <line x1="852.0" y1="269.5" x2="995.0" y2="119.1" stroke="#F23645" stroke-width="2.2" stroke-dasharray="5,4"/>
-  <text x="1056.7" y="164.0" fill="#FB7185" font-size="13.5" font-weight="700">過陡秒破</text>
+  <text x="1152" y="124.4" fill="#FB7185" font-size="13.5" font-weight="700" text-anchor="end">過陡秒破</text>
 
   <rect x="816.0" y="330.0" width="358.0" height="282.0" rx="6" fill="#23161D" fill-opacity="0.38" stroke="#F23645" stroke-width="1" stroke-opacity="0.30"/>
   <text x="830.0" y="358.0" fill="#FB7185" font-size="16.5" font-weight="800">× 微破斜線盲反手</text>

@@ -426,7 +426,7 @@ def gen_tl_02() -> str:
   <circle cx="{b.bx(6):.1f}" cy="{b.py(97.6):.1f}" r="5.5" fill="{COLOR_TF}"/>
   <circle cx="{b.bx(12):.1f}" cy="{b.py(101.2):.1f}" r="6.5" fill="{GREEN_TXT}"/>
 {badge(b.bx(0), b.py(94.0) + 24, "1", "judge")}
-  <text x="{b.bx(6):.1f}" y="{b.py(97.6) + 26:.1f}" fill="{COLOR_TF}" font-size="{FONT_L3}" font-weight="800" text-anchor="middle">第 2 點（拉開距離）</text>
+  <text x="{b.bx(6):.1f}" y="{b.py(97.6) + 34:.1f}" fill="{COLOR_TF}" font-size="{FONT_L3}" font-weight="800" text-anchor="middle">第 2 點（拉開距離）</text>
 {badge(b.bx(12), b.py(101.2) + 26, "2", "act")}
   <text x="{b.bx(12) + 24:.1f}" y="{b.py(101.2) + 31:.1f}" fill="{GREEN_TXT}" font-size="{FONT_L3}" font-weight="800">第 3 點回踩進場 ✓</text>
   <line x1="{b.bx(13) + 12:.1f}" y1="{b.py(105.8):.1f}" x2="{b.bx(15) + 16:.1f}" y2="{b.py(111.6):.1f}" stroke="{GREEN_TXT}" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#arrG)"/>
@@ -434,7 +434,7 @@ def gen_tl_02() -> str:
 {veto_card_shell(30, 282, "× 緊鄰陡峭短線", "缺乏時間跨度易假破")}
 {draw_candles(rb1, rc1, width=17.0, hl={4: EMA50_RED})}
   <line x1="{rb1.bx(0):.1f}" y1="{rb1.py(95.0):.1f}" x2="{rb1.bx(3):.1f}" y2="{rb1.py(106.4):.1f}" stroke="{EMA50_RED}" stroke-width="2.2" stroke-dasharray="5,4"/>
-  <text x="{rb1.bx(4) + 14:.1f}" y="{rb1.py(103.0):.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700">過陡秒破</text>
+  <text x="1152" y="{rb1.py(106.0):.1f}" fill="{RED_TXT}" font-size="13.5" font-weight="700" text-anchor="end">過陡秒破</text>
 
 {veto_card_shell(330, 282, "× 微破斜線盲反手", "未破水平不算真反轉")}
 {h_zone(830, 1160, rb2.py(99.6), rb2.py(98.6), GREEN_OB, 0.16, 0.55)}
