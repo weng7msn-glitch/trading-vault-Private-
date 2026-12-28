@@ -9055,6 +9055,20 @@ button.tos-diag-action-btn.is-primary:hover,
   color: var(--text-normal);
 }
 
+.tos-diag-cap-pair.is-judge-row .tos-diag-cap-k {
+  color: #38bdf8 !important;
+  font-weight: 800;
+}
+.theme-light .tos-diag-cap-pair.is-judge-row .tos-diag-cap-k {
+  color: #0284c7 !important;
+}
+.tos-diag-cap-pair.is-act-row .tos-diag-cap-k {
+  color: #34d399 !important;
+  font-weight: 800;
+}
+.theme-light .tos-diag-cap-pair.is-act-row .tos-diag-cap-k {
+  color: #059669 !important;
+}
 .tos-diag-cap-pair.is-veto-row .tos-diag-cap-k,
 .tos-diag-cap-pair.is-veto-row .tos-diag-cap-v {
   color: #f23645;
@@ -12697,6 +12711,16 @@ body.theme-light .tos-wrap .tos-sizer-rstrip-2 .tos-rstrip-item:not(:last-child)
       0 0 12px rgba(56, 189, 248, 0.10),
       0 8px 20px rgba(0, 0, 0, 0.34);
     transition-delay: 35ms;
+  }
+
+  /* 放大彈窗內三欄圖說保持靜態純粹閱讀，停用懸停放大與發光藍框 */
+  .modal.tos-diag-zoom-shell .tos-stepper-tri-bar:has(> .tos-diag-cap-pair:hover) > .tos-diag-cap-pair:not(:hover) {
+    opacity: 1 !important;
+  }
+  .modal.tos-diag-zoom-shell .tos-stepper-tri-bar > .tos-diag-cap-pair:hover {
+    transform: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
   }
 
   /* 亮色主題陰影降輕保持清爽 */

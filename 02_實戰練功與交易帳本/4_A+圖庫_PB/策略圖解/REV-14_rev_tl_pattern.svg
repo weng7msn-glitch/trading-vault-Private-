@@ -168,7 +168,7 @@
      id="text16">頭</text>
   <text
      x="512.5"
-     y="188.10001"
+     y="186.10001"
      fill="#fbbf24"
      font-size="14.5px"
      font-weight="800"
@@ -247,14 +247,6 @@
      stroke-dasharray="6,4"
      stroke-opacity="0.78"
      id="line20" />
-  <text
-     x="211.0"
-     y="293.0"
-     fill="#94A3B8"
-     font-size="14.5"
-     font-weight="700"
-     text-anchor="end"
-     id="text21">頸線</text>
   <path
      d="m 777.01057,290.65738 q 28,-47 82.4,-61.4"
      fill="none"
@@ -265,7 +257,7 @@
      marker-end="url(#arrA)"
      id="path21" />
   <text
-     x="816.79761"
+     x="834.79761"
      y="231.64687"
      fill="#fbbf24"
      font-size="14.5px"
@@ -786,4 +778,12 @@
      font-weight="900"
      text-anchor="middle"
      id="text53">2</text>
+  <text
+     x="213"
+     y="287"
+     fill="#94a3b8"
+     font-size="14.5px"
+     font-weight="700"
+     text-anchor="end"
+     id="text21">頸線</text>
 </svg>

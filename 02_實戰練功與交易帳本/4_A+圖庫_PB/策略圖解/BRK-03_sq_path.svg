@@ -28,7 +28,7 @@
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">BRK-03</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">5M / 15M</tspan></text>
   <!-- 左上：① 內縮直破昨高低 -->
   <rect x="28" y="46" width="556" height="278" rx="6" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
-  <text x="44" y="74" font-size="15.5" font-weight="800"><tspan fill="#34D399">路徑 ①</tspan><tspan fill="#E2E8F0" dx="5">內縮直破昨高低</tspan><tspan fill="#94A3B8" dx="8" font-size="13.5">蓄力後直接破出</tspan></text>
+  <text x="44" y="74" font-size="15.5" font-weight="800"><tspan fill="#38BDF8">路徑 ①</tspan><tspan fill="#E2E8F0" dx="5">內縮直破昨高低</tspan><tspan fill="#94A3B8" dx="8" font-size="13.5">蓄力後直接破出</tspan></text>
   <line x1="44" y1="194.0" x2="566" y2="194.0" stroke="#CCCCCC" stroke-width="1.5" stroke-dasharray="6,4"/>
   <text x="560" y="187.0" fill="#CCCCCC" font-size="13.5" font-weight="700" text-anchor="end">PDH 昨日高</text>
   <rect x="148.8" y="196.0" width="263.0" height="31.8" fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1" stroke-opacity="0.36"/>
@@ -82,7 +82,7 @@
 
   <!-- 左下：③ 假破回內反轉 -->
   <rect x="28" y="340" width="556" height="278" rx="6" fill="#19202D" fill-opacity="0.42" stroke="#3B455B" stroke-width="1" stroke-opacity="0.48"/>
-  <text x="44" y="368" font-size="15.5" font-weight="800"><tspan fill="#38BDF8">路徑 ③</tspan><tspan fill="#E2E8F0" dx="5">假破回內反轉</tspan><tspan fill="#94A3B8" dx="8" font-size="13.5">拉回內部壓縮・可看 1:4R</tspan></text>
+  <text x="44" y="368" font-size="15.5" font-weight="800"><tspan fill="#FBBF24">路徑 ③</tspan><tspan fill="#E2E8F0" dx="5">假破回內反轉</tspan><tspan fill="#94A3B8" dx="8" font-size="13.5">拉回內部壓縮・可看 1:4R</tspan></text>
   <line x1="44" y1="463.8" x2="566" y2="463.8" stroke="#CCCCCC" stroke-width="1.5" stroke-dasharray="6,4"/>
   <text x="560" y="456.8" fill="#CCCCCC" font-size="13.5" font-weight="700" text-anchor="end">PDH 昨日高（假突破）</text>
   <rect x="247.6" y="485.4" width="164.2" height="24.9" fill="url(#obGrad)" stroke="#F59E0B" stroke-width="1" stroke-opacity="0.36"/>

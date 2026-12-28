@@ -27,7 +27,7 @@
   </defs>
   <text x="20" y="29" font-size="13.5" font-weight="700" font-family="ui-monospace,monospace"><tspan fill="#64748B" opacity="0.82">LIQ-14</tspan><tspan fill="#475569"> · </tspan><tspan fill="#38BDF8" font-weight="800">15M</tspan></text>
   <rect x="28" y="46" width="1144" height="572" rx="6" fill="#19202D" fill-opacity="0.4" stroke="#3B455B" stroke-width="1" stroke-opacity="0.42"/>
-  <text x="50" y="78" font-size="17" font-weight="800"><tspan fill="#93C5FD">① 每筆加倉獨立 1:2R・止損推至 20EMA 外</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#FBBF24" dx="6">② 10/20 EMA 交叉全部平倉落袋</tspan></text>
+  <text x="50" y="78" font-size="17" font-weight="800"><tspan fill="#38BDF8">① 每筆加倉獨立 1:2R・止損推至 20EMA 外</tspan><tspan fill="#475569" dx="6">→</tspan><tspan fill="#34D399" dx="6">② 10/20 EMA 交叉全部平倉落袋</tspan></text>
 
   <polyline points="74.0,521.9 135.9,514.5 197.8,502.9 259.6,494.0 321.5,480.1 383.4,462.7 445.3,449.1 507.2,430.9 569.1,409.6 630.9,391.9 692.8,371.1 754.7,356.0 816.6,346.7 878.5,342.5 940.4,343.6 1002.2,348.3" fill="none" stroke="#3B82F6" stroke-width="2.2"/>
   <polyline points="74.0,504.1 135.9,493.1 197.8,474.9 259.6,463.1 321.5,442.2 383.4,415.8 445.3,398.4 507.2,372.8 569.1,342.7 630.9,321.2 692.8,294.3 754.7,279.5 816.6,275.6 878.5,280.5 940.4,293.8 1002.2,311.9" fill="none" stroke="#94A3B8" stroke-width="2.0"/>

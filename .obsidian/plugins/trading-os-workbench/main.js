@@ -4211,7 +4211,8 @@ function renderHighlightedCaption(container, text) {
     const colonIdx = line.indexOf("\uFF1A");
     if (colonIdx > 0 && colonIdx <= 10) {
       const keyTxt = line.slice(0, colonIdx).trim();
-      const row = container.createDiv({ cls: `tos-diag-cap-pair${keyTxt === "\u7981" ? " is-veto-row" : ""}` });
+      const roleCls = keyTxt === "\u7981" ? " is-veto-row" : keyTxt === "\u5224" ? " is-judge-row" : keyTxt === "\u505A" ? " is-act-row" : "";
+      const row = container.createDiv({ cls: `tos-diag-cap-pair${roleCls}` });
       row.createSpan({ cls: "tos-diag-cap-k", text: keyTxt });
       const valEl = row.createSpan({ cls: "tos-diag-cap-v" });
       appendHighlightedText(valEl, line.slice(colonIdx + 1).trim());
