@@ -5763,7 +5763,7 @@ for (const _bSec of BASE_MANUAL_SECTIONS) {
     if (!STRATEGY_DIAGRAMS[_bIt.id]) {
       STRATEGY_DIAGRAMS[_bIt.id] = {
         imgCode: _bIt.code,
-        title: `${_bIt.code} ${_bIt.title}`,
+        title: _bIt.title,
         caption: `判：${String(_bIt.judge || "").replace(/；/g, "，")}；做：${String(_bIt.action || "").replace(/；/g, "，")}`,
         guardrail: String(_bIt.ban || "").replace(/；/g, "，"),
         source: _bIt.source ? { ..._bIt.source } : { label: "", notePath: "" },
@@ -5815,7 +5815,7 @@ var BaseManualModal = class extends import_obsidian4.Modal {
     }
     const baseSpec = {
       imgCode: item.code,
-      title: `${item.code} ${title}`,
+      title,
       svg: item.svg,
       caption: `判：${judge}；做：${action}`,
       guardrail: ban,
@@ -6019,7 +6019,7 @@ var BaseManualModal = class extends import_obsidian4.Modal {
     crumb.createSpan({ cls: "tos-base-sep", text: "›" });
     crumb.createSpan({ cls: "tos-base-sec-crumb", text: sec.tab });
     crumb.createSpan({ cls: "tos-base-sep", text: "›" });
-    crumb.createSpan({ cls: "tos-base-item-crumb", text: `${item.code}｜${item.title}` });
+    crumb.createSpan({ cls: "tos-base-item-crumb", text: item.title });
 
     const rightGrp = topBar.createDiv({ cls: "tos-stepper-edit-grp" });
     if (item.source) {
@@ -6236,7 +6236,7 @@ var BaseManualModal = class extends import_obsidian4.Modal {
         inp.placeholder = ph;
         return inp;
       };
-      const tInp = mkRow("is-title", "標題", `${item.code} ${item.title}`, "圖解標題...");
+      const tInp = mkRow("is-title", "標題", item.title, "圖解標題...");
       const jInp = mkRow("is-judge", "判", item.judge, "判斷條件...");
       const aInp = mkRow("is-act", "做", item.action, "執行動作...");
       const bInp = mkRow("is-ban", "禁", item.ban, "紅線禁令...");
