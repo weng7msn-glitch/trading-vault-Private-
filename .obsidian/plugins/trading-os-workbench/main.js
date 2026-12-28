@@ -5861,6 +5861,14 @@ var BaseManualModal = class extends import_obsidian4.Modal {
         this.checkMap = {};
         this.saveChecks();
         this.render();
+      } else if (["1", "2", "3", "4", "5"].includes(ev.key)) {
+        const idx = Number(ev.key) - 1;
+        if (idx >= 0 && idx < BASE_MANUAL_SECTIONS.length) {
+          ev.preventDefault();
+          this.activeSecIdx = idx;
+          this.activeItemIdx = 0;
+          this.render();
+        }
       }
     };
     window.addEventListener("keydown", this._keyHandler);
@@ -5884,7 +5892,7 @@ var BaseManualModal = class extends import_obsidian4.Modal {
     const allItems = BASE_MANUAL_SECTIONS.flatMap((s) => s.items);
     const passCount = allItems.filter((x) => this.getCheck(x.id) === "pass").length;
 
-    const shell = contentEl.createDiv({ cls: "tos-stepper-shell tos-base-shell" });
+    const shell = contentEl.createDiv({ cls: "tos-stepper-shell" });
     const topBar = shell.createDiv({ cls: "tos-stepper-top" });
     const tabs = topBar.createDiv({ cls: "tos-stepper-tabs" });
     BASE_MANUAL_SECTIONS.forEach((s, idx) => {
@@ -5930,70 +5938,55 @@ var BaseManualModal = class extends import_obsidian4.Modal {
     closeBtn.type = "button";
     closeBtn.onclick = () => this.close();
 
-    const body = shell.createDiv({ cls: "tos-base-body" });
-    const left = body.createDiv({ cls: "tos-base-left" });
-    const leftHdr = left.createDiv({ cls: "tos-base-left-hdr" });
-    leftHdr.createDiv({ cls: "tos-base-sec-title", text: sec.title });
-    leftHdr.createDiv({ cls: "tos-base-sec-sub", text: sec.sub });
-
-    const list = left.createDiv({ cls: "tos-stepper-checklist tos-base-checklist" });
+    const navBar = shell.createDiv({ cls: "tos-stepper-nav" });
+    const steps = navBar.createDiv({ cls: "tos-stepper-steps" });
     sec.items.forEach((it, idx) => {
       const st = this.getCheck(it.id);
-      const card = list.createDiv({
-        cls: `tos-stepper-check-item ${idx === safeIdx ? "is-active" : ""} is-st-${st}`
+      const stepBtn = steps.createEl("button", {
+        cls: `tos-stepper-step ${idx === safeIdx ? "is-active" : ""}${st === "pass" ? " is-done" : ""}${st === "veto" ? " is-veto" : ""}`
       });
-      card.onclick = () => {
+      stepBtn.type = "button";
+      stepBtn.createSpan({
+        cls: "tos-stepper-step-num",
+        text: st === "veto" ? "✕" : st === "pass" ? "✓" : String(idx + 1)
+      });
+      stepBtn.createSpan({ text: it.code });
+      stepBtn.onclick = () => {
         this.activeItemIdx = idx;
         this.render();
       };
-      const dot = card.createSpan({
-        cls: `tos-check-dot is-${st}`,
-        text: st === "pass" ? "✓" : st === "veto" ? "✕" : "○"
-      });
-      dot.onclick = (ev) => {
-        ev.stopPropagation();
-        const nxt = st === "none" ? "pass" : st === "pass" ? "veto" : "none";
-        this.setCheck(it.id, nxt, false);
-      };
-      card.createSpan({ cls: "tos-diag-code-pill", text: it.code });
-      card.createSpan({ cls: "tos-stepper-check-title", text: it.title });
-      card.createSpan({ cls: "tos-base-badge", text: it.badge });
     });
 
-    const actRow = left.createDiv({ cls: "tos-base-act-row" });
-    const passBtn = actRow.createEl("button", {
-      cls: "tos-base-btn is-pass",
-      text: "✓ 符合標準 (Space)"
-    });
-    passBtn.type = "button";
-    passBtn.onclick = () => this.setCheck(item.id, "pass", true);
-    const vetoBtn = actRow.createEl("button", {
-      cls: "tos-base-btn is-veto",
-      text: "✕ 犯規須修正 (X)"
-    });
-    vetoBtn.type = "button";
-    vetoBtn.onclick = () => this.setCheck(item.id, "veto", false);
-
-    const right = body.createDiv({ cls: "tos-base-right" });
-    const stageTop = right.createDiv({ cls: "tos-base-stage-top" });
-    const titleWrap = stageTop.createDiv({ cls: "tos-base-stage-title-wrap" });
-    titleWrap.createSpan({ cls: "tos-diag-code-pill", text: item.code });
-    titleWrap.createSpan({ cls: "tos-base-stage-title", text: item.title });
-
-    const jumpsWrap = stageTop.createDiv({ cls: "tos-base-jumps-wrap" });
+    const navActions = navBar.createDiv({ cls: "tos-stepper-nav-actions" });
     if (item.source) {
-      renderInlineSourceJumps(
-        jumpsWrap,
-        item.source,
-        `${item.code}｜${item.title}`,
-        this.app,
+      const navTitle = `${item.code}｜${item.title}`;
+      const navJumps = resolveDiagramVideoJumps(item.source);
+      const navNotes = this.options.onOpenNote ? resolveDiagramNotes(item.source) : [];
+      if (navJumps.length > 0) {
+        const first = navJumps[0];
+        const playBtn = navActions.createEl("button", {
+          cls: "tos-diag-action-btn is-primary",
+          text: navJumps.length > 1 ? `▶ ${first.timeLabel} (+${navJumps.length - 1})` : `▶ ${first.timeLabel}`,
+          title: `直跳原課影片定位：\n${navJumps.map((j) => `• ${j.courseLabel} ${j.timeLabel}：${j.topic}`).join("\n")}`
+        });
+        playBtn.type = "button";
+        playBtn.onclick = (ev) => {
+          ev.stopPropagation();
+          new VideoJumpModal(this.app, navTitle, navJumps, 0, this.options.onOpenNote).open();
+        };
+      }
+      renderNotesActionBtn(
+        navActions,
+        navNotes,
         (p, hints) => {
           this.close();
           this.options.onOpenNote?.(p, hints);
-        }
+        },
+        navJumps,
+        navTitle
       );
     }
-    const zoomBtn = jumpsWrap.createEl("button", {
+    const zoomBtn = navActions.createEl("button", {
       cls: "tos-diag-action-btn",
       text: "⛶ 放大 (Z)",
       title: "全螢幕放大檢視（支援 T 切換四模式配色）"
@@ -6004,25 +5997,95 @@ var BaseManualModal = class extends import_obsidian4.Modal {
       this.openCurrentZoom(item);
     };
 
-    const visWrap = right.createDiv({ cls: "tos-diag-wrap tos-base-diag-wrap" });
-    const visBody = visWrap.createDiv({ cls: "tos-diag-body tos-base-diag-body" });
-    visBody.innerHTML = item.svg;
-    visBody.title = "點擊放大檢視結構圖解 (Z)";
-    visBody.onclick = () => this.openCurrentZoom(item);
+    const main = shell.createDiv({ cls: "tos-stepper-main" });
+    const leftCol = main.createDiv({ cls: "tos-stepper-left" });
+    const brief = leftCol.createDiv({
+      cls: "tos-stepper-step-brief",
+      text: `${sec.title}｜${sec.sub}`
+    });
+    highlightPlainTextNodes(brief);
 
-    const tri = right.createDiv({ cls: "tos-stepper-cols tos-base-tri-cols" });
-    const mkCol = (cls, lbl, txt) => {
-      const box = tri.createDiv({ cls: `tos-stepper-col ${cls}` });
-      box.createDiv({ cls: "tos-stepper-col-hdr", text: lbl });
-      const ul = box.createDiv({ cls: "tos-stepper-list" });
-      const row = ul.createDiv({ cls: "tos-stepper-li" });
-      row.createSpan({ cls: "tos-stepper-dot", text: "·" });
-      const sp = row.createSpan({ cls: "tos-stepper-txt", text: txt });
-      highlightPlainTextNodes(sp);
+    const list = leftCol.createDiv({ cls: "tos-stepper-checklist" });
+    sec.items.forEach((it, idx) => {
+      const st = this.getCheck(it.id);
+      const btn = list.createEl("button", {
+        cls: `tos-stepper-check-item ${idx === safeIdx ? "is-active" : ""}${st === "pass" ? " is-pass" : ""}${st === "veto" ? " is-veto" : ""}`
+      });
+      btn.type = "button";
+      const dot = btn.createSpan({
+        cls: `tos-stepper-check-state${st ? " is-" + st : ""}`,
+        text: st === "pass" ? "✓" : st === "veto" ? "✕" : "○",
+        title: "點擊切換通過 / 犯規 / 未驗"
+      });
+      dot.onclick = (ev) => {
+        ev.stopPropagation();
+        const nxt = st === "none" ? "pass" : st === "pass" ? "veto" : "none";
+        this.activeItemIdx = idx;
+        this.setCheck(it.id, nxt, false);
+      };
+      btn.createSpan({ cls: "tos-stepper-check-title", text: `${it.code}｜${it.title}` });
+      btn.createSpan({ cls: "tos-base-badge", text: it.badge });
+      btn.onclick = () => {
+        this.activeItemIdx = idx;
+        this.render();
+      };
+    });
+
+    const actBar = leftCol.createDiv({ cls: "tos-stepper-act-bar" });
+    const passBtn = actBar.createEl("button", {
+      cls: "tos-stepper-act-btn is-pass",
+      text: "✓ 通過 (Space)"
+    });
+    passBtn.type = "button";
+    passBtn.onclick = () => this.setCheck(item.id, "pass", true);
+    const vetoBtn = actBar.createEl("button", {
+      cls: "tos-stepper-act-btn is-veto",
+      text: "✕ 犯規 (X)"
+    });
+    vetoBtn.type = "button";
+    vetoBtn.onclick = () => this.setCheck(item.id, "veto", false);
+    const rstBtn = actBar.createEl("button", {
+      cls: "tos-stepper-act-btn is-reset",
+      text: "↺",
+      title: "清空基礎手冊全部打勾狀態 (R)"
+    });
+    rstBtn.type = "button";
+    rstBtn.onclick = () => {
+      this.checkMap = {};
+      this.saveChecks();
+      this.render();
     };
-    mkCol("is-judge", "判｜核心判斷", item.judge);
-    mkCol("is-action", "做｜標準畫法", item.action);
-    mkCol("is-ban", "禁｜常見地雷", item.ban);
+
+    const rightCol = main.createDiv({ cls: "tos-stepper-right" });
+    const body = rightCol.createDiv({ cls: "tos-stepper-vis-body" });
+    body.innerHTML = item.svg;
+    body.title = "點擊放大檢視結構圖解 (Z)";
+    if (sec.items.length > 1) {
+      body.style.position = "relative";
+      const prevBtn = body.createEl("button", { cls: "tos-diag-nav-btn is-prev", text: "‹" });
+      prevBtn.type = "button";
+      prevBtn.title = "上一條標準 (↑)";
+      prevBtn.onclick = (ev) => {
+        ev.stopPropagation();
+        this.activeItemIdx = (safeIdx - 1 + sec.items.length) % sec.items.length;
+        this.render();
+      };
+      const nextBtn = body.createEl("button", { cls: "tos-diag-nav-btn is-next", text: "›" });
+      nextBtn.type = "button";
+      nextBtn.title = "下一條標準 (↓)";
+      nextBtn.onclick = (ev) => {
+        ev.stopPropagation();
+        this.activeItemIdx = (safeIdx + 1) % sec.items.length;
+        this.render();
+      };
+    }
+    body.onclick = (ev) => {
+      ev.stopPropagation();
+      this.openCurrentZoom(item);
+    };
+
+    const triBar = rightCol.createDiv({ cls: "tos-stepper-tri-bar" });
+    renderHighlightedCaption(triBar, `判：${item.judge}；做：${item.action}；禁：${item.ban}`);
   }
 };
 var StrategyReplayModal = class extends import_obsidian4.Modal {
