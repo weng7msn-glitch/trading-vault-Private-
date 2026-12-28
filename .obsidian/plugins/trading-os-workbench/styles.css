@@ -13040,44 +13040,57 @@ body.theme-light .tos-top-manual-btn {
 
 .tos-stepper-act-bar {
   display: flex;
-  gap: 6px;
-  margin-top: 8px;
+  gap: 5px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--background-modifier-border);
+  flex-shrink: 0;
 }
 .tos-stepper-act-btn {
   flex: 1 1 auto;
-  height: 30px;
+  height: 26px;
   padding: 0 8px;
-  border-radius: 7px;
-  font-size: 12px;
-  font-weight: 700;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
   cursor: pointer;
   border: 1px solid var(--background-modifier-border);
-  background: var(--background-secondary);
-  color: var(--text-normal);
-  transition: all 130ms ease;
+  background: transparent;
+  color: var(--text-muted);
+  opacity: 0.78;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, opacity 140ms ease;
+}
+.tos-stepper-act-btn:hover {
+  opacity: 1;
 }
 .tos-stepper-act-btn.is-pass {
-  border-color: rgba(16, 185, 129, 0.45);
-  background: rgba(16, 185, 129, 0.14);
-  color: #34d399;
+  border-color: var(--background-modifier-border);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text-muted);
 }
 .tos-stepper-act-btn.is-pass:hover {
-  background: rgba(16, 185, 129, 0.26);
-  border-color: #34d399;
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.48);
+  color: #34d399;
 }
 .tos-stepper-act-btn.is-veto {
-  border-color: rgba(242, 54, 69, 0.45);
-  background: rgba(242, 54, 69, 0.14);
-  color: #fb7185;
+  border-color: var(--background-modifier-border);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text-muted);
 }
 .tos-stepper-act-btn.is-veto:hover {
-  background: rgba(242, 54, 69, 0.26);
-  border-color: #fb7185;
+  background: rgba(242, 54, 69, 0.14);
+  border-color: rgba(242, 54, 69, 0.48);
+  color: #fb7185;
 }
 .tos-stepper-act-btn.is-reset {
-  flex: 0 0 32px;
+  flex: 0 0 28px;
   padding: 0;
-  color: var(--text-muted);
+  color: var(--text-faint);
+}
+.tos-stepper-act-btn.is-reset:hover {
+  color: var(--text-normal);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .tos-stepper-calc {
@@ -13306,7 +13319,8 @@ body.theme-light .tos-top-manual-btn {
   align-items: center;
   justify-content: flex-end;
   gap: 6px;
-  padding: 0 2px 6px;
+  padding: 3px 4px 6px;
+  flex-shrink: 0;
 }
 .tos-base-outline-title {
   font-size: 12px;
@@ -13435,67 +13449,127 @@ body.theme-light .tos-base-sec-hdr:hover {
   color: var(--text-normal);
 }
 
-/* 實戰手冊 3 層折疊大綱（招式 → 階段 → 條目） */
+/* 實戰手冊 3 層折疊大綱（去框中框：第1層卡片、第2層純文字小節標、第3層唯一焦點） */
 .tos-pb-group {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  margin-bottom: 5px;
+  gap: 2px;
+  margin-bottom: 6px;
 }
 .tos-pb-hdr {
-  padding: 8px 10px;
-  font-size: 13.5px;
+  padding: 7px 10px;
+  font-size: 13px;
   font-weight: 800;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.03);
+}
+.tos-pb-hdr.is-active {
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  background: rgba(255, 255, 255, 0.065) !important;
+  color: var(--text-normal);
+}
+body.theme-light .tos-pb-hdr.is-active {
+  border-color: rgba(15, 23, 42, 0.18) !important;
+  background: rgba(15, 23, 42, 0.055) !important;
+}
+.tos-pb-hdr.is-active .tos-base-sec-caret {
+  color: #38bdf8;
 }
 .tos-pb-body {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 2px 0 2px 6px;
-  margin-left: 8px;
-  border-left: 2px solid color-mix(in srgb, var(--tos-accent-green, #089981) 26%, var(--background-modifier-border));
+  gap: 2px;
+  padding: 2px 0 4px 8px;
+  margin-left: 6px;
+  border-left: 1px solid rgba(148, 163, 184, 0.18);
 }
 .tos-pb-stage-group {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
+  margin-top: 5px;
 }
+.tos-pb-stage-group:first-child {
+  margin-top: 2px;
+}
+/* 第2層（階段）：完全去框去底，作為輕量小節標頭 */
 .tos-pb-stage-hdr {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   width: 100%;
-  padding: 5px 8px;
-  border-radius: 6px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--text-muted);
-  font-size: 12.5px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  border: none !important;
+  background: transparent !important;
+  color: var(--text-faint);
+  font-size: 11.5px;
   font-weight: 700;
+  letter-spacing: 0.025em;
   cursor: pointer;
   text-align: left;
-  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  transition: color 130ms ease, background-color 130ms ease;
 }
 .tos-pb-stage-hdr:hover {
-  background: rgba(255, 255, 255, 0.05);
   color: var(--text-normal);
+  background: rgba(255, 255, 255, 0.035) !important;
 }
 body.theme-light .tos-pb-stage-hdr:hover {
-  background: rgba(0, 0, 0, 0.045);
+  background: rgba(0, 0, 0, 0.035) !important;
 }
 .tos-pb-stage-hdr.is-active {
-  color: var(--text-normal);
-  background: color-mix(in srgb, var(--tos-accent-green, #089981) 9%, transparent);
-  border-color: color-mix(in srgb, var(--tos-accent-green, #089981) 30%, transparent);
+  color: #7dd3fc;
+  background: transparent !important;
+}
+body.theme-light .tos-pb-stage-hdr.is-active {
+  color: #0284c7;
 }
 .tos-pb-stage-hdr.is-active .tos-base-sec-caret {
-  color: var(--tos-accent-green, #089981);
+  color: #38bdf8;
 }
+/* 第3層（條目）：0 額外縮排、精巧狀態點、唯一視覺焦點 */
 .tos-pb-stage-items {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 2px 0 3px 6px;
-  margin-left: 8px;
-  border-left: 1px solid var(--background-modifier-border);
+  gap: 1px;
+  padding: 1px 0 2px 0;
+  margin-left: 0;
+  border-left: none;
+}
+.tos-pb-stage-items .tos-base-outline-item {
+  padding: 5px 7px !important;
+  gap: 7px !important;
+  border-radius: 6px;
+  border: none !important;
+  background: transparent;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.tos-pb-stage-items .tos-base-outline-item:hover {
+  background: rgba(255, 255, 255, 0.045);
+  transform: none !important;
+}
+body.theme-light .tos-pb-stage-items .tos-base-outline-item:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+.tos-pb-stage-items .tos-base-outline-item.is-active {
+  background: color-mix(in srgb, var(--tos-accent-green, #089981) 14%, transparent) !important;
+  border-left: 3px solid #34d399 !important;
+  padding-left: 6px !important;
+  transform: none !important;
+}
+.tos-pb-stage-items .tos-stepper-check-state {
+  width: 15px;
+  height: 15px;
+  font-size: 9.5px;
+  opacity: 0.45;
+  border-color: rgba(148, 163, 184, 0.4);
+}
+.tos-pb-stage-items .tos-stepper-check-state.is-pass,
+.tos-pb-stage-items .tos-stepper-check-state.is-veto {
+  opacity: 1;
+}
+.tos-pb-stage-items .tos-base-outline-item.is-active .tos-stepper-check-state {
+  opacity: 0.85;
 }
