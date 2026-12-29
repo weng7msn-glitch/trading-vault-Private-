@@ -37,12 +37,12 @@ def load_gdrive_lookup() -> tuple[dict[str, str], dict[str, str]]:
         return by_path, by_name
     try:
         lv = json.loads(live_path.read_text(encoding="utf-8"))
-        for item in lv.get("files", []):
+        for item in lv.get("items", []):
             fid = item.get("gdrive_file_id")
             if not fid:
                 continue
             lp = str(item.get("local_path") or "").replace("\\", "/").lower()
-            fn = str(item.get("file_name") or "").lower()
+            fn = str(item.get("mp4_name") or item.get("file_name") or "").lower()
             if lp:
                 by_path[lp] = fid
             if fn:
@@ -70,8 +70,12 @@ def classify_strategy(text: str) -> list[str]:
     return out or ["OTHER"]
 
 
+NEG_GRADE_RE = re.compile(r"(?:非|不是|不算|未達|非屬|低於|無)\s*(?:A\+\+\+|A\+\+|A\+|A\s*級|B\+|B\s*級)", re.IGNORECASE)
+
+
 def extract_grade(decision_col: str, full_row: str) -> str:
     for src in (decision_col, full_row):
+        cleaned = NEG_GRADE_RE.sub("", src)
         for pat, label in [
             (r"A\+\+\+", "A+++"),
             (r"A\+\+", "A++"),
@@ -83,7 +87,7 @@ def extract_grade(decision_col: str, full_row: str) -> str:
             (r"D\s*級", "D 級"),
             (r"E\s*級", "E 級"),
         ]:
-            if re.search(pat, src, re.IGNORECASE):
+            if re.search(pat, cleaned, re.IGNORECASE):
                 return label
 
     d = decision_col
@@ -233,12 +237,13 @@ def build_index() -> dict:
                         best_diff = diff
 
             if best is not None:
-                best["f"] = True
                 if cur_strat not in best["s"]:
                     best["s"] = [cur_strat] + [x for x in best["s"] if x != "OTHER"]
-                if is_aplus and best["g"] not in ("A+++", "A++", "A+", "A 級"):
-                    best["g"] = "A+"
-                merged_hits += 1
+                if best["g"] in ("A+++", "A++", "A+", "A 級", "🟢 執行"):
+                    best["f"] = True
+                    if is_aplus and best["g"] == "🟢 執行":
+                        best["g"] = "A+"
+                    merged_hits += 1
             else:
                 # Fallback: check 0718 note if matching
                 note_rel = "02_實戰練功與交易帳本/4_A+圖庫_PB/三大策略實戰案例精選庫.md"

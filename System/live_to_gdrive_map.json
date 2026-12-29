@@ -3684,6 +3684,38 @@
       "note_rel_path": "Allen/回放《直播交易》+ 《交易解剖》/2026 第四季度/《交易解剖》1106 - 可以做得更好(整理).md",
       "detail_rel_path": "Allen/回放《直播交易》+ 《交易解剖》/2026 第四季度/詳錄/《交易解剖》1106 - 可以做得更好（詳錄）.md",
       "transcript_rel_path": "Allen/回放《直播交易》+ 《交易解剖》/2026 第四季度/逐字稿/《交易解剖》 1106 可以做得更好.md"
+    },
+    {
+      "quarter_cn": "2026 第四季度",
+      "target_subfolder": "05_2026_Q4",
+      "kind": "organized",
+      "mp4_name": "《交易直播》1215 - 最後一筆A+交易.mp4",
+      "local_path": "G:\\我的雲端硬碟\\交易倫_課程影音備份\\11_回放直播交易\\05_2026_Q4\\《交易直播》1215 - 最後一筆A+交易.mp4",
+      "gdrive_file_id": "1aF-Ilju4Q6sVwNcqv22Y1XnTUVtv9xLJ"
+    },
+    {
+      "quarter_cn": "Allen_社群補充",
+      "target_subfolder": "13_Allen_社群補充",
+      "kind": "organized",
+      "mp4_name": "《社群貼文》1201 - 錯過交易後的市場回顧與等待.mp4",
+      "local_path": "G:\\我的雲端硬碟\\交易倫_課程影音備份\\13_Allen_社群補充\\《社群貼文》1201 - 錯過交易後的市場回顧與等待.mp4",
+      "gdrive_file_id": "1MdKRfBYqgGZXDq6iuUdbRJe36lrlbUQV"
+    },
+    {
+      "quarter_cn": "Allen_社群補充",
+      "target_subfolder": "13_Allen_社群補充",
+      "kind": "organized",
+      "mp4_name": "《社群貼文》20250518 - Axi & Axi Select 常見問題解答.mp4",
+      "local_path": "G:\\我的雲端硬碟\\交易倫_課程影音備份\\13_Allen_社群補充\\《社群貼文》20250518 - Axi & Axi Select 常見問題解答.mp4",
+      "gdrive_file_id": "1cAOVphSBxK-IN4H1vxpDKKIiZQPJhccZ"
+    },
+    {
+      "quarter_cn": "Allen_社群補充",
+      "target_subfolder": "13_Allen_社群補充",
+      "kind": "organized",
+      "mp4_name": "《社群貼文》20250518 - Opera VPN 簡單教學.mp4",
+      "local_path": "G:\\我的雲端硬碟\\交易倫_課程影音備份\\13_Allen_社群補充\\《社群貼文》20250518 - Opera VPN 簡單教學.mp4",
+      "gdrive_file_id": "1JxJQ44zBfvhBn67B8WHASuXrCvYggcrM"
     }
   ]
 }

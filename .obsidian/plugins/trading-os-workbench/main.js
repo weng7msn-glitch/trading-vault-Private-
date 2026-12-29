@@ -2921,6 +2921,9 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
     contentEl.empty();
     contentEl.addClass("tos-video-jump-modal");
     this.modalEl.addClass("tos-video-jump-shell");
+    this.modalEl.style.setProperty("padding", "12px 16px 14px", "important");
+    contentEl.style.setProperty("padding", "0", "important");
+    contentEl.style.setProperty("margin", "0", "important");
     this.containerEl?.addClass?.("tos-modal-nonblocking");
     setTimeout(() => {
       if (!this.isClosed) this.app?.keymap?.popScope?.(this.scope);
@@ -2948,6 +2951,7 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
     }
     const extOpenBtn = headActions.createEl("button", { cls: "tos-diag-action-btn", text: "\u{1F4C2} \u5916\u90E8\u64AD\u653E" });
     extOpenBtn.onclick = () => openExternalVideo(this.jumps[this.activeIdx].videoPath);
+
     const stage = contentEl.createDiv({ cls: "tos-video-jump-stage" });
     const video = stage.createEl("video", { cls: "tos-video-jump-player" });
     video.controls = true;
@@ -14714,27 +14718,17 @@ ${block}`;
       const hit = DIAG_ALIAS[nm];
       return hit ? { ...item, diagramKey: hit } : item;
     };
-    let activeLeftCard = null;
-    let activeLeftDrawer = null;
-    let activeLeftCaret = null;
     const toggleLeftDiag = (holder, caretEl, item) => {
-      const isSame = activeLeftCard === holder;
-      if (activeLeftDrawer) {
-        activeLeftDrawer.remove();
-        activeLeftDrawer = null;
-      }
-      if (activeLeftCard) activeLeftCard.classList.remove("is-diag-open");
-      if (activeLeftCaret) activeLeftCaret.textContent = "\u25B8";
-      if (isSame) {
-        activeLeftCard = null;
-        activeLeftCaret = null;
+      const existing = holder.querySelector(":scope > .tos-diag-drawer");
+      if (existing) {
+        existing.remove();
+        holder.classList.remove("is-diag-open");
+        if (caretEl) caretEl.textContent = "\u25B8";
         return;
       }
-      activeLeftCard = holder;
-      activeLeftCaret = caretEl;
       holder.classList.add("is-diag-open");
       if (caretEl) caretEl.textContent = "\u25BE";
-      activeLeftDrawer = renderDiagramDrawer(
+      renderDiagramDrawer(
         holder,
         this.app,
         item,
@@ -14777,7 +14771,7 @@ ${block}`;
     const chkSec = leftPanel.createDiv({ cls: "tos-strat-block" });
     if (!showChecks) chkSec.style.display = "none";
     const chkTitle = chkSec.createDiv({ cls: "tos-sec-title" });
-    chkTitle.createSpan({ text: uiTitle("sec_strat_checks", "\u9032\u5834\u786C\u6A19\u6E96\u3001\u5426\u6C7A\u7D05\u7DDA\uFF08\u9023\u52D5\u4ECA\u65E5\u4F5C\u6230\uFF09") });
+    chkTitle.createSpan({ text: uiTitle("sec_strat_checks", "\u9032\u5834\u786C\u6A19\u6E96\u3001\u5426\u6C7A\u7D05\u7DDA") });
     const chkList = chkSec.createDiv({ cls: "tos-rule-card-list" });
     for (const rawC of cur.checks) {
       const c = withDiag(rawC);
@@ -14821,17 +14815,13 @@ ${block}`;
       if (hasSrc) {
         spCaret = vRow.createSpan({ cls: "tos-diag-caret", text: "\u25B8" });
         item.onclick = () => {
-          const isSame = activeLeftCard === item;
-          if (activeLeftDrawer) { activeLeftDrawer.remove(); activeLeftDrawer = null; }
-          if (activeLeftCard) activeLeftCard.classList.remove("is-diag-open");
-          if (activeLeftCaret) activeLeftCaret.textContent = "\u25B8";
-          if (isSame) {
-            activeLeftCard = null;
-            activeLeftCaret = null;
+          const existingSp = item.querySelector(":scope > .tos-diag-drawer");
+          if (existingSp) {
+            existingSp.remove();
+            item.classList.remove("is-diag-open");
+            spCaret.textContent = "\u25B8";
             return;
           }
-          activeLeftCard = item;
-          activeLeftCaret = spCaret;
           item.classList.add("is-diag-open");
           spCaret.textContent = "\u25BE";
           const drawer = item.createDiv({ cls: "tos-diag-drawer is-source-only" });
@@ -14839,11 +14829,9 @@ ${block}`;
           drawer.onclick = (ev) => {
             if (!ev.target || ev.target.closest("button, a")) return;
             ev.stopPropagation();
-            if (activeLeftDrawer) { activeLeftDrawer.remove(); activeLeftDrawer = null; }
+            drawer.remove();
             item.classList.remove("is-diag-open");
             spCaret.textContent = "\u25B8";
-            activeLeftCard = null;
-            activeLeftCaret = null;
           };
           const head = drawer.createDiv({ cls: "tos-diag-head" });
           const headLeft = head.createDiv({ cls: "tos-diag-head-left" });
@@ -14863,7 +14851,6 @@ ${block}`;
             };
           }
           renderNotesActionBtn(headActions, notes, (p, hints) => this.openNotePath(p, hints), jumps, `${cur.title} · ${sp.k}`);
-          activeLeftDrawer = drawer;
         };
       }
     }
@@ -14871,20 +14858,7 @@ ${block}`;
     rightPanel.createDiv({ cls: "tos-panel-hdr", text: uiTitle("card_strat_right", "\u{1F3AF} \u5B50\u62DB\u5F0F\u6230\u7E3E\u3001\u6301\u5009\u6642\u9593\u8EF8") });
     const tblSec = rightPanel.createDiv({ cls: "tos-strat-block" });
     if (!showSubs) tblSec.style.display = "none";
-    tblSec.createDiv({ cls: "tos-sec-title", text: uiTitle("sec_strat_subs", "\u5B50\u62DB\u5F0F\u5BE6\u7E3E\uFF08\u81EA\u52D5\u9023\u52D5\u5E33\u672C\uFF09") });
-    let activeRightHolder = null;
-    let activeRightDrawer = null;
-    let activeRightCaret = null;
-    const closeRightDiag = () => {
-      if (activeRightDrawer) {
-        activeRightDrawer.remove();
-        activeRightDrawer = null;
-      }
-      if (activeRightHolder) activeRightHolder.classList.remove("is-diag-open");
-      if (activeRightCaret) activeRightCaret.textContent = "\u25B8";
-      activeRightHolder = null;
-      activeRightCaret = null;
-    };
+    tblSec.createDiv({ cls: "tos-sec-title", text: uiTitle("sec_strat_subs", "\u5B50\u62DB\u5F0F\u5BE6\u7E3E") });
     const subList = tblSec.createDiv({ cls: "tos-sub-list" });
     for (const rawSub of cur.subSetups) {
       const sub = withDiag(rawSub);
@@ -14927,14 +14901,21 @@ ${block}`;
       highlightPlainTextNodes(bodyEl);
       if (hasDiag) {
         card.onclick = () => {
-          const isSame = activeRightHolder === card;
-          closeRightDiag();
-          if (isSame) return;
-          activeRightHolder = card;
-          activeRightCaret = subCaret;
+          const existingSub = card.querySelector(":scope > .tos-diag-drawer");
+          if (existingSub) {
+            existingSub.remove();
+            card.classList.remove("is-diag-open");
+            if (subCaret) subCaret.textContent = "\u25B8";
+            return;
+          }
           card.classList.add("is-diag-open");
           if (subCaret) subCaret.textContent = "\u25BE";
-          activeRightDrawer = renderDiagramDrawer(card, this.app, sub, (p, hints) => this.openNotePath(p, hints), closeRightDiag);
+          renderDiagramDrawer(card, this.app, sub, (p, hints) => this.openNotePath(p, hints), () => {
+            const d = card.querySelector(":scope > .tos-diag-drawer");
+            if (d) d.remove();
+            card.classList.remove("is-diag-open");
+            if (subCaret) subCaret.textContent = "\u25B8";
+          });
         };
       }
     }
@@ -14955,14 +14936,21 @@ ${block}`;
       highlightPlainTextNodes(descEl);
       if (hasDiag) {
         item.onclick = () => {
-          const isSame = activeRightHolder === item;
-          closeRightDiag();
-          if (isSame) return;
-          activeRightHolder = item;
-          activeRightCaret = tlCaret;
+          const existingTl = item.querySelector(":scope > .tos-diag-drawer");
+          if (existingTl) {
+            existingTl.remove();
+            item.classList.remove("is-diag-open");
+            if (tlCaret) tlCaret.textContent = "\u25B8";
+            return;
+          }
           item.classList.add("is-diag-open");
           if (tlCaret) tlCaret.textContent = "\u25BE";
-          activeRightDrawer = renderDiagramDrawer(item, this.app, t, (p, hints) => this.openNotePath(p, hints), closeRightDiag);
+          renderDiagramDrawer(item, this.app, t, (p, hints) => this.openNotePath(p, hints), () => {
+            const d = item.querySelector(":scope > .tos-diag-drawer");
+            if (d) d.remove();
+            item.classList.remove("is-diag-open");
+            if (tlCaret) tlCaret.textContent = "\u25B8";
+          });
         };
       }
     });
@@ -14972,62 +14960,204 @@ ${block}`;
       const b = linkBar.createEl("button", { cls: "tos-ghost-btn", text: lk.label });
       b.onclick = () => this.openNotePath(lk.path);
     }
-    // 合併「看盤結構 + 子招式」五大區塊至左欄，依實盤心流排序並支援獨立收闔／展開：
-    // 1. 時框階梯 2. 進場硬標準 3. 子招式實績 4. 執行與持倉時間軸 5. 指標與介面規格
-    if (!this._stratAccState) {
-      this._stratAccState = { tf: true, chk: true, subs: true, tl: false, specs: false };
+    // 5 級大綱開闔（1 總標題 → 2 五大分類 → 3 條目標題 → 4 規則內文 → 5 圖解抽屜按需單開）
+    // Level 1: 全收（僅見第 2 級標題）
+    // Level 2 (◎ 預設): 前 3 分類展開至第 3 級標題清單（隱藏第 4 級內文），後 2 分類收合
+    // Level 3: 全展開至第 4 級內文
+    if (!this._stratOutlineState) {
+      this._stratOutlineState = {
+        level: 3,
+        secOpen: { tf: true, chk: true, subs: true, tl: true, specs: true },
+        l4Open: true,
+        l5Open: false,
+        itemOverrides: {}
+      };
     }
-    const accState = this._stratAccState;
+    const ost = this._stratOutlineState;
     const orderedBlocks = [
-      { key: "tf", el: tfSec, defaultOpen: true },
-      { key: "chk", el: chkSec, defaultOpen: true },
-      { key: "subs", el: tblSec, defaultOpen: true },
-      { key: "tl", el: tlSec, defaultOpen: false },
-      { key: "specs", el: specSec, defaultOpen: false }
+      { key: "tf", el: tfSec, defaultOpen: true, itemSel: ".tos-tf-group", l3Sel: ".tos-tf-lbl-top", l4Sel: ".tos-tf-steps-grid" },
+      { key: "chk", el: chkSec, defaultOpen: true, itemSel: ".tos-rule-card", l3Sel: ".tos-rule-card-head", l4Sel: ".tos-rule-card-body" },
+      { key: "subs", el: tblSec, defaultOpen: true, itemSel: ".tos-sub-card", l3Sel: ".tos-sub-head", l4Sel: ".tos-sub-body" },
+      { key: "tl", el: tlSec, defaultOpen: true, itemSel: ".tos-tl-card", l3Sel: ".tos-tl-card-head", l4Sel: ".tos-tl-desc" },
+      { key: "specs", el: specSec, defaultOpen: true, itemSel: ".tos-spec-item", l3Sel: ".tos-spec-k", l4Sel: ".tos-spec-v-row" }
     ];
+    const outlineTree = leftPanel.createDiv({ cls: "tos-strat-outline-tree" });
     const accUpdaters = [];
+    const l4Updaters = [];
+    const l5Updaters = [];
+    let upBtnEl = null;
+    let dnBtnEl = null;
+    let defBtnEl = null;
+
+    const syncSegActive = () => {
+      const isDefault = ost.level === 3
+        && ost.l4Open
+        && !ost.l5Open
+        && orderedBlocks.every((b) => ost.secOpen[b.key] === true);
+      if (upBtnEl) upBtnEl.disabled = false;
+      if (dnBtnEl) dnBtnEl.disabled = false;
+      if (defBtnEl) defBtnEl.classList.toggle("is-active", isDefault);
+    };
+
     for (const blk of orderedBlocks) {
-      leftPanel.appendChild(blk.el);
-      blk.el.classList.add("tos-strat-acc");
+      outlineTree.appendChild(blk.el);
+      blk.el.classList.remove("tos-strat-block");
+      blk.el.classList.add("tos-strat-outline-grp");
       const titleEl = blk.el.querySelector(":scope > .tos-sec-title");
       if (titleEl) {
         const bodyWrap = document.createElement("div");
-        bodyWrap.className = "tos-strat-acc-body";
+        bodyWrap.className = "tos-base-sec-items tos-strat-outline-body";
         while (titleEl.nextSibling) {
           bodyWrap.appendChild(titleEl.nextSibling);
         }
         blk.el.appendChild(bodyWrap);
-        titleEl.classList.add("tos-strat-acc-head");
+        titleEl.classList.add("tos-strat-outline-head");
         const caret = document.createElement("span");
-        caret.className = "tos-strat-acc-caret";
+        caret.className = "tos-strat-outline-caret";
         titleEl.insertBefore(caret, titleEl.firstChild);
-        const applyState = () => {
-          const isOpen = accState[blk.key] !== undefined ? Boolean(accState[blk.key]) : blk.defaultOpen;
+
+        const applySecState = () => {
+          const isOpen = Boolean(ost.secOpen[blk.key]);
           blk.el.classList.toggle("is-collapsed", !isOpen);
           caret.textContent = isOpen ? "\u25BE" : "\u25B8";
         };
         titleEl.onclick = () => {
-          accState[blk.key] = blk.el.classList.contains("is-collapsed");
-          applyState();
+          ost.secOpen[blk.key] = blk.el.classList.contains("is-collapsed");
+          applySecState();
+          syncSegActive();
         };
-        applyState();
-        accUpdaters.push(applyState);
+        applySecState();
+        accUpdaters.push(applySecState);
+
+        // Bind Level 3 -> Level 4 collapse/expand on each item
+        const items = bodyWrap.querySelectorAll(blk.itemSel);
+        items.forEach((itemEl, idx) => {
+          const itemKey = `${cur.id}:${blk.key}:${idx}`;
+          itemEl.classList.add("tos-l3-item");
+          const applyL4 = () => {
+            const ov = ost.itemOverrides[itemKey];
+            const showL4 = ov !== undefined ? Boolean(ov) : Boolean(ost.l4Open);
+            itemEl.classList.toggle("is-l4-collapsed", !showL4);
+          };
+          applyL4();
+          l4Updaters.push(applyL4);
+
+          const origOnClick = itemEl.onclick;
+          const applyL5 = () => {
+            if (!origOnClick) return;
+            const isOpen = itemEl.classList.contains("is-diag-open");
+            if (ost.l5Open && !isOpen) origOnClick.call(itemEl);
+            else if (!ost.l5Open && isOpen) origOnClick.call(itemEl);
+          };
+          applyL5();
+          l5Updaters.push(applyL5);
+
+          itemEl.onclick = (ev) => {
+            if (ev.target && ev.target.closest && ev.target.closest("button, a, .tos-kpi-pill, .tos-diag-drawer")) {
+              return;
+            }
+            const clickedL4 = blk.l4Sel && ev.target && ev.target.closest && ev.target.closest(blk.l4Sel);
+            if (clickedL4) {
+              if (origOnClick) origOnClick.call(itemEl, ev);
+              return;
+            }
+            const curShowL4 = !itemEl.classList.contains("is-l4-collapsed");
+            ost.itemOverrides[itemKey] = !curShowL4;
+            applyL4();
+          };
+        });
       }
     }
     leftPanel.appendChild(linkBar);
-    const toggleAllBtn = leftHdr.createEl("button", {
-      cls: "tos-ghost-btn tos-strat-acc-all-btn",
-      text: "\u5C55\u958B / \u6536\u5408"
-    });
-    toggleAllBtn.type = "button";
-    toggleAllBtn.onclick = (ev) => {
-      ev.stopPropagation();
-      const anyClosed = orderedBlocks.some((b) => accState[b.key] === false);
-      for (const b of orderedBlocks) {
-        accState[b.key] = anyClosed ? true : false;
+
+    const applyLevel = (lvl) => {
+      ost.level = lvl;
+      ost.itemOverrides = {};
+      if (lvl <= 1) {
+        for (const b of orderedBlocks) ost.secOpen[b.key] = false;
+        ost.l4Open = false;
+        ost.l5Open = false;
+      } else if (lvl === 2) {
+        for (const b of orderedBlocks) ost.secOpen[b.key] = true;
+        ost.l4Open = false;
+        ost.l5Open = false;
+      } else if (lvl === 3) {
+        for (const b of orderedBlocks) ost.secOpen[b.key] = true;
+        ost.l4Open = true;
+        ost.l5Open = false;
+      } else {
+        for (const b of orderedBlocks) ost.secOpen[b.key] = true;
+        ost.l4Open = true;
+        ost.l5Open = true;
       }
       for (const fn of accUpdaters) fn();
+      for (const fn of l4Updaters) fn();
+      for (const fn of l5Updaters) fn();
+      syncSegActive();
     };
+
+    const ensureCardOpen = () => {
+      if (leftPanel.classList.contains("is-collapsed")) {
+        leftHdr.click();
+        return true;
+      }
+      return false;
+    };
+    const ensureCardCollapsed = () => {
+      if (!leftPanel.classList.contains("is-collapsed")) {
+        leftHdr.click();
+      }
+    };
+    const lvlSeg = leftHdr.createDiv({ cls: "tos-outline-lvl-seg" });
+    lvlSeg.onclick = (ev) => ev.stopPropagation();
+
+    upBtnEl = lvlSeg.createEl("button", {
+      cls: "tos-outline-lvl-btn",
+      text: "\u25B2",
+      title: "\u5168\u96C6\u6536\u5408\u4E00\u7D1A\uFF085\u7D1A\u5716\u89E3 \u2192 4\u7D1A\u5167\u6587 \u2192 3\u7D1A\u6E05\u55AE \u2192 2\u7D1A\u5206\u985E \u2192 1\u7D1A\u6536\u5408\uFF09"
+    });
+    upBtnEl.type = "button";
+    upBtnEl.onclick = (ev) => {
+      ev.stopPropagation();
+      if (leftPanel.classList.contains("is-collapsed")) return;
+      const anyL5 = ost.l5Open || Boolean(outlineTree.querySelector(".is-diag-open"));
+      const anyL4 = ost.l4Open || Boolean(outlineTree.querySelector(".tos-l3-item:not(.is-l4-collapsed)"));
+      const anySecOpen = orderedBlocks.some((b) => ost.secOpen[b.key]);
+      if (anyL5) applyLevel(3);
+      else if (anyL4 && anySecOpen) applyLevel(2);
+      else if (anySecOpen) applyLevel(1);
+      else ensureCardCollapsed();
+    };
+
+    dnBtnEl = lvlSeg.createEl("button", {
+      cls: "tos-outline-lvl-btn",
+      text: "\u25BC",
+      title: "\u5168\u96C6\u5C55\u958B\u4E00\u7D1A\uFF081\u7D1A\u5C55\u958B \u2192 2\u7D1A\u5206\u985E \u2192 3\u7D1A\u6E05\u55AE \u2192 4\u7D1A\u5167\u6587 \u2192 5\u7D1A\u5716\u89E3\uFF09"
+    });
+    dnBtnEl.type = "button";
+    dnBtnEl.onclick = (ev) => {
+      ev.stopPropagation();
+      if (ensureCardOpen()) return;
+      const anySecClosed = orderedBlocks.some((b) => !ost.secOpen[b.key]);
+      const anyL4Closed = !ost.l4Open || Boolean(outlineTree.querySelector(".tos-l3-item.is-l4-collapsed"));
+      if (anySecClosed) applyLevel(2);
+      else if (anyL4Closed) applyLevel(3);
+      else applyLevel(4);
+    };
+
+    defBtnEl = lvlSeg.createEl("button", {
+      cls: "tos-outline-lvl-btn",
+      text: "\u25CE",
+      title: "\u9810\u8A2D\u614B\uFF08\u958B\u5728\u7B2C 4 \u7D1A\uFF1A5 \u5927\u5206\u985E\u5168\u958B + \u5167\u6587\u5168\u958B\uFF09"
+    });
+    defBtnEl.type = "button";
+    defBtnEl.onclick = (ev) => {
+      ev.stopPropagation();
+      ensureCardOpen();
+      applyLevel(3);
+    };
+
+    syncSegActive();
 
     const casesPanel = scratch.createDiv({ cls: "tos-card tos-panel tos-cases-panel" });
     this.renderCasesLibraryPanel(casesPanel, cur.id);
@@ -15039,7 +15169,7 @@ ${block}`;
   }
   renderCasesLibraryPanel(panel, activeStratId) {
     const hdr = panel.createDiv({ cls: "tos-panel-hdr tos-cases-hdr" });
-    hdr.createSpan({ text: "\u{1F3AC} \u5168\u5EAB\u5BE6\u6230\u6848\u4F8B\u5EAB\uFF08\u53BB\u91CD\u5408\u4F75 + \u7CBE\u9078\u6A19\u8A18\uFF09" });
+    hdr.createSpan({ text: "\u{1F3AC} \u5168\u5EAB\u5BE6\u6230\u6848\u4F8B\u5EAB" });
     const countBadge = hdr.createSpan({ cls: "tos-badge neutral tos-cases-count", text: "\u8F09\u5165\u4E2D..." });
 
     if (!this._casesFilter) {
@@ -15149,7 +15279,7 @@ ${block}`;
     gradePillsWrap.createSpan({ cls: "tos-cases-pill-lbl", text: "\u7D1A\u5225\uFF1A" });
     const GRADE_OPTS = [
       { id: "ALL", label: "\u5168\u90E8" },
-      { id: "FEATURED", label: "\u2605 \u7CBE\u9078 (47)" },
+      { id: "FEATURED", label: `\u2605 \u7CBE\u9078 (${allCases.filter((x) => x.f).length})` },
       { id: "A_PLUS", label: "A+ / A \u7D1A" },
       { id: "B_GRADE", label: "B+ / B \u7D1A" },
       { id: "C_GRADE", label: "C \u7D1A" },
@@ -15251,11 +15381,22 @@ ${block}`;
           topLine.createSpan({ cls: "tos-badge neutral", text: stratLabel[st] || st });
         }
 
-        mainCol.createDiv({ cls: "tos-case-reason", text: c.r });
-        mainCol.createDiv({
-          cls: "tos-case-meta tos-muted",
-          text: `${note.folder || ""} \xB7 ${note.title || ""} \xB7 ${c.d}`
-        });
+        const reasonEl = mainCol.createDiv({ cls: "tos-case-reason" });
+        const parts = String(c.r || "").split(/[；;]+/).map((s) => s.trim()).filter(Boolean);
+        if (parts.length > 1) {
+          for (const pt of parts) {
+            reasonEl.createDiv({ cls: "tos-case-reason-li", text: `\u2022 ${pt}` });
+          }
+        } else {
+          reasonEl.createDiv({ cls: "tos-case-reason-li", text: c.r || "" });
+        }
+        highlightPlainTextNodes(reasonEl);
+
+        const metaEl = mainCol.createDiv({ cls: "tos-case-meta tos-muted" });
+        metaEl.createSpan({ text: `${note.folder || ""} \xB7 ${note.title || ""}` });
+        if (c.d && c.d !== c.g) {
+          metaEl.createSpan({ cls: "tos-case-meta-dec", text: ` \uFF5C ${c.d}` });
+        }
 
         const actCol = row.createDiv({ cls: "tos-case-actions" });
         const vidBtn = actCol.createEl("button", {
