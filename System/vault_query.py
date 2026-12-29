@@ -16,7 +16,7 @@ import sqlite3
 import sys
 import time
 
-VAULT_DIR = r"C:\Users\eric\OneDrive\obsidian_note\Trading Vault"
+VAULT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OVERRIDES_FP = os.path.join(VAULT_DIR, "System", "vault_overrides.json")
 LOCAL_DB_DIR = os.path.join(os.environ.get("LOCALAPPDATA") or os.path.expanduser("~"), "TradingVaultIndex")
 DB_PATH = os.path.join(LOCAL_DB_DIR, "vault_chunks_fts5.db")
@@ -48,6 +48,10 @@ def classify_file(rel_path: str, rules: dict):
     # 判定戰區系統
     if top == "JLaw" or "jlaw" in norm.lower():
         system = "jlaw"
+    elif top == "Vesper" or "vesper" in norm.lower():
+        system = "vesper"
+    elif top == "JeaFx" or "jeafx" in norm.lower():
+        system = "jeafx"
     elif top in ("Allen", "01_我的交易憲法與SOP", "02_實戰練功與交易帳本") or "交易倫" in norm or "Allen" in norm:
         system = "allen"
     else:
@@ -213,7 +217,7 @@ def rebuild_index() -> dict:
     return stats
 
 
-def search_vault(queries, system="allen", include_cold=False, top_k=5, max_tokens=1500):
+def search_vault(queries, system="allen", include_cold=False, top_k=5, max_tokens=1500, exclude_file="", per_file=2, strict_system=False):
     if not os.path.exists(DB_PATH):
         rebuild_index()
 
@@ -236,11 +240,18 @@ def search_vault(queries, system="allen", include_cold=False, top_k=5, max_token
 
     where_parts = []
     params = []
-    if system in ("allen", "jlaw"):
-        where_parts.append("c.system IN (?, 'shared')")
+    if system in ("allen", "jlaw", "vesper", "jeafx"):
+        if strict_system:
+            where_parts.append("c.system = ?")
+        else:
+            where_parts.append("c.system IN (?, 'shared')")
         params.append(system)
     if not include_cold:
         where_parts.append("c.is_cold = 0")
+    if exclude_file:
+        ex_norm = exclude_file.replace("/", "\\").lstrip("\\")
+        where_parts.append("LOWER(c.rel_path) != LOWER(?)")
+        params.append(ex_norm)
     base_where = " AND ".join(where_parts) if where_parts else "1=1"
 
     # 收集候選段落 ID：長度 >= 3 走 FTS5 trigram 毫秒索引；1~2 字短詞走 LIKE 回退
@@ -283,7 +294,8 @@ def search_vault(queries, system="allen", include_cold=False, top_k=5, max_token
         return []
 
     # 依總分排序（多關鍵字同時命中的段落分數自動累加躍升至最頂端！）
-    top_ids = [cid for cid, _ in sorted(cand_scores.items(), key=lambda x: x[1], reverse=True)[: top_k * 3]]
+    pool_limit = max(top_k * 6, 30)
+    top_ids = [cid for cid, _ in sorted(cand_scores.items(), key=lambda x: x[1], reverse=True)[:pool_limit]]
     placeholders = ",".join("?" for _ in top_ids)
     row_map = {
         r["id"]: dict(r)
@@ -291,17 +303,18 @@ def search_vault(queries, system="allen", include_cold=False, top_k=5, max_token
     }
     conn.close()
 
-    # 嚴格遵守 Token 預算硬上限與每檔最多 2 段防單檔霸屏
+    # 嚴格遵守 Token 預算硬上限與每檔段落上限防單檔霸屏
     results = []
     used_tokens = 0
     per_file_cnt = {}
+    max_per_file = max(1, int(per_file))
 
     for cid in top_ids:
         if len(results) >= top_k:
             break
         r = row_map[cid]
         fp = r["rel_path"]
-        if per_file_cnt.get(fp, 0) >= 2:
+        if per_file_cnt.get(fp, 0) >= max_per_file:
             continue
         body = r["body"]
         tok = r["tokens"]
@@ -327,17 +340,22 @@ def main():
     parser = argparse.ArgumentParser(description="Trading Vault 0-Token 微切片檢索器")
     parser.add_argument("--rebuild", action="store_true", help="重建本機 SQLite FTS5 索引")
     parser.add_argument("-q", "--queries", nargs="+", default=[], help="檢索關鍵字（建議傳 2~3 個同義詞）")
-    parser.add_argument("--system", choices=["allen", "jlaw", "all"], default="allen", help="戰區隔離（預設 allen）")
+    parser.add_argument("--system", choices=["allen", "jlaw", "vesper", "jeafx", "all"], default="allen", help="戰區隔離（預設 allen）")
+    parser.add_argument("--strict-system", action="store_true", help="嚴格限縮於指定戰區，不混入 shared")
     parser.add_argument("--cold", action="store_true", help="納入 L3 冷層（詳錄與逐字稿）")
     parser.add_argument("--top-k", type=int, default=5, help="最多回傳段落數（預設 5）")
     parser.add_argument("--max-tokens", type=int, default=1500, help="硬鎖輸出 Token 上限（預設 1500）")
+    parser.add_argument("--exclude-file", default="", help="排除指定相對路徑檔案（供 /connect 避免命中自身）")
+    parser.add_argument("--per-file", type=int, default=2, help="單一檔案最多回傳段落數（預設 2；找關聯建議設 1）")
+    parser.add_argument("--json", action="store_true", help="以結構化 JSON 格式輸出（供 Skill / 腳本解析）")
     args = parser.parse_args()
 
     if args.rebuild:
         st = rebuild_index()
-        print(f"[REBUILD OK] 索引檔: {DB_PATH} ({st['db_kb']} KB) | 耗時 {st['elapsed_sec']}s")
-        print(f"  納入檔案: {st['files_indexed']} 檔（排除雜訊/黑洞: {st['files_skipped']} 檔）")
-        print(f"  微切片數: 黃金熱層(L0-L2)={st['chunks_hot']} 段｜冷層(L3)={st['chunks_cold']} 段 | 分區={st['by_system']}")
+        if not args.json or not args.queries:
+            print(f"[REBUILD OK] 索引檔: {DB_PATH} ({st['db_kb']} KB) | 耗時 {st['elapsed_sec']}s")
+            print(f"  納入檔案: {st['files_indexed']} 檔（排除雜訊/黑洞: {st['files_skipped']} 檔）")
+            print(f"  微切片數: 黃金熱層(L0-L2)={st['chunks_hot']} 段｜冷層(L3)={st['chunks_cold']} 段 | 分區={st['by_system']}")
         if not args.queries:
             return
 
@@ -346,9 +364,46 @@ def main():
         return
 
     t0 = time.time()
-    hits = search_vault(args.queries, system=args.system, include_cold=args.cold, top_k=args.top_k, max_tokens=args.max_tokens)
+    hits = search_vault(
+        args.queries,
+        system=args.system,
+        include_cold=args.cold,
+        top_k=args.top_k,
+        max_tokens=args.max_tokens,
+        exclude_file=args.exclude_file,
+        per_file=args.per_file,
+        strict_system=args.strict_system,
+    )
     ms = int((time.time() - t0) * 1000)
     tot_tok = sum(h["out_tokens"] for h in hits)
+    if args.json:
+        payload = {
+            "system": args.system,
+            "cold": args.cold,
+            "exclude_file": args.exclude_file,
+            "per_file": args.per_file,
+            "elapsed_ms": ms,
+            "total_tokens": tot_tok,
+            "count": len(hits),
+            "hits": [
+                {
+                    "rel_path": h["rel_path"],
+                    "system": h["system"],
+                    "layer": h["layer"],
+                    "heading": h["heading"],
+                    "start_line": h["start_line"],
+                    "end_line": h["end_line"],
+                    "score": h["score"],
+                    "out_tokens": h["out_tokens"],
+                    "warning": h["warning"],
+                    "body": h["body"],
+                }
+                for h in hits
+            ],
+        }
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        return
+
     print(f"=== Vault 微切片檢索 | system={args.system} | cold={args.cold} | 命中 {len(hits)} 段 | 約 {tot_tok} tokens | {ms}ms ===")
     for idx, h in enumerate(hits, 1):
         print(f"\n[{idx}] [{h['layer']}] {h['rel_path']}#L{h['start_line']}-L{h['end_line']} (score={h['score']}, ~{h['out_tokens']} tok)")
