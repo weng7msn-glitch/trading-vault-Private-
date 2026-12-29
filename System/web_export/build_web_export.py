@@ -32,6 +32,7 @@ INCLUDE_DIRS = [
 EXTRA_FILES = [
     "System/trading-os-config.json",
     "System/stepper-config.json",
+    "System/cases-index.json",
 ]
 
 TEXT_EXTS = {".md", ".canvas", ".svg"}

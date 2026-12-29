@@ -640,8 +640,8 @@ var TAB_CARD_REGISTRY = {
   ],
   strategy: [
     { id: "strat_selector", label: "\u{1F4D0} \u4E09\u8ECC\u7B56\u7565\u5207\u63DB\u3001\u539F\u8AB2\u9435\u5F8B", titleKey: "card_strat_selector", defaultSpan: "full", editorSection: "strat_selector" },
-    { id: "strat_left", label: "\u{1F4FA} \u770B\u76E4\u7D50\u69CB\u3001\u539F\u8AB2\u786C\u6A19\u6E96", titleKey: "card_strat_left", defaultSpan: "1/2", editorSection: "strat_left" },
-    { id: "strat_right", label: "\u{1F3AF} \u5B50\u62DB\u5F0F\u6230\u7E3E\u3001\u6301\u5009\u6642\u9593\u8EF8", titleKey: "card_strat_right", defaultSpan: "1/2", editorSection: "strat_right" }
+    { id: "strat_left", label: "\u{1F4FA} \u770B\u76E4\u7D50\u69CB\u3001\u5B50\u62DB\u5F0F", titleKey: "card_strat_left", defaultSpan: "1/2", editorSection: "strat_left" },
+    { id: "strat_right", label: "\u{1F3AC} \u5168\u5EAB\u5BE6\u6230\u6848\u4F8B\u5EAB", titleKey: "card_strat_right", defaultSpan: "1/2", editorSection: "strat_right" }
   ],
   ledger: [
     {
@@ -14595,24 +14595,31 @@ ${block}`;
     const cov = countCoveredDiagrams(this.app);
     const topToolbar = topHdr.createDiv({ cls: "tos-strat-toolbar" });
     topToolbar.onclick = (ev) => ev.stopPropagation();
-    const stagePills = topToolbar.createDiv({ cls: "tos-strat-stage-pills" });
-    const STAGES = [
-      { id: "all", label: "\u5168\u90E8" },
-      { id: "pre", label: "\u76E4\u524D\u6383\u76E4" },
-      { id: "entry", label: "\u9032\u5834\u57F7\u884C" },
-      { id: "manage", label: "\u6301\u5009\u7BA1\u7406" }
-    ];
-    for (const sg of STAGES) {
-      const sb = stagePills.createEl("button", {
-        cls: `tos-filter-pill ${this.stratStageFilter === sg.id ? "active" : ""}`,
-        text: sg.label
-      });
-      sb.onclick = (ev) => {
-        ev.stopPropagation();
-        this.stratStageFilter = sg.id;
-        this.render(false);
-      };
-    }
+    const manualBtnWrap = topToolbar.createDiv({ cls: "tos-strat-manual-btns" });
+    const manualQuickBtn = manualBtnWrap.createEl("button", {
+      cls: "tos-top-manual-btn",
+      text: "\u{1F4D6} \u5BE6\u6230\u624B\u518A",
+      title: "\u96A8\u6642 1 \u79D2\u76F4\u958B\u4E09\u8ECC\u5BE6\u6230\u62C6\u89E3\u64CD\u4F5C\u624B\u518A\uFF08\u542B\u6253\u52FE\u9580\u7981\u3001\u9375\u76E4\u6D41\u8207\u901F\u7B97 R \u50F9\u4F4D\uFF09"
+    });
+    manualQuickBtn.type = "button";
+    manualQuickBtn.onclick = (ev) => {
+      ev.stopPropagation();
+      new StrategyReplayModal(this.app, {
+        onOpenNote: (p, hints) => this.openNotePath(p, hints)
+      }).open();
+    };
+    const baseQuickBtn = manualBtnWrap.createEl("button", {
+      cls: "tos-top-base-btn",
+      text: "\u{1F4D8} \u57FA\u790E\u624B\u518A",
+      title: "\u96A8\u6642 1 \u79D2\u6AA2\u6838 Gate 1 \u88F8 K \u5730\u5716\uFF082+2 SNR / \u8DA8\u52E2\u7DDA / \u4F9B\u9700\u5340 / \u8207\u4E09\u5927\u7B56\u7565\u5206\u5DE5\uFF09"
+    });
+    baseQuickBtn.type = "button";
+    baseQuickBtn.onclick = (ev) => {
+      ev.stopPropagation();
+      new BaseManualModal(this.app, {
+        onOpenNote: (p, hints) => this.openNotePath(p, hints)
+      }).open();
+    };
     topToolbar.createSpan({
       cls: "tos-diag-cov-pill",
       text: `\u{1F5BC} \u5716\u5EAB ${cov.covered}/${cov.total}`,
@@ -14662,7 +14669,8 @@ ${block}`;
       }
     }
     const leftPanel = scratch.createDiv({ cls: "tos-card tos-panel" });
-    leftPanel.createDiv({ cls: "tos-panel-hdr", text: uiTitle("card_strat_left", "\u{1F4FA} \u770B\u76E4\u7D50\u69CB\u3001\u539F\u8AB2\u786C\u6A19\u6E96") });
+    const leftHdr = leftPanel.createDiv({ cls: "tos-panel-hdr tos-strat-left-hdr" });
+    leftHdr.createSpan({ text: uiTitle("card_strat_left", "\u{1F4FA} \u770B\u76E4\u7D50\u69CB\u3001\u5B50\u62DB\u5F0F") });
     const DIAG_ALIAS = {
       \u6A19\u6E96\u56DB\u5206\u5C4F: "rev_tf_4",
       \u65B0\u7B2C\u4E00\u62DB: "rev_sub_1",
@@ -14734,13 +14742,12 @@ ${block}`;
         () => toggleLeftDiag(holder, caretEl, item)
       );
     };
-    const sf = this.stratStageFilter || "all";
-    const showTf = sf === "all" || sf === "pre";
-    const showChecks = sf === "all" || sf === "entry";
-    const showSpecs = sf === "all" || sf === "pre";
-    const showSubs = sf === "all" || sf === "entry";
-    const showTl = sf === "all" || sf === "manage";
-    const showLinks = sf === "all" || sf === "manage";
+    const showTf = true;
+    const showChecks = true;
+    const showSpecs = true;
+    const showSubs = true;
+    const showTl = true;
+    const showLinks = true;
     const tfSec = leftPanel.createDiv({ cls: "tos-strat-block" });
     if (!showTf) tfSec.style.display = "none";
     tfSec.createDiv({ cls: "tos-sec-title", text: uiTitle("sec_strat_tf", "\u6642\u6846\u968E\u68AF") });
@@ -14769,14 +14776,8 @@ ${block}`;
     }
     const chkSec = leftPanel.createDiv({ cls: "tos-strat-block" });
     if (!showChecks) chkSec.style.display = "none";
-    const chkTitle = chkSec.createDiv({ cls: "tos-sec-title tos-sec-title-split" });
+    const chkTitle = chkSec.createDiv({ cls: "tos-sec-title" });
     chkTitle.createSpan({ text: uiTitle("sec_strat_checks", "\u9032\u5834\u786C\u6A19\u6E96\u3001\u5426\u6C7A\u7D05\u7DDA\uFF08\u9023\u52D5\u4ECA\u65E5\u4F5C\u6230\uFF09") });
-    const goGateLink = chkTitle.createEl("button", { cls: "tos-ghost-btn tos-sec-act-btn", text: "\u2694\uFE0F \u53BB\u4ECA\u65E5\u4F5C\u6230\u6AA2\u6838 \u2192" });
-    goGateLink.onclick = () => {
-      this.activeStrategyId = cur.id;
-      this.activeTab = "ops";
-      this.render(false);
-    };
     const chkList = chkSec.createDiv({ cls: "tos-rule-card-list" });
     for (const rawC of cur.checks) {
       const c = withDiag(rawC);
@@ -14971,24 +14972,339 @@ ${block}`;
       const b = linkBar.createEl("button", { cls: "tos-ghost-btn", text: lk.label });
       b.onclick = () => this.openNotePath(lk.path);
     }
-    const hasLeftCard = showTf || showChecks || showSpecs;
-    const hasRightCard = showSubs || showTl || showLinks;
-    board.mountCard("strat_selector", topCard);
-    if (hasLeftCard) board.mountCard("strat_left", leftPanel);
-    if (hasRightCard) board.mountCard("strat_right", rightPanel);
-    board.finalize();
-    const activeSinglePanel = hasLeftCard && !hasRightCard ? leftPanel : !hasLeftCard && hasRightCard ? rightPanel : null;
-    if (!this.arrangeMode && activeSinglePanel) {
-      const slot = activeSinglePanel.closest(".tos-board-slot");
-      if (slot) {
-        slot.classList.remove("tos-span-2", "tos-span-3", "tos-span-4", "tos-span-6");
-        slot.classList.add("tos-span-6");
-      }
-      activeSinglePanel.classList.add("is-stage-full");
-      if (sf === "pre" && activeSinglePanel === leftPanel) {
-        activeSinglePanel.classList.add("is-stage-pre-split");
+    // 合併「看盤結構 + 子招式」五大區塊至左欄，依實盤心流排序並支援獨立收闔／展開：
+    // 1. 時框階梯 2. 進場硬標準 3. 子招式實績 4. 執行與持倉時間軸 5. 指標與介面規格
+    if (!this._stratAccState) {
+      this._stratAccState = { tf: true, chk: true, subs: true, tl: false, specs: false };
+    }
+    const accState = this._stratAccState;
+    const orderedBlocks = [
+      { key: "tf", el: tfSec, defaultOpen: true },
+      { key: "chk", el: chkSec, defaultOpen: true },
+      { key: "subs", el: tblSec, defaultOpen: true },
+      { key: "tl", el: tlSec, defaultOpen: false },
+      { key: "specs", el: specSec, defaultOpen: false }
+    ];
+    const accUpdaters = [];
+    for (const blk of orderedBlocks) {
+      leftPanel.appendChild(blk.el);
+      blk.el.classList.add("tos-strat-acc");
+      const titleEl = blk.el.querySelector(":scope > .tos-sec-title");
+      if (titleEl) {
+        const bodyWrap = document.createElement("div");
+        bodyWrap.className = "tos-strat-acc-body";
+        while (titleEl.nextSibling) {
+          bodyWrap.appendChild(titleEl.nextSibling);
+        }
+        blk.el.appendChild(bodyWrap);
+        titleEl.classList.add("tos-strat-acc-head");
+        const caret = document.createElement("span");
+        caret.className = "tos-strat-acc-caret";
+        titleEl.insertBefore(caret, titleEl.firstChild);
+        const applyState = () => {
+          const isOpen = accState[blk.key] !== undefined ? Boolean(accState[blk.key]) : blk.defaultOpen;
+          blk.el.classList.toggle("is-collapsed", !isOpen);
+          caret.textContent = isOpen ? "\u25BE" : "\u25B8";
+        };
+        titleEl.onclick = () => {
+          accState[blk.key] = blk.el.classList.contains("is-collapsed");
+          applyState();
+        };
+        applyState();
+        accUpdaters.push(applyState);
       }
     }
+    leftPanel.appendChild(linkBar);
+    const toggleAllBtn = leftHdr.createEl("button", {
+      cls: "tos-ghost-btn tos-strat-acc-all-btn",
+      text: "\u5C55\u958B / \u6536\u5408"
+    });
+    toggleAllBtn.type = "button";
+    toggleAllBtn.onclick = (ev) => {
+      ev.stopPropagation();
+      const anyClosed = orderedBlocks.some((b) => accState[b.key] === false);
+      for (const b of orderedBlocks) {
+        accState[b.key] = anyClosed ? true : false;
+      }
+      for (const fn of accUpdaters) fn();
+    };
+
+    const casesPanel = scratch.createDiv({ cls: "tos-card tos-panel tos-cases-panel" });
+    this.renderCasesLibraryPanel(casesPanel, cur.id);
+
+    board.mountCard("strat_selector", topCard);
+    board.mountCard("strat_left", leftPanel);
+    board.mountCard("strat_right", casesPanel);
+    board.finalize();
+  }
+  renderCasesLibraryPanel(panel, activeStratId) {
+    const hdr = panel.createDiv({ cls: "tos-panel-hdr tos-cases-hdr" });
+    hdr.createSpan({ text: "\u{1F3AC} \u5168\u5EAB\u5BE6\u6230\u6848\u4F8B\u5EAB\uFF08\u53BB\u91CD\u5408\u4F75 + \u7CBE\u9078\u6A19\u8A18\uFF09" });
+    const countBadge = hdr.createSpan({ cls: "tos-badge neutral tos-cases-count", text: "\u8F09\u5165\u4E2D..." });
+
+    if (!this._casesFilter) {
+      this._casesFilter = { strategy: "ALL", grade: "ALL", folder: "ALL", q: "", page: 1 };
+    }
+    const f = this._casesFilter;
+
+    if (!this._casesIndexCache && !this._casesIndexLoading) {
+      this._casesIndexLoading = true;
+      this.app.vault.adapter.read("System/cases-index.json").then((raw) => {
+        try {
+          this._casesIndexCache = JSON.parse(raw);
+        } catch (e) {
+          this._casesIndexError = "\u7D22\u5F15\u89E3\u6790\u5931\u6557";
+        }
+        this._casesIndexLoading = false;
+        if (panel.isConnected) this.renderCasesLibraryPanelBody(panel, countBadge, activeStratId);
+      }).catch(() => {
+        this._casesIndexError = "\u627E\u4E0D\u5230 System/cases-index.json";
+        this._casesIndexLoading = false;
+        if (panel.isConnected) this.renderCasesLibraryPanelBody(panel, countBadge, activeStratId);
+      });
+    }
+
+    const bodyHost = panel.createDiv({ cls: "tos-cases-body" });
+    this._casesBodyHost = bodyHost;
+    this.renderCasesLibraryPanelBody(panel, countBadge, activeStratId);
+  }
+  renderCasesLibraryPanelBody(panel, countBadge, activeStratId) {
+    const bodyHost = panel.querySelector(".tos-cases-body");
+    if (!bodyHost) return;
+    bodyHost.empty();
+
+    if (this._casesIndexLoading) {
+      bodyHost.createDiv({ cls: "tos-muted tos-cases-empty", text: "\u6B63\u5728\u8F09\u5165\u5168\u5EAB\u5BE6\u6230\u6848\u4F8B\u7D22\u5F15..." });
+      return;
+    }
+    if (this._casesIndexError || !this._casesIndexCache) {
+      countBadge.textContent = "\u7121\u8CC7\u6599";
+      bodyHost.createDiv({ cls: "tos-muted tos-cases-empty", text: this._casesIndexError || "\u5C1A\u672A\u5EFA\u7ACB System/cases-index.json" });
+      return;
+    }
+
+    const data = this._casesIndexCache;
+    const notes = data.notes || [];
+    const videos = data.videos || [];
+    const allCases = data.cases || [];
+    const f = this._casesFilter;
+
+    // Filter controls
+    const ctrl = bodyHost.createDiv({ cls: "tos-cases-ctrl" });
+    const row1 = ctrl.createDiv({ cls: "tos-cases-ctrl-row" });
+
+    const searchInp = row1.createEl("input", {
+      cls: "tos-cases-search",
+      type: "text",
+      placeholder: "\u641C\u5C0B\u54C1\u7A2E\uFF08\u9EC3\u91D1 / BTC / US100\uFF09\u3001\u770B\u9EDE\u6216\u7B46\u8A18\u6A19\u984C..."
+    });
+    searchInp.value = f.q || "";
+
+    const folderSel = row1.createEl("select", { cls: "tos-cases-select" });
+    const folders = ["ALL", ...Array.from(new Set(notes.map((n) => n.folder).filter(Boolean)))];
+    for (const fd of folders) {
+      const opt = folderSel.createEl("option", { value: fd, text: fd === "ALL" ? "\u5168\u90E8\u5B63\u5EA6\u4F86\u6E90" : fd });
+      if (f.folder === fd) opt.selected = true;
+    }
+
+    const syncStratBtn = row1.createEl("button", {
+      cls: "tos-ghost-btn tos-cases-sync-btn",
+      text: "\u{1F517} \u540C\u6B65\u4E0A\u65B9\u7B56\u7565"
+    });
+    syncStratBtn.type = "button";
+    syncStratBtn.onclick = () => {
+      const map = { reversion: "REV", squeeze: "BRK", v7: "LIQ" };
+      f.strategy = map[activeStratId] || "ALL";
+      f.page = 1;
+      paintList();
+      updatePills();
+    };
+
+    const stratPillsWrap = ctrl.createDiv({ cls: "tos-cases-pills" });
+    stratPillsWrap.createSpan({ cls: "tos-cases-pill-lbl", text: "\u7B56\u7565\uFF1A" });
+    const STRAT_OPTS = [
+      { id: "ALL", label: "\u5168\u90E8" },
+      { id: "REV", label: "REV \u52D5\u80FD\u56DE\u6D41" },
+      { id: "BRK", label: "BRK \u52D5\u80FD\u58D3\u7E2E\u7834\u4F4D" },
+      { id: "LIQ", label: "LIQ \u6D41\u52D5\u6027/OB" },
+      { id: "OTHER", label: "\u7D9C\u5408/\u5176\u4ED6" }
+    ];
+    const stratBtns = [];
+    for (const so of STRAT_OPTS) {
+      const b = stratPillsWrap.createEl("button", {
+        cls: `tos-filter-pill${f.strategy === so.id ? " active" : ""}`,
+        text: so.label
+      });
+      b.type = "button";
+      b.onclick = () => {
+        f.strategy = so.id;
+        f.page = 1;
+        updatePills();
+        paintList();
+      };
+      stratBtns.push({ id: so.id, el: b });
+    }
+
+    const gradePillsWrap = ctrl.createDiv({ cls: "tos-cases-pills" });
+    gradePillsWrap.createSpan({ cls: "tos-cases-pill-lbl", text: "\u7D1A\u5225\uFF1A" });
+    const GRADE_OPTS = [
+      { id: "ALL", label: "\u5168\u90E8" },
+      { id: "FEATURED", label: "\u2605 \u7CBE\u9078 (47)" },
+      { id: "A_PLUS", label: "A+ / A \u7D1A" },
+      { id: "B_GRADE", label: "B+ / B \u7D1A" },
+      { id: "C_GRADE", label: "C \u7D1A" },
+      { id: "\u{1F7E2} \u57F7\u884C", label: "\u{1F7E2} \u57F7\u884C" },
+      { id: "\u{1F7E1} \u89C0\u5BDF", label: "\u{1F7E1} \u89C0\u5BDF" },
+      { id: "\u{1F534} \u8DF3\u904E", label: "\u{1F534} \u8DF3\u904E" }
+    ];
+    const gradeBtns = [];
+    for (const go of GRADE_OPTS) {
+      const b = gradePillsWrap.createEl("button", {
+        cls: `tos-filter-pill${f.grade === go.id ? " active" : ""}`,
+        text: go.label
+      });
+      b.type = "button";
+      b.onclick = () => {
+        f.grade = go.id;
+        f.page = 1;
+        updatePills();
+        paintList();
+      };
+      gradeBtns.push({ id: go.id, el: b });
+    }
+
+    const updatePills = () => {
+      for (const x of stratBtns) x.el.classList.toggle("active", f.strategy === x.id);
+      for (const x of gradeBtns) x.el.classList.toggle("active", f.grade === x.id);
+    };
+
+    const pagerBar = bodyHost.createDiv({ cls: "tos-cases-pager" });
+    const listWrap = bodyHost.createDiv({ cls: "tos-cases-list" });
+    const isWebEnv = typeof require !== "function" || Boolean(typeof window !== "undefined" && window.__TOS_DV_CTX__);
+
+    const paintList = () => {
+      const q = (f.q || "").trim().toLowerCase();
+      const filtered = allCases.filter((c) => {
+        const note = notes[c.n] || {};
+        if (f.folder !== "ALL" && note.folder !== f.folder) return false;
+        if (f.strategy !== "ALL" && !(c.s || []).includes(f.strategy)) return false;
+        if (f.grade === "FEATURED" && !c.f) return false;
+        else if (f.grade === "A_PLUS" && !["A+++", "A++", "A+", "A \u7D1A"].includes(c.g)) return false;
+        else if (f.grade === "B_GRADE" && !["B+", "B \u7D1A"].includes(c.g)) return false;
+        else if (f.grade === "C_GRADE" && c.g !== "C \u7D1A") return false;
+        else if (!["ALL", "FEATURED", "A_PLUS", "B_GRADE", "C_GRADE"].includes(f.grade) && c.g !== f.grade) return false;
+        if (q) {
+          const hay = `${c.a} ${c.r} ${c.d} ${note.title || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const pageSize = 40;
+      const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      if (f.page > totalPages) f.page = totalPages;
+      if (f.page < 1) f.page = 1;
+      const start = (f.page - 1) * pageSize;
+      const slice = filtered.slice(start, start + pageSize);
+
+      countBadge.textContent = `\u7B26\u5408 ${filtered.length} / ${allCases.length} \u7B46`;
+
+      pagerBar.empty();
+      pagerBar.createSpan({
+        cls: "tos-muted",
+        text: filtered.length ? `\u986F\u793A\u7B2C ${start + 1}\u2013${Math.min(start + pageSize, filtered.length)} \u7B46` : "\u7121\u7B26\u5408\u689D\u4EF6\u6848\u4F8B"
+      });
+      const pBtns = pagerBar.createDiv({ cls: "tos-cases-pager-btns" });
+      const prevB = pBtns.createEl("button", { cls: "tos-filter-pill", text: "\u4E0A\u4E00\u9801" });
+      prevB.disabled = f.page <= 1;
+      prevB.onclick = () => { if (f.page > 1) { f.page--; paintList(); } };
+      pBtns.createSpan({ cls: "tos-muted tos-cases-page-num", text: `${f.page} / ${totalPages}` });
+      const nextB = pBtns.createEl("button", { cls: "tos-filter-pill", text: "\u4E0B\u4E00\u9801" });
+      nextB.disabled = f.page >= totalPages;
+      nextB.onclick = () => { if (f.page < totalPages) { f.page++; paintList(); } };
+
+      listWrap.empty();
+      if (!slice.length) {
+        listWrap.createDiv({ cls: "tos-muted tos-cases-empty", text: "\u6C92\u6709\u7B26\u5408\u7BE9\u9078\u689D\u4EF6\u7684\u6848\u4F8B" });
+        return;
+      }
+
+      const stratLabel = { REV: "REV", BRK: "BRK", LIQ: "LIQ", OTHER: "\u7D9C\u5408" };
+      for (const c of slice) {
+        const note = notes[c.n] || {};
+        const vid = videos[c.v] || {};
+        const row = listWrap.createDiv({ cls: `tos-case-row${c.f ? " is-featured" : ""}` });
+
+        const mainCol = row.createDiv({ cls: "tos-case-main" });
+        const topLine = mainCol.createDiv({ cls: "tos-case-top" });
+        topLine.createSpan({ cls: "tos-case-asset", text: c.a });
+        if (c.f) topLine.createSpan({ cls: "tos-badge tos-case-star", text: "\u2605 \u7CBE\u9078" });
+        const gradeCls = ["A+++", "A++", "A+", "A \u7D1A", "\u{1F7E2} \u57F7\u884C"].includes(c.g)
+          ? "is-ok"
+          : ["B+", "B \u7D1A", "\u{1F7E1} \u89C0\u5BDF"].includes(c.g)
+            ? "is-warn"
+            : ["C \u7D1A", "\u{1F534} \u8DF3\u904E"].includes(c.g)
+              ? "is-err"
+              : "neutral";
+        topLine.createSpan({ cls: `tos-badge ${gradeCls}`, text: c.g });
+        for (const st of (c.s || [])) {
+          topLine.createSpan({ cls: "tos-badge neutral", text: stratLabel[st] || st });
+        }
+
+        mainCol.createDiv({ cls: "tos-case-reason", text: c.r });
+        mainCol.createDiv({
+          cls: "tos-case-meta tos-muted",
+          text: `${note.folder || ""} \xB7 ${note.title || ""} \xB7 ${c.d}`
+        });
+
+        const actCol = row.createDiv({ cls: "tos-case-actions" });
+        const vidBtn = actCol.createEl("button", {
+          cls: "tos-case-btn is-video",
+          text: `\u25B6 ${c.t}`
+        });
+        vidBtn.type = "button";
+        vidBtn.title = "\u8DF3\u8F49\u64AD\u653E\u5C0D\u61C9\u5F71\u7247\u7247\u6BB5";
+        vidBtn.onclick = () => {
+          if (isWebEnv && vid.gdrive) {
+            window.open(vid.gdrive, "_blank", "noopener");
+            return;
+          }
+          const jump = {
+            courseLabel: note.title || "\u5BE6\u6230\u6848\u4F8B",
+            timeLabel: c.t,
+            seconds: Number(c.sec) || 0,
+            videoPath: vid.local || "",
+            gdriveUrl: vid.gdrive || "",
+            notePath: note.path || "",
+            topic: c.a || ""
+          };
+          new VideoJumpModal(this.app, `${note.title || "\u5BE6\u6230\u6848\u4F8B"} \xB7 ${c.a}`, [jump], 0, (p, hints) => this.openNotePath(p, hints)).open();
+        };
+
+        const noteBtn = actCol.createEl("button", {
+          cls: "tos-case-btn",
+          text: "\u{1F4DD} \u7B46\u8A18"
+        });
+        noteBtn.type = "button";
+        noteBtn.title = note.path || "";
+        noteBtn.onclick = () => {
+          if (note.path) this.openNotePath(note.path);
+        };
+      }
+    };
+
+    searchInp.addEventListener("input", () => {
+      f.q = searchInp.value;
+      f.page = 1;
+      paintList();
+    });
+    folderSel.addEventListener("change", () => {
+      f.folder = folderSel.value;
+      f.page = 1;
+      paintList();
+    });
+
+    paintList();
   }
   renderMapTab(wrap, stats) {
     const board = this.makeBoardHost(wrap, "map");
@@ -15377,28 +15693,7 @@ ${isFull ? "\u5DF2\u901A\u95DC" : gb.need}
       };
     }
     const tabsRight = tabsBar.createDiv({ cls: "tos-tabs-right" });
-    const manualQuickBtn = tabsRight.createEl("button", {
-      cls: "tos-top-manual-btn",
-      text: "\u{1F4D6} \u5BE6\u6230\u624B\u518A",
-      title: "\u96A8\u6642 1 \u79D2\u76F4\u958B\u4E09\u8ECC\u5BE6\u6230\u62C6\u89E3\u64CD\u4F5C\u624B\u518A\uFF08\u542B\u6253\u52FE\u9580\u7981\u3001\u9375\u76E4\u6D41\u8207\u901F\u7B97 R \u50F9\u4F4D\uFF09"
-    });
-    manualQuickBtn.type = "button";
-    manualQuickBtn.onclick = () => {
-      new StrategyReplayModal(this.app, {
-        onOpenNote: (p, hints) => this.openNotePath(p, hints)
-      }).open();
-    };
-    const baseQuickBtn = tabsRight.createEl("button", {
-      cls: "tos-top-base-btn",
-      text: "\u{1F4D8} \u57FA\u790E\u624B\u518A",
-      title: "\u96A8\u6642 1 \u79D2\u6AA2\u6838 Gate 1 \u88F8 K \u5730\u5716\uFF082+2 SNR / \u8DA8\u52E2\u7DDA / \u4F9B\u9700\u5340 / \u8207\u4E09\u5927\u7B56\u7565\u5206\u5DE5\uFF09"
-    });
-    baseQuickBtn.type = "button";
-    baseQuickBtn.onclick = () => {
-      new BaseManualModal(this.app, {
-        onOpenNote: (p, hints) => this.openNotePath(p, hints)
-      }).open();
-    };
+
     const openTrades = Array.isArray(stats?.openTrades) ? stats.openTrades : [];
     if (openTrades.length > 0) {
       const tipsByStrat = {
