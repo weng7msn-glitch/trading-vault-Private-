@@ -9069,10 +9069,13 @@ button.tos-diag-action-btn.is-primary:hover,
 .theme-light .tos-diag-cap-pair.is-act-row .tos-diag-cap-k {
   color: #059669 !important;
 }
-.tos-diag-cap-pair.is-veto-row .tos-diag-cap-k,
-.tos-diag-cap-pair.is-veto-row .tos-diag-cap-v {
+.tos-diag-cap-pair.is-veto-row .tos-diag-cap-k {
   color: #f23645;
   font-weight: 700;
+}
+.tos-diag-cap-pair.is-veto-row .tos-diag-cap-v {
+  color: #f23645;
+  font-weight: 400 !important;
 }
 
 .theme-light .tos-diag-cap-pair.is-veto-row .tos-diag-cap-k,
@@ -9101,6 +9104,25 @@ button.tos-diag-action-btn.is-primary:hover,
 
 .theme-light .tos-diag-zoom-stage {
   background: #252b3b;
+}
+/* 大小圖容器底色嚴格跟隨 SVG 圖表主題（tos-chart-theme-light vs 深底主題） */
+body.tos-chart-theme-light .tos-diag-zoom-stage {
+  background: #cbd5e1 !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+body.tos-chart-theme-light .tos-diag-zoom-stage .tos-diag-cap-v {
+  color: #0f172a !important;
+}
+body:not(.tos-chart-theme-light) .tos-diag-zoom-stage {
+  background: #151922 !important;
+}
+body:not(.tos-chart-theme-light) .tos-diag-zoom-stage .tos-diag-cap-v {
+  color: #cbd5e1 !important;
+}
+body.theme-light:not(.tos-chart-theme-light) .tos-diag-drawer .tos-diag-media,
+body.theme-light:not(.tos-chart-theme-light) .tos-diag-drawer .tos-diag-svg {
+  background: #151922 !important;
+  border-radius: 8px;
 }
 
 .tos-diag-zoom-media {
@@ -13988,4 +14010,236 @@ body.theme-light .tos-strat-outline-tree .tos-rule-card-body strong,
 body.theme-light .tos-strat-outline-tree .tos-sub-body strong,
 body.theme-light .tos-strat-outline-tree .tos-tl-desc strong {
   color: var(--text-normal) !important;
+}
+
+/* === TOS Strategy Left-Aligned-to-Right Unified Card Style & Theme Toggle === */
+.tos-strat-outline-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 12px !important;
+}
+.tos-strat-outline-grp {
+  padding: 10px 12px !important;
+  border-radius: 10px;
+  border: 1px solid var(--background-modifier-border, rgba(128,128,128,0.2)) !important;
+  background: var(--background-secondary, rgba(128,128,128,0.06)) !important;
+}
+.tos-strat-outline-grp > .tos-sec-title.tos-strat-outline-head {
+  background: transparent;
+  border-left: none;
+  border-radius: 6px;
+  padding: 4px 6px !important;
+}
+.tos-strat-outline-grp > .tos-sec-title.tos-strat-outline-head:hover {
+  background: rgba(148, 163, 184, 0.08);
+}
+body.theme-light .tos-strat-outline-grp > .tos-sec-title.tos-strat-outline-head:hover {
+  background: rgba(15, 23, 42, 0.05);
+}
+.tos-strat-outline-body {
+  margin-top: 8px;
+  border-left: 1px solid var(--background-modifier-border) !important;
+}
+.tos-strat-outline-tree .tos-rule-card-list,
+.tos-strat-outline-tree .tos-sub-list,
+.tos-strat-outline-tree .tos-tl-cards,
+.tos-strat-outline-tree .tos-tf-ladder,
+.tos-strat-outline-tree .tos-spec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px !important;
+}
+.tos-strat-outline-tree .tos-rule-card,
+.tos-strat-outline-tree .tos-sub-card,
+.tos-strat-outline-tree .tos-tl-card,
+.tos-strat-outline-tree .tos-tf-group,
+.tos-strat-outline-tree .tos-spec-item {
+  background: var(--background-primary) !important;
+  border: 1px solid var(--background-modifier-border, rgba(128,128,128,0.2)) !important;
+  border-radius: 10px !important;
+  padding: 12px 14px !important;
+}
+.tos-strat-left-hdr .tos-outline-lvl-seg {
+  overflow: hidden;
+  border-radius: 7px;
+}
+.tos-strat-left-hdr .tos-outline-lvl-btn {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.tos-top-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 30px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  flex-shrink: 0;
+}
+.tos-top-theme-btn:hover {
+  background: var(--background-modifier-hover);
+}
+
+
+/* === TOS Light Mode Modal Backdrop & Caption Contrast === */
+body.theme-light .modal-container.tos-diag-zoom-backdrop .modal-bg,
+body.theme-light .tos-diag-zoom-backdrop .modal-bg {
+  background: rgba(241, 245, 249, 0.42) !important;
+  backdrop-filter: blur(10px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(110%) !important;
+}
+body.tos-chart-theme-light .tos-diag-zoom-stage .tos-diag-kw-purple,
+body.tos-chart-theme-light .tos-diag-zoom-stage .tos-r-purple {
+  color: #7c3aed !important;
+}
+
+
+/* === TOS Light Chart Theme: Inkscape Inline Style Fill Overrides === */
+body.tos-chart-theme-light svg.tos-diag-svg [style*="fill:#38bdf8" i],
+body.tos-chart-theme-light svg.tos-diag-svg [style*="fill:#37bbf6" i],
+body.tos-chart-theme-light svg.tos-diag-svg [style*="fill:#7dd3fc" i],
+body.tos-chart-theme-light svg.tos-diag-svg [style*="fill:#93c5fd" i],
+body.tos-chart-theme-light svg.tos-diag-svg [style*="fill:#60a5fa" i] {
+  fill: #0369a1 !important;
+}
+body.tos-chart-theme-light svg.tos-diag-svg [style*="fill:#c4b5fd" i],
+body.tos-chart-theme-light svg.tos-diag-svg [style*="fill:#c084fc" i],
+body.tos-chart-theme-light svg.tos-diag-svg [style*="fill:#a78bfa" i] {
+  fill: #6d28d9 !important;
+}
+body.tos-chart-theme-light svg.tos-diag-svg [style*="fill:#34d399" i],
+body.tos-chart-theme-light svg.tos-diag-svg [style*="fill:#10b981" i],
+body.tos-chart-theme-light svg.tos-diag-svg [style*="fill:#4ade80" i] {
+  fill: #047857 !important;
+}
+body.tos-chart-theme-light svg.tos-diag-svg [style*="fill:#fbbf24" i],
+body.tos-chart-theme-light svg.tos-diag-svg [style*="fill:#f59e0b" i] {
+  fill: #b45309 !important;
+}
+body.tos-chart-theme-light svg.tos-diag-svg [style*="fill:#fca5a5" i],
+body.tos-chart-theme-light svg.tos-diag-svg [style*="fill:#fb7185" i],
+body.tos-chart-theme-light svg.tos-diag-svg [style*="fill:#f87171" i] {
+  fill: #b91c1c !important;
+}
+body.tos-chart-theme-light svg.tos-diag-svg text[style*="fill:#e2e8f0" i],
+body.tos-chart-theme-light svg.tos-diag-svg tspan[style*="fill:#e2e8f0" i],
+body.tos-chart-theme-light svg.tos-diag-svg text[style*="fill:#cbd5e1" i],
+body.tos-chart-theme-light svg.tos-diag-svg tspan[style*="fill:#cbd5e1" i] {
+  fill: #0f172a !important;
+}
+
+/* === TOS Zoom Stage Tri-Bar Caption: Strict Chart-Theme Coupling === */
+/* 淺底圖表（不論 Obsidian 為深色或淺色模式，三欄框線、分隔線與關鍵字皆採深色高對比） */
+body.tos-chart-theme-light .tos-diag-zoom-stage .tos-diag-v2-side {
+  border-top: 1px solid rgba(15, 23, 42, 0.16) !important;
+}
+body.tos-chart-theme-light .modal.tos-diag-zoom-shell .tos-diag-zoom-stage .tos-stepper-tri-bar,
+body.tos-chart-theme-light .tos-diag-zoom-stage .tos-stepper-tri-bar {
+  background: rgba(255, 255, 255, 0.28) !important;
+  border: 1px solid rgba(15, 23, 42, 0.18) !important;
+}
+body.tos-chart-theme-light .tos-diag-zoom-stage .tos-stepper-tri-bar > .tos-diag-cap-pair:not(:first-child),
+body.tos-chart-theme-light .tos-diag-zoom-stage .tos-stepper-tri-bar > .tos-diag-cap-pair:not(:first-child):hover {
+  border-left: 1px solid rgba(15, 23, 42, 0.16) !important;
+}
+body.tos-chart-theme-light .tos-diag-zoom-stage .tos-diag-cap-v,
+body.tos-chart-theme-light .tos-diag-zoom-stage .tos-diag-cap-pair.is-veto-row .tos-diag-cap-v {
+  color: #0f172a !important;
+}
+body.tos-chart-theme-light .tos-diag-zoom-stage .tos-diag-cap-pair.is-judge-row .tos-diag-cap-k {
+  color: #0369a1 !important;
+}
+body.tos-chart-theme-light .tos-diag-zoom-stage .tos-diag-cap-pair.is-act-row .tos-diag-cap-k {
+  color: #047857 !important;
+}
+body.tos-chart-theme-light .tos-diag-zoom-stage .tos-diag-cap-pair.is-veto-row .tos-diag-cap-k {
+  color: #dc2626 !important;
+}
+body.tos-chart-theme-light .tos-diag-zoom-stage .tos-diag-kw {
+  color: #0369a1 !important;
+}
+body.tos-chart-theme-light .tos-diag-zoom-stage .tos-diag-kw.tos-kw-tf {
+  color: #0369a1 !important;
+}
+body.tos-chart-theme-light .tos-diag-zoom-stage .tos-diag-kw.tos-kw-ema {
+  color: #dc2626 !important;
+}
+body.tos-chart-theme-light .tos-diag-zoom-stage .tos-diag-kw.tos-kw-ob {
+  color: #b45309 !important;
+}
+body.tos-chart-theme-light .tos-diag-zoom-stage .tos-diag-kw.tos-kw-tp {
+  color: #047857 !important;
+}
+body.tos-chart-theme-light .tos-diag-zoom-stage .is-veto-row .tos-diag-kw.tos-kw-tp {
+  color: #dc2626 !important;
+}
+body.tos-chart-theme-light .tos-diag-zoom-stage .tos-diag-kw.tos-kw-month {
+  color: #6d28d9 !important;
+}
+body.tos-chart-theme-light .tos-diag-zoom-stage .tos-diag-kw.tos-kw-pdh {
+  color: #1e293b !important;
+}
+body.tos-chart-theme-light .tos-diag-zoom-stage .tos-diag-kw.tos-kw-asia {
+  color: #1d4ed8 !important;
+}
+
+/* 深底圖表（不論 Obsidian 為深色或淺色模式，三欄框線、分隔線與關鍵字皆採亮色高對比） */
+body:not(.tos-chart-theme-light) .tos-diag-zoom-stage .tos-diag-v2-side {
+  border-top: 1px solid rgba(148, 163, 184, 0.16) !important;
+}
+body:not(.tos-chart-theme-light) .modal.tos-diag-zoom-shell .tos-diag-zoom-stage .tos-stepper-tri-bar,
+body:not(.tos-chart-theme-light) .tos-diag-zoom-stage .tos-stepper-tri-bar {
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+}
+body:not(.tos-chart-theme-light) .tos-diag-zoom-stage .tos-stepper-tri-bar > .tos-diag-cap-pair:not(:first-child),
+body:not(.tos-chart-theme-light) .tos-diag-zoom-stage .tos-stepper-tri-bar > .tos-diag-cap-pair:not(:first-child):hover {
+  border-left: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+body:not(.tos-chart-theme-light) .tos-diag-zoom-stage .tos-diag-cap-v,
+body:not(.tos-chart-theme-light) .tos-diag-zoom-stage .tos-diag-cap-pair.is-veto-row .tos-diag-cap-v {
+  color: #cbd5e1 !important;
+}
+body:not(.tos-chart-theme-light) .tos-diag-zoom-stage .tos-diag-cap-pair.is-judge-row .tos-diag-cap-k {
+  color: #38bdf8 !important;
+}
+body:not(.tos-chart-theme-light) .tos-diag-zoom-stage .tos-diag-cap-pair.is-act-row .tos-diag-cap-k {
+  color: #34d399 !important;
+}
+body:not(.tos-chart-theme-light) .tos-diag-zoom-stage .tos-diag-cap-pair.is-veto-row .tos-diag-cap-k {
+  color: #f23645 !important;
+}
+body:not(.tos-chart-theme-light) .tos-diag-zoom-stage .tos-diag-kw {
+  color: #38bdf8 !important;
+}
+body:not(.tos-chart-theme-light) .tos-diag-zoom-stage .tos-diag-kw.tos-kw-tf {
+  color: #38bdf8 !important;
+}
+body:not(.tos-chart-theme-light) .tos-diag-zoom-stage .tos-diag-kw.tos-kw-ema {
+  color: #fb7185 !important;
+}
+body:not(.tos-chart-theme-light) .tos-diag-zoom-stage .tos-diag-kw.tos-kw-ob {
+  color: #fbbf24 !important;
+}
+body:not(.tos-chart-theme-light) .tos-diag-zoom-stage .tos-diag-kw.tos-kw-tp {
+  color: #34d399 !important;
+}
+body:not(.tos-chart-theme-light) .tos-diag-zoom-stage .is-veto-row .tos-diag-kw.tos-kw-tp {
+  color: #fb7185 !important;
+}
+body:not(.tos-chart-theme-light) .tos-diag-zoom-stage .tos-diag-kw.tos-kw-month {
+  color: #c4b5fd !important;
+}
+body:not(.tos-chart-theme-light) .tos-diag-zoom-stage .tos-diag-kw.tos-kw-pdh {
+  color: #e2e8f0 !important;
+}
+body:not(.tos-chart-theme-light) .tos-diag-zoom-stage .tos-diag-kw.tos-kw-asia {
+  color: #60a5fa !important;
 }

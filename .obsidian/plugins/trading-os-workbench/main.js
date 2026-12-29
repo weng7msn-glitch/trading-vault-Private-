@@ -1230,7 +1230,8 @@ function createBoardHost(parent, deps) {
         }
       });
       const handle = slot.createDiv({ cls: "tos-slot-toolbar" });
-      handle.createSpan({ cls: "tos-drag-grip", text: `\u22EE\u22EE ${meta.label}` });
+      const dispLabel = (meta.titleKey && deps.uiTitles && deps.uiTitles[meta.titleKey]) ? deps.uiTitles[meta.titleKey] : meta.label;
+      handle.createSpan({ cls: "tos-drag-grip", text: `\u22EE\u22EE ${dispLabel}` });
       const ctrls = handle.createDiv({ cls: "tos-row" });
       const editBtn = ctrls.createEl("button", {
         cls: "tos-slot-btn is-edit",
@@ -8545,6 +8546,16 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
     window.addEventListener("keydown", this._onKeydown, true);
   }
   async saveAll() {
+    if (this.contentEl) {
+      this.contentEl.querySelectorAll("input[data-ui-title-key]").forEach((el) => {
+        const tk = el.dataset.uiTitleKey;
+        if (tk) this.data.uiTitles[tk] = el.value;
+      });
+    }
+    const activeEl = document.activeElement;
+    if (activeEl && this.contentEl && this.contentEl.contains(activeEl) && (activeEl.tagName === "INPUT" || activeEl.tagName === "TEXTAREA")) {
+      activeEl.dispatchEvent(new Event("change", { bubbles: true }));
+    }
     const cleanTitles = {};
     for (const [k, v] of Object.entries(this.data.uiTitles || {})) {
       const trimmed = String(v || "").trim();
@@ -8604,6 +8615,7 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
       if (this.file instanceof import_obsidian7.TFile) await this.app.vault.modify(this.file, text);
       else this.file = await this.app.vault.create(cfgPath, text);
       this.env.applyConfig(out);
+      if (this.view) this.view._skipNextLoadConfigUntil = Date.now() + 1800;
       if (this.view?.plugin?.saveSettings) {
         await this.view.plugin.saveSettings({
           ...this.view.plugin.settings,
@@ -9653,23 +9665,34 @@ var UnifiedEditorModal = class extends import_obsidian7.Modal {
       ta.rows = 1;
       ta.value = obj[key] ?? "";
       ta.placeholder = placeholder || label;
-      ta.oninput = () => {
+      const syncTa = () => {
         obj[key] = ta.value;
         this.grow(ta);
+        this.markDirty();
         if (onChange) onChange(ta.value);
       };
+      ta.oninput = syncTa;
+      ta.onchange = syncTa;
+      ta.addEventListener("compositionend", syncTa);
       setTimeout(() => this.grow(ta), 0);
       return;
     }
     const inp = cell.createEl("input", {
       type: "text",
-      value: obj[key] ?? "",
-      placeholder: placeholder || label
+      attr: { placeholder: placeholder || label }
     });
-    inp.oninput = () => {
+    inp.value = obj[key] ?? "";
+    if (obj === this.data?.uiTitles) {
+      inp.dataset.uiTitleKey = String(key);
+    }
+    const syncInp = () => {
       obj[key] = inp.value;
+      this.markDirty();
       if (onChange) onChange(inp.value);
     };
+    inp.oninput = syncInp;
+    inp.onchange = syncInp;
+    inp.addEventListener("compositionend", syncInp);
   }
   buildList(parent, title, fields, arr, labels, makeNew, fieldTypes = {}, openDefault = false) {
     const isCardList = fields.length >= 5 || fields.length >= 4 && fields.some((f) => LONG_FIELDS.has(f));
@@ -13100,7 +13123,7 @@ ${block}`;
     const checkCard = scratch.createDiv({ cls: "tos-card tos-ops-check" });
     const chkHdr = checkCard.createDiv({ cls: "tos-card-hdr" });
     const totalGate = ACTIVE_CONSTITUTION.length + stratChecks.length;
-    chkHdr.createDiv({ cls: "tos-card-title", text: `${uiTitle("card_gate", "\u{1F6A6} \u76E4\u4E2D\u958B\u5009\u9598\u9580")}\uFF08${totalGate} \u984C\uFF09` });
+    chkHdr.createDiv({ cls: "tos-card-title", text: uiTitle("card_gate", "\u{1F6A6} \u76E4\u4E2D\u958B\u5009\u9598\u9580") });
     const chkHdrBtns = chkHdr.createDiv({ cls: "tos-row" });
     const lawSelectAll = chkHdrBtns.createEl("button", { cls: "tos-ext-btn tos-card-hdr-btn", text: "\u2713 \u5168\u9078" });
     lawSelectAll.onclick = () => {
@@ -14999,7 +15022,7 @@ ${block}`;
       if (defBtnEl) defBtnEl.classList.toggle("is-active", isDefault);
     };
 
-    for (const blk of orderedBlocks) {
+    orderedBlocks.forEach((blk, blkIdx) => {
       outlineTree.appendChild(blk.el);
       blk.el.classList.remove("tos-strat-block");
       blk.el.classList.add("tos-strat-outline-grp");
@@ -15067,7 +15090,7 @@ ${block}`;
           };
         });
       }
-    }
+    });
     leftPanel.appendChild(linkBar);
 
     const applyLevel = (lvl) => {
@@ -15744,6 +15767,9 @@ ${isFull ? "\u5DF2\u901A\u95DC" : gb.need}
     board.finalize();
   }
   async loadConfig() {
+    if (this._skipNextLoadConfigUntil && Date.now() < this._skipNextLoadConfigUntil) {
+      return;
+    }
     const f = this.app.vault.getAbstractFileByPath(CONFIG_PATH);
     if (!(f instanceof import_obsidian8.TFile)) {
       try {
@@ -15960,6 +15986,34 @@ ${isFull ? "\u5DF2\u901A\u95DC" : gb.need}
       const b = tabsRight.createEl("button", { cls: "tos-ext-btn", text: item.label });
       b.onclick = () => this.openNotePath(item.path);
     }
+    const isLightNow = () => document.body.classList.contains("theme-light");
+    const themeToggleBtn = tabsRight.createEl("button", {
+      cls: "tos-top-theme-btn",
+      text: isLightNow() ? "\u{1F319}" : "\u2600\uFE0F",
+      title: isLightNow() ? "\u5207\u63DB\u70BA\u6DF1\u8272\u6A21\u5F0F" : "\u5207\u63DB\u70BA\u6DFA\u8272\u6A21\u5F0F"
+    });
+    themeToggleBtn.type = "button";
+    themeToggleBtn.onclick = () => {
+      const nextLight = !isLightNow();
+      const isWeb = typeof require !== "function" || Boolean(typeof window !== "undefined" && window.__TOS_DV_CTX__);
+      if (isWeb) {
+        document.body.classList.toggle("theme-light", nextLight);
+        document.body.classList.toggle("theme-dark", !nextLight);
+        try { localStorage.setItem("tos_web_theme", nextLight ? "light" : "dark"); } catch {}
+      } else {
+        const cmdId = nextLight ? "theme:use-light" : "theme:use-dark";
+        const executed = this.app?.commands?.executeCommandById?.(cmdId);
+        if (!executed) {
+          document.body.classList.toggle("theme-light", nextLight);
+          document.body.classList.toggle("theme-dark", !nextLight);
+        }
+      }
+      setTimeout(() => {
+        const nowLight = isLightNow();
+        themeToggleBtn.textContent = nowLight ? "\u{1F319}" : "\u2600\uFE0F";
+        themeToggleBtn.title = nowLight ? "\u5207\u63DB\u70BA\u6DF1\u8272\u6A21\u5F0F" : "\u5207\u63DB\u70BA\u6DFA\u8272\u6A21\u5F0F";
+      }, 60);
+    };
     if (activeTheme.showCommandBar) {
       renderCommandBar(wrap, {
         app: this.app,

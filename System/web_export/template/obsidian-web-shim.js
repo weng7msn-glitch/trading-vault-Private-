@@ -372,7 +372,8 @@
           const label = alias || target.split("/").pop();
           return `<a class="web-wikilink" data-wiki="${escapeHtml(target)}">${escapeHtml(label)}</a>`;
         })
-        .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1 ↗</a>');
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1 ↗</a>')
+        .replace(/\[([^\]]+)\]\((file:\/\/\/[^)]+)\)/g, '<span class="web-muted" title="本機檔案僅限電腦版開啟">$1 (僅限本機)</span>');
     };
     const dv = {
       pages(query = "") {

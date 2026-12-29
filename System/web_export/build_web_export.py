@@ -135,10 +135,23 @@ def convert_links_to_gdrive(
         base = f"https://drive.google.com/file/d/{fid}/view"
         return f"{base}?t={sec}" if sec is not None and sec > 0 else base
 
+    fm_loom_m = re.search(r"^loom_url:\s*(https?://\S+)", text, re.MULTILINE)
+    note_loom_fallback = fm_loom_m.group(1).strip() if fm_loom_m else None
+
     def _rep_local(m: re.Match) -> str:
+        nonlocal converted
         np = _norm_local_path(m.group(1))
         fid = by_path.get(np) or by_name.get(Path(np).name.lower())
-        return _fmt_gdrive(fid, m.group(2)) if fid else m.group(0)
+        if fid:
+            return _fmt_gdrive(fid, m.group(2))
+        if note_loom_fallback:
+            converted += 1
+            sec = _parse_ts_seconds(m.group(2))
+            if sec is not None and sec > 0:
+                sep = "&" if "?" in note_loom_fallback else "?"
+                return f"{note_loom_fallback}{sep}t={sec}"
+            return note_loom_fallback
+        return m.group(0)
 
     def _rep_loom(m: re.Match) -> str:
         fid = by_loom.get(m.group(1))
