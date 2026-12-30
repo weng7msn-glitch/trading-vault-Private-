@@ -987,6 +987,7 @@
 
   window.bootTradingOSWeb = async function (payload) {
     window.__TOS_RAW_CAL_SEED__ = Array.isArray(payload.rawCalSeed) ? payload.rawCalSeed : [];
+    window.__TOS_VIDEO_GDRIVE_MAP__ = (payload && payload.videoGdriveMap) ? payload.videoGdriveMap : { byPath: {}, byName: {} };
     const baseFiles = payload.files || {};
     const assetBaseMap = payload.assets || {};
     let overlay = {};

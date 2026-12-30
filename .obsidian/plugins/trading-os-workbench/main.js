@@ -2511,7 +2511,7 @@ function isAllowedVideoPath(filePath) {
 }
 function toObsidianLocalUrl(filePath) {
   const normalized = filePath.replace(/\\/g, "/");
-  return `app://local/${encodeURI(normalized).replace(/#/g, "%23")}`;
+  return `app://local/${encodeURI(normalized).replace(/#/g, "%23").replace(/&/g, "%26")}`;
 }
 const TOS_VIDEO_DEFAULT_CHUNK = 8 * 1024 * 1024;
 const TOS_VIDEO_PREWARM_BYTES = 1024 * 1024;
@@ -2790,7 +2790,27 @@ function startLocalRangeServer() {
   });
   return _tosSharedRangeServerPromise;
 }
-function openExternalVideo(filePath) {
+function resolveGdriveVideoUrl(filePath, seconds = 0) {
+  try {
+    const gmap = typeof window !== "undefined" ? window.__TOS_VIDEO_GDRIVE_MAP__ : null;
+    if (!gmap) return null;
+    const norm = String(filePath || "").replace(/\\/g, "/").replace(/\/+/g, "/").trim().toLowerCase();
+    const base = norm.split("/").pop() || "";
+    const fid = (gmap.byPath && gmap.byPath[norm]) || (gmap.byName && gmap.byName[base]) || "";
+    if (!fid) return null;
+    const sec = Math.max(0, Math.floor(Number(seconds) || 0));
+    const previewUrl = sec > 0
+      ? `https://drive.google.com/file/d/${fid}/preview#t=${sec}s`
+      : `https://drive.google.com/file/d/${fid}/preview`;
+    const viewUrl = sec > 0
+      ? `https://drive.google.com/file/d/${fid}/view?t=${sec}`
+      : `https://drive.google.com/file/d/${fid}/view`;
+    return { fid, previewUrl, viewUrl };
+  } catch {
+    return null;
+  }
+}
+function openExternalVideo(filePath, seconds = 0) {
   const winPath = filePath.replace(/\//g, "\\");
   try {
     const req = window.require;
@@ -2802,6 +2822,11 @@ function openExternalVideo(filePath) {
       }
     }
   } catch {
+  }
+  const gInfo = resolveGdriveVideoUrl(filePath, seconds);
+  if (gInfo && gInfo.viewUrl) {
+    window.open(gInfo.viewUrl, "_blank", "noopener");
+    return;
   }
   window.open(`file:///${encodeURI(filePath.replace(/\\/g, "/"))}`);
 }
@@ -2951,12 +2976,16 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
       });
     }
     const extOpenBtn = headActions.createEl("button", { cls: "tos-diag-action-btn", text: "\u{1F4C2} \u5916\u90E8\u64AD\u653E" });
-    extOpenBtn.onclick = () => openExternalVideo(this.jumps[this.activeIdx].videoPath);
+    extOpenBtn.onclick = () => { const j = this.jumps[this.activeIdx]; openExternalVideo(j.videoPath, j.seconds); };
 
     const stage = contentEl.createDiv({ cls: "tos-video-jump-stage" });
     const video = stage.createEl("video", { cls: "tos-video-jump-player" });
     video.controls = true;
     video.preload = "auto";
+    const gdriveFrame = stage.createEl("iframe", { cls: "tos-video-gdrive-frame" });
+    gdriveFrame.setAttribute("allow", "autoplay; fullscreen");
+    gdriveFrame.allowFullscreen = true;
+    gdriveFrame.style.display = "none";
     this.interactCleanup = attachModalDragAndAspectResize({
       modalEl: this.modalEl,
       stageEl: stage,
@@ -2966,18 +2995,21 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
     });
     const fallbackBox = stage.createDiv({ cls: "tos-video-jump-fallback" });
     fallbackBox.style.display = "none";
-    const renderFallback = () => {
+    const renderFallback = (customMsg) => {
       video.style.display = "none";
+      gdriveFrame.style.display = "none";
       fallbackBox.style.display = "flex";
       fallbackBox.empty();
       const target = this.jumps[this.activeIdx];
       fallbackBox.createDiv({
         cls: "tos-video-fallback-msg",
-        text: `\u7121\u6CD5\u65BC\u5167\u5EFA\u64AD\u653E\u5668\u8F09\u5165\u5F71\u7247\uFF08\u53EF\u80FD\u5C1A\u672A\u96E2\u7DDA\u540C\u6B65\u6216\u70BA\u7279\u6B8A\u7DE8\u78BC\uFF09\uFF1A${target.videoPath}`
+        text: typeof customMsg === "string" && customMsg
+          ? customMsg
+          : `\u7121\u6CD5\u65BC\u5167\u5EFA\u64AD\u653E\u5668\u8F09\u5165\u5F71\u7247\uFF08\u53EF\u80FD\u5C1A\u672A\u96E2\u7DDA\u540C\u6B65\u6216\u70BA\u7279\u6B8A\u7DE8\u78BC\uFF09\uFF1A${target.videoPath}`
       });
       const btns = fallbackBox.createDiv({ cls: "tos-video-fallback-btns" });
       const extBtn = btns.createEl("button", { cls: "tos-diag-action-btn is-primary", text: "\u{1F4C2} \u7528\u7CFB\u7D71\u64AD\u653E\u5668\u958B\u555F" });
-      extBtn.onclick = () => openExternalVideo(target.videoPath);
+      extBtn.onclick = () => openExternalVideo(target.videoPath, target.seconds);
       if (this.openNotePath && target.notePath) {
         const noteBtn = btns.createEl("button", { cls: "tos-diag-action-btn", text: "\u{1F4C4} \u958B\u555F\u539F\u8AB2\u7B46\u8A18 \u2197" });
         noteBtn.onclick = () => {
@@ -3076,7 +3108,7 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
       }
       const fs = require("fs");
       const candSrt = String(videoPath).replace(/\//g, "\\").replace(/\.[^.]+$/, ".srt");
-      modalCapGdrivePath = fs.existsSync(candSrt) ? candSrt : null;
+      modalCapGdrivePath = fs && typeof fs.existsSync === "function" && fs.existsSync(candSrt) ? candSrt : null;
       const titleLow = String(videoPath).split("/").pop().split("\\").pop().replace(/\.[^.]+$/, "").toLowerCase();
       modalCapVaultFile = null;
       const mlFiles = this.app.vault.getFiles().filter((f) => f.path.startsWith("System/media-lib/") && f.extension === "md");
@@ -3233,6 +3265,29 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
       video.dataset.tosVideoPath = target.videoPath;
       titleEl.textContent = `\u{1F3AC} ${getVideoDisplayName(target.videoPath)}\uFF08${target.timeLabel}\uFF09`;
       fallbackBox.style.display = "none";
+      const isWebShim = !this.serverHandle && typeof window !== "undefined" && Boolean(window.__TOS_VIDEO_GDRIVE_MAP__);
+      if (isWebShim) {
+        const gInfo = resolveGdriveVideoUrl(target.videoPath, target.seconds);
+        try {
+          video.pause();
+          video.removeAttribute("src");
+        } catch {
+        }
+        video.style.display = "none";
+        if (gInfo && gInfo.previewUrl) {
+          gdriveFrame.style.display = "block";
+          if (gdriveFrame.src !== gInfo.previewUrl) {
+            gdriveFrame.src = gInfo.previewUrl;
+          }
+        } else {
+          gdriveFrame.style.display = "none";
+          gdriveFrame.removeAttribute("src");
+          renderFallback(`\u7DDA\u4E0A\u7248\u7121\u6CD5\u76F4\u63A5\u8B80\u53D6\u672C\u6A5F\u78C1\u789F\uFF0C\u4E14\u6B64\u5F71\u7247\u5C1A\u672A\u5EFA\u7ACB Google Drive \u6620\u5C04\uFF08\u8ACB\u65BC Obsidian \u684C\u9762\u7248\u89C0\u770B\uFF09\uFF1A${getVideoDisplayName(target.videoPath)}`);
+        }
+        return;
+      }
+      gdriveFrame.style.display = "none";
+      gdriveFrame.removeAttribute("src");
       video.style.display = "block";
       const nextSrc = resolvePlayUrl(target.videoPath);
       const seekAndPlay = () => {
@@ -3285,6 +3340,10 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
       video.pause();
       video.removeAttribute("src");
       video.load();
+    }
+    const gdriveFrame = this.contentEl.querySelector("iframe.tos-video-gdrive-frame");
+    if (gdriveFrame) {
+      gdriveFrame.removeAttribute("src");
     }
     if (this.serverHandle) {
       this.serverHandle.close();

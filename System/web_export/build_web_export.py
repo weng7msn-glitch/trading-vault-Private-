@@ -372,11 +372,16 @@ def main() -> int:
     by_rel, by_name = index_vault_images()
     assets_map = collect_assets(files_map, by_rel, by_name)
     raw_cal_seed = fetch_calendar_seed()
+    g_by_path, g_by_name, _, _ = load_gdrive_maps()
 
     payload = {
         "files": files_map,
         "assets": assets_map,
         "rawCalSeed": raw_cal_seed,
+        "videoGdriveMap": {
+            "byPath": g_by_path,
+            "byName": g_by_name,
+        },
     }
     enc_pkg = encrypt_payload(payload, password)
     enc_path = DIST_DIR / "vault-data.enc.json"
