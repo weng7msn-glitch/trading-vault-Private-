@@ -13730,7 +13730,7 @@ body.theme-light .tos-stepper-tri-bar > .tos-diag-cap-pair:not(:first-child):hov
   align-items: center;
 }
 .tos-cases-search {
-  flex: 1 1 220px;
+  flex: 1 1 160px;
   min-width: 0;
   padding: 6px 10px;
   border-radius: 8px;
@@ -14242,4 +14242,76 @@ body:not(.tos-chart-theme-light) .tos-diag-zoom-stage .tos-diag-kw.tos-kw-pdh {
 }
 body:not(.tos-chart-theme-light) .tos-diag-zoom-stage .tos-diag-kw.tos-kw-asia {
   color: #60a5fa !important;
+}
+/* === 全庫實戰案例庫：方案 1 新舊分層 + 6 大考點 + 左點規則直連原片 === */
+.tos-wrap .tos-cases-era-btn.active,
+.theme-dark .tos-wrap .tos-cases-era-btn.active {
+  background: color-mix(in srgb, var(--tos-green, #22c55e) 18%, transparent) !important;
+  border-color: color-mix(in srgb, var(--tos-green, #22c55e) 65%, transparent) !important;
+  color: var(--tos-green, #22c55e) !important;
+  font-weight: 600;
+}
+body.theme-light .tos-wrap .tos-cases-era-btn.active {
+  background: rgba(22, 163, 74, 0.12) !important;
+  border-color: rgba(22, 163, 74, 0.55) !important;
+  color: #15803d !important;
+}
+.tos-cases-reset-btn {
+  opacity: 0.85;
+}
+.tos-case-legacy {
+  background: color-mix(in srgb, var(--text-muted) 14%, transparent);
+  color: var(--text-muted);
+  border: 1px dashed color-mix(in srgb, var(--text-muted) 35%, transparent);
+  font-weight: 500;
+  font-size: 11px;
+}
+.tos-rule-case-btn {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.3;
+  cursor: pointer;
+  flex-shrink: 0;
+  opacity: 0.72;
+  transition: opacity 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.tos-rule-case-btn:hover {
+  opacity: 1;
+  background: color-mix(in srgb, var(--text-normal) 8%, transparent);
+  border-color: var(--background-modifier-border);
+}
+.tos-cases-panel.is-preset-flash {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--interactive-accent, #7aa2f7) 55%, transparent);
+  transition: box-shadow 0.25s ease;
+}
+@media (max-width: 768px) {
+  .tos-rule-case-btn {
+    padding: 4px 8px;
+    min-height: 28px;
+    min-width: 32px;
+    opacity: 0.9;
+  }
+}
+.tos-cases-filter-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--background-modifier-border, rgba(128,128,128,0.22));
+}
+.tos-wrap .tos-cases-filter-btn.has-filters {
+  background: color-mix(in srgb, var(--tos-cyan, #7dcfff) 14%, transparent) !important;
+  border-color: color-mix(in srgb, var(--tos-cyan, #7dcfff) 55%, transparent) !important;
+  color: var(--tos-cyan, #7dcfff) !important;
+  font-weight: 600;
+}
+body.theme-light .tos-wrap .tos-cases-filter-btn.has-filters {
+  background: rgba(2, 132, 199, 0.10) !important;
+  border-color: rgba(2, 132, 199, 0.5) !important;
+  color: var(--tos-cyan-ink, #0369a1) !important;
 }

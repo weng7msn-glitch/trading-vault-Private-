@@ -14984,9 +14984,8 @@ ${block}`;
       b.onclick = () => this.openNotePath(lk.path);
     }
     // 5 級大綱開闔（1 總標題 → 2 五大分類 → 3 條目標題 → 4 規則內文 → 5 圖解抽屜按需單開）
-    // Level 1: 全收（僅見第 2 級標題）
-    // Level 2 (◎ 預設): 前 3 分類展開至第 3 級標題清單（隱藏第 4 級內文），後 2 分類收合
-    // Level 3: 全展開至第 4 級內文
+    // 初始預設展開至第 4 級（level: 3，5 大分類全開 + 內文全開）
+    // ◎ 按鈕設定為第 2 級（level: 1，僅見第 2 級五大分類標題）
     if (!this._stratOutlineState) {
       this._stratOutlineState = {
         level: 3,
@@ -14998,7 +14997,7 @@ ${block}`;
     }
     const ost = this._stratOutlineState;
     const orderedBlocks = [
-      { key: "tf", el: tfSec, defaultOpen: true, itemSel: ".tos-tf-group", l3Sel: ".tos-tf-lbl-top", l4Sel: ".tos-tf-steps-grid" },
+      { key: "tf", el: tfSec, defaultOpen: true, itemSel: ".tos-tf-group", l3Sel: ".tos-tf-lbl-top", l4Sel: ".tos-tf-steps-grid", mergeL3L4: true },
       { key: "chk", el: chkSec, defaultOpen: true, itemSel: ".tos-rule-card", l3Sel: ".tos-rule-card-head", l4Sel: ".tos-rule-card-body" },
       { key: "subs", el: tblSec, defaultOpen: true, itemSel: ".tos-sub-card", l3Sel: ".tos-sub-head", l4Sel: ".tos-sub-body" },
       { key: "tl", el: tlSec, defaultOpen: true, itemSel: ".tos-tl-card", l3Sel: ".tos-tl-card-head", l4Sel: ".tos-tl-desc" },
@@ -15013,10 +15012,10 @@ ${block}`;
     let defBtnEl = null;
 
     const syncSegActive = () => {
-      const isDefault = ost.level === 3
-        && ost.l4Open
+      const isDefault = ost.level === 1
+        && !ost.l4Open
         && !ost.l5Open
-        && orderedBlocks.every((b) => ost.secOpen[b.key] === true);
+        && orderedBlocks.every((b) => !ost.secOpen[b.key]);
       if (upBtnEl) upBtnEl.disabled = false;
       if (dnBtnEl) dnBtnEl.disabled = false;
       if (defBtnEl) defBtnEl.classList.toggle("is-active", isDefault);
@@ -15052,18 +15051,138 @@ ${block}`;
         applySecState();
         accUpdaters.push(applySecState);
 
-        // Bind Level 3 -> Level 4 collapse/expand on each item
+        const TOPIC_NAME_MAP = {
+          OBS: "\u969C\u7919\u7A7A\u9593",
+          EMA50: "EMA50",
+          LIQ: "\u6D41\u52D5\u6027/OB",
+          OTE: "OTE/\u7834\u7D50\u69CB",
+          BRK_CONT: "\u7834\u4F4D/\u6CE2\u6BB5\u5EF6\u7E8C",
+          MOM: "\u5F37\u52D5\u80FD/\u6162\u56DE\u8ABF",
+          KLINE: "\u53CD\u8F49K\u7DDA/\u5F62\u614B",
+          SL: "\u79FB\u640D/-0.5R",
+          RR_ADD: "\u76C8\u8667\u6BD4/\u52A0\u5009",
+          RANGE: "\u6A6B\u76E4\u5361\u4F4D",
+          PDH: "0721 \u6628\u9AD8\u4F4E",
+          NEWS_SESS: "\u65B0\u805E/\u6642\u6BB5",
+          MIND: "\u7D00\u5F8B/\u5FC3\u614B"
+        };
+        const SKIP_GRADE = "\u{1F534} \u8DF3\u904E";
+        // [regex, { topics, grade?, q? }] — 經正反合交叉驗證：禁做自動聯動跳過、新三大招細分關鍵字、規格項不硬掛按鈕
+        const RULE_TOPIC_RULES = [
+          // REV 動能回流
+          [/\u6A19\u6E96\u56DB\u5206\u5C4F/, { topics: ["MOM", "EMA50"] }],
+          [/\u7D14\u5F37\u52D5\u80FD|\u7121\u969C\u7919/, { topics: ["MOM", "OBS"] }],
+          [/1H\s*\u56DE\u8ABF\s*EMA50|\u672A\u78B0\u6628\u65E5\u9AD8\u4F4E/, { topics: ["EMA50", "PDH"] }],
+          [/\u715E\u8ECA\u529B\u7AED/, { topics: ["MOM", "KLINE"] }],
+          [/\u7834\u7D50\u69CB\u56DE\u8ABF|OB\/OTE/, { topics: ["OTE", "LIQ"] }],
+          [/\u65B0\u7B2C\u4E00\u62DB/, { topics: [], q: "\u7B2C\u4E00\u62DB" }],
+          [/\u65B0\u7B2C\u4E8C\u62DB/, { topics: [], q: "\u7B2C\u4E8C\u62DB" }],
+          [/\u65B0\u7B2C\u4E09\u62DB/, { topics: [], q: "\u7B2C\u4E09\u62DB" }],
+          [/\u539F\u7B2C\u4E09\u62DB/, { topics: ["EMA50"], grade: SKIP_GRADE }],
+          [/\u4E9E\u76E4\u5047\u7A81\u7834/, { topics: ["LIQ"] }],
+          [/\u820A\u5F62\u614B\u5347\u7D1A|\u7834\u9838\u7DDA/, { topics: ["KLINE", "EMA50"] }],
+          [/\u780D\u534A\u81F3\s*-0\.5R|\u52D5\u614B\u58D3\u640D/, { topics: ["SL"] }],
+          [/\u5E73\u50F9\u4FDD\u8B77|1H\s*EMA50\s*\u79FB\u640D|\u4E09\u968E\u79FB\u52D5/, { topics: ["SL", "EMA50"] }],
+          [/8h\s*\u96E2\u5834|8\s*\u5C0F\u6642|\u8DE8\u6642\u6BB5\u7121\u52D5\u80FD/, { topics: ["RANGE"] }],
+          // BRK 動能壓縮破位
+          [/^(?:5M|15M)\s*\u8D77\u6B65/, { topics: ["MOM"] }],
+          [/0721\s*\u4E09\u5927\u5408\u6CD5|\u5167\u7E2E\u76F4\u7834\u6628\u9AD8\u4F4E|0721\s*\u639B\u55AE/, { topics: ["PDH"] }],
+          [/15\uFF5E100|\u963B\u529B\u00D73|\u9006\u5927\u6846\u77ED\u6253/, { topics: ["OBS"] }],
+          [/\u6495\u88C2\u6700\u9577\u5F71\u7DDA/, { topics: ["KLINE"] }],
+          [/\u7121\u6578\u64DA/, { topics: ["NEWS_SESS"] }],
+          [/\u5916\u5074\u4E8C\u6B21\u58D3\u7E2E/, { topics: ["MOM"] }],
+          [/\u5047\u7834\u56DE\u5167\u53CD\u8F49/, { topics: ["LIQ", "KLINE"] }],
+          [/\u7D14\u5167\u90E8\u9707\u76EA/, { topics: ["RANGE"], grade: SKIP_GRADE }],
+          [/\+1\.2R|\u96F6\u98A8\u96AA\u9EDE/, { topics: ["SL"] }],
+          [/4R\s*\u6590\u6CE2/, { topics: ["RR_ADD"] }],
+          [/\u4E0D\u904E\u591C|\u505C\u76E4\u7D05\u7DDA/, { topics: ["MIND"] }],
+          // LIQ v7.0 流動性
+          [/\u6A19\u6E96\u96D9\u6642\u6846|\u65E5\u5167\u7B49\u50F9|\u5916\u90E8\u5340\u9593/, { topics: ["LIQ"] }],
+          [/\u6D41\u52D5\u6027\u5916\u5074/, { topics: ["LIQ", "OBS"] }],
+          [/\u6383\u8569\u6536\u56DE/, { topics: ["LIQ", "KLINE"] }],
+          [/\u5916\u5074\u6B62\u640D\u53CD\u63A8|\u52D5\u614B\u4FDD\u672C\u8207\u5206\u6279/, { topics: ["SL", "RR_ADD"] }],
+          [/\u516D\u5927\u5FAE\u89C0\u5F62\u614B|1H\s*\u7D93\u5178\s*K/, { topics: ["KLINE"] }],
+          [/\u5927\u5BE6\u9AD4\u771F\u7834\u4F4D/, { topics: ["BRK_CONT", "MOM"] }],
+          [/\u9AD8\u968E\s*EMA\s*\u52A0\u5009|\u8077\u696D\s*EMA\s*\u52A0\u5009/, { topics: ["RR_ADD"] }],
+          [/\u4E2D\u8EF8|PDH/i, { topics: ["PDH"], grade: SKIP_GRADE }],
+          [/\u53CD\u63A8\u5165\u5834|\u6B62\u640D\u7559\u767D/, { topics: ["SL"] }]
+        ];
+        const NON_CHART_RULE_RE = /\u767E\u7B46\u5C0F\u771F\u5009/;
+        const inferCasePreset = (titleText) => {
+          const stratMap = { reversion: "REV", squeeze: "BRK", v7: "LIQ" };
+          const activeSt = stratMap[cur.id] || "ALL";
+          const prefix = activeSt === "ALL" ? "" : `${activeSt} \xB7 `;
+          const cleanTitle = String(titleText || "").replace(/[\u25B8\u25BE\u{1F3AC}]/gu, "").trim();
+          let topics = [];
+          let grade = "ALL";
+          let q = "";
+          let matched = false;
+          for (const [re, spec] of RULE_TOPIC_RULES) {
+            if (re.test(cleanTitle)) {
+              topics = Array.isArray(spec.topics) ? spec.topics.slice() : [];
+              grade = spec.grade || "ALL";
+              q = spec.q || "";
+              matched = true;
+              break;
+            }
+          }
+          if (!matched) {
+            if (/0721|\u6628\u65E5|pdh|pdl/i.test(cleanTitle)) topics.push("PDH");
+            else if (/-0\.5r|\u6B62\u640D|\u79FB\u640D|\u4FDD\u672C|\bbe\b/i.test(cleanTitle)) topics.push("SL");
+            else if (/\u969C\u7919|\u7A7A\u9593|pivot|\u6A1E\u8EF8/i.test(cleanTitle)) topics.push("OBS");
+            else if (/\u5F37\u52D5\u80FD|\u6162\u56DE\u8ABF|\u52D5\u80FD/i.test(cleanTitle)) topics.push("MOM");
+            else if (/ema|\u5747\u7DDA/i.test(cleanTitle)) topics.push("EMA50");
+            else if (/\u6D41\u52D5\u6027|\bob\b|fvg|\u6E05\u6383|\u6383\u8569/i.test(cleanTitle)) topics.push("LIQ");
+          }
+          const parts = [];
+          if (q) parts.push(`"${q}"`);
+          if (topics.length) parts.push(topics.map((k) => TOPIC_NAME_MAP[k] || k).join(" + "));
+          if (grade !== "ALL") parts.push(grade);
+          const lbl = parts.length
+            ? `${prefix}${parts.join(" \xB7 ")}`
+            : (activeSt === "ALL" ? "\u5168\u90E8\u6848\u4F8B" : activeSt);
+          return { topics, strategy: activeSt, grade, q, label: lbl };
+        };
+
+        // Bind Level 3 -> Level 4 collapse/expand on each item (skip L4 collapse when mergeL3L4 is set)
         const items = bodyWrap.querySelectorAll(blk.itemSel);
         items.forEach((itemEl, idx) => {
           const itemKey = `${cur.id}:${blk.key}:${idx}`;
-          itemEl.classList.add("tos-l3-item");
-          const applyL4 = () => {
-            const ov = ost.itemOverrides[itemKey];
-            const showL4 = ov !== undefined ? Boolean(ov) : Boolean(ost.l4Open);
-            itemEl.classList.toggle("is-l4-collapsed", !showL4);
-          };
-          applyL4();
-          l4Updaters.push(applyL4);
+          if (!blk.mergeL3L4) {
+            itemEl.classList.add("tos-l3-item");
+          }
+          const l3Host = blk.l3Sel ? itemEl.querySelector(blk.l3Sel) : null;
+          const rawL3Title = l3Host ? (l3Host.textContent || "") : "";
+          const allowCaseBtn = blk.key !== "specs" && !NON_CHART_RULE_RE.test(rawL3Title);
+          if (l3Host && allowCaseBtn && !l3Host.querySelector(".tos-rule-case-btn")) {
+            const preset = inferCasePreset(rawL3Title);
+            const linkBtn = document.createElement("button");
+            linkBtn.type = "button";
+            linkBtn.className = "tos-rule-case-btn";
+            linkBtn.textContent = "\u{1F3AC}";
+            linkBtn.title = `\u53F3\u6B04\u7BE9\u9078\u5C0D\u61C9\u5BE6\u6230\u539F\u7247\uFF1A${preset.label}`;
+            linkBtn.onclick = (ev) => {
+              ev.stopPropagation();
+              if (typeof this._applyCasesPreset === "function") {
+                this._applyCasesPreset(preset);
+              }
+            };
+            const subTitleWrap = l3Host.querySelector(".tos-sub-title-wrap");
+            if (subTitleWrap) subTitleWrap.appendChild(linkBtn);
+            else l3Host.appendChild(linkBtn);
+          }
+
+          if (!blk.mergeL3L4) {
+            const applyL4 = () => {
+              const ov = ost.itemOverrides[itemKey];
+              const showL4 = ov !== undefined ? Boolean(ov) : Boolean(ost.l4Open);
+              itemEl.classList.toggle("is-l4-collapsed", !showL4);
+            };
+            applyL4();
+            l4Updaters.push(applyL4);
+          } else {
+            itemEl.classList.remove("is-l4-collapsed");
+          }
 
           const origOnClick = itemEl.onclick;
           const applyL5 = () => {
@@ -15079,6 +15198,10 @@ ${block}`;
             if (ev.target && ev.target.closest && ev.target.closest("button, a, .tos-kpi-pill, .tos-diag-drawer")) {
               return;
             }
+            if (blk.mergeL3L4) {
+              if (origOnClick) origOnClick.call(itemEl, ev);
+              return;
+            }
             const clickedL4 = blk.l4Sel && ev.target && ev.target.closest && ev.target.closest(blk.l4Sel);
             if (clickedL4) {
               if (origOnClick) origOnClick.call(itemEl, ev);
@@ -15086,7 +15209,11 @@ ${block}`;
             }
             const curShowL4 = !itemEl.classList.contains("is-l4-collapsed");
             ost.itemOverrides[itemKey] = !curShowL4;
-            applyL4();
+            if (l4Updaters.length) {
+              const ov = ost.itemOverrides[itemKey];
+              const showL4 = ov !== undefined ? Boolean(ov) : Boolean(ost.l4Open);
+              itemEl.classList.toggle("is-l4-collapsed", !showL4);
+            }
           };
         });
       }
@@ -15171,13 +15298,13 @@ ${block}`;
     defBtnEl = lvlSeg.createEl("button", {
       cls: "tos-outline-lvl-btn",
       text: "\u25CE",
-      title: "\u9810\u8A2D\u614B\uFF08\u958B\u5728\u7B2C 4 \u7D1A\uFF1A5 \u5927\u5206\u985E\u5168\u958B + \u5167\u6587\u5168\u958B\uFF09"
+      title: "\u9810\u8A2D\u614B\uFF08\u958B\u5728\u7B2C 2 \u7D1A\uFF1A\u50C5\u986F\u793A 5 \u5927\u5206\u985E\u6A19\u984C\uFF09"
     });
     defBtnEl.type = "button";
     defBtnEl.onclick = (ev) => {
       ev.stopPropagation();
       ensureCardOpen();
-      applyLevel(3);
+      applyLevel(1);
     };
 
     syncSegActive();
@@ -15196,7 +15323,11 @@ ${block}`;
     const countBadge = hdr.createSpan({ cls: "tos-badge neutral tos-cases-count", text: "\u8F09\u5165\u4E2D..." });
 
     if (!this._casesFilter) {
-      this._casesFilter = { strategy: "ALL", grade: "ALL", folder: "ALL", q: "", page: 1 };
+      this._casesFilter = { strategy: "ALL", grade: "ALL", era: "ALL", topics: [], folder: "ALL", q: "", page: 1 };
+    }
+    if (!this._casesFilter.era) this._casesFilter.era = "ALL";
+    if (!Array.isArray(this._casesFilter.topics)) {
+      this._casesFilter.topics = this._casesFilter.topic && this._casesFilter.topic !== "ALL" ? [this._casesFilter.topic] : [];
     }
     const f = this._casesFilter;
 
@@ -15242,38 +15373,125 @@ ${block}`;
     const allCases = data.cases || [];
     const f = this._casesFilter;
 
-    // Filter controls
+    // Filter controls (Scheme A: 1-row bar + collapsible filter drawer, collapsed by default)
+    if (typeof this._casesFilterOpen !== "boolean") this._casesFilterOpen = false;
+    if (typeof this._casesSyncStrat !== "boolean") this._casesSyncStrat = false;
+    const activeStratCodeMap = { reversion: "REV", squeeze: "BRK", v7: "LIQ" };
+    const mappedActiveStrat = activeStratCodeMap[activeStratId] || "ALL";
+    if (this._casesSyncStrat && mappedActiveStrat !== "ALL") {
+      f.strategy = mappedActiveStrat;
+    }
     const ctrl = bodyHost.createDiv({ cls: "tos-cases-ctrl" });
     const row1 = ctrl.createDiv({ cls: "tos-cases-ctrl-row" });
 
     const searchInp = row1.createEl("input", {
       cls: "tos-cases-search",
       type: "text",
-      placeholder: "\u641C\u5C0B\u54C1\u7A2E\uFF08\u9EC3\u91D1 / BTC / US100\uFF09\u3001\u770B\u9EDE\u6216\u7B46\u8A18\u6A19\u984C..."
+      placeholder: "\u641C\u5C0B\u54C1\u7A2E / \u770B\u9EDE / \u6A19\u984C..."
     });
     searchInp.value = f.q || "";
 
-    const folderSel = row1.createEl("select", { cls: "tos-cases-select" });
+    const getCaseEra = (note) => {
+      const fl = String((note && note.folder) || "");
+      if (fl.includes("2026 \u7B2C\u4E09\u5B63\u5EA6") || fl.includes("2026 \u7B2C\u56DB\u5B63\u5EA6") || fl.includes("\u7CBE\u9078\u88DC\u5145") || fl.includes("\u793E\u7FA4\u88DC\u5145")) {
+        return "NEW";
+      }
+      if (fl === "2025") return "LEGACY";
+      return "MID";
+    };
+    const eraRank = { NEW: 0, MID: 1, LEGACY: 2 };
+    const newEraCount = allCases.filter((c) => getCaseEra(notes[c.n]) === "NEW").length;
+
+    const TOPIC_OPTS = [
+      { id: "ALL", label: "\u5168\u90E8", re: null },
+      { id: "OBS", label: "\u969C\u7919\u7A7A\u9593", re: /\u969C\u7919|\u7A7A\u9593|pivot|\u6A1E\u8EF8|\u6A1E\u7D10|\u652F\u6490|\u963B\u529B|\u963B\u64CB|\u58D3\u5236|\u58D3\u529B|\u6708\u7DDA|\u9031\u7DDA|\u6708\u9AD8|\u6708\u4F4E|\u9031\u9AD8|\u9031\u4F4E|\u524D\u9AD8|\u524D\u4F4E|\u6708p|\u9031p|\u9700\u6C42\u5340|\u4F9B\u7D66\u5340|(?<![A-Za-z])(?:sd|supply|demand)(?![A-Za-z])/i },
+      { id: "EMA50", label: "EMA50", re: /ema\s*50|50\s*ema|(?<![A-Za-z])ema(?![A-Za-z])|\u5747\u7DDA|\u7D05\u7DDA|(?:\u56DE\u8E29|\u56DE\u8ABF|\u8DCC\u7834|\u7AD9\u4E0A|\u8CBC\u8FD1|\u78B0|\u7834)\s*50(?![%\uFF05\u9EDE\u7F8E\u91D10-9])/i },
+      { id: "LIQ", label: "\u6D41\u52D5\u6027/OB", re: /\u6D41\u52D5\u6027|(?<![A-Za-z])(?:ob|fvg|ifvg|po3|sweep)(?![A-Za-z])|order\s*block|order\s*flow|\u8A02\u55AE\u584A|\u7834\u58DE\u584A|\u5931\u8861\u5340|\u5A01\u79D1\u592B|\u5A01\u514B\u592B|\u6D77\u9F9C\u6E6F|\u4E9E\u76E4|\u5047\u7A81\u7834|\u6E05\u6383|\u6383\u8569|\u6383\u9AD8|\u6383\u4F4E|\u6383\u9802|\u6383\u5E95|\u6383\u6D41\u52D5/i },
+      { id: "OTE", label: "OTE/\u7834\u7D50\u69CB", re: /(?<![A-Za-z])(?:ote|bos|mss|choch)(?![A-Za-z])|\u6590\u6CE2|\u8CBB\u6CE2|61\.8|78\.6|79%|\u7D50\u69CB\u7834|\u7834\u7D50\u69CB|\u7D50\u69CB\u8F49\u63DB/i },
+      { id: "BRK_CONT", label: "\u7834\u4F4D/\u6CE2\u6BB5\u5EF6\u7E8C", re: /\u7834\u4F4D|(?<!\u5047)\u7A81\u7834|\u6253\u7834\u4E0A\u65B9|\u6253\u7834\u4E0B\u65B9|\u7B2C\u4E00\u6D6A|\u7B2C\u4E8C\u6D6A|\u7B2C\u4E09\u6D6A|\u6D6A\u5EF6\u7E8C|\u8DA8\u52E2\u5EF6\u7E8C|\u9806\u61C9.*\u6D6A|\u56DE\u8E29\u78BA\u8A8D|\u7AD9\u7A69/i },
+      { id: "MOM", label: "\u5F37\u52D5\u80FD/\u6162\u56DE\u8ABF", re: /\u5F37\u52D5\u80FD|\u52D5\u80FD|\u6162\u56DE\u8ABF|\u6162\u901F|\u6E1B\u901F|\u529B\u7AED|\u6025\u8DCC|\u6025\u62C9/i },
+      { id: "KLINE", label: "\u53CD\u8F49K\u7DDA/\u5F62\u614B", re: /\u91D8\u5F62|\u4E01\u5F62|(?<![A-Za-z])pin(?![A-Za-z])|\u541E\u566C|\u5305\u8986|\u982D\u80A9|\u96D9\u5E95|\u96D9\u9802|\u4E09\u9802|\u4E09\u5E95|m\u982D|w\u5E95|u\u8F49|u\s*\u8F49|v\u8F49|\u53CD\u8F49|\u5341\u5B57\u661F|\u5F71\u7DDA|\u5F15\u7DDA|\u5B55\u7DDA|\u6668\u661F|\u591C\u661F|(?<![A-Za-z])doji(?![A-Za-z])/i },
+      { id: "SL", label: "\u79FB\u640D/-0.5R", re: /\u6B62\u640D|\u5E73\u4FDD|\u5E73\u50F9|\u63A8\u5E73|\u780D\u534A|\u96F6\u98A8\u96AA|\u79FB\u640D|\u6E1B\u96AA|\u6383\u640D|\u6253\u640D|(?<![A-Za-z])(?:sl|be)(?![A-Za-z])|-0\.5r/i },
+      { id: "RR_ADD", label: "\u76C8\u8667\u6BD4/\u52A0\u5009", re: /\u76C8\u8667\u6BD4|(?:^|[^\d])1\s*[:\uFF1A\u6BD4]\s*(?:[2-9](?:\.\d+)?|\d{2})|(?<![A-Za-z])(?:rr|tp)(?![A-Za-z])|\u52A0\u5009|\u5206\u6279|\u6B62\u76C8|\u9396\u5229|\u843D\u888B|\u671F\u671B\u503C/i },
+      { id: "RANGE", label: "\u6A6B\u76E4\u5361\u4F4D", re: /\u6A6B\u76E4|\u901A\u9053|\u5361\u4F4D|\u9707\u76EA|\u566A\u97F3|\u5783\u573E|\u76E4\u6574|\u7BB1\u9AD4|\u78E8\u76E4|\u4E45\u76E4|\u62D6\u4E45|\u9072\u6EEF|\u7121\u65B9\u5411|\u96D9\u5DF4/i },
+      { id: "PDH", label: "0721 \u6628\u9AD8\u4F4E", re: /\u6628\u65E5|\u524D\u65E5\u9AD8|\u524D\u65E5\u4F4E|(?<![A-Za-z])(?:pdh|pdl)(?![A-Za-z])|0721|\u6628\u9AD8|\u6628\u4F4E/i },
+      { id: "NEWS_SESS", label: "\u65B0\u805E/\u6642\u6BB5", re: /\u65B0\u805E|\u6578\u64DA|\u7D05\u6A19|cpi|\u975E\u8FB2|\u5229\u7387|\u7F8E\u806F\u5132|\u592E\u884C|\u8B70\u606F|fomc|pmi|pce|\u8DF3\u7A7A|\u9EDE\u5DEE|\u6ED1\u9EDE|\u9031\u4E00|\u9031\u4E8C|\u4E9E\u76E4|\u502B\u6566|\u7D10\u7D04|\u7F8E\u76E4|\u6B50\u76E4|killzone|\u958B\u76E4|\u904E\u591C|\u9694\u591C|\u51AC\u4EE4|\u590F\u4EE4/i },
+      { id: "MIND", label: "\u7D00\u5F8B/\u5FC3\u614B", re: /\u5FC3\u614B|\u7D00\u5F8B|\u60C5\u7DD2|\u932F\u904E|\u885D\u52D5|\u8FFD\u55AE|\u4E0D\u8FFD|\u8010\u5FC3|\u9055\u898F|\u7336\u8C6B|\u624B\u7662|\u6025\u65BC|fomo|\u505C\u76E4|\u7194\u65B7|\u904E\u5EA6\u4EA4\u6613|\u9023\u8667|\u786C\u625B|\u786C\u8FFD|\u91CD\u5009|\u8CAA|\u9806\u52E2|\u9006\u52E2|\u6478\u9802|\u6284\u5E95|\u731C\u9802|\u731C\u5E95/i }
+    ];
+    const topicMap = new Map(TOPIC_OPTS.map((x) => [x.id, x]));
+
+    const eraBtn = row1.createEl("button", {
+      cls: `tos-filter-pill tos-cases-era-btn${f.era === "NEW" ? " active" : ""}`,
+      text: `\u{1F195} 2026 Q3/Q4 (${newEraCount})`
+    });
+    eraBtn.type = "button";
+    eraBtn.title = "\u50C5\u770B 2026 Q3/Q4 \u8207\u7CBE\u9078\u88DC\u5145\uFF08\u7B26\u5408 0721 \u8207 29 \u8AB2\u6700\u65B0\u61B2\u6CD5\uFF09";
+    eraBtn.onclick = () => {
+      f.era = f.era === "NEW" ? "ALL" : "NEW";
+      f.page = 1;
+      updatePills();
+      paintList();
+    };
+
+    const filterToggleBtn = row1.createEl("button", {
+      cls: `tos-filter-pill tos-cases-filter-btn${this._casesFilterOpen ? " active" : ""}`,
+      text: "\u{1F39B}\uFE0F \u7BE9\u9078"
+    });
+    filterToggleBtn.type = "button";
+
+    const resetBtn = row1.createEl("button", {
+      cls: "tos-ghost-btn tos-cases-reset-btn",
+      text: "\u2715 \u91CD\u7F6E"
+    });
+    resetBtn.type = "button";
+
+    const filterDrawer = ctrl.createDiv({ cls: "tos-cases-filter-drawer" });
+    if (!this._casesFilterOpen) filterDrawer.style.display = "none";
+
+    filterToggleBtn.onclick = () => {
+      this._casesFilterOpen = !this._casesFilterOpen;
+      filterDrawer.style.display = this._casesFilterOpen ? "" : "none";
+      updatePills();
+    };
+
+    const row2 = filterDrawer.createDiv({ cls: "tos-cases-ctrl-row" });
+    const folderSel = row2.createEl("select", { cls: "tos-cases-select" });
     const folders = ["ALL", ...Array.from(new Set(notes.map((n) => n.folder).filter(Boolean)))];
     for (const fd of folders) {
       const opt = folderSel.createEl("option", { value: fd, text: fd === "ALL" ? "\u5168\u90E8\u5B63\u5EA6\u4F86\u6E90" : fd });
       if (f.folder === fd) opt.selected = true;
     }
 
-    const syncStratBtn = row1.createEl("button", {
-      cls: "tos-ghost-btn tos-cases-sync-btn",
+    const syncStratBtn = row2.createEl("button", {
+      cls: `tos-filter-pill tos-cases-sync-btn${this._casesSyncStrat ? " active" : ""}`,
       text: "\u{1F517} \u540C\u6B65\u4E0A\u65B9\u7B56\u7565"
     });
     syncStratBtn.type = "button";
+    syncStratBtn.title = "\u958B\u555F\u5F8C\uFF0C\u5207\u63DB\u4E0A\u65B9\u4E09\u5927\u7B56\u7565\u5361\u6642\u53F3\u6B04\u6848\u4F8B\u5EAB\u6703\u81EA\u52D5\u540C\u6B65\u5207\u63DB";
     syncStratBtn.onclick = () => {
-      const map = { reversion: "REV", squeeze: "BRK", v7: "LIQ" };
-      f.strategy = map[activeStratId] || "ALL";
+      this._casesSyncStrat = !this._casesSyncStrat;
+      f.strategy = this._casesSyncStrat ? mappedActiveStrat : "ALL";
       f.page = 1;
-      paintList();
       updatePills();
+      paintList();
     };
 
-    const stratPillsWrap = ctrl.createDiv({ cls: "tos-cases-pills" });
+    resetBtn.onclick = () => {
+      this._casesSyncStrat = false;
+      f.strategy = "ALL";
+      f.grade = "ALL";
+      f.era = "ALL";
+      f.topics = [];
+      f.folder = "ALL";
+      f.q = "";
+      f.page = 1;
+      searchInp.value = "";
+      folderSel.value = "ALL";
+      updatePills();
+      paintList();
+    };
+
+    const stratPillsWrap = filterDrawer.createDiv({ cls: "tos-cases-pills" });
     stratPillsWrap.createSpan({ cls: "tos-cases-pill-lbl", text: "\u7B56\u7565\uFF1A" });
     const STRAT_OPTS = [
       { id: "ALL", label: "\u5168\u90E8" },
@@ -15290,6 +15508,7 @@ ${block}`;
       });
       b.type = "button";
       b.onclick = () => {
+        this._casesSyncStrat = false;
         f.strategy = so.id;
         f.page = 1;
         updatePills();
@@ -15298,7 +15517,7 @@ ${block}`;
       stratBtns.push({ id: so.id, el: b });
     }
 
-    const gradePillsWrap = ctrl.createDiv({ cls: "tos-cases-pills" });
+    const gradePillsWrap = filterDrawer.createDiv({ cls: "tos-cases-pills" });
     gradePillsWrap.createSpan({ cls: "tos-cases-pill-lbl", text: "\u7D1A\u5225\uFF1A" });
     const GRADE_OPTS = [
       { id: "ALL", label: "\u5168\u90E8" },
@@ -15326,19 +15545,58 @@ ${block}`;
       gradeBtns.push({ id: go.id, el: b });
     }
 
+    const topicPillsWrap = filterDrawer.createDiv({ cls: "tos-cases-pills" });
+    topicPillsWrap.createSpan({ cls: "tos-cases-pill-lbl", text: "\u8003\u9EDE(\u53EF\u8907\u9078)\uFF1A" });
+    const topicBtns = [];
+    for (const to of TOPIC_OPTS) {
+      const isAct = to.id === "ALL" ? f.topics.length === 0 : f.topics.includes(to.id);
+      const b = topicPillsWrap.createEl("button", {
+        cls: `tos-filter-pill${isAct ? " active" : ""}`,
+        text: to.label
+      });
+      b.type = "button";
+      b.onclick = () => {
+        if (to.id === "ALL") {
+          f.topics = [];
+        } else {
+          const i = f.topics.indexOf(to.id);
+          if (i >= 0) f.topics.splice(i, 1);
+          else f.topics.push(to.id);
+        }
+        f.page = 1;
+        updatePills();
+        paintList();
+      };
+      topicBtns.push({ id: to.id, el: b });
+    }
+
     const updatePills = () => {
+      eraBtn.classList.toggle("active", f.era === "NEW");
+      syncStratBtn.classList.toggle("active", Boolean(this._casesSyncStrat));
       for (const x of stratBtns) x.el.classList.toggle("active", f.strategy === x.id);
       for (const x of gradeBtns) x.el.classList.toggle("active", f.grade === x.id);
+      for (const x of topicBtns) {
+        x.el.classList.toggle("active", x.id === "ALL" ? f.topics.length === 0 : f.topics.includes(x.id));
+      }
+      const advCnt = (f.strategy !== "ALL" ? 1 : 0) + (f.grade !== "ALL" ? 1 : 0) + f.topics.length + (f.folder !== "ALL" ? 1 : 0);
+      const caret = this._casesFilterOpen ? "\u25B4" : "\u25BE";
+      filterToggleBtn.textContent = advCnt > 0 ? `\u{1F39B}\uFE0F \u7BE9\u9078 (${advCnt}) ${caret}` : `\u{1F39B}\uFE0F \u7BE9\u9078 ${caret}`;
+      filterToggleBtn.classList.toggle("active", Boolean(this._casesFilterOpen));
+      filterToggleBtn.classList.toggle("has-filters", advCnt > 0);
+      const hasActive = advCnt > 0 || f.era !== "ALL" || Boolean((f.q || "").trim());
+      resetBtn.style.display = hasActive ? "" : "none";
     };
+    updatePills();
 
     const pagerBar = bodyHost.createDiv({ cls: "tos-cases-pager" });
     const listWrap = bodyHost.createDiv({ cls: "tos-cases-list" });
     const isWebEnv = typeof require !== "function" || Boolean(typeof window !== "undefined" && window.__TOS_DV_CTX__);
 
-    const paintList = () => {
+    const computeFiltered = () => {
       const q = (f.q || "").trim().toLowerCase();
-      const filtered = allCases.filter((c) => {
+      return allCases.filter((c) => {
         const note = notes[c.n] || {};
+        if (f.era === "NEW" && getCaseEra(note) !== "NEW") return false;
         if (f.folder !== "ALL" && note.folder !== f.folder) return false;
         if (f.strategy !== "ALL" && !(c.s || []).includes(f.strategy)) return false;
         if (f.grade === "FEATURED" && !c.f) return false;
@@ -15346,11 +15604,36 @@ ${block}`;
         else if (f.grade === "B_GRADE" && !["B+", "B \u7D1A"].includes(c.g)) return false;
         else if (f.grade === "C_GRADE" && c.g !== "C \u7D1A") return false;
         else if (!["ALL", "FEATURED", "A_PLUS", "B_GRADE", "C_GRADE"].includes(f.grade) && c.g !== f.grade) return false;
+        if (f.topics.length > 0) {
+          const rStr = String(c.r || "");
+          for (const tid of f.topics) {
+            const tObj = topicMap.get(tid);
+            if (tObj && tObj.re && !tObj.re.test(rStr)) return false;
+          }
+        }
         if (q) {
           const hay = `${c.a} ${c.r} ${c.d} ${note.title || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
+      });
+    };
+
+    const paintList = () => {
+      const filtered = computeFiltered();
+      const stratMapActive = { reversion: "REV", squeeze: "BRK", v7: "LIQ" };
+      const preferredStrat = stratMapActive[activeStratId] || "";
+      filtered.sort((a, b) => {
+        const ea = eraRank[getCaseEra(notes[a.n])] ?? 1;
+        const eb = eraRank[getCaseEra(notes[b.n])] ?? 1;
+        if (ea !== eb) return ea - eb;
+        if (preferredStrat) {
+          const sa = (a.s || []).includes(preferredStrat) ? 0 : 1;
+          const sb = (b.s || []).includes(preferredStrat) ? 0 : 1;
+          if (sa !== sb) return sa - sb;
+        }
+        if (Boolean(a.f) !== Boolean(b.f)) return a.f ? -1 : 1;
+        return 0;
       });
 
       const pageSize = 40;
@@ -15378,7 +15661,10 @@ ${block}`;
 
       listWrap.empty();
       if (!slice.length) {
-        listWrap.createDiv({ cls: "tos-muted tos-cases-empty", text: "\u6C92\u6709\u7B26\u5408\u7BE9\u9078\u689D\u4EF6\u7684\u6848\u4F8B" });
+        const msg = f.topics.length > 1
+          ? `\u76EE\u524D\u8907\u9078\u4E86 ${f.topics.length} \u500B\u8003\u9EDE\uFF08\u9700\u540C\u6642\u7B26\u5408\uFF09\u7121\u5B8C\u5168\u4EA4\u96C6\u6848\u4F8B\uFF0C\u53EF\u53D6\u6D88\u90E8\u5206\u8003\u9EDE\u6216\u9EDE\u300C\u2715 \u91CD\u7F6E\u300D`
+          : "\u6C92\u6709\u7B26\u5408\u7BE9\u9078\u689D\u4EF6\u7684\u6848\u4F8B";
+        listWrap.createDiv({ cls: "tos-muted tos-cases-empty", text: msg });
         return;
       }
 
@@ -15392,6 +15678,10 @@ ${block}`;
         const topLine = mainCol.createDiv({ cls: "tos-case-top" });
         topLine.createSpan({ cls: "tos-case-asset", text: c.a });
         if (c.f) topLine.createSpan({ cls: "tos-badge tos-case-star", text: "\u2605 \u7CBE\u9078" });
+        if (getCaseEra(note) === "LEGACY") {
+          const leg = topLine.createSpan({ cls: "tos-badge tos-case-legacy", text: "\u820A\u898F\u53C3\u8003" });
+          leg.title = "2025 \u5E74\u820A\u8AB2\u671F\u6848\u4F8B\uFF0C\u898F\u5247\u8ACB\u4EE5 2026 Q3/Q4 \u6700\u65B0\u61B2\u6CD5\u70BA\u6E96";
+        }
         const gradeCls = ["A+++", "A++", "A+", "A \u7D1A", "\u{1F7E2} \u57F7\u884C"].includes(c.g)
           ? "is-ok"
           : ["B+", "B \u7D1A", "\u{1F7E1} \u89C0\u5BDF"].includes(c.g)
@@ -15460,13 +15750,44 @@ ${block}`;
     searchInp.addEventListener("input", () => {
       f.q = searchInp.value;
       f.page = 1;
+      updatePills();
       paintList();
     });
     folderSel.addEventListener("change", () => {
       f.folder = folderSel.value;
       f.page = 1;
+      updatePills();
       paintList();
     });
+
+    this._applyCasesPreset = (preset) => {
+      if (!preset) return;
+      this._casesSyncStrat = false;
+      f.strategy = preset.strategy || "ALL";
+      if (Array.isArray(preset.topics)) {
+        f.topics = preset.topics.filter((x) => x && x !== "ALL");
+      } else {
+        f.topics = preset.topic && preset.topic !== "ALL" ? [preset.topic] : [];
+      }
+      f.grade = preset.grade || "ALL";
+      f.folder = "ALL";
+      f.q = preset.q || "";
+      f.page = 1;
+      searchInp.value = f.q;
+      folderSel.value = "ALL";
+      if (f.era === "NEW" && computeFiltered().length === 0) {
+        f.era = "ALL";
+      }
+      updatePills();
+      paintList();
+      panel.classList.remove("is-preset-flash");
+      void panel.offsetWidth;
+      panel.classList.add("is-preset-flash");
+      window.setTimeout(() => panel.classList.remove("is-preset-flash"), 900);
+      if (typeof window !== "undefined" && window.innerWidth <= 900) {
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
 
     paintList();
   }

@@ -58,16 +58,47 @@ def url_to_local_path(file_url: str) -> str:
     return urllib.parse.unquote(raw).replace("\\", "/")
 
 
-def classify_strategy(text: str) -> list[str]:
-    t = text.upper()
-    out = []
-    if any(k in t for k in ["動能回流", "動能回調", "REV", "第一招", "第二招", "第三招", "第四招", "第1招", "第2招", "第3招", "第4招", "EMA50", "EMA 50"]):
-        out.append("REV")
-    if any(k in t for k in ["動能壓縮", "破位", "BRK", "趨勢線破壞", "樞紐", "樞軸", "壓縮破壞"]):
-        out.append("BRK")
-    if any(k in t for k in ["流動性", "LIQ", "ORDER BLOCK", "ORDER FLOW", "OB", "FVG", "SWEEP", "掃損", "訂單塊", "破壞塊", "失衡區", "OTE"]):
-        out.append("LIQ")
-    return out or ["OTHER"]
+def classify_strategy(asset_col: str, reason_col: str = "") -> list[str]:
+    """嚴格單一主策略判定：標題明寫優先，其次依內文核心架構計分（避免 5M 輔助共振詞誤貼多標）。"""
+    a = str(asset_col or "").upper()
+    r = str(reason_col or "").upper()
+
+    # 1. 標題明確宣告主策略（最高優先）
+    if any(k in a for k in ["動能回流", "動能回調", "REV", "第一招", "第二招", "第三招", "第四招", "第1招", "第2招", "第3招", "第4招"]):
+        return ["REV"]
+    if any(k in a for k in ["動能壓縮", "壓縮破位", "壓縮突破", "BRK", "破位", "突破"]):
+        return ["BRK"]
+    if any(k in a for k in ["流動性", "V7", "LIQ", "掃蕩", "PO3", "海龜湯"]):
+        return ["LIQ"]
+
+    # 2. 內文核心主策略計分（強核心詞 +3，輔助詞 +1；移除通用的樞軸線）
+    scores = {"REV": 0, "BRK": 0, "LIQ": 0}
+    rev_strong = ["動能回流", "動能回調", "REV", "第一招", "第二招", "第三招", "第四招", "第1招", "第2招", "第3招", "第4招", "EMA50", "EMA 50", "回踩50", "回調50"]
+    brk_strong = ["動能壓縮", "壓縮破位", "壓縮突破", "壓縮破壞", "內縮直破", "二次壓縮", "BRK", "趨勢線破壞", "破位回調", "假破回內", "8EMA", "21EMA", "200SMA"]
+    brk_weak = ["破位", "突破"]
+    liq_strong = ["V7.0", "V7", "流動性系統", "外部流動性", "內部流動性", "雙向清掃", "掃流動性", "流動性掃", "PO3", "威科夫", "LIQ", "SWEEP", "掃損"]
+    liq_weak = ["流動性", "ORDER BLOCK", "ORDER FLOW", "訂單塊", "破壞塊", "失衡區", "FVG", "OB", "OTE"]
+
+    for k in rev_strong:
+        if k in r:
+            scores["REV"] += 3
+    for k in brk_strong:
+        if k in r:
+            scores["BRK"] += 3
+    for k in brk_weak:
+        if k in r:
+            scores["BRK"] += 1
+    for k in liq_strong:
+        if k in r:
+            scores["LIQ"] += 3
+    for k in liq_weak:
+        if k in r:
+            scores["LIQ"] += 1
+
+    best_strat, best_score = max(scores.items(), key=lambda kv: kv[1])
+    if best_score > 0:
+        return [best_strat]
+    return ["OTHER"]
 
 
 NEG_GRADE_RE = re.compile(r"(?:非|不是|不算|未達|非屬|低於|無)\s*(?:A\+\+\+|A\+\+|A\+|A\s*級|B\+|B\s*級)", re.IGNORECASE)
@@ -186,7 +217,7 @@ def build_index() -> dict:
                 "a": col_asset,
                 "d": col_decision,
                 "g": extract_grade(col_decision, f"{col_asset} {col_reason}"),
-                "s": classify_strategy(f"{col_asset} {col_reason}"),
+                "s": classify_strategy(col_asset, col_reason),
                 "r": col_reason,
                 "f": False,
             })
@@ -237,8 +268,8 @@ def build_index() -> dict:
                         best_diff = diff
 
             if best is not None:
-                if cur_strat not in best["s"]:
-                    best["s"] = [cur_strat] + [x for x in best["s"] if x != "OTHER"]
+                if cur_strat in ("REV", "BRK", "LIQ"):
+                    best["s"] = [cur_strat]
                 if best["g"] in ("A+++", "A++", "A+", "A 級", "🟢 執行"):
                     best["f"] = True
                     if is_aplus and best["g"] == "🟢 執行":
