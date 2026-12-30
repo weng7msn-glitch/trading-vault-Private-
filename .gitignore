@@ -64,3 +64,8 @@ System/.env
 System/web_export/dist/
 System/web_export/.env
 System/web_export/.wrangler/
+*.key
+*.pem
+*token*.json
+*secret*.json
+*.bak

@@ -3,7 +3,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-VAULT_ROOT = Path(r"C:\Users\eric\OneDrive\obsidian_note\Trading Vault")
+VAULT_ROOT = Path(r"C:\Trading Vault")
 OUT_PATH = VAULT_ROOT / "System" / "AI_全庫實戰訓練進度儀表板.md"
 
 

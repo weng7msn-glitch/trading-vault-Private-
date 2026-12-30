@@ -6,8 +6,14 @@ import subprocess
 import sys
 from pathlib import Path
 
-CLIENT_SECRET = r"C:\Users\eric\Downloads\電腦 的用戶端 ID.json"
-TOKEN_PATH = r"C:\Users\eric\Downloads\.gdrive_trading_full_token.json"
+CLIENT_SECRET = os.environ.get(
+    "GDRIVE_CLIENT_SECRET",
+    r"C:\Users\eric\.secrets\gdrive\client_secret.json",
+)
+TOKEN_PATH = os.environ.get(
+    "GDRIVE_TOKEN_PATH",
+    r"C:\Users\eric\.secrets\gdrive\gdrive_trading_full_token.json",
+)
 SCOPES = ["https://www.googleapis.com/auth/drive"]
 
 VAULT_ROOT = Path(r"C:\Trading Vault")

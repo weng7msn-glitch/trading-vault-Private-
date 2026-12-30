@@ -8,8 +8,14 @@ from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
-CLIENT_SECRET = r"C:\Users\eric\Downloads\電腦 的用戶端 ID.json"
-TOKEN_PATH = r"C:\Users\eric\Downloads\.gdrive_trading_full_token.json"
+CLIENT_SECRET = os.environ.get(
+    "GDRIVE_CLIENT_SECRET",
+    r"C:\Users\eric\.secrets\gdrive\client_secret.json",
+)
+TOKEN_PATH = os.environ.get(
+    "GDRIVE_TOKEN_PATH",
+    r"C:\Users\eric\.secrets\gdrive\gdrive_trading_full_token.json",
+)
 SCOPES = ["https://www.googleapis.com/auth/drive"]
 
 JEAFX_ROOT = Path(r"C:\Users\eric\OneDrive\obsidian_note\Trading Vault\JeaFx")
