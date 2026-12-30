@@ -2800,8 +2800,8 @@ function resolveGdriveVideoUrl(filePath, seconds = 0) {
     if (!fid) return null;
     const sec = Math.max(0, Math.floor(Number(seconds) || 0));
     const previewUrl = sec > 0
-      ? `https://drive.google.com/file/d/${fid}/preview#t=${sec}s`
-      : `https://drive.google.com/file/d/${fid}/preview`;
+      ? `https://drive.google.com/file/d/${fid}/preview?_tos_t=${sec}#t=${sec}s`
+      : `https://drive.google.com/file/d/${fid}/preview?_tos_t=0`;
     const viewUrl = sec > 0
       ? `https://drive.google.com/file/d/${fid}/view?t=${sec}`
       : `https://drive.google.com/file/d/${fid}/view`;
