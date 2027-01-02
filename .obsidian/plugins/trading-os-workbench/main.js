@@ -1315,7 +1315,6 @@ var NOTE_V5_D4 = "Allen/Allen_正課/v5.0/v5.0_day4_賺大錢的最大秘密_R�
 var NOTE_0721_RAW = "Allen/\u56DE\u653E\u300A\u76F4\u64AD\u4EA4\u6613\u300B+ \u300A\u4EA4\u6613\u89E3\u5256\u300B/2026 \u7B2C\u4E09\u5B63\u5EA6/\u300A\u4EA4\u6613\u76F4\u64AD\u300B0721 - \u65B0\u898F\u5247 - \u52D5\u80FD\u56DE\u6D41 & \u52D5\u80FD\u58D3\u7E2E\u7834\u58DE(\u6574\u7406).md";
 var NOTE_0918 = "Allen/回放《直播交易》+ 《交易解剖》/2026 第三季度/《交易解剖》0918 - 非常棒的交易表現(整理).md";
 var NOTE_0724 = "Allen/\u56DE\u653E\u300A\u76F4\u64AD\u4EA4\u6613\u300B+ \u300A\u4EA4\u6613\u89E3\u5256\u300B/2026 \u7B2C\u4E09\u5B63\u5EA6/\u300A\u4EA4\u6613\u89E3\u5256\u300B0724 - A+ \u4EA4\u6613(\u6574\u7406).md";
-var NOTE_1030 = "Allen/\u56DE\u653E\u300A\u76F4\u64AD\u4EA4\u6613\u300B+ \u300A\u4EA4\u6613\u89E3\u5256\u300B/2026 \u7B2C\u4E09\u5B63\u5EA6/\u300A\u4EA4\u6613\u89E3\u5256\u300B1030 - \u5927\u5BB6\u90FD\u6709\u5404\u81EA\u7684\u89C0\u9EDE(\u6574\u7406).md";
 var NOTE_1103 = "Allen/\u56DE\u653E\u300A\u76F4\u64AD\u4EA4\u6613\u300B+ \u300A\u4EA4\u6613\u89E3\u5256\u300B/2026 \u7B2C\u56DB\u5B63\u5EA6/\u300A\u4EA4\u6613\u76F4\u64AD\u300B1103 - \u770B \u6211\u5982\u4F55\u7BA1\u7406A+\u7D1A\u5225\u7684\u4EA4\u6613(\u6574\u7406).md";
 var NOTE_V7_D1 = "Allen/Allen_\u6B63\u8AB2/v7.0/v7.0_day1_\u5167\u90E8 & \u5916\u90E8\u6D41\u52D5\u6027\uFF08\u6574\u7406\uFF09.md";
 var NOTE_V7_D2 = "Allen/Allen_\u6B63\u8AB2/v7.0/v7.0_day2_\u4EA4\u6613\u5340\u9593 & \u5224\u65B7\u504F\u5411\uFF08\u6574\u7406\uFF09.md";
@@ -1366,7 +1365,6 @@ var NOTE_VIDEO_MAP = {
   [NOTE_0721_RAW]: "G:/\u6211\u7684\u96F2\u7AEF\u786C\u789F/\u4EA4\u6613\u502B_\u8AB2\u7A0B\u5F71\u97F3\u5099\u4EFD/11_\u56DE\u653E\u76F4\u64AD\u4EA4\u6613/04_2026_Q3/\u300A\u4EA4\u6613\u76F4\u64AD\u300B0721 - \u65B0\u898F\u5247 - \u52D5\u80FD\u56DE\u6D41 & \u52D5\u80FD\u58D3\u7E2E\u7834\u58DE.mp4",
   [NOTE_0918]: "G:/我的雲端硬碟/交易倫_課程影音備份/11_回放直播交易/04_2026_Q3/《交易解剖》0918 - 非常棒的交易表現.mp4",
   [NOTE_0724]: "G:/\u6211\u7684\u96F2\u7AEF\u786C\u789F/\u4EA4\u6613\u502B_\u8AB2\u7A0B\u5F71\u97F3\u5099\u4EFD/11_\u56DE\u653E\u76F4\u64AD\u4EA4\u6613/04_2026_Q3/\u300A\u4EA4\u6613\u89E3\u5256\u300B0724 - A+ \u4EA4\u6613.mp4",
-  [NOTE_1030]: "G:/\u6211\u7684\u96F2\u7AEF\u786C\u789F/\u4EA4\u6613\u502B_\u8AB2\u7A0B\u5F71\u97F3\u5099\u4EFD/11_\u56DE\u653E\u76F4\u64AD\u4EA4\u6613/05_2026_Q4/\u300A\u4EA4\u6613\u89E3\u5256\u300B1030 - \u5927\u5BB6\u90FD\u6709\u5404\u81EA\u7684\u89C0\u9EDE.mp4",
   [NOTE_1030_Q4]: "G:/\u6211\u7684\u96F2\u7AEF\u786C\u789F/\u4EA4\u6613\u502B_\u8AB2\u7A0B\u5F71\u97F3\u5099\u4EFD/11_\u56DE\u653E\u76F4\u64AD\u4EA4\u6613/05_2026_Q4/\u300A\u4EA4\u6613\u89E3\u5256\u300B1030 - \u5927\u5BB6\u90FD\u6709\u5404\u81EA\u7684\u89C0\u9EDE.mp4",
   [NOTE_1103]: "G:/\u6211\u7684\u96F2\u7AEF\u786C\u789F/\u4EA4\u6613\u502B_\u8AB2\u7A0B\u5F71\u97F3\u5099\u4EFD/11_\u56DE\u653E\u76F4\u64AD\u4EA4\u6613/05_2026_Q4/\u300A\u4EA4\u6613\u76F4\u64AD\u300B1103 - \u770B \u6211\u5982\u4F55\u7BA1\u7406A+\u7D1A\u5225\u7684\u4EA4\u6613.mp4",
   [NOTE_V7_D1]: "G:/\u6211\u7684\u96F2\u7AEF\u786C\u789F/\u4EA4\u6613\u502B_\u8AB2\u7A0B\u5F71\u97F3\u5099\u4EFD/10_v7.0_\u6D41\u52D5\u6027\u7CFB\u7D71/v7.0_day1_\u5167\u90E8 & \u5916\u90E8\u6D41\u52D5\u6027.mp4",
@@ -1463,7 +1461,7 @@ function resolveDiagramVideoJumps(source) {
       [`${NOTE_V5_D3}#05:46`]: "15\uFF5E100K \u7A84\u7BB1\u8207\u4E09\u6B21\u89F8\u78B0",
       [`${NOTE_V5_D3}#10:39`]: "8/21 EMA \u9806\u6392\u8207\u907F\u958B 200SMA",
       [`${NOTE_V5_D3}#15:42`]: "\u5927\u5BE6\u9AD4\u6495\u88C2\u6700\u9577\u5F71\u7DDA\u7834\u4F4D",
-      [`${NOTE_V5_D3}#19:15`]: "\u6578\u64DA\u898F\u907F\u8207 +1.2R \u6E1B\u5009 25%",
+      [`${NOTE_V5_D3}#18:46`]: "\u6578\u64DA\u898F\u907F(18:46) \u8207 +1.2R \u6E1B\u5009 25%(24:02)",
       [`${NOTE_V5_D3}#28:45`]: "4R \u6590\u6CE2\u9396\u5229 75% \u8207\u4E3B\u52D5\u7BA1\u7406",
       [`${NOTE_0721_RAW}#03:02`]: "\u8996\u89BA\u4E09\u5206\u6CD5\u9396\u7D14\u5F37\u52D5\u80FD\u65E5 K",
       [`${NOTE_0721_RAW}#09:19`]: "\u5254\u9664\u5305\u8986 K \u8207\u9577\u5F71\u7DDA\u898F\u7BC4",
@@ -1732,6 +1730,14 @@ var STRATEGY_DIAGRAMS = {
     guardrail: "\u7834\u9838\u7dda\u5207\u52ff\u76f2\u76ee\u8ffd\u50f9\uff0c\u66f4\u4e0d\u53ef\u70ba\u6e4a 1:3R \u800c\u786c\u62c9\u7a84\u6b62\u640d\uff08SL \u5fc5\u7f6e\u65bc\u5f62\u614b\u5916\u5074\uff09\u3002",
     source: { label: "\ud83d\udcfa v5_day2 \u00b7 15:40 | 5M \u820a\u5f62\u614b\u5165\u5834 / 29\u8ab2 \u00b7 18:20 | \u7834\u4f4d\u6539\u7b49\u56de\u8abf OB \u6216 5M EMA50", notePath: NOTE_29 }
   },
+  rev_5m_any: {
+    imgCode: "REV-15",
+    title: "5M 反轉任意形態｜BOS 回調 OB/OTE 站穩 EMA50",
+    svg: wrapSvg16x9(`<text x="600" y="340" fill="#94A3B8" font-size="24" text-anchor="middle">REV-15 SVG</text>`),
+    caption: "判：5M 出現任意反轉或破位形態，且亞盤掃低收回、前方空間 ≥ 1:3R；做：等待 5M 成型破位 BOS，回調 5M OB 或 OTE 60%～79% 並站穩 EMA50 進場，SL 放形態外側",
+    guardrail: "未等 5M 成型偷跑搶進，或內縮 SL 硬湊 1:3R 一律跳過。",
+    source: { label: "📺 v5_day2 · 10:33 | 回調 OB/OTE 60%～79% · 15:04 | 站穩 EMA50 進場 · 16:20 | 外側 SL 與 1:3R+ · 17:25 | 亞盤掃低確認 / 29課 · 51:09 | 不限單一反轉形態", notePath: NOTE_29 }
+  },
   rev_tl_be: {
     imgCode: "REV-11",
     title: "\u98A8\u96AA\u780D\u534A\u81F3 -0.5R\uFF08\u5009\u4F4D\u4E0D\u8B8A\u30FB\u62C9\u8FD1\u6B62\u640D\uFF09",
@@ -1880,7 +1886,7 @@ var STRATEGY_DIAGRAMS = {
       `<text x="275" y="64" fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle">\u903E 2K / \u5148\u89F8 1:1.2 \u64A4\u55AE</text>` + badgeNo(490, 54, 16) + `<text x="540" y="192" fill="#089981" font-size="18" font-weight="800" text-anchor="end">\u5148\u89F8 1:1.2\uFF08\u672A\u6210\u4EA4\u5373\u64A4\u55AE\uFF09</text><text x="540" y="440" fill="#ffffff" font-size="18" font-weight="700" text-anchor="end">\u56DE\u8ABF\u7D50\u69CB Limit\uFF084 \u7684\u500D\u6578\u624B\u6578\uFF09</text><text x="202" y="264" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">1K</text><text x="282" y="220" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">2K</text><text x="875" y="64" fill="#f23645" font-size="30" font-weight="800" text-anchor="middle">\u6210\u4EA4\u6DF1\u8DCC\u7ACB\u5373\u5E73\u51FA</text>` + badgeNo(1062, 54, 16) + `<text x="1122" y="406" fill="#ffffff" font-size="18" font-weight="700" text-anchor="end">Limit \u6210\u4EA4\u4F4D</text><text x="900" y="608" fill="#f23645" font-size="19" font-weight="800" text-anchor="middle">\u672A\u8FC5\u901F U \u8F49\u53CD\u6DF1\u8DCC \u2192 \u5C11\u8667\u5373\u4E3B\u52D5\u5E73\u51FA</text>`
     ),
     caption: "\u505A\uFF1A\u6536\u76E4\u639B Limit \u5F8C\u50C5\u7B49 2 \u6839 K \u7DDA\uFF1B\u7981\uFF1A\u672A\u6210\u4EA4\u524D\u5DF2\u5148\u62B5 1:1.2 \u76EE\u6A19\u7ACB\u5373\u64A4\u55AE",
-    source: { label: "\u{1F4FA} v5_day3_\u52D5\u80FD\u58D3\u7E2E\u7834\u4F4D \xB7 37:27 | 0.04 / 4 \u7684\u500D\u6578\u624B\u6578 / 0721 \u76F4\u64AD\u65B0\u898F \xB7 22:17 | \u6536\u76E4\u639B Limit \xB7 1:05:01 | \u903E 2K \u672A\u6210\u4EA4\u64A4\u55AE", notePath: NOTE_0724 }
+    source: { label: "\u{1F4FA} v5_day3_\u52D5\u80FD\u58D3\u7E2E\u7834\u4F4D \xB7 37:23 | 0.04 / 4 \u7684\u500D\u6578\u624B\u6578 / 0721 \u76F4\u64AD\u65B0\u898F \xB7 1:04:58 | \u903E 2K \u6216\u5148\u89F8 1:1.2 \u64A4\u55AE", notePath: NOTE_0724 }
   },
   sq_tl_be: {
     imgCode: "BRK-13",
@@ -2507,7 +2513,7 @@ function resolveAutoImagePath(app, item, spec, dirOverride = "") {
 var ALLOWED_VIDEOS = new Set(Object.values(NOTE_VIDEO_MAP).map((p) => p.replace(/\\/g, "/")));
 function isAllowedVideoPath(filePath) {
   const norm = filePath.replace(/\\/g, "/");
-  return ALLOWED_VIDEOS.has(norm) || norm.startsWith("G:/\u6211\u7684\u96F2\u7AEF\u786C\u789F/\u4EA4\u6613\u502B_\u8AB2\u7A0B\u5F71\u97F3\u5099\u4EFD/") && norm.endsWith(".mp4");
+  return ALLOWED_VIDEOS.has(norm) || (norm.startsWith("G:/\u6211\u7684\u96F2\u7AEF\u786C\u789F/\u4EA4\u6613\u502B_\u8AB2\u7A0B\u5F71\u97F3\u5099\u4EFD/") || norm.startsWith("G:/\u6211\u7684\u96F2\u7AEF\u786C\u789F/J Law stock/")) && norm.endsWith(".mp4");
 }
 function toObsidianLocalUrl(filePath) {
   const normalized = filePath.replace(/\\/g, "/");
@@ -2790,13 +2796,23 @@ function startLocalRangeServer() {
   });
   return _tosSharedRangeServerPromise;
 }
-function resolveGdriveVideoUrl(filePath, seconds = 0) {
+function resolveGdriveVideoUrl(filePath, seconds = 0, gdriveUrl = "") {
   try {
-    const gmap = typeof window !== "undefined" ? window.__TOS_VIDEO_GDRIVE_MAP__ : null;
-    if (!gmap) return null;
-    const norm = String(filePath || "").replace(/\\/g, "/").replace(/\/+/g, "/").trim().toLowerCase();
-    const base = norm.split("/").pop() || "";
-    const fid = (gmap.byPath && gmap.byPath[norm]) || (gmap.byName && gmap.byName[base]) || "";
+    let fid = "";
+    const rawUrl = String(gdriveUrl || "").trim();
+    if (rawUrl) {
+      const mPath = rawUrl.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+      const mId = rawUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/i);
+      fid = (mPath && mPath[1]) || (mId && mId[1]) || "";
+    }
+    if (!fid) {
+      const gmap = typeof window !== "undefined" ? window.__TOS_VIDEO_GDRIVE_MAP__ : null;
+      if (gmap) {
+        const norm = String(filePath || "").replace(/\\/g, "/").replace(/\/+/g, "/").trim().toLowerCase();
+        const base = norm.split("/").pop() || "";
+        fid = (gmap.byPath && gmap.byPath[norm]) || (gmap.byName && gmap.byName[base]) || "";
+      }
+    }
     if (!fid) return null;
     const sec = Math.max(0, Math.floor(Number(seconds) || 0));
     const previewUrl = sec > 0
@@ -2810,25 +2826,74 @@ function resolveGdriveVideoUrl(filePath, seconds = 0) {
     return null;
   }
 }
-function openExternalVideo(filePath, seconds = 0) {
-  const winPath = filePath.replace(/\//g, "\\");
+function openExternalVideo(filePath, seconds = 0, gdriveUrl = "") {
+  const cleanPath = String(filePath || "").trim().replace(/^["']|["']$/g, "");
+  const winPath = cleanPath.replace(/\//g, "\\");
+  const secInt = Math.max(0, Math.floor(Number(seconds) || 0));
+  const hh = String(Math.floor(secInt / 3600)).padStart(2, "0");
+  const mm = String(Math.floor((secInt % 3600) / 60)).padStart(2, "0");
+  const ss = String(secInt % 60).padStart(2, "0");
+  const seekStr = `${hh}:${mm}:${ss}`;
+  const notify = (msg) => {
+    try {
+      if (typeof Obsidian !== "undefined" && Obsidian?.Notice) new Obsidian.Notice(msg, 3500);
+    } catch {}
+  };
   try {
-    const req = window.require;
+    const req = (typeof window !== "undefined" && window.require) ? window.require : (typeof require === "function" ? require : null);
     if (req) {
+      const fs = req("fs");
+      const cp = req("child_process");
+      const fileExists = !!(fs && winPath && fs.existsSync(winPath));
+      if (!fileExists) {
+        notify(`找不到本機影片：${winPath}`);
+      } else if (cp) {
+        const potPaths = [
+          "C:\\Program Files\\DAUM\\PotPlayer\\PotPlayerMini64.exe",
+          "C:\\Program Files (x86)\\DAUM\\PotPlayer\\PotPlayerMini.exe"
+        ];
+        for (const exe of potPaths) {
+          if (fs.existsSync(exe)) {
+            const args = secInt > 0 ? [winPath, `/seek=${seekStr}`] : [winPath];
+            const child = cp.spawn(exe, args, { detached: true, stdio: "ignore", windowsHide: false });
+            child.on("error", (err) => notify(`PotPlayer 啟動失敗：${err?.message || err}`));
+            if (child && typeof child.unref === "function") child.unref();
+            notify(`▶ PotPlayer 外開跳轉 ${seekStr}`);
+            return;
+          }
+        }
+        const vlcPaths = [
+          "C:\\Program Files\\VideoLAN\\VLC\\vlc.exe",
+          "C:\\Program Files (x86)\\VideoLAN\\VLC\\vlc.exe"
+        ];
+        for (const exe of vlcPaths) {
+          if (fs.existsSync(exe)) {
+            const args = secInt > 0 ? [winPath, `--start-time=${secInt}`] : [winPath];
+            const child = cp.spawn(exe, args, { detached: true, stdio: "ignore", windowsHide: false });
+            child.on("error", (err) => notify(`VLC 啟動失敗：${err?.message || err}`));
+            if (child && typeof child.unref === "function") child.unref();
+            notify(`▶ VLC 外開跳轉 ${seekStr}`);
+            return;
+          }
+        }
+      }
       const electron = req("electron");
-      if (electron?.shell?.openPath) {
+      if (electron?.shell?.openPath && fileExists) {
         electron.shell.openPath(winPath);
+        notify(`▶ 系統預設播放器開啟：${winPath}`);
         return;
       }
     }
-  } catch {
+  } catch (e) {
+    console.warn("[TOS] openExternalVideo error:", e);
+    notify(`外開播放器失敗：${e?.message || e}`);
   }
-  const gInfo = resolveGdriveVideoUrl(filePath, seconds);
+  const gInfo = resolveGdriveVideoUrl(cleanPath, seconds, gdriveUrl);
   if (gInfo && gInfo.viewUrl) {
     window.open(gInfo.viewUrl, "_blank", "noopener");
     return;
   }
-  window.open(`file:///${encodeURI(filePath.replace(/\\/g, "/"))}`);
+  window.open(`file:///${encodeURI(cleanPath.replace(/\\/g, "/"))}`);
 }
 function getVideoDisplayName(videoPath) {
   const base = videoPath.replace(/\\/g, "/").split("/").pop() || videoPath;
@@ -2964,7 +3029,7 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
     if (!cur) return;
     const head = contentEl.createDiv({ cls: "tos-video-jump-head" });
     const headLeft = head.createDiv({ cls: "tos-video-jump-head-left" });
-    const titleEl = headLeft.createEl("h3", { text: `\u{1F3AC} ${getVideoDisplayName(cur.videoPath)}\uFF08${cur.timeLabel}\uFF09` });
+    const titleEl = headLeft.createEl("h3", { text: `\u{1F3AC} ${getVideoDisplayName(cur.videoPath) || cur.courseLabel || this.title || "實戰影片"}\uFF08${cur.timeLabel}\uFF09` });
     const headActions = head.createDiv({ cls: "tos-video-jump-actions" });
     const subEnabled = this.app?.plugins?.plugins?.["trading-os-workbench"]?.settings?.enableSubtitleEditor !== false;
     let modalSubShow = localStorage.getItem("tos_sub_overlay") !== "false";
@@ -2976,7 +3041,7 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
       });
     }
     const extOpenBtn = headActions.createEl("button", { cls: "tos-diag-action-btn", text: "\u{1F4C2} \u5916\u90E8\u64AD\u653E" });
-    extOpenBtn.onclick = () => { const j = this.jumps[this.activeIdx]; openExternalVideo(j.videoPath, j.seconds); };
+    extOpenBtn.onclick = () => { const j = this.jumps[this.activeIdx]; openExternalVideo(j.videoPath, j.seconds, j.gdriveUrl); };
 
     const stage = contentEl.createDiv({ cls: "tos-video-jump-stage" });
     const video = stage.createEl("video", { cls: "tos-video-jump-player" });
@@ -3009,7 +3074,7 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
       });
       const btns = fallbackBox.createDiv({ cls: "tos-video-fallback-btns" });
       const extBtn = btns.createEl("button", { cls: "tos-diag-action-btn is-primary", text: "\u{1F4C2} \u7528\u7CFB\u7D71\u64AD\u653E\u5668\u958B\u555F" });
-      extBtn.onclick = () => openExternalVideo(target.videoPath, target.seconds);
+      extBtn.onclick = () => openExternalVideo(target.videoPath, target.seconds, target.gdriveUrl);
       if (this.openNotePath && target.notePath) {
         const noteBtn = btns.createEl("button", { cls: "tos-diag-action-btn", text: "\u{1F4C4} \u958B\u555F\u539F\u8AB2\u7B46\u8A18 \u2197" });
         noteBtn.onclick = () => {
@@ -3263,11 +3328,12 @@ var VideoJumpModal = class extends import_obsidian3.Modal {
       this.activeIdx = idx;
       const target = this.jumps[idx];
       video.dataset.tosVideoPath = target.videoPath;
-      titleEl.textContent = `\u{1F3AC} ${getVideoDisplayName(target.videoPath)}\uFF08${target.timeLabel}\uFF09`;
+      const displayName = getVideoDisplayName(target.videoPath) || target.courseLabel || this.title || "實戰影片";
+      titleEl.textContent = `\u{1F3AC} ${displayName}\uFF08${target.timeLabel}\uFF09`;
       fallbackBox.style.display = "none";
-      const isWebShim = !this.serverHandle && typeof window !== "undefined" && Boolean(window.__TOS_VIDEO_GDRIVE_MAP__);
+      const isWebShim = !this.serverHandle && typeof window !== "undefined" && (Boolean(window.__TOS_VIDEO_GDRIVE_MAP__) || Boolean(window.__TOS_DV_CTX__) || typeof require !== "function");
       if (isWebShim) {
-        const gInfo = resolveGdriveVideoUrl(target.videoPath, target.seconds);
+        const gInfo = resolveGdriveVideoUrl(target.videoPath, target.seconds, target.gdriveUrl);
         try {
           video.pause();
           video.removeAttribute("src");
@@ -4251,7 +4317,7 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
             renderCurrent(this.activeIdx);
           };
           const triBar = v2Side.createDiv({ cls: "tos-stepper-tri-bar" });
-          renderHighlightedCaption(triBar, triLines.join("\uFF1B"));
+          renderHighlightedCaption(triBar, triLines.map(toActionBreakdown).join("\uFF1B"));
           if (hintMsg) {
             const hint = v2Side.createDiv({ cls: "tos-diag-audit-hint" });
             hint.textContent = `\u26A0\uFE0F \u5716\u6587\u5FAE\u9632\u5446\uFF1A${hintMsg}${entry.diagramKey ? "\uFF08\u9EDE\u53F3\u4E0A \u270F\uFE0F \u53EF\u5FEB\u901F\u4FEE\u6B63\uFF09" : ""}`;
@@ -4263,7 +4329,7 @@ var DiagramZoomModal = class extends import_obsidian3.Modal {
           capBtn.style.display = "none";
           if (triLines.length > 0) {
             body.style.display = "";
-            renderHighlightedCaption(capEl, triLines.join("\uFF1B"));
+            renderHighlightedCaption(capEl, triLines.map(toActionBreakdown).join("\uFF1B"));
             if (hintMsg) {
               const hint = capEl.createDiv({ cls: "tos-diag-audit-hint" });
               hint.textContent = `\u26A0\uFE0F \u5716\u6587\u5FAE\u9632\u5446\uFF1A${hintMsg}${entry.diagramKey ? "\uFF08\u9EDE\u53F3\u4E0A \u270F\uFE0F \u53EF\u5FEB\u901F\u4FEE\u6B63\uFF09" : ""}`;
@@ -5254,41 +5320,48 @@ function buildLiveStepperPlaybooks() {
       badge,
       stages: [
         buildStageFromItems(
-          "pre", "盤前濾網", "1D → 1H → 4H",
-          "先過左欄必要條件，缺一直接跳過",
+          "pre", "盤前濾網", "四分屏・唯一紅EMA50",
+          `四分屏 5 分鐘掃描（拿掉 EMA20/200SMA）：先過 1D / 1H / 4H 站位（${sub.name || "新三大招"}），缺一跳過`,
           checks.slice(0, 3).map((c) => `[${c.tag || "檢核"}] ${c.title}`),
-          checks.slice(0, 3).flatMap((c) => splitRichLines(c.txt).slice(0, 1)),
-          collectGuardrails(["rev_d1", "rev_1h", "rev_4h"]),
+          [
+            ...checks.slice(0, 3).flatMap((c) => splitRichLines(c.txt)),
+            ...(subLines.length ? [`【本招站位】${sub.name || ""}：${stripRichForStepper(subLines[0] || "")}`] : [])
+          ],
+          collectGuardrails(["rev_d1", "rev_4h", "rev_1h", diagKey]),
           [
             { id: "rev_tf_4", label: diagLabel("rev_tf_4", "REV-01 四分屏") },
             { id: "rev_d1", label: diagLabel("rev_d1", "REV-02 1D空間") },
+            { id: "rev_4h", label: diagLabel("rev_4h", "REV-04 力竭") },
             { id: "rev_1h", label: diagLabel("rev_1h", "REV-03 1H慢踩") },
-            { id: "rev_4h", label: diagLabel("rev_4h", "REV-04 力竭") }
+            { id: diagKey, label: diagLabel(diagKey, sub.name) }
           ],
           true
         ),
         buildStageFromItems(
-          "in", "本式進場", "5M BOS / OB",
-          `${sub.name || "動能回流"}｜${stripRichForStepper(subLines[0] || "")}`,
-          subLines.length ? subLines : [String(sub.name || "")],
+          "in", "本式進場", "5M 任意反轉 / BOS",
+          `等 5M 破位成型＋回調 OB/OTE 站穩 EMA50（${sub.name || "動能回流"}）`,
+          [
+            ...(checks[3] ? [`[${checks[3].tag || "檢核"}] ${checks[3].title}`] : []),
+            ...(subLines.length ? subLines : [String(sub.name || "")])
+          ],
           [
             ...(checks[3] ? splitRichLines(checks[3].txt) : []),
-            ...(tl[0] ? [`【加分】${stripRichForStepper(tl[0].head)}：${splitRichLines(tl[0].desc)[0] || ""}`] : [])
+            ...tl.slice(0, 2).map((t) => `【加分/升級】${stripRichForStepper(t.head)}：${splitRichLines(t.desc)[0] || ""}`)
           ],
-          collectGuardrails([diagKey, "rev_5m", "rev_tl_entry", "rev_tl_pattern"]),
+          collectGuardrails(["rev_5m_any", "rev_5m", "rev_tl_entry", "rev_tl_pattern"]),
           [
-            { id: diagKey, label: diagLabel(diagKey, sub.name) },
-            { id: "rev_5m", label: diagLabel("rev_5m", "REV-05 5M進場") },
-            { id: "rev_tl_entry", label: diagLabel("rev_tl_entry", "REV-10 亞盤假突破") },
-            { id: "rev_tl_pattern", label: diagLabel("rev_tl_pattern", "REV-14 舊形態升級") }
+            { id: "rev_5m_any", label: "REV-15 ★主戰｜5M任意反轉" },
+            { id: "rev_5m", label: diagLabel("rev_5m", "REV-05 BOS回調") },
+            { id: "rev_tl_entry", label: diagLabel("rev_tl_entry", "REV-10 亞盤加分") },
+            { id: "rev_tl_pattern", label: diagLabel("rev_tl_pattern", "REV-14 破頸線升級") }
           ],
           false
         ),
         buildStageFromItems(
           "hold", "持倉管理", "-0.5R → BE → 移損",
           "啟動後先縮風險，再沿 1H EMA50 讓利潤奔跑",
-          tl.slice(1, 3).map((t) => t.head),
-          tl.slice(1, 3).flatMap((t) => splitRichLines(t.desc)),
+          tl.slice(2, 4).map((t) => t.head),
+          tl.slice(2, 4).flatMap((t) => splitRichLines(t.desc)),
           collectGuardrails(["rev_tl_be", "rev_tl_trail"]),
           [
             { id: "rev_tl_be", label: diagLabel("rev_tl_be", "REV-11 砍半-0.5R") },
@@ -5299,8 +5372,8 @@ function buildLiveStepperPlaybooks() {
         buildStageFromItems(
           "post", "離場與紅線", "8H / 淘汰禁區",
           "跨時段無動能即主動離場，嚴守淘汰禁區",
-          tl[3] ? [tl[3].head] : ["跨時段無動能離場"],
-          tl[3] ? splitRichLines(tl[3].desc) : [],
+          tl[4] ? [tl[4].head] : ["跨時段無動能離場"],
+          tl[4] ? splitRichLines(tl[4].desc) : [],
           [
             ...(banSub ? [`【淘汰】${banSub.name}：${splitRichLines(banSub.desc).join(" ")}`] : []),
             ...collectGuardrails(["rev_tl_time_exit", "rev_sub_ban"])
@@ -5350,6 +5423,7 @@ function buildLiveStepperPlaybooks() {
           { id: "sq_sub_1", label: diagLabel("sq_sub_1", "BRK-07 內縮直破") },
           { id: "sq_sub_2", label: diagLabel("sq_sub_2", "BRK-08 二次壓縮") },
           { id: "sq_sub_3", label: diagLabel("sq_sub_3", "BRK-09 假破反轉") },
+          { id: "sq_sub_4", label: diagLabel("sq_sub_4", "BRK-10 逆大框短打") },
           { id: "sq_brk", label: diagLabel("sq_brk", "BRK-05 撕裂影線") },
           { id: "sq_tl_limit", label: diagLabel("sq_tl_limit", "BRK-12 2K撤單") }
         ]
@@ -6073,7 +6147,7 @@ var BASE_MANUAL_SECTIONS = [
         judge: "只用虧得起的閒置資金操作，單筆風險鎖死 0.3%～1%（連虧 10 單仍剩 90% 本金），槓桿 1:30～1:100 已充裕",
         action: "每筆嚴格依止損距離反推手數，走壞即 -0.5R 砍半與連虧降倉，僅在累積利潤墊後適度提檔",
         ban: "禁止重倉滿槓桿（10% 風險連虧即瀕死），禁止借錢交易或虧損後報復性加倍攤平",
-        source: { label: "📺 新手村1.7 · 00:00 | 風險本質與閒錢底線 / v5_day4 · 1:04:23 | 利潤墊拉風險鐵律", notePath: NOTE_NOV_17 },
+        source: { label: "📺 新手村1.7 · 00:00 | 風險本質與閒錢底線 / v5_day4 · 1:05:01 | 資金與擴倉規劃", notePath: NOTE_NOV_17 },
         svg: ""
       },
       {
@@ -6654,7 +6728,7 @@ var BaseManualModal = class extends import_obsidian4.Modal {
       });
     } else {
       const triBar = rightCol.createDiv({ cls: "tos-stepper-tri-bar" });
-      renderHighlightedCaption(triBar, `判：${item.judge}；做：${item.action}；禁：${item.ban}`);
+      renderHighlightedCaption(triBar, [`判：${item.judge}`, `做：${item.action}`, `禁：${item.ban}`].map(toActionBreakdown).join("；"));
     }
   }
 };
@@ -7329,7 +7403,7 @@ var StrategyReplayModal = class extends import_obsidian4.Modal {
         : rawCapLines.slice(0, 3);
       if (triLines.length > 0) {
         const triBar = container.createDiv({ cls: "tos-stepper-tri-bar" });
-        renderHighlightedCaption(triBar, triLines.join("；"));
+        renderHighlightedCaption(triBar, triLines.map(toActionBreakdown).join("；"));
       }
     }
   }
@@ -8063,7 +8137,7 @@ function renderLinksBody(card, mod, openNotePath) {
 function renderNoteEmbedBody(card, head, mod, deps) {
   const notePath = String(mod.notePath || "").trim();
   if (!notePath) {
-    card.createDiv({ cls: "tos-muted", text: "\u9EDE\u53F3\u4E0A \u270F\uFE0F \u6307\u5B9A\u6B32\u5D4C\u5165\u7684 Vault \u7B46\u8A18\u8DEF\u5F91\uFF08\u4F8B\u5982\uFF1A01_\u6211\u7684\u4EA4\u6613\u61B2\u6CD5\u8207SOP/1_\u6211\u7684L0\u6838\u5FC3\u4EA4\u6613\u61B2\u6CD5.md\uFF09\u3002" });
+    card.createDiv({ cls: "tos-muted", text: "\u9EDE\u53F3\u4E0A \u270F\uFE0F \u6307\u5B9A\u6B32\u5D4C\u5165\u7684 Vault \u7B46\u8A18\u8DEF\u5F91\uFF08\u4F8B\u5982\uFF1A01_\u6211\u7684\u4EA4\u6613\u61B2\u6CD5\u8207SOP/1_\u6211\u76841\u9801\u4EA4\u6613\u61B2\u6CD5.md\uFF09\u3002" });
     return;
   }
   const openBtn = head.createEl("button", { cls: "tos-ext-btn", text: "\u{1F4D6} \u958B\u555F\u539F\u6587" });
@@ -8308,9 +8382,9 @@ var ModulePickerModal = class extends import_obsidian6.Modal {
             items: it.kind === "checklist" ? ["\u6AA2\u67E5\u4ECA\u65E5 USD/EUR/GBP/JPY \u7D05\u6A19\u6578\u64DA", "\u78BA\u8A8D NY 17:00 \u65E5\u7DDA\u65B9\u5411\u8207\u95DC\u9375\u6D41\u52D5\u6027\u4F4D", "\u78BA\u8A8D\u672C\u55AE\u98A8\u96AA \u2264 1.0R"] : void 0,
             links: it.kind === "links" ? [
               { label: "TradingView \u770B\u76E4", target: "https://www.tradingview.com/chart/", isUrl: true },
-              { label: "L0 \u6838\u5FC3\u61B2\u6CD5", target: "01_\u6211\u7684\u4EA4\u6613\u61B2\u6CD5\u8207SOP/1_\u6211\u7684L0\u6838\u5FC3\u4EA4\u6613\u61B2\u6CD5.md", isUrl: false }
+              { label: "L0 \u6838\u5FC3\u61B2\u6CD5", target: "01_\u6211\u7684\u4EA4\u6613\u61B2\u6CD5\u8207SOP/1_\u6211\u76841\u9801\u4EA4\u6613\u61B2\u6CD5.md", isUrl: false }
             ] : void 0,
-            notePath: it.kind === "note_embed" ? "01_\u6211\u7684\u4EA4\u6613\u61B2\u6CD5\u8207SOP/1_\u6211\u7684L0\u6838\u5FC3\u4EA4\u6613\u61B2\u6CD5.md" : void 0,
+            notePath: it.kind === "note_embed" ? "01_\u6211\u7684\u4EA4\u6613\u61B2\u6CD5\u8207SOP/1_\u6211\u76841\u9801\u4EA4\u6613\u61B2\u6CD5.md" : void 0,
             timerMinutes: it.kind === "timer" ? 30 : void 0
           };
           this.close();
@@ -8411,7 +8485,7 @@ var CustomModuleEditorModal = class extends import_obsidian6.Modal {
       fd.createSpan({ text: "\u6B32\u5D4C\u5165\u4E4B Vault \u7B46\u8A18\u76F8\u5C0D\u8DEF\u5F91\uFF08\u542B .md\uFF09" });
       const inp = fd.createEl("input", { type: "text" });
       inp.value = this.draft.notePath || "";
-      inp.placeholder = "01_\u6211\u7684\u4EA4\u6613\u61B2\u6CD5\u8207SOP/1_\u6211\u7684L0\u6838\u5FC3\u4EA4\u6613\u61B2\u6CD5.md";
+      inp.placeholder = "01_\u6211\u7684\u4EA4\u6613\u61B2\u6CD5\u8207SOP/1_\u6211\u76841\u9801\u4EA4\u6613\u61B2\u6CD5.md";
       inp.oninput = () => {
         this.draft.notePath = inp.value.trim();
       };
@@ -10206,6 +10280,343 @@ var VACCINE_DICT = [
   { tag: "#\u932F_\u6578\u64DA\u6216\u91CD\u5009\u786C\u5E79", def: "\u7D05\u6A19\u65B0\u805E\u524D\u786C\u9032\u3001\u98A8\u96AA\u8D85\u6A19\uFF08>1% \u6216\u534A\u5009\u671F >0.5%\uFF09\u3001\u7194\u65B7\u5077\u4E0B\u55AE", rx: "\u958B\u76E4\u5148\u5C0D\u65E5\u66C6\uFF0C\u7B97\u5009\u9396\u6B7B\u98A8\u96AA\u767E\u5206\u6BD4\uFF0C\u7194\u65B7\u5F37\u5236\u96E2\u5E2D" }
 ];
 var CONFIG_PATH = "System/trading-os-config.json";
+var SSOT_MD_PATH = "01_我的交易憲法與SOP/Trading_OS_策略聖經與實戰手冊(編輯即同步工作台).md";
+
+function _stripDiagComment(s) {
+  const m = String(s || "").match(/<!--\s*diag:([a-zA-Z0-9_]+)\s*-->/);
+  if (!m) return { clean: String(s || "").trim(), dk: "" };
+  const clean = (s.slice(0, m.index) + s.slice(m.index + m[0].length)).trim();
+  return { clean, dk: m[1] };
+}
+
+function toActionBreakdown(txt) {
+  return String(txt || "")
+    .replace(/（[^（）]{4,}）/g, "")
+    .replace(/\([^()]{6,}\)/g, "")
+    .replace(/\s{2,}/g, " ")
+    .replace(/，\s*([，。；]|$)/g, "$1")
+    .trim();
+}
+function _extractTriFromLines(linesList) {
+  let judge = "", action = "", ban = "";
+  for (const ln of (linesList || [])) {
+    const clean = String(ln || "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/；/g, "，").trim();
+    if (clean.startsWith("判：") || clean.startsWith("判:")) judge = clean.replace(/^判[:：]\s*/, "").trim();
+    else if (clean.startsWith("做：") || clean.startsWith("做:")) action = clean.replace(/^做[:：]\s*/, "").trim();
+    else if (clean.startsWith("禁：") || clean.startsWith("禁:")) ban = clean.replace(/^禁[:：]\s*/, "").trim();
+  }
+  const capParts = [];
+  if (judge) capParts.push(`判：${judge}`);
+  if (action) capParts.push(`做：${action}`);
+  return { cap: capParts.join("；"), ban };
+}
+function syncStrategyTriToDiagrams(strategies, diagramsMap) {
+  const syncedKeys = new Set();
+  if (!Array.isArray(strategies) || !diagramsMap || typeof diagramsMap !== "object") return syncedKeys;
+  for (const st of strategies) {
+    for (const ch of (st?.checks || [])) {
+      const dk = String(ch?.diagramKey || "").trim();
+      if (!dk || !diagramsMap[dk] || !ch?.txt) continue;
+      const lines = String(ch.txt).split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+      const { cap, ban } = _extractTriFromLines(lines);
+      if (cap) {
+        if (ch.title) diagramsMap[dk].title = String(ch.title).trim();
+        diagramsMap[dk].caption = cap;
+        if (ban) diagramsMap[dk].guardrail = ban;
+        syncedKeys.add(dk);
+      }
+    }
+  }
+  return syncedKeys;
+}
+function parseUnifiedMdToConfig(mdText, baseCfg) {
+  const cfg = JSON.parse(JSON.stringify(baseCfg || {}));
+  const lines = String(mdText || "").split(/\r?\n/);
+
+  // 1. constitution
+  const constMap = {};
+  let inConst = false;
+  let curGkey = null;
+  let curGtitle = "";
+  for (const line of lines) {
+    if (line.includes("<!-- tos:constitution -->")) { inConst = true; continue; }
+    if (inConst) {
+      const s = line.trim();
+      if (s === "---") break;
+      const mh = s.match(/^###\s+(g\d+)｜(.+)$/);
+      if (mh) { curGkey = mh[1].trim(); curGtitle = mh[2].trim(); continue; }
+      if (curGkey && s.startsWith("- ")) {
+        constMap[curGkey] = [curGtitle, s.slice(2).trim().replace(/\s*｜\s*出處：.*$/, "").trim()];
+        curGkey = null;
+      }
+    }
+  }
+  if (Object.keys(constMap).length < 3) {
+    throw new Error("開倉閘門解析不足");
+  }
+  for (const item of (cfg.constitution || [])) {
+    if (constMap[item.key]) {
+      item.title = constMap[item.key][0];
+      item.desc = constMap[item.key][1];
+    }
+  }
+
+  const cleanSourceLabel = (s) => {
+    const cleaned = String(s || "").replace(/\s*\[(?:📺|⏯️)\]\(file:\/\/\/[^)]*\)/g, "").trim();
+    return cleaned && !cleaned.startsWith("📺") ? "📺 " + cleaned : cleaned;
+  };
+  // 2. strategies
+  const diagSyncedFromStrategy = new Set();
+  const stratBlocks = {};
+  let curSid = null;
+  for (const line of lines) {
+    const ms = line.match(/<!--\s*tos:strategy:([a-zA-Z0-9_]+)\s*-->/);
+    if (ms) {
+      curSid = ms[1];
+      stratBlocks[curSid] = [];
+      continue;
+    }
+    if (curSid) {
+      if (line.trim().startsWith("## ") && !line.includes("tos:strategy:")) {
+        curSid = null;
+        continue;
+      }
+      stratBlocks[curSid].push(line);
+    }
+  }
+
+  for (const st of (cfg.strategies || [])) {
+    const sid = st.id;
+    const blk = stratBlocks[sid];
+    if (!blk) throw new Error(`缺少策略區塊：tos:strategy:${sid}`);
+    let mode = null;
+    let specIdx = 0;
+    const checkItems = [];
+    const subItems = [];
+    const tlItems = [];
+    let curCheck = null;
+
+    for (const raw of blk) {
+      const s = raw.trim();
+      if (s.startsWith("> **核心鐵律**：")) {
+        st.rule = s.slice("> **核心鐵律**：".length).trim();
+        continue;
+      }
+      if (s.startsWith("> **出處**：")) {
+        const lbl = cleanSourceLabel(s.slice("> **出處**：".length).trim());
+        if (!st.ruleSource || typeof st.ruleSource !== "object") st.ruleSource = { label: lbl, notePath: "" };
+        else st.ruleSource.label = lbl;
+        continue;
+      }
+      if (s.includes("<!-- tos:specs -->")) { mode = "specs"; continue; }
+      if (s.includes("<!-- tos:checks -->")) { mode = "checks"; continue; }
+      if (s.includes("<!-- tos:subSetups -->")) { mode = "subSetups"; curCheck = null; continue; }
+      if (s.includes("<!-- tos:timeline -->")) { mode = "timeline"; continue; }
+      if (s === "---") { mode = null; curCheck = null; continue; }
+
+      if (mode === "specs" && s.startsWith("- **")) {
+        const m = s.match(/^- \*\*(.+?)\*\*：(.+)$/);
+        if (m && specIdx < (st.specs || []).length) {
+          const kTxt = m[1].trim();
+          const rest = m[2].trim();
+          let vTxt = rest, srcTxt = "";
+          const sepIdx = rest.indexOf(" ｜ 📺");
+          const sepIdx2 = rest.indexOf(" ｜ 出處：");
+          if (sepIdx !== -1) {
+            vTxt = rest.slice(0, sepIdx).trim();
+            srcTxt = cleanSourceLabel("📺" + rest.slice(sepIdx + " ｜ 📺".length).trim());
+          } else if (sepIdx2 !== -1) {
+            vTxt = rest.slice(0, sepIdx2).trim();
+            srcTxt = cleanSourceLabel(rest.slice(sepIdx2 + " ｜ 出處：".length).trim());
+          }
+          const sp = st.specs[specIdx];
+          sp.k = kTxt;
+          sp.v = vTxt;
+          if (srcTxt) {
+            sp._srcLabel = srcTxt;
+            if (sp.source && typeof sp.source === "object") sp.source.label = srcTxt;
+          }
+          specIdx++;
+        }
+      } else if (mode === "checks") {
+        if (s.startsWith("- [ ] ") || s.startsWith("- [x] ")) {
+          const { clean, dk } = _stripDiagComment(s.slice(6));
+          const m = clean.match(/^\*\*(.+?)｜(.+?)\*\*$/);
+          if (m) {
+            curCheck = { tag: m[1].trim(), title: m[2].trim(), diagramKey: dk, lines: [] };
+            checkItems.push(curCheck);
+          }
+        } else if (curCheck && /^(?:\t+|  +)-\s+/.test(raw)) {
+          const chkLn = s.slice(2).trim();
+          if (!chkLn.startsWith("出處：")) curCheck.lines.push(chkLn);
+        }
+      } else if (mode === "subSetups" && s.startsWith("- **")) {
+        const m = s.match(/^- \*\*(.+?)\*\*(\s*<!--\s*diag:[a-zA-Z0-9_]+\s*-->)?：(.+)$/);
+        if (m) {
+          const { dk } = _stripDiagComment(m[2] || "");
+          subItems.push({ name: m[1].trim(), diagramKey: dk, desc: m[3].trim().replace(/\s*｜\s*出處：.*$/, "").trim() });
+        }
+      } else if (mode === "timeline" && s.startsWith("- **")) {
+        const m = s.match(/^- \*\*(.+?)\*\*(\s*<!--\s*diag:[a-zA-Z0-9_]+\s*-->)?：(.+)$/);
+        if (m) {
+          const { dk } = _stripDiagComment(m[2] || "");
+          tlItems.push({ head: m[1].trim(), diagramKey: dk, desc: m[3].trim().replace(/\s*｜\s*出處：.*$/, "").trim().replace(/ \/ /g, "\n") });
+        }
+      }
+    }
+
+    if (checkItems.length !== (st.checks || []).length) {
+      throw new Error(`策略 ${sid} checks 數量不符 (${checkItems.length})`);
+    }
+    st.checks.forEach((ch, idx) => {
+      const p = checkItems[idx];
+      ch.tag = p.tag;
+      ch.title = p.title;
+      if (p.lines.length) ch.txt = p.lines.join("\n");
+      if (p.diagramKey) ch.diagramKey = p.diagramKey;
+
+    });
+
+    if (subItems.length !== (st.subSetups || []).length) {
+      throw new Error(`策略 ${sid} subSetups 數量不符 (${subItems.length})`);
+    }
+    st.subSetups.forEach((sub, idx) => {
+      sub.name = subItems[idx].name;
+      sub.desc = subItems[idx].desc;
+      if (subItems[idx].diagramKey) sub.diagramKey = subItems[idx].diagramKey;
+    });
+
+    if (tlItems.length !== (st.timeline || []).length) {
+      throw new Error(`策略 ${sid} timeline 數量不符 (${tlItems.length})`);
+    }
+    st.timeline.forEach((tl, idx) => {
+      tl.head = tlItems[idx].head;
+      tl.desc = tlItems[idx].desc;
+      if (tlItems[idx].diagramKey) tl.diagramKey = tlItems[idx].diagramKey;
+    });
+  }
+
+  // 3. vaccines
+  const vacItems = [];
+  let inVac = false;
+  for (const line of lines) {
+    if (line.includes("<!-- tos:vaccines -->")) { inVac = true; continue; }
+    if (inVac) {
+      const s = line.trim();
+      if (s === "---") break;
+      const m = s.match(/^- \*\*(#[^*]+?)\*\*：(.+?)\s*｜\s*\*\*解藥\*\*：(.+)$/);
+      if (m) vacItems.push({ tag: m[1].trim(), def: m[2].trim(), rx: m[3].trim() });
+    }
+  }
+  if (vacItems.length < 10) throw new Error(`疫苗數量不足 (${vacItems.length})`);
+  cfg.vaccines = vacItems;
+
+  for (const dk of syncStrategyTriToDiagrams(cfg.strategies, cfg.diagrams)) {
+    diagSyncedFromStrategy.add(dk);
+  }
+
+  // 4. diagrams
+  let inDiag = false;
+  let curDkey = null;
+  const parsedDiags = {};
+  for (const line of lines) {
+    if (line.includes("<!-- tos:diagrams -->")) { inDiag = true; continue; }
+    if (!inDiag) continue;
+    const s = line.trim();
+    const mh = s.match(/^#{3,4}\s+([^｜]+)｜([a-zA-Z0-9_]+)｜(.*)$/);
+    if (mh) {
+      curDkey = mh[2].trim();
+      parsedDiags[curDkey] = {
+        imgCode: mh[1].trim(),
+        title: mh[3].trim(),
+        caption: "",
+        guardrail: "",
+        source: { label: "", notePath: "" }
+      };
+      continue;
+    }
+    if (curDkey) {
+      const d = parsedDiags[curDkey];
+      if (s.startsWith("- **圖說**：")) {
+        d.caption = s.slice("- **圖說**：".length).trim();
+      } else if (s.startsWith("- **避坑**：")) {
+        const val = s.slice("- **避坑**：".length).trim();
+        d.guardrail = val === "無" ? "" : val;
+      } else if (s.startsWith("- **出處**：")) {
+        const val = s.slice("- **出處**：".length).trim();
+        const mNp = val.match(/｜\s*筆記：`([^`]+)`$/);
+        if (mNp) {
+          d.source.notePath = mNp[1].trim();
+          d.source.label = cleanSourceLabel(val.slice(0, mNp.index).trim());
+        } else {
+          d.source.label = cleanSourceLabel(val);
+        }
+      }
+    }
+  }
+  if (Object.keys(parsedDiags).length < 60) {
+    throw new Error(`圖說數量過少 (${Object.keys(parsedDiags).length})`);
+  }
+  for (const [dk, dv] of Object.entries(parsedDiags)) {
+    if (cfg.diagrams && cfg.diagrams[dk]) {
+      const prev = cfg.diagrams[dk];
+      prev.imgCode = dv.imgCode;
+      if (!diagSyncedFromStrategy.has(dk)) {
+        prev.title = dv.title;
+        prev.caption = dv.caption;
+        prev.guardrail = dv.guardrail;
+      }
+      if (dv.source.label || dv.source.notePath) prev.source = dv.source;
+    }
+  }
+  return cfg;
+}
+
+let _ssotSyncInFlight = false;
+async function syncSsotMdToConfig(app, showNotice = false) {
+  if (_ssotSyncInFlight) return { ok: false, busy: true };
+  _ssotSyncInFlight = true;
+  try {
+    const adapter = app?.vault?.adapter;
+    const mdFile = app?.vault?.getAbstractFileByPath?.(SSOT_MD_PATH);
+    if (!mdFile && !(adapter && (await adapter.exists(SSOT_MD_PATH)))) {
+      return { ok: false, missing: true };
+    }
+    const mdText = mdFile && typeof app.vault.read === "function"
+      ? String(await app.vault.read(mdFile))
+      : String(await adapter.read(SSOT_MD_PATH));
+
+    const cfgFile = app?.vault?.getAbstractFileByPath?.(CONFIG_PATH);
+    let rawCfg = "";
+    if (cfgFile && typeof app.vault.read === "function") rawCfg = String(await app.vault.read(cfgFile));
+    else if (adapter && (await adapter.exists(CONFIG_PATH))) rawCfg = String(await adapter.read(CONFIG_PATH));
+    const baseCfg = rawCfg.trim() ? JSON.parse(rawCfg) : Object.assign({}, DEFAULT_CONFIG);
+
+    const newCfg = parseUnifiedMdToConfig(mdText, baseCfg);
+    const outTxt = JSON.stringify(newCfg, null, 2) + "\n";
+    const changed = outTxt.trim() !== rawCfg.trim();
+    const _Notice = (typeof import_obsidian9 !== "undefined" && import_obsidian9?.Notice)
+      || (typeof Obsidian !== "undefined" && Obsidian?.Notice)
+      || (typeof Notice !== "undefined" ? Notice : null);
+    if (changed) {
+      if (cfgFile && typeof app.vault.modify === "function") await app.vault.modify(cfgFile, outTxt);
+      else if (adapter) await adapter.write(CONFIG_PATH, outTxt);
+      applyConfig(newCfg);
+      if (showNotice && _Notice) new _Notice("✅ 已從策略手冊 .md 同步工作台");
+    }
+    return { ok: true, changed };
+  } catch (e) {
+    const msg = e?.message || String(e);
+    const _Notice = (typeof import_obsidian9 !== "undefined" && import_obsidian9?.Notice)
+      || (typeof Obsidian !== "undefined" && Obsidian?.Notice)
+      || (typeof Notice !== "undefined" ? Notice : null);
+    if (showNotice && _Notice) new _Notice(`⚠️ 策略手冊同步失敗：${msg}`, 5000);
+    console.warn("[TOS] syncSsotMdToConfig error:", e);
+    return { ok: false, err: msg };
+  } finally {
+    _ssotSyncInFlight = false;
+  }
+}
 var ACTIVE_CONSTITUTION = CONSTITUTION_ITEMS;
 var ACTIVE_VACCINES = VACCINE_DICT;
 var ACTIVE_SERIES = ALLEN_SERIES;
@@ -10285,7 +10696,12 @@ function applyConfig(cfg) {
   if (Array.isArray(c.series) && c.series.length) ACTIVE_SERIES = c.series;
   if (Array.isArray(c.links) && c.links.length) ACTIVE_LINKS = c.links;
   if (Array.isArray(c.strategies) && c.strategies.length) ACTIVE_STRATEGIES = c.strategies;
-  if (c.diagrams && typeof c.diagrams === "object") applyDiagramsMap(c.diagrams);
+  if (c.diagrams && typeof c.diagrams === "object") {
+    syncStrategyTriToDiagrams(ACTIVE_STRATEGIES, c.diagrams);
+    applyDiagramsMap(c.diagrams);
+  } else {
+    syncStrategyTriToDiagrams(ACTIVE_STRATEGIES, STRATEGY_DIAGRAMS);
+  }
   if (Array.isArray(c.symbols) && c.symbols.length) ACTIVE_SIZER_SYMBOLS = c.symbols;
   if (Array.isArray(c.ledgerSymbols)) {
     ACTIVE_LEDGER_SYMBOLS = c.ledgerSymbols.map((x) => String(x || "").trim().toUpperCase()).filter(Boolean);
@@ -14653,6 +15069,20 @@ ${block}`;
       }
       if (last < text.length) parent.appendText(text.slice(last));
     };
+    const appendRichBullets = (parent, text) => {
+      const lines = String(text || "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+      if (lines.length <= 1) {
+        appendRich(parent, lines[0] || "");
+        return;
+      }
+      const list = parent.createDiv({ cls: "tos-clean-bullets" });
+      for (const ln of lines) {
+        const row = list.createDiv({ cls: "tos-clean-bullet-row" });
+        row.createSpan({ cls: "tos-clean-bullet-dot", text: "\u2022" });
+        const content = row.createSpan({ cls: "tos-clean-bullet-txt" });
+        appendRich(content, ln);
+      }
+    };
     const trades = stats.tradeDetails || [];
     const matchSetup = (setup, keys) => {
       const s = String(setup || "");
@@ -14867,8 +15297,29 @@ ${block}`;
       if (cleanTitle) {
         head.createSpan({ cls: "tos-rule-card-title", text: cleanTitle });
         if (hasDiag) caretEl = head.createSpan({ cls: "tos-diag-caret", text: "\u25B8" });
-        const bodyEl = card.createDiv({ cls: "tos-rule-card-body" });
-        appendRich(bodyEl, c.txt || "");
+        const bodyEl = card.createDiv({ cls: "tos-rule-card-body tos-rule-lines" });
+        const rawLines = String(c.txt || "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+        for (const rawLn of rawLines) {
+          let roleCls = "is-std";
+          let dotChar = "•";
+          if (/^判[:：]/.test(rawLn)) { roleCls = "is-judge"; dotChar = "●"; }
+          else if (/^做[:：]/.test(rawLn)) { roleCls = "is-action"; dotChar = "▸"; }
+          else if (/^禁[:：]/.test(rawLn)) { roleCls = "is-ban"; dotChar = "✕"; }
+          const cleanLn = rawLn.replace(/^(?:判|做|禁)[:：]\s*/, "").replace(/^-\s+/, "");
+          const row = bodyEl.createDiv({ cls: `tos-rule-line ${roleCls}` });
+          row.createSpan({ cls: "tos-rule-line-dot", text: dotChar });
+          const txtEl = row.createSpan({ cls: "tos-rule-line-txt" });
+          const parts = cleanLn.split(/(（[^（）]{4,}）)/g);
+          for (const part of parts) {
+            if (!part) continue;
+            if (/^（[^（）]{4,}）$/.test(part)) {
+              const pSpan = txtEl.createSpan({ cls: "tos-rule-paren" });
+              appendRich(pSpan, part);
+            } else {
+              appendRich(txtEl, part);
+            }
+          }
+        }
         highlightPlainTextNodes(bodyEl);
       } else {
         const bodyEl = head.createSpan({ cls: "tos-chk-txt" });
@@ -14879,10 +15330,19 @@ ${block}`;
         card.onclick = () => toggleLeftDiag(card, caretEl, c);
       }
     }
-    const specSec = leftPanel.createDiv({ cls: "tos-strat-block" });
+    const specSec = leftPanel.createDiv({ cls: "tos-strat-block tos-spec-collapsible" });
     if (!showSpecs) specSec.style.display = "none";
-    specSec.createDiv({ cls: "tos-sec-title", text: uiTitle("sec_strat_specs", "\u6307\u6A19\u3001\u4ECB\u9762\u898F\u683C") });
+    let specOpen = false;
+    const specHdr = specSec.createDiv({ cls: "tos-sec-title tos-spec-toggle-hdr" });
+    specHdr.createSpan({ text: uiTitle("sec_strat_specs", "\u6307\u6A19\u3001\u4ECB\u9762\u898F\u683C") });
+    const specPill = specHdr.createSpan({ cls: "tos-spec-count-pill", text: `${(cur.specs || []).length} \u9805\u898F\u683C \u25B8` });
     const specList = specSec.createDiv({ cls: "tos-spec-list" });
+    specList.style.display = "none";
+    specHdr.onclick = () => {
+      specOpen = !specOpen;
+      specList.style.display = specOpen ? "" : "none";
+      specPill.textContent = `${(cur.specs || []).length} \u9805\u898F\u683C ${specOpen ? "\u25BE" : "\u25B8"}`;
+    };
     for (const sp of cur.specs) {
       const spSrc = sp.source && sp.source.label ? sp.source : (sp._srcLabel ? { label: sp._srcLabel, notePath: "" } : null);
       const jumps = spSrc ? resolveDiagramVideoJumps(spSrc) : [];
@@ -14979,7 +15439,7 @@ ${block}`;
         }
       }
       const bodyEl = card.createDiv({ cls: "tos-sub-body" });
-      appendRich(bodyEl, sub.desc);
+      appendRichBullets(bodyEl, sub.desc);
       highlightPlainTextNodes(bodyEl);
       if (hasDiag) {
         card.onclick = () => {
@@ -15014,7 +15474,7 @@ ${block}`;
       headRow.createSpan({ cls: "tos-tl-head", text: t.head });
       const tlCaret = hasDiag ? headRow.createSpan({ cls: "tos-diag-caret", text: "\u25B8" }) : null;
       const descEl = item.createDiv({ cls: "tos-tl-desc" });
-      appendRich(descEl, t.desc || "");
+      appendRichBullets(descEl, t.desc || "");
       highlightPlainTextNodes(descEl);
       if (hasDiag) {
         item.onclick = () => {
@@ -15778,10 +16238,6 @@ ${block}`;
         vidBtn.type = "button";
         vidBtn.title = "\u8DF3\u8F49\u64AD\u653E\u5C0D\u61C9\u5F71\u7247\u7247\u6BB5";
         vidBtn.onclick = () => {
-          if (isWebEnv && vid.gdrive) {
-            window.open(vid.gdrive, "_blank", "noopener");
-            return;
-          }
           const jump = {
             courseLabel: note.title || "\u5BE6\u6230\u6848\u4F8B",
             timeLabel: c.t,
@@ -16150,6 +16606,14 @@ ${isFull ? "\u5DF2\u901A\u95DC" : gb.need}
     if (this._skipNextLoadConfigUntil && Date.now() < this._skipNextLoadConfigUntil) {
       return;
     }
+    try {
+      const mdF = this.app.vault.getAbstractFileByPath(SSOT_MD_PATH);
+      const cfgF0 = this.app.vault.getAbstractFileByPath(CONFIG_PATH);
+      if (mdF instanceof import_obsidian8.TFile && (!(cfgF0 instanceof import_obsidian8.TFile) || (mdF.stat?.mtime || 0) > (cfgF0.stat?.mtime || 0))) {
+        await syncSsotMdToConfig(this.app, false);
+      }
+    } catch {
+    }
     const f = this.app.vault.getAbstractFileByPath(CONFIG_PATH);
     if (!(f instanceof import_obsidian8.TFile)) {
       try {
@@ -16293,8 +16757,15 @@ ${isFull ? "\u5DF2\u901A\u95DC" : gb.need}
         this.render(false);
       };
     }
+    const btnEditSsot = tabsRight.createEl("button", {
+      cls: "tos-ext-btn",
+      text: "\u{1F4DD} \u7DE8\u8F2F\u624B\u518A",
+      title: "\u958B\u555F\u552F\u4E00\u7DE8\u8F2F\u672C\u9AD4 .md\uFF08\u5B58\u6A94\u5373\u81EA\u52D5\u540C\u6B65\u5DE5\u4F5C\u53F0\uFF09"
+    });
+    btnEditSsot.onclick = () => this.openNotePath(SSOT_MD_PATH);
     const btnRefresh = tabsRight.createEl("button", { cls: "tos-ext-btn tos-refresh-btn", text: "\u{1F504} \u5237\u65B0" });
     btnRefresh.onclick = async () => {
+      await syncSsotMdToConfig(this.app, false);
       if (this.activeTab === "intel") {
         btnRefresh.disabled = true;
         btnRefresh.textContent = "\u23F3 \u540C\u6B65\u4E2D";
@@ -17960,7 +18431,11 @@ var TradingOSWorkbenchPlugin = class extends import_obsidian9.Plugin {
   }
   async onload() {
     try {
-      this.registerExtensions(["srt"], "markdown");
+      // Avoid claiming .srt when Media Extended is installed (it registers vtt/srt/ssa/ass without try/catch)
+      const hasMediaExtended = !!this.app?.plugins?.manifests?.["media-extended"];
+      if (!hasMediaExtended) {
+        this.registerExtensions(["srt"], "markdown");
+      }
     } catch (e) {
       console.warn("[TOS] register .srt extension skipped:", e);
     }
@@ -17968,6 +18443,212 @@ var TradingOSWorkbenchPlugin = class extends import_obsidian9.Plugin {
     syncVaultPaths(this.settings.paths);
     this.registerView(VIEW_TYPE_TOS, (leaf) => new TradingOSView(leaf, this));
     this.registerView(VIEW_TYPE_SUBTITLE_EDITOR, (leaf) => new TosSubtitleEditorView(leaf, this));
+    /* TOS_INLINE_TS_POSTPROCESSOR */
+    const parseTsSec = (ts) => {
+      const clean = String(ts || "").replace(/[\[\]`\s]/g, "");
+      const parts = clean.split(":").map((n) => Number(n));
+      if (parts.some((n) => Number.isNaN(n))) return null;
+      if (parts.length === 2) return parts[0] * 60 + parts[1];
+      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      return null;
+    };
+    const openTsJump = (fm, localVideo, sec, label, notePath) => {
+      const winVideo = String(localVideo || "").trim().replace(/\//g, "\\");
+      const title = (fm && fm.title) ? String(fm.title) : getVideoDisplayName(winVideo);
+      const jumpObj = {
+        videoPath: winVideo,
+        timeLabel: label,
+        seconds: sec,
+        notePath: notePath || "",
+        courseLabel: (fm && fm.course) ? String(fm.course) : "",
+        topic: label
+      };
+      new VideoJumpModal(this.app, title, [jumpObj], 0, (p) => {
+        if (p) this.app.workspace.openLinkText(p, "", false);
+      }).open();
+    };
+    if (typeof this.registerMarkdownPostProcessor === "function") {
+      this.registerMarkdownPostProcessor((el, ctx) => {
+        try {
+          const file = ctx?.sourcePath ? this.app.vault.getAbstractFileByPath(ctx.sourcePath) : null;
+          const fm = file ? this.app.metadataCache.getFileCache(file)?.frontmatter : null;
+          const localVideo = fm?.local_video ? String(fm.local_video).trim() : "";
+          if (!localVideo) return;
+          el.querySelectorAll("code").forEach((c) => {
+            const t = (c.textContent || "").trim();
+            if (/^\[\d{1,2}:\d{2}(?::\d{2})?\]$/.test(t)) {
+              const sec = parseTsSec(t);
+              if (sec === null) return;
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "tos-inline-ts-btn";
+              btn.textContent = "\u25B6 " + t.slice(1, -1);
+              btn.onclick = (ev) => { ev.preventDefault(); openTsJump(fm, localVideo, sec, t.slice(1, -1), ctx?.sourcePath || ""); };
+              c.replaceWith(btn);
+            }
+          });
+          const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+          const textNodes = [];
+          let n;
+          while ((n = walker.nextNode())) {
+            const p = n.parentElement;
+            if (!p || p.closest("pre, code, a, button, script, style, .mermaid")) continue;
+            if (/\[\d{1,2}:\d{2}(?::\d{2})?\]/.test(n.nodeValue || "")) textNodes.push(n);
+          }
+          textNodes.forEach((tn) => {
+            const frag = document.createDocumentFragment();
+            const re = /\[(\d{1,2}:\d{2}(?::\d{2})?)\]/g;
+            let last = 0;
+            let m;
+            const s = tn.nodeValue || "";
+            while ((m = re.exec(s))) {
+              if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+              const label = m[1];
+              const sec = parseTsSec(label) || 0;
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "tos-inline-ts-btn";
+              btn.textContent = "\u25B6 " + label;
+              btn.onclick = (ev) => { ev.preventDefault(); openTsJump(fm, localVideo, sec, label, ctx?.sourcePath || ""); };
+              frag.appendChild(btn);
+              last = re.lastIndex;
+            }
+            if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+            tn.parentNode.replaceChild(frag, tn);
+          });
+        } catch (err) {
+          console.warn("[TOS] inline timestamp postprocessor error:", err);
+        }
+      });
+    }
+    /* TOS_MOC_PAGE_PLAYER */
+    this.setupMocPagePlayer();
+    /* TOS_LIVE_PREVIEW_TS_WIDGET */
+    let cmView = null;
+    let cmState = null;
+    try {
+      cmView = require("@codemirror/view");
+      cmState = require("@codemirror/state");
+    } catch (_) {}
+    if (
+      cmView?.ViewPlugin &&
+      cmView?.Decoration &&
+      cmView?.WidgetType &&
+      cmState?.RangeSetBuilder &&
+      typeof this.registerEditorExtension === "function"
+    ) {
+      const pluginRef = this;
+      const livePreviewField = Obsidian2?.editorLivePreviewField || import_obsidian9?.editorLivePreviewField;
+      class InlineTsWidget extends cmView.WidgetType {
+        constructor(label, sec, filePath) {
+          super();
+          this.label = label;
+          this.sec = sec;
+          this.filePath = filePath;
+        }
+        eq(other) {
+          return other.label === this.label && other.sec === this.sec && other.filePath === this.filePath;
+        }
+        toDOM() {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tos-inline-ts-btn";
+          btn.textContent = "\u25B6 " + this.label;
+          btn.addEventListener("mousedown", (ev) => {
+            if (ev.button !== 0) return;
+            ev.preventDefault();
+            ev.stopPropagation();
+            const f = pluginRef.app.vault.getAbstractFileByPath(this.filePath);
+            const fm = f ? pluginRef.app.metadataCache.getFileCache(f)?.frontmatter : null;
+            const lv = fm?.local_video ? String(fm.local_video).trim() : "";
+            if (lv) openTsJump(fm, lv, this.sec, this.label, this.filePath);
+          });
+          return btn;
+        }
+        ignoreEvent() {
+          return true;
+        }
+      }
+      const resolveEditorFile = (view) => {
+        const leaves = pluginRef.app.workspace.getLeavesOfType?.("markdown") || [];
+        for (const leaf of leaves) {
+          if (leaf?.view?.editor?.cm === view && leaf.view.file) return leaf.view.file;
+        }
+        return pluginRef.app.workspace.getActiveFile?.() || null;
+      };
+      const getFrontmatterEnd = (doc) => {
+        if (doc.lines < 2 || doc.line(1).text.trim() !== "---") return 0;
+        const limit = Math.min(doc.lines, 120);
+        for (let ln = 2; ln <= limit; ln++) {
+          const t = doc.line(ln).text.trim();
+          if (t === "---" || t === "...") return doc.line(ln).to;
+        }
+        return 0;
+      };
+      const buildTsDecorations = (view) => {
+        try {
+          if (livePreviewField && !view.state.field(livePreviewField, false)) {
+            return cmView.Decoration.none;
+          }
+          const file = resolveEditorFile(view);
+          if (!file) return cmView.Decoration.none;
+          const fm = pluginRef.app.metadataCache.getFileCache(file)?.frontmatter;
+          const localVideo = fm?.local_video ? String(fm.local_video).trim() : "";
+          if (!localVideo) return cmView.Decoration.none;
+
+          const doc = view.state.doc;
+          const fmEnd = getFrontmatterEnd(doc);
+          const selRanges = view.state.selection.ranges;
+          const builder = new cmState.RangeSetBuilder();
+          const re = /`\[(\d{1,2}:\d{2}(?::\d{2})?)\]`|\[(\d{1,2}:\d{2}(?::\d{2})?)\](?!\()/g;
+
+          for (const vr of view.visibleRanges) {
+            let pos = Math.max(vr.from, fmEnd);
+            while (pos <= vr.to) {
+              const line = doc.lineAt(pos);
+              const lineText = line.text;
+              if (!lineText.trimStart().startsWith("```")) {
+                re.lastIndex = 0;
+                let m;
+                while ((m = re.exec(lineText)) !== null) {
+                  const from = line.from + m.index;
+                  const to = from + m[0].length;
+                  if (from < vr.from || to > vr.to) continue;
+                  const touchesCursor = selRanges.some((r) => r.from <= to && r.to >= from);
+                  if (touchesCursor) continue;
+                  const label = m[1] || m[2];
+                  const sec = parseTsSec(label);
+                  if (sec === null) continue;
+                  builder.add(from, to, cmView.Decoration.replace({
+                    widget: new InlineTsWidget(label, sec, file.path || "")
+                  }));
+                }
+              }
+              if (line.to >= vr.to) break;
+              pos = line.to + 1;
+            }
+          }
+          return builder.finish();
+        } catch (err) {
+          console.warn("[TOS] live-preview timestamp decoration error:", err);
+          return cmView.Decoration.none;
+        }
+      };
+      const inlineTsPlugin = cmView.ViewPlugin.fromClass(
+        class {
+          constructor(view) {
+            this.decorations = buildTsDecorations(view);
+          }
+          update(update) {
+            if (update.docChanged || update.viewportChanged || update.selectionSet) {
+              this.decorations = buildTsDecorations(update.view);
+            }
+          }
+        },
+        { decorations: (v) => v.decorations }
+      );
+      this.registerEditorExtension(inlineTsPlugin);
+    }
     if (typeof this.addRibbonIcon === "function") {
       this._subtitleRibbonEl = this.addRibbonIcon("captions", "打開字幕快修面板（邊看邊改）", () => {
         if (this.settings.enableSubtitleEditor === false) {
@@ -18073,6 +18754,223 @@ var TradingOSWorkbenchPlugin = class extends import_obsidian9.Plugin {
         })
       );
     }
+  }
+  setupMocPagePlayer() {
+    const parseLinkTarget = (href) => {
+      if (!href) return null;
+      const mFid = href.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/i);
+      if (mFid) return { kind: "gdrive", id: mFid[1], href };
+      const mLoom = href.match(/loom\.com\/share\/([A-Za-z0-9]+)/i);
+      if (mLoom) return { kind: "loom", id: mLoom[1], href };
+      if (/^file:\/\/\/.*\.(mp4|m4v|mov|webm)(?:[?#].*)?$/i.test(href) || /^[A-Za-z]:[\\/].*\.(mp4|m4v|mov|webm)$/i.test(href)) {
+        return { kind: "local", path: href, href };
+      }
+      return null;
+    };
+    const toWinPath = (raw) => {
+      let s = String(raw || "").trim();
+      if (/^file:\/\/\//i.test(s)) {
+        s = s.replace(/^file:\/\/\//i, "").split("#")[0].split("?")[0];
+        try { s = decodeURIComponent(s); } catch {}
+      }
+      return s.replace(/\//g, "\\");
+    };
+    const attachToActiveLeaf = () => {
+      try {
+        const view = this.app.workspace?.activeLeaf?.view;
+        const filePath = view?.file?.path || "";
+        const vc = view?.contentEl;
+        if (!vc) return;
+        const existingDock = vc.querySelector(".tos-moc-player-dock");
+        const isMoc = /^(?:Allen|JLaw)\/.*moc_[^/]*\.md$/i.test(filePath);
+        if (!isMoc) {
+          if (existingDock) existingDock.remove();
+          return;
+        }
+        if (existingDock && existingDock.dataset.mocPath === filePath) return;
+        if (existingDock) existingDock.remove();
+
+        const dock = document.createElement("div");
+        dock.className = "tos-moc-player-dock";
+        dock.dataset.mocPath = filePath;
+
+        const bar = document.createElement("div");
+        bar.className = "tos-moc-dock-bar";
+        const titleEl = document.createElement("span");
+        titleEl.className = "tos-moc-dock-title";
+        titleEl.textContent = "🎬 MOC 課程頁面播放器（點擊清單任一「觀看」即可頁內連播）";
+
+        const acts = document.createElement("div");
+        acts.className = "tos-moc-dock-actions";
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "tos-moc-dock-btn";
+        prevBtn.textContent = "⏮ 上一堂";
+        prevBtn.disabled = true;
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "tos-moc-dock-btn";
+        nextBtn.textContent = "⏭ 下一堂";
+        nextBtn.disabled = true;
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = "tos-moc-dock-btn is-primary";
+        toggleBtn.textContent = "▶ 展開播放器";
+        const extBtn = document.createElement("button");
+        extBtn.type = "button";
+        extBtn.className = "tos-moc-dock-btn";
+        extBtn.textContent = "↗ 外部開啟";
+        extBtn.style.display = "none";
+
+        acts.append(prevBtn, nextBtn, toggleBtn, extBtn);
+        bar.append(titleEl, acts);
+
+        const stage = document.createElement("div");
+        stage.className = "tos-moc-stage";
+        const videoEl = document.createElement("video");
+        videoEl.controls = true;
+        videoEl.playsInline = true;
+        videoEl.style.display = "none";
+        const iframeEl = document.createElement("iframe");
+        iframeEl.allow = "autoplay; fullscreen";
+        iframeEl.setAttribute("allowfullscreen", "true");
+        iframeEl.style.display = "none";
+        stage.append(videoEl, iframeEl);
+        dock.append(bar, stage);
+
+        vc.insertBefore(dock, vc.firstChild);
+
+        let isOpen = false;
+        let currentExt = "";
+        let playlist = [];
+        let activeIdx = -1;
+
+        const setOpen = (open) => {
+          isOpen = open;
+          stage.classList.toggle("is-open", open);
+          toggleBtn.textContent = open ? "▾ 收合播放器" : "▶ 展開播放器";
+          if (!open) {
+            try { videoEl.pause(); } catch {}
+            iframeEl.src = "about:blank";
+          }
+        };
+
+        const collectPlaylist = () => {
+          const items = [];
+          vc.querySelectorAll("table a").forEach((a) => {
+            if (a.closest(".tos-moc-player-dock")) return;
+            const parsed = parseLinkTarget(a.getAttribute("href") || "");
+            if (!parsed) return;
+            const tr = a.closest("tr");
+            const cells = tr ? Array.from(tr.querySelectorAll("td")).map((td) => (td.textContent || "").trim()).filter(Boolean) : [];
+            const title = cells.slice(0, 2).join(" · ") || (a.textContent || "").trim();
+            items.push({ a, tr, title, parsed });
+          });
+          return items;
+        };
+
+        const playItem = async (idx) => {
+          if (idx < 0 || idx >= playlist.length) return;
+          activeIdx = idx;
+          const item = playlist[idx];
+          vc.querySelectorAll("tr.tos-moc-playing-row").forEach((tr) => tr.classList.remove("tos-moc-playing-row"));
+          if (item.tr) item.tr.classList.add("tos-moc-playing-row");
+          prevBtn.disabled = idx <= 0;
+          nextBtn.disabled = idx >= playlist.length - 1;
+          titleEl.textContent = "🎬 " + item.title;
+          currentExt = item.parsed.href;
+          extBtn.style.display = currentExt ? "" : "none";
+          setOpen(true);
+
+          if (item.parsed.kind === "local") {
+            iframeEl.style.display = "none";
+            iframeEl.src = "about:blank";
+            videoEl.style.display = "block";
+            const srv = await startLocalRangeServer();
+            const winP = toWinPath(item.parsed.path);
+            if (srv && srv.port) {
+              videoEl.src = `http://127.0.0.1:${srv.port}/video?file=${encodeURIComponent(winP)}`;
+              videoEl.play().catch(() => {});
+            } else {
+              videoEl.src = item.parsed.href;
+            }
+          } else if (item.parsed.kind === "gdrive") {
+            try { videoEl.pause(); } catch {}
+            videoEl.style.display = "none";
+            iframeEl.style.display = "block";
+            iframeEl.src = `https://drive.google.com/file/d/${item.parsed.id}/preview?_tos_t=0`;
+          } else if (item.parsed.kind === "loom") {
+            try { videoEl.pause(); } catch {}
+            videoEl.style.display = "none";
+            iframeEl.style.display = "block";
+            iframeEl.src = `https://www.loom.com/embed/${item.parsed.id}`;
+          }
+        };
+
+        toggleBtn.onclick = () => {
+          if (isOpen) {
+            setOpen(false);
+          } else {
+            playlist = collectPlaylist();
+            if (activeIdx >= 0 && activeIdx < playlist.length) {
+              void playItem(activeIdx);
+            } else if (playlist.length > 0) {
+              void playItem(0);
+            } else {
+              setOpen(true);
+            }
+          }
+        };
+        prevBtn.onclick = () => void playItem(activeIdx - 1);
+        nextBtn.onclick = () => void playItem(activeIdx + 1);
+        extBtn.onclick = () => {
+          if (!currentExt) return;
+          try {
+            const elec = window.require?.("electron");
+            if (elec?.shell?.openExternal) {
+              void elec.shell.openExternal(currentExt);
+              return;
+            }
+          } catch {}
+          window.open(currentExt, "_blank", "noopener");
+        };
+
+        if (!vc.dataset.tosMocBound) {
+          vc.dataset.tosMocBound = "1";
+          this.registerDomEvent(vc, "click", (ev) => {
+            const curDock = vc.querySelector(".tos-moc-player-dock");
+            if (!curDock) return;
+            const a = ev.target?.closest?.("a");
+            if (!a || a.closest(".tos-moc-player-dock") || !a.closest("table")) return;
+            const parsed = parseLinkTarget(a.getAttribute("href") || "");
+            if (!parsed) return;
+            ev.preventDefault();
+            ev.stopPropagation();
+            playlist = collectPlaylist();
+            const foundIdx = playlist.findIndex((it) => it.a === a);
+            void playItem(foundIdx >= 0 ? foundIdx : 0);
+          }, true);
+        }
+      } catch (err) {
+        console.warn("[TOS] setupMocPagePlayer error:", err);
+      }
+    };
+    let _ssotSyncTimer = null;
+    this.registerEvent(this.app.vault.on("modify", (file) => {
+      if (!file || file.path !== SSOT_MD_PATH) return;
+      if (_ssotSyncTimer) clearTimeout(_ssotSyncTimer);
+      _ssotSyncTimer = setTimeout(async () => {
+        const res = await syncSsotMdToConfig(this.app, true);
+        if (res && res.ok && res.changed) {
+          this.app.workspace.getLeavesOfType(VIEW_TYPE_TOS).forEach((leaf) => {
+            if (leaf.view && typeof leaf.view.render === "function") leaf.view.render(false);
+          });
+        }
+      }, 450);
+    }));
+    this.registerEvent(this.app.workspace.on("file-open", () => setTimeout(attachToActiveLeaf, 80)));
+    this.registerEvent(this.app.workspace.on("active-leaf-change", () => setTimeout(attachToActiveLeaf, 80)));
+    setTimeout(attachToActiveLeaf, 180);
   }
   onunload() {
     stopLocalRangeServer();

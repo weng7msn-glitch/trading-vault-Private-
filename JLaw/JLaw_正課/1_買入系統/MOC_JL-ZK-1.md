@@ -22,7 +22,7 @@ dv.table(["節", "主題", "類型", "連結", "進度"],
     p.episode || "",
     p.file.link,
     p.課型 || "",
-    p.url ? dv.span(`[觀看](${p.url})`) : "—",
+    (() => { const isObs = typeof process !== "undefined" && !!process?.versions?.electron; const ps = []; if (isObs && p.local_video) { const lv = String(p.local_video).replace(/\\/g, "/").replace(/^\/+/, ""); ps.push(`[💻 本機](${encodeURI("file:///" + lv).replace(/#/g, "%23").replace(/\?/g, "%3F")})`); } if (p.drive_id) ps.push(`[${isObs && p.local_video ? "☁️ 雲端" : "☁️ 觀看"}](https://drive.google.com/file/d/${p.drive_id}/view)`); if (p.url) ps.push(`[${p.drive_id || (isObs && p.local_video) ? "原站" : "觀看"}](${p.url})`); return ps.length ? dv.span(ps.join(" · ")) : "—"; })(),
     p.watched ? "☑" : "☐"
   ])
 )
@@ -40,7 +40,7 @@ dv.table(["節", "主題", "類型", "連結", "進度"],
     p.episode || "",
     p.file.link,
     p.課型 || "",
-    p.url ? dv.span(`[觀看](${p.url})`) : "—",
+    (() => { const isObs = typeof process !== "undefined" && !!process?.versions?.electron; const ps = []; if (isObs && p.local_video) { const lv = String(p.local_video).replace(/\\/g, "/").replace(/^\/+/, ""); ps.push(`[💻 本機](${encodeURI("file:///" + lv).replace(/#/g, "%23").replace(/\?/g, "%3F")})`); } if (p.drive_id) ps.push(`[${isObs && p.local_video ? "☁️ 雲端" : "☁️ 觀看"}](https://drive.google.com/file/d/${p.drive_id}/view)`); if (p.url) ps.push(`[${p.drive_id || (isObs && p.local_video) ? "原站" : "觀看"}](${p.url})`); return ps.length ? dv.span(ps.join(" · ")) : "—"; })(),
     p.watched ? "☑" : "☐"
   ])
 )
@@ -59,7 +59,7 @@ dv.table(["節", "主題", "類型", "連結", "進度"],
     p.episode || "",
     p.file.link,
     p.課型 || "",
-    p.url ? dv.span(`[觀看](${p.url})`) : "—",
+    (() => { const isObs = typeof process !== "undefined" && !!process?.versions?.electron; const ps = []; if (isObs && p.local_video) { const lv = String(p.local_video).replace(/\\/g, "/").replace(/^\/+/, ""); ps.push(`[💻 本機](${encodeURI("file:///" + lv).replace(/#/g, "%23").replace(/\?/g, "%3F")})`); } if (p.drive_id) ps.push(`[${isObs && p.local_video ? "☁️ 雲端" : "☁️ 觀看"}](https://drive.google.com/file/d/${p.drive_id}/view)`); if (p.url) ps.push(`[${p.drive_id || (isObs && p.local_video) ? "原站" : "觀看"}](${p.url})`); return ps.length ? dv.span(ps.join(" · ")) : "—"; })(),
     p.watched ? "☑" : "☐"
   ])
 )
@@ -77,7 +77,7 @@ dv.table(["節", "主題", "類型", "連結", "進度"],
     p.episode || "",
     p.file.link,
     p.課型 || "",
-    p.url ? dv.span(`[觀看](${p.url})`) : "—",
+    (() => { const isObs = typeof process !== "undefined" && !!process?.versions?.electron; const ps = []; if (isObs && p.local_video) { const lv = String(p.local_video).replace(/\\/g, "/").replace(/^\/+/, ""); ps.push(`[💻 本機](${encodeURI("file:///" + lv).replace(/#/g, "%23").replace(/\?/g, "%3F")})`); } if (p.drive_id) ps.push(`[${isObs && p.local_video ? "☁️ 雲端" : "☁️ 觀看"}](https://drive.google.com/file/d/${p.drive_id}/view)`); if (p.url) ps.push(`[${p.drive_id || (isObs && p.local_video) ? "原站" : "觀看"}](${p.url})`); return ps.length ? dv.span(ps.join(" · ")) : "—"; })(),
     p.watched ? "☑" : "☐"
   ])
 )
@@ -96,7 +96,7 @@ dv.table(["節", "主題", "類型", "連結", "進度"],
     p.episode || "",
     p.file.link,
     p.課型 || "",
-    p.url ? dv.span(`[觀看](${p.url})`) : "—",
+    (() => { const isObs = typeof process !== "undefined" && !!process?.versions?.electron; const ps = []; if (isObs && p.local_video) { const lv = String(p.local_video).replace(/\\/g, "/").replace(/^\/+/, ""); ps.push(`[💻 本機](${encodeURI("file:///" + lv).replace(/#/g, "%23").replace(/\?/g, "%3F")})`); } if (p.drive_id) ps.push(`[${isObs && p.local_video ? "☁️ 雲端" : "☁️ 觀看"}](https://drive.google.com/file/d/${p.drive_id}/view)`); if (p.url) ps.push(`[${p.drive_id || (isObs && p.local_video) ? "原站" : "觀看"}](${p.url})`); return ps.length ? dv.span(ps.join(" · ")) : "—"; })(),
     p.watched ? "☑" : "☐"
   ])
 )
@@ -114,7 +114,7 @@ dv.table(["節", "主題", "類型", "連結", "進度"],
     p.episode || "",
     p.file.link,
     p.課型 || "",
-    p.url ? dv.span(`[觀看](${p.url})`) : "—",
+    (() => { const isObs = typeof process !== "undefined" && !!process?.versions?.electron; const ps = []; if (isObs && p.local_video) { const lv = String(p.local_video).replace(/\\/g, "/").replace(/^\/+/, ""); ps.push(`[💻 本機](${encodeURI("file:///" + lv).replace(/#/g, "%23").replace(/\?/g, "%3F")})`); } if (p.drive_id) ps.push(`[${isObs && p.local_video ? "☁️ 雲端" : "☁️ 觀看"}](https://drive.google.com/file/d/${p.drive_id}/view)`); if (p.url) ps.push(`[${p.drive_id || (isObs && p.local_video) ? "原站" : "觀看"}](${p.url})`); return ps.length ? dv.span(ps.join(" · ")) : "—"; })(),
     p.watched ? "☑" : "☐"
   ])
 )
@@ -132,7 +132,7 @@ dv.table(["節", "主題", "類型", "連結", "進度"],
     p.episode || "",
     p.file.link,
     p.課型 || "",
-    p.url ? dv.span(`[觀看](${p.url})`) : "—",
+    (() => { const isObs = typeof process !== "undefined" && !!process?.versions?.electron; const ps = []; if (isObs && p.local_video) { const lv = String(p.local_video).replace(/\\/g, "/").replace(/^\/+/, ""); ps.push(`[💻 本機](${encodeURI("file:///" + lv).replace(/#/g, "%23").replace(/\?/g, "%3F")})`); } if (p.drive_id) ps.push(`[${isObs && p.local_video ? "☁️ 雲端" : "☁️ 觀看"}](https://drive.google.com/file/d/${p.drive_id}/view)`); if (p.url) ps.push(`[${p.drive_id || (isObs && p.local_video) ? "原站" : "觀看"}](${p.url})`); return ps.length ? dv.span(ps.join(" · ")) : "—"; })(),
     p.watched ? "☑" : "☐"
   ])
 )
@@ -150,7 +150,7 @@ dv.table(["節", "主題", "類型", "連結", "進度"],
     p.episode || "",
     p.file.link,
     p.課型 || "",
-    p.url ? dv.span(`[觀看](${p.url})`) : "—",
+    (() => { const isObs = typeof process !== "undefined" && !!process?.versions?.electron; const ps = []; if (isObs && p.local_video) { const lv = String(p.local_video).replace(/\\/g, "/").replace(/^\/+/, ""); ps.push(`[💻 本機](${encodeURI("file:///" + lv).replace(/#/g, "%23").replace(/\?/g, "%3F")})`); } if (p.drive_id) ps.push(`[${isObs && p.local_video ? "☁️ 雲端" : "☁️ 觀看"}](https://drive.google.com/file/d/${p.drive_id}/view)`); if (p.url) ps.push(`[${p.drive_id || (isObs && p.local_video) ? "原站" : "觀看"}](${p.url})`); return ps.length ? dv.span(ps.join(" · ")) : "—"; })(),
     p.watched ? "☑" : "☐"
   ])
 )
@@ -168,7 +168,7 @@ dv.table(["節", "主題", "類型", "連結", "進度"],
     p.episode || "",
     p.file.link,
     p.課型 || "",
-    p.url ? dv.span(`[觀看](${p.url})`) : "—",
+    (() => { const isObs = typeof process !== "undefined" && !!process?.versions?.electron; const ps = []; if (isObs && p.local_video) { const lv = String(p.local_video).replace(/\\/g, "/").replace(/^\/+/, ""); ps.push(`[💻 本機](${encodeURI("file:///" + lv).replace(/#/g, "%23").replace(/\?/g, "%3F")})`); } if (p.drive_id) ps.push(`[${isObs && p.local_video ? "☁️ 雲端" : "☁️ 觀看"}](https://drive.google.com/file/d/${p.drive_id}/view)`); if (p.url) ps.push(`[${p.drive_id || (isObs && p.local_video) ? "原站" : "觀看"}](${p.url})`); return ps.length ? dv.span(ps.join(" · ")) : "—"; })(),
     p.watched ? "☑" : "☐"
   ])
 )
@@ -186,7 +186,7 @@ dv.table(["節", "主題", "類型", "連結", "進度"],
     p.episode || "",
     p.file.link,
     p.課型 || "",
-    p.url ? dv.span(`[觀看](${p.url})`) : "—",
+    (() => { const isObs = typeof process !== "undefined" && !!process?.versions?.electron; const ps = []; if (isObs && p.local_video) { const lv = String(p.local_video).replace(/\\/g, "/").replace(/^\/+/, ""); ps.push(`[💻 本機](${encodeURI("file:///" + lv).replace(/#/g, "%23").replace(/\?/g, "%3F")})`); } if (p.drive_id) ps.push(`[${isObs && p.local_video ? "☁️ 雲端" : "☁️ 觀看"}](https://drive.google.com/file/d/${p.drive_id}/view)`); if (p.url) ps.push(`[${p.drive_id || (isObs && p.local_video) ? "原站" : "觀看"}](${p.url})`); return ps.length ? dv.span(ps.join(" · ")) : "—"; })(),
     p.watched ? "☑" : "☐"
   ])
 )
@@ -204,7 +204,7 @@ dv.table(["節", "主題", "類型", "連結", "進度"],
     p.episode || "",
     p.file.link,
     p.課型 || "",
-    p.url ? dv.span(`[觀看](${p.url})`) : "—",
+    (() => { const isObs = typeof process !== "undefined" && !!process?.versions?.electron; const ps = []; if (isObs && p.local_video) { const lv = String(p.local_video).replace(/\\/g, "/").replace(/^\/+/, ""); ps.push(`[💻 本機](${encodeURI("file:///" + lv).replace(/#/g, "%23").replace(/\?/g, "%3F")})`); } if (p.drive_id) ps.push(`[${isObs && p.local_video ? "☁️ 雲端" : "☁️ 觀看"}](https://drive.google.com/file/d/${p.drive_id}/view)`); if (p.url) ps.push(`[${p.drive_id || (isObs && p.local_video) ? "原站" : "觀看"}](${p.url})`); return ps.length ? dv.span(ps.join(" · ")) : "—"; })(),
     p.watched ? "☑" : "☐"
   ])
 )

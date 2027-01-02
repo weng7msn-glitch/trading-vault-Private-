@@ -16,6 +16,15 @@ tags:
 
 ---
 
+## 📊 自動清單（Dataview）
+
+```dataviewjs
+const pages = dv.pages('"Allen/Allen_社群補充"')
+  .where(p => p.lesson_id && p.status === "organized" && !p.file.path.includes("逐字稿") && !p.file.path.includes("詳錄"))
+  .sort(p => p.date, "desc");
+dv.table(["日期", "筆記", "影片"], pages.map(p => [p.date, p.file.link, p.url ? dv.span(`[觀看](${p.url})`) : "—",
+    p.watched ? "☑" : "☐"]));
+```
 ## 📚 已整理篇目
 
 | 日期 | 篇目 | 核心重點 |
@@ -26,11 +35,4 @@ tags:
 | 2026-11-25 | [[《社群貼文》1125 - 今日交易 1125 & US30 管理策略（整理）\|《社群貼文》1125 - US30 管理策略]] | US30 4H 牛市回踩破壞塊鎖利(`49720`／`1:5.6`)、USDCHF 支撐阻力轉換評估、GBPJPY 震盪跳過 |
 | 2025-05-18 | [[《社群貼文》20250518 - Axi & Axi Select 常見問題解答（整理）\|《社群貼文》20250518 - Axi & Axi Select 常見問題解答]] | 15 天實名入金、Standard vs Pro、種子/孵化門檻、10% 回撤停跟 2 週重啟 |
 
-## 📊 自動清單（Dataview）
 
-```dataviewjs
-const pages = dv.pages('"Allen/Allen_社群補充"')
-  .where(p => p.lesson_id && p.status === "organized" && !p.file.path.includes("逐字稿") && !p.file.path.includes("詳錄"))
-  .sort(p => p.date, "desc");
-dv.table(["日期", "筆記", "影片"], pages.map(p => [p.date, p.file.link, p.url ? `[觀看](${p.url})` : ""]));
-```

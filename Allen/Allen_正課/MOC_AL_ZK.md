@@ -50,7 +50,7 @@ dv.table(
   pages.map(p => [
     p.episode || '',
     p.file.link,
-    p.status || '',
+    p.watched ? "☑" : "☐",
     p.url ? `[觀看](${p.url})` : ''
   ])
 );

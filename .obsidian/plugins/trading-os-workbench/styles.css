@@ -8664,8 +8664,13 @@ body.theme-light .tos-series-rate {
   min-width: 0;
 }
 
+.tos-wrap .tos-diag-head-actions button.tos-diag-action-btn,
 .tos-diag-head-actions button.tos-diag-action-btn {
-  padding: 0 8px;
+  height: 20px;
+  min-height: 20px;
+  padding: 0 7px;
+  font-size: 11px;
+  gap: 3px;
 }
 
 button.tos-diag-action-btn,
@@ -12549,10 +12554,12 @@ body.theme-light .tos-wrap .tos-sizer-rstrip-2 .tos-rstrip-item:not(:last-child)
   flex-wrap: wrap;
   margin-left: auto;
 }
+.tos-wrap .tos-inline-jumps button.tos-diag-action-btn,
 .tos-inline-jumps button.tos-diag-action-btn {
   background: transparent;
   border: none;
   padding: 1px 4px;
+  height: auto;
   min-height: 18px;
   font-size: 11px;
   font-weight: 500;
@@ -14429,4 +14436,243 @@ body.theme-light .tos-wrap .tos-cases-filter-btn.has-filters {
   .tos-stepper-modal .tos-stepper-ssot-edit {
     max-height: none !important;
   }
+}
+
+/* === 2027-01-02 策略聖經與實戰卡片排版易讀性升級 === */
+.tos-clean-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.tos-clean-bullet-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.65;
+}
+
+.tos-clean-bullet-dot {
+  flex: 0 0 auto;
+  color: rgba(148, 163, 184, 0.72);
+  font-weight: 700;
+  line-height: 1.65;
+  user-select: none;
+}
+
+.tos-clean-bullet-txt {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.tos-rule-card {
+  padding: 12px 14px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-left: 3px solid rgba(56, 189, 248, 0.55);
+  background: rgba(15, 23, 42, 0.28);
+}
+
+.tos-rule-card.is-veto {
+  border-left-color: #f23645;
+  background: rgba(242, 54, 69, 0.06);
+}
+
+.tos-rule-card.is-bonus {
+  border-left-color: #10b981;
+  background: rgba(16, 185, 129, 0.05);
+}
+
+.tos-rule-card-title {
+  color: #f8fafc;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.tos-rule-card-body {
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.65;
+  padding-top: 4px;
+  padding-left: 52px;
+}
+
+.tos-sub-card {
+  padding: 12px 14px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(15, 23, 42, 0.28);
+}
+
+.tos-sub-name {
+  color: #f8fafc;
+  font-size: 13.5px;
+}
+
+.tos-sub-body {
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.65;
+  margin-top: 8px;
+}
+
+.tos-tl-card {
+  padding: 11px 14px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+}
+
+.tos-tl-desc {
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.65;
+  margin-top: 6px;
+}
+
+.theme-light .tos-rule-card,
+.theme-light .tos-sub-card {
+  background: rgba(248, 250, 252, 0.85);
+  border-color: var(--background-modifier-border);
+}
+
+.theme-light .tos-rule-card-title,
+.theme-light .tos-sub-name,
+.theme-light .tos-rule-card-body,
+.theme-light .tos-sub-body,
+.theme-light .tos-tl-desc {
+  color: var(--text-normal);
+}
+
+.tos-spec-toggle-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+}
+
+.tos-spec-toggle-hdr:hover {
+  background: rgba(148, 163, 184, 0.1);
+}
+
+.tos-spec-count-pill {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .tos-rule-card,
+  .tos-sub-card,
+  .tos-tl-card {
+    padding: 10px 11px;
+  }
+
+  .tos-rule-card-body {
+    padding-left: 4px;
+  }
+}
+
+/* === Rule Card Readability Hierarchy === */
+.tos-rule-card-body.tos-rule-lines {
+  margin-top: 8px;
+  padding-top: 8px;
+  padding-left: 4px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tos-rule-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #e2e8f0;
+}
+
+.tos-rule-line-dot {
+  flex: 0 0 14px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.95;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.tos-rule-line.is-judge .tos-rule-line-dot {
+  color: #38bdf8;
+}
+
+.tos-rule-line.is-action .tos-rule-line-dot {
+  color: #34d399;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.tos-rule-line.is-ban .tos-rule-line-dot {
+  color: #f87171;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.tos-rule-line.is-ban .tos-rule-line-txt {
+  color: #fecaca;
+}
+
+.tos-rule-line-txt {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tos-rule-paren {
+  color: #94a3b8;
+  font-size: 12.5px;
+}
+
+.theme-light .tos-rule-card-body.tos-rule-lines {
+  border-top-color: rgba(15, 23, 42, 0.1);
+}
+
+.theme-light .tos-rule-line {
+  color: var(--text-normal);
+}
+
+.theme-light .tos-rule-line.is-ban .tos-rule-line-txt {
+  color: #b91c1c;
+}
+
+.theme-light .tos-rule-paren {
+  color: var(--text-muted);
+}
+/* === Compact Diagram Source Buttons === */
+.tos-diag-head-actions button.tos-diag-action-btn,
+.tos-wrap .tos-diag-head-actions button.tos-diag-action-btn {
+  height: 18px !important;
+  min-height: 18px !important;
+  padding: 0 6px !important;
+  font-size: 10.5px !important;
+  line-height: 1 !important;
+  gap: 3px !important;
+}
+
+.tos-inline-jumps button.tos-diag-action-btn,
+.tos-wrap .tos-inline-jumps button.tos-diag-action-btn {
+  height: auto !important;
+  min-height: 16px !important;
+  padding: 1px 4px !important;
+  font-size: 10.5px !important;
+  line-height: 1.2 !important;
 }

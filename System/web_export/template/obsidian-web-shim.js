@@ -235,6 +235,8 @@
       if (!this._viewFactory) this._viewFactory = factory;
     }
     registerExtensions() {}
+    registerMarkdownPostProcessor() {}
+    registerEditorExtension() {}
     register() {}
     registerEvent() {}
     registerInterval(id) { return id; }
@@ -792,6 +794,22 @@
       btnGroup.appendChild(editBtn);
     }
 
+    const fullBtn = document.createElement("button");
+    fullBtn.className = "web-shell-btn web-reader-full-btn";
+    const syncFullState = (isFull) => {
+      drawer.classList.toggle("is-fullwidth", isFull);
+      fullBtn.textContent = isFull ? "🗗 還原" : "⛶ 滿版";
+    };
+    let savedFull = false;
+    try { savedFull = localStorage.getItem("tos_web_reader_full") === "1"; } catch {}
+    syncFullState(savedFull);
+    fullBtn.onclick = () => {
+      const next = !drawer.classList.contains("is-fullwidth");
+      syncFullState(next);
+      try { localStorage.setItem("tos_web_reader_full", next ? "1" : "0"); } catch {}
+    };
+    btnGroup.appendChild(fullBtn);
+
     const close = document.createElement("button");
     close.className = "web-shell-btn";
     close.textContent = "✕ 關閉";
@@ -809,6 +827,8 @@
       else outlinePanel.style.display = outlinePanel.style.display === "none" ? "flex" : "none";
     };
 
+    const contentCol = document.createElement("div");
+    contentCol.style.cssText = "flex:1;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;";
     const body = document.createElement("div");
     body.className = "web-reader-body";
     const ctx = window.__TOS_DV_CTX__;
@@ -847,11 +867,11 @@
       outlineBtn.style.display = "none";
       renderCanvasViewer(body, content, resolveWiki, assetBaseMap);
     } else {
-      const { body: mdBody } = parseFrontmatter(content);
+      const { fm, body: mdBody } = parseFrontmatter(content);
       const dvScripts = [];
       body.innerHTML = renderMarkdownHtml(mdBody, resolveWiki, assetBaseMap, dvScripts);
 
-      // 執行 DataviewJS 區塊
+      // 先執行 DataviewJS 區塊，確保 MOC 動態表格連結可被下方頁內播放器攔截
       if (ctx && dvScripts.length) {
         const paths = ctx.getAllPaths();
         body.querySelectorAll(".web-dv-block").forEach((el) => {
@@ -866,6 +886,458 @@
           }
         });
       }
+
+      /* TOS_SMART_INDEX_TABLE_V1 */
+      (function applySmartIndexTables() {
+        const isMocPage = /(?:^|\/)moc_[^/]*\.md$/i.test(file?.path || "");
+        if (!document.getElementById("tos-web-moc-table-css")) {
+          const st = document.createElement("style");
+          st.id = "tos-web-moc-table-css";
+          st.textContent = `
+            .web-dv-block { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            .web-reader-body table.web-moc-table { table-layout: auto !important; width: 100% !important; font-size: 0.98rem !important; }
+            .web-reader-body table.web-moc-table :is(th, td) { padding: 9px 12px; line-height: 1.6; }
+            .web-reader-body table.web-moc-table :is(th, td).web-moc-col-narrow { width: 1% !important; white-space: nowrap !important; }
+            .web-reader-body table.web-moc-table :is(th, td).web-moc-col-center { text-align: center !important; }
+            .web-reader-body table.web-moc-table :is(th, td).web-moc-col-title { width: auto !important; white-space: normal !important; min-width: 170px; }
+            .web-reader-body table.web-moc-table a.web-wikilink { border-bottom: none !important; text-decoration: none; font-weight: 500; }
+            .web-reader-body table.web-moc-table a.web-wikilink:hover { text-decoration: underline; }
+            .web-moc-play-btn { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(59, 130, 246, 0.45); background: rgba(59, 130, 246, 0.14); color: var(--text-accent, #60a5fa) !important; font-size: 12px; font-weight: 600; line-height: 1.4; text-decoration: none !important; white-space: nowrap; transition: background 0.15s ease; }
+            .web-moc-play-btn:hover { background: rgba(59, 130, 246, 0.28); text-decoration: none !important; }
+            @media (max-width: 600px) {
+              .web-reader-body table.web-moc-table { font-size: 0.92rem !important; }
+              .web-reader-body table.web-moc-table :is(th, td) { padding: 7px 9px; font-size: 0.92rem !important; }
+              .web-reader-body table.web-moc-table :is(th, td).web-moc-col-title { min-width: 135px; }
+              .web-moc-play-btn { padding: 4px 10px; min-height: 28px; }
+            }
+          `;
+          document.head.appendChild(st);
+        }
+
+        body.querySelectorAll("table").forEach((tbl) => {
+          if (tbl.querySelector(".web-ts-jump")) return;
+          if (!tbl.querySelector("a.web-wikilink")) return;
+          tbl.classList.add("web-moc-table");
+          const headerCells = Array.from(tbl.querySelectorAll("thead tr th"));
+          const bodyRows = Array.from(tbl.querySelectorAll("tbody tr"));
+          if (!bodyRows.length) return;
+          const colCount = Math.max(headerCells.length, ...bodyRows.map((r) => r.children.length));
+
+          for (let c = 0; c < colCount; c++) {
+            const cells = bodyRows.map((r) => r.children[c]).filter(Boolean);
+            const isAllEmpty = cells.length > 0 && cells.every((td) => {
+              const hasWidget = td.querySelector("button, input, a, img");
+              const txt = (td.textContent || "").replace(/[\s\u00a0]/g, "");
+              return !hasWidget && !txt;
+            });
+            const th = headerCells[c];
+            if (isAllEmpty) {
+              if (th) th.style.display = "none";
+              cells.forEach((td) => { td.style.display = "none"; });
+              continue;
+            }
+            const hasWiki = cells.some((td) => td.querySelector("a.web-wikilink"));
+            const cls = hasWiki ? "web-moc-col-title" : "web-moc-col-narrow";
+            const headTxt = th ? (th.textContent || "").trim() : "";
+            const isCenter = !hasWiki && (/^(節|集數|進度|狀態|類型)$/.test(headTxt) || cells.every((td) => /^[☐☑✓✔]$/.test((td.textContent || "").trim())));
+            if (th) {
+              th.classList.add(cls);
+              if (isCenter) th.classList.add("web-moc-col-center");
+            }
+            cells.forEach((td) => {
+              td.classList.add(cls);
+              if (isCenter) td.classList.add("web-moc-col-center");
+            });
+          }
+
+          if (isMocPage) {
+            tbl.querySelectorAll("a.web-wikilink").forEach((a) => {
+              const rawLabel = (a.textContent || "").trim();
+              const cleanLabel = rawLabel
+                .replace(/\s*[（(]整理[)）]\s*$/, "")
+                .replace(/_/g, " ")
+                .replace(/\s{2,}/g, " ")
+                .trim();
+              if (cleanLabel) a.textContent = cleanLabel;
+            });
+          }
+        });
+      })();
+
+      /* TOS_MOC_PLAYER_V1 */
+      // ── 雙端課程影片播放器與 [MM:SS] 動態跳轉（含 MOC 頁面播放器） ──
+      (function setupWebCourseVideoDock() {
+        const parseSec = (ts) => {
+          const clean = String(ts || "").replace(/[\[\]`\s]/g, "");
+          const parts = clean.split(":").map((n) => Number(n));
+          if (parts.some((n) => Number.isNaN(n))) return null;
+          if (parts.length === 2) return parts[0] * 60 + parts[1];
+          if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+          return null;
+        };
+
+        let fid = fm && fm.drive_id ? String(fm.drive_id).trim() : "";
+        const localVid = fm && fm.local_video ? String(fm.local_video).trim() : "";
+        if (!fid && localVid && window.__TOS_VIDEO_GDRIVE_MAP__) {
+          const gmap = window.__TOS_VIDEO_GDRIVE_MAP__;
+          const norm = localVid.replace(/\\/g, "/").replace(/^[A-Za-z]:/, "").toLowerCase();
+          const base = norm.split("/").pop() || "";
+          fid = (gmap.byPath && gmap.byPath[norm]) || (gmap.byName && gmap.byName[base]) || "";
+        }
+        const isMocPage = /(?:^|\/)moc_[^/]*\.md$/i.test(file?.path || "");
+        const bodyDriveLinks = Array.from(body.querySelectorAll('a[href*="drive.google.com/file/d/"]'));
+        const bodyLoomLinks = Array.from(body.querySelectorAll('a[href*="loom.com/share/"]'));
+        const uniqueDriveFids = new Set();
+        for (const a of bodyDriveLinks) {
+          const m = (a.getAttribute("href") || "").match(/\/file\/d\/([A-Za-z0-9_-]+)/);
+          if (m) uniqueDriveFids.add(m[1]);
+        }
+        const isMultiVideoCatalog = isMocPage || (!fid && !localVid && (uniqueDriveFids.size + bodyLoomLinks.length) >= 2);
+        if (!fid && uniqueDriveFids.size === 1 && !isMocPage) {
+          fid = Array.from(uniqueDriveFids)[0];
+        }
+        if (!fid && !localVid && !isMultiVideoCatalog) return;
+
+        // 注入精簡響應式樣式（僅一次）
+        if (!document.getElementById("tos-web-video-dock-css")) {
+          const st = document.createElement("style");
+          st.id = "tos-web-video-dock-css";
+          st.textContent = `
+            .web-video-dock { flex-shrink: 0; width: 100%; max-width: 800px; margin: 0 auto; border: 1px solid var(--background-modifier-border, rgba(148, 163, 184, 0.22)); border-top: 0; border-radius: 0 0 8px 8px; background: var(--background-secondary, #0f172a); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18); overflow: hidden; z-index: 20; }
+            .web-video-dock-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 4px 10px; }
+            .web-video-dock-title { font-size: 12px; font-weight: 500; color: var(--text-muted, #94a3b8); flex: 1 1 160px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+            .web-video-dock-actions { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+            .web-video-dock-btn { min-height: 0; padding: 2px 8px; line-height: 1.35; border-radius: 5px; border: 1px solid var(--background-modifier-border, rgba(148, 163, 184, 0.24)); background: transparent; color: var(--text-muted, #94a3b8); font-size: 12px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; outline: none; }
+            .web-video-dock-btn:hover { background: rgba(148, 163, 184, 0.12); color: var(--text-normal, #e2e8f0); }
+            .web-video-dock-btn.is-primary { background: rgba(59, 130, 246, 0.16); color: var(--text-normal, #e2e8f0); border-color: rgba(59, 130, 246, 0.42); }
+            .web-video-dock-btn.is-active { background: rgba(16, 185, 129, 0.14); color: var(--text-normal, #e2e8f0); border-color: rgba(16, 185, 129, 0.45); }
+            .web-video-stage { height: 0; overflow: hidden; border-top: 0; background: #000; position: relative; width: 100%; }
+            .web-video-stage.is-open { display: block; width: min(100%, calc(52vh * 16 / 9)); aspect-ratio: 16 / 9; height: auto; max-height: 52vh; margin: 0 auto; overflow: hidden; border-top: 1px solid var(--background-modifier-border, #334155); }
+            .web-video-stage iframe, .web-video-stage video { width: 100%; height: 100%; border: 0; display: block; }
+            .web-ts-jump { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; margin: 0 2px; border-radius: 5px; border: 1px solid rgba(59,130,246,0.45); background: rgba(59,130,246,0.12); color: var(--text-accent, #60a5fa); font-size: 12px; font-family: ui-monospace, monospace; cursor: pointer; vertical-align: baseline; line-height: 1.4; }
+            .web-ts-jump:hover { background: rgba(59,130,246,0.25); }
+            @media (max-width: 600px) {
+              .web-video-dock { border-radius: 0; border-left: 0; border-right: 0; }
+              .web-video-dock-bar { padding: 6px 8px; gap: 6px; }
+              .web-video-dock-title { flex: 1 1 100%; font-size: 12px; }
+              .web-video-dock-actions { width: 100%; gap: 6px; }
+              .web-video-dock-btn { min-height: 38px; padding: 6px 10px; line-height: 1.3; flex: 1 1 auto; justify-content: center; }
+              .web-video-local-btn { display: none !important; }
+              .web-video-stage.is-open { width: 100%; max-width: 100%; aspect-ratio: 16 / 9; height: auto; min-height: 280px; max-height: 68vh; }
+              .web-video-stage.is-open iframe, .web-video-stage.is-open video { position: absolute; inset: 0; width: 100%; height: 100%; }
+              .web-ts-jump { min-height: 30px; padding: 3px 9px; margin: 2px; }
+            }
+            tr.web-moc-playing-row td { background: rgba(59, 130, 246, 0.14) !important; }
+            .web-video-dock-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+          `;
+          document.head.appendChild(st);
+        }
+
+        const dock = document.createElement("div");
+        dock.className = "web-video-dock";
+        if (isMultiVideoCatalog && !isMocPage) dock.style.display = "none";
+        const bar = document.createElement("div");
+        bar.className = "web-video-dock-bar";
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "web-video-dock-title";
+        titleSpan.textContent = isMocPage ? "🎬 MOC 課程頁面播放器（點擊清單任一「觀看」即可頁內連播）" : "🎬 課程影片播放器（點擊下方時間戳即跳轉）";
+
+        const actions = document.createElement("div");
+        actions.className = "web-video-dock-actions";
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "web-video-dock-btn";
+        prevBtn.textContent = "⏮ 上一堂";
+        prevBtn.style.display = "none";
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "web-video-dock-btn";
+        nextBtn.textContent = "⏭ 下一堂";
+        nextBtn.style.display = "none";
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = "web-video-dock-btn is-primary";
+        toggleBtn.textContent = "▶ 展開播放器";
+
+        const driveOutLink = document.createElement("a");
+        driveOutLink.className = "web-video-dock-btn";
+        driveOutLink.target = "_blank";
+        driveOutLink.rel = "noopener";
+        driveOutLink.textContent = "↗ 在 Drive 開啟";
+        driveOutLink.href = fid ? `https://drive.google.com/file/d/${fid}/view` : "#";
+        if (!fid) driveOutLink.style.display = "none";
+
+        const localInput = document.createElement("input");
+        localInput.type = "file";
+        localInput.accept = "video/mp4,video/*";
+        localInput.style.display = "none";
+        const localPickBtn = document.createElement("button");
+        localPickBtn.type = "button";
+        localPickBtn.className = "web-video-dock-btn web-video-local-btn";
+        localPickBtn.textContent = "📂 本機 .mp4 秒跳";
+
+        const pinBtn = document.createElement("button");
+        pinBtn.type = "button";
+        pinBtn.className = "web-video-dock-btn";
+        pinBtn.title = "切換滑動時是否自動收合停播";
+        pinBtn.textContent = "📌 釘選";
+
+        actions.appendChild(prevBtn);
+        actions.appendChild(nextBtn);
+        actions.appendChild(toggleBtn);
+        actions.appendChild(pinBtn);
+        actions.appendChild(driveOutLink);
+        actions.appendChild(localPickBtn);
+        actions.appendChild(localInput);
+        bar.appendChild(titleSpan);
+        bar.appendChild(actions);
+
+        const stage = document.createElement("div");
+        stage.className = "web-video-stage";
+        const iframe = document.createElement("iframe");
+        iframe.allow = "autoplay; fullscreen";
+        iframe.setAttribute("allowfullscreen", "true");
+        const localVideoEl = document.createElement("video");
+        localVideoEl.controls = true;
+        localVideoEl.playsInline = true;
+        localVideoEl.style.display = "none";
+        stage.appendChild(iframe);
+        stage.appendChild(localVideoEl);
+        dock.appendChild(bar);
+        dock.appendChild(stage);
+        contentCol.appendChild(dock);
+
+        let localObjectUrl = "";
+        let currentExtUrl = fid ? `https://drive.google.com/file/d/${fid}/view` : "";
+        let currentLoomId = "";
+        let isOpen = false;
+        let isPinned = Boolean(isMocPage);
+        if (isPinned) {
+          pinBtn.classList.add("is-active");
+          pinBtn.textContent = "📌 已釘選";
+        }
+        let lastSec = 0;
+        let lastJumpAt = 0;
+        let anchorScrollTop = body.scrollTop || 0;
+
+        const stopPlayback = () => {
+          if (localObjectUrl) {
+            try { localVideoEl.pause(); } catch {}
+          } else if (iframe.src && iframe.src !== "about:blank") {
+            iframe.src = "about:blank";
+          }
+        };
+
+        const setOpen = (open, shouldStop = false) => {
+          isOpen = open;
+          stage.classList.toggle("is-open", isOpen);
+          toggleBtn.textContent = isOpen ? "▾ 收合播放器" : "▶ 展開播放器";
+          if (isOpen) {
+            anchorScrollTop = body.scrollTop || 0;
+          } else if (shouldStop) {
+            stopPlayback();
+          }
+        };
+
+        pinBtn.onclick = () => {
+          isPinned = !isPinned;
+          pinBtn.classList.toggle("is-active", isPinned);
+          pinBtn.textContent = isPinned ? "📌 已釘選" : "📌 釘選";
+        };
+
+        body.addEventListener("scroll", () => {
+          if (!isOpen || isPinned) return;
+          if (Date.now() - lastJumpAt < 800) {
+            anchorScrollTop = body.scrollTop || 0;
+            return;
+          }
+          if (Math.abs((body.scrollTop || 0) - anchorScrollTop) > 60) {
+            setOpen(false, true);
+          }
+        }, { passive: true });
+
+        const jumpTo = (sec, overrideFid = "", overrideTitle = "", overrideLoomId = "", rawExtHref = "") => {
+          const s = Math.max(0, Math.floor(sec || 0));
+          if (overrideFid || overrideLoomId) {
+            fid = overrideFid || "";
+            currentLoomId = overrideLoomId || "";
+            localObjectUrl = "";
+            dock.style.display = "";
+            driveOutLink.style.display = "";
+          }
+          if (rawExtHref) currentExtUrl = rawExtHref;
+          if (overrideTitle) {
+            titleSpan.textContent = "🎬 " + overrideTitle;
+          }
+          lastSec = s;
+          lastJumpAt = Date.now();
+          setOpen(true, false);
+          if (currentLoomId) {
+            driveOutLink.href = currentExtUrl || `https://www.loom.com/share/${currentLoomId}`;
+          } else if (fid) {
+            driveOutLink.href = s > 0 ? `https://drive.google.com/file/d/${fid}/view?t=${s}` : `https://drive.google.com/file/d/${fid}/view`;
+          }
+          if (localObjectUrl) {
+            iframe.style.display = "none";
+            localVideoEl.style.display = "block";
+            const seek = () => {
+              try { localVideoEl.currentTime = s; } catch {}
+              localVideoEl.play().catch(() => {});
+            };
+            if (localVideoEl.readyState >= 1) seek();
+            else localVideoEl.onloadedmetadata = seek;
+          } else if (currentLoomId) {
+            localVideoEl.style.display = "none";
+            iframe.style.display = "block";
+            iframe.src = `https://www.loom.com/embed/${currentLoomId}${s > 0 ? "?t=" + s : ""}`;
+          } else if (fid) {
+            localVideoEl.style.display = "none";
+            iframe.style.display = "block";
+            iframe.src = s > 0
+              ? `https://drive.google.com/file/d/${fid}/preview?_tos_t=${s}#t=${s}s`
+              : `https://drive.google.com/file/d/${fid}/preview?_tos_t=0`;
+          }
+        };
+
+        toggleBtn.onclick = () => {
+          if (!isOpen) {
+            if (localObjectUrl) {
+              lastJumpAt = Date.now();
+              setOpen(true, false);
+              if (localVideoEl.paused) localVideoEl.play().catch(() => {});
+            } else if (fid && (!iframe.src || iframe.src === "about:blank")) {
+              jumpTo(lastSec);
+            } else {
+              setOpen(true, false);
+            }
+          } else {
+            // 釘選狀態下收合僅隱藏畫面、不中斷背景播放；未釘選則收合並停播
+            setOpen(false, !isPinned);
+          }
+        };
+        localPickBtn.onclick = () => localInput.click();
+        localInput.onchange = () => {
+          const f = localInput.files && localInput.files[0];
+          if (!f) return;
+          if (localObjectUrl) URL.revokeObjectURL(localObjectUrl);
+          localObjectUrl = URL.createObjectURL(f);
+          localVideoEl.src = localObjectUrl;
+          localPickBtn.textContent = "✅ 已載入本機檔";
+          jumpTo(0);
+        };
+
+        // 1) 將純 [MM:SS] 或 <code>[MM:SS]</code> 轉為秒跳按鈕
+        body.querySelectorAll("code").forEach((c) => {
+          const t = c.textContent.trim();
+          if (/^\[\d{1,2}:\d{2}(?::\d{2})?\]$/.test(t)) {
+            const sec = parseSec(t);
+            if (sec !== null) {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "web-ts-jump";
+              btn.textContent = "▶ " + t.slice(1, -1);
+              btn.onclick = () => jumpTo(sec);
+              c.replaceWith(btn);
+            }
+          }
+        });
+
+        const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, null);
+        const textNodes = [];
+        let node;
+        while ((node = walker.nextNode())) {
+          const p = node.parentElement;
+          if (!p || p.closest("pre, code, a, button, script, style, .mermaid")) continue;
+          if (/\[\d{1,2}:\d{2}(?::\d{2})?\]/.test(node.nodeValue || "")) textNodes.push(node);
+        }
+        textNodes.forEach((tn) => {
+          const frag = document.createDocumentFragment();
+          const re = /\[(\d{1,2}:\d{2}(?::\d{2})?)\]/g;
+          let last = 0;
+          let m;
+          const str = tn.nodeValue || "";
+          while ((m = re.exec(str))) {
+            if (m.index > last) frag.appendChild(document.createTextNode(str.slice(last, m.index)));
+            const sec = parseSec(m[1]);
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "web-ts-jump";
+            btn.textContent = "▶ " + m[1];
+            btn.onclick = () => jumpTo(sec || 0);
+            frag.appendChild(btn);
+            last = re.lastIndex;
+          }
+          if (last < str.length) frag.appendChild(document.createTextNode(str.slice(last)));
+          tn.parentNode.replaceChild(frag, tn);
+        });
+
+        // 2) 攔截頁內 Drive / Loom 連結：時間戳與 MOC 目錄直接頁內播放並支援上一堂／下一堂
+        const playlist = [];
+        let activeIdx = -1;
+        const playByIndex = (idx) => {
+          if (idx < 0 || idx >= playlist.length) return;
+          activeIdx = idx;
+          const item = playlist[idx];
+          body.querySelectorAll("tr.web-moc-playing-row").forEach((tr) => tr.classList.remove("web-moc-playing-row"));
+          if (item.tr) {
+            item.tr.classList.add("web-moc-playing-row");
+            item.tr.scrollIntoView({ block: "nearest", behavior: "smooth" });
+          }
+          prevBtn.disabled = idx <= 0;
+          nextBtn.disabled = idx >= playlist.length - 1;
+          jumpTo(item.sec, item.fid, item.title, item.loomId, item.href);
+        };
+        prevBtn.onclick = () => playByIndex(activeIdx - 1);
+        nextBtn.onclick = () => playByIndex(activeIdx + 1);
+
+        body.querySelectorAll('a[href*="drive.google.com/file/d/"], a[href*="loom.com/share/"]').forEach((a) => {
+          const href = a.getAttribute("href") || "";
+          if (a.closest(".web-video-dock")) return;
+          const mFid = href.match(/\/file\/d\/([A-Za-z0-9_-]+)/);
+          const mLoom = href.match(/loom\.com\/share\/([A-Za-z0-9]+)/);
+          const linkFid = mFid ? mFid[1] : "";
+          const linkLoom = mLoom ? mLoom[1] : "";
+          if (!linkFid && !linkLoom) return;
+          const txt = (a.textContent || "").trim();
+          const mTs = href.match(/[?&#]t=(\d+)/);
+          const txtSec = parseSec(txt);
+          if (isMultiVideoCatalog || mTs || txtSec !== null) {
+            const sec = mTs ? (Number(mTs[1]) || 0) : (txtSec || 0);
+            const tr = a.closest("tr");
+            let rowTitle = txt;
+            if (tr) {
+              const cells = Array.from(tr.querySelectorAll("td")).map((td) => (td.textContent || "").trim()).filter(Boolean);
+              rowTitle = cells.slice(0, 2).join(" · ") || txt;
+            }
+            const itemIdx = playlist.length;
+            playlist.push({ sec, fid: linkFid, loomId: linkLoom, title: rowTitle, href, tr });
+            a.removeAttribute("target");
+            a.setAttribute("data-drive-href", href);
+            a.setAttribute("href", "#");
+            if (isMocPage && /觀看/.test(txt)) {
+              a.textContent = "▶ 播放";
+              a.classList.add("web-moc-play-btn");
+            }
+            a.addEventListener("click", (ev) => {
+              ev.preventDefault();
+              ev.stopPropagation();
+              playByIndex(itemIdx);
+            });
+          }
+        });
+        if (playlist.length >= 2) {
+          prevBtn.style.display = "";
+          nextBtn.style.display = "";
+          prevBtn.disabled = true;
+          nextBtn.disabled = false;
+        }
+        toggleBtn.addEventListener("click", () => {
+          if (isMocPage && activeIdx === -1 && playlist.length > 0 && !isOpen) {
+            playByIndex(0);
+          }
+        }, true);
+
+      })();
 
       // 建立 📑 文章大綱 (Outline，含個別折疊與全展開／全收合開關)
       const headings = Array.from(body.querySelectorAll("h1, h2, h3, h4"));
@@ -959,8 +1431,9 @@
       });
     }
 
+    contentCol.appendChild(body);
     mainWrap.appendChild(outlinePanel);
-    mainWrap.appendChild(body);
+    mainWrap.appendChild(contentCol);
     drawer.appendChild(head);
     drawer.appendChild(mainWrap);
     overlay.appendChild(drawer);
@@ -1143,7 +1616,11 @@
           };
         },
         getLeavesOfType() { return []; },
+        getActiveViewOfType() { return null; },
         revealLeaf() {},
+        on(_ev, cb) { return cb; },
+        off() {},
+        offref() {},
       },
     };
 

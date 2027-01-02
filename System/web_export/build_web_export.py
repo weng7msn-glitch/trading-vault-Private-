@@ -7,6 +7,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import urllib.parse
 import urllib.request
@@ -27,6 +28,7 @@ INCLUDE_DIRS = [
     "01_我的交易憲法與SOP",
     "02_實戰練功與交易帳本",
     "Allen",
+    "JLaw",
 ]
 
 EXTRA_FILES = [
@@ -114,6 +116,20 @@ def load_gdrive_maps() -> tuple[dict[str, str], dict[str, str], dict[str, str], 
                 by_name.setdefault(item["mp4_name"].lower(), fid)
             if item.get("video_id"):
                 by_loom[item["video_id"]] = fid
+
+    for map_file in ("jlaw_video_map.json", "allen_video_map.json"):
+        mpath = VAULT_DIR / "System" / map_file
+        if mpath.exists():
+            jm = json.loads(mpath.read_text(encoding="utf-8"))
+            for rel_key, info in jm.items():
+                fid = info.get("drive_id")
+                if not fid:
+                    continue
+                if info.get("local_path"):
+                    by_path[_norm_local_path(info["local_path"])] = fid
+                mp4_name = info.get("name") or Path(rel_key).name
+                if mp4_name:
+                    by_name.setdefault(mp4_name.lower(), fid)
 
     return by_path, by_name, by_yt, by_loom
 
@@ -357,6 +373,11 @@ def main() -> int:
     args = parser.parse_args()
 
     password = load_password(args.password)
+
+    sync_script = VAULT_DIR / "System" / "scripts" / "sync_md_to_config.py"
+    if sync_script.exists():
+        print("🔄 打包前同步唯一手冊 .md → trading-os-config.json ...")
+        subprocess.run([sys.executable, str(sync_script)], check=True)
 
     if DIST_DIR.exists():
         def _handle_rm_error(func, path, exc_info):

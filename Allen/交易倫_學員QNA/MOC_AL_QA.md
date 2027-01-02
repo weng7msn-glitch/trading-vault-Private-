@@ -22,6 +22,7 @@ const pages = dv.pages('"Allen/交易倫_學員QNA"')
 
 dv.table(
     ['集數', '筆記', '狀態', '影片'], 
-    pages.map(p => [p.episode, p.file.link, p.status, p.url ? `[觀看](${p.url})` : ''])
+    pages.map(p => [p.episode, p.file.link,p.url ? dv.span(`[觀看](${p.url})`) : "—",
+    p.watched ? "☑" : "☐"])
 );
 ```

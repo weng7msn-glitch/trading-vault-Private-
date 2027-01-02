@@ -349,7 +349,7 @@ input[type="range"] { accent-color: var(--blue); }
 
 .web-gate-err {
   color: var(--red);
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   min-height: 1.2em;
 }
 
@@ -438,12 +438,18 @@ body.theme-light .web-reader-overlay {
 }
 
 .web-reader-drawer {
-  width: min(1080px, 100vw);
+  width: min(1320px, 96vw);
+  transition: width 0.16s ease;
   height: 100%;
   background: var(--background-primary);
   border-left: 1px solid var(--background-modifier-border);
   display: flex;
   flex-direction: column;
+}
+
+.web-reader-drawer.is-fullwidth {
+  width: 100vw !important;
+  border-left: 0;
 }
 
 .web-reader-head {
@@ -485,7 +491,7 @@ body.theme-light .web-reader-overlay {
   color: var(--text-normal);
 }
 .web-reader-body > *:not(.web-canvas-wrap):not(table):not(.web-dv-block) {
-  max-width: 800px;
+  max-width: 860px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -537,24 +543,94 @@ body.theme-light .web-reader-overlay {
 
 .web-reader-body table {
   width: 100%;
+  max-width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   margin: 14px 0;
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   font-variant-numeric: tabular-nums;
   border-radius: 8px;
   overflow: hidden;
+  box-sizing: border-box;
 }
 
 .web-reader-body th,
 .web-reader-body td {
   border: 1px solid var(--background-modifier-border);
-  padding: 8px 11px;
+  padding: 7px 9px;
   text-align: left;
+  vertical-align: middle;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: normal;
+  line-height: 1.55;
 }
 .web-reader-body th {
   background: var(--table-header-background);
   color: var(--text-normal);
   font-weight: 700;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.web-reader-body table:has(tbody tr td:nth-child(3):last-child :is(.web-ts-jump, code)) :is(th, td):first-child {
+  width: 54px;
+  white-space: nowrap;
+  padding-left: 6px;
+  padding-right: 6px;
+  text-align: center;
+}
+.web-reader-body table:has(tbody tr td:nth-child(3):last-child :is(.web-ts-jump, code)) :is(th, td):nth-child(3) {
+  width: 86px;
+  white-space: normal;
+  padding-left: 4px;
+  padding-right: 4px;
+  text-align: center;
+}
+.web-reader-body table:has(tbody tr td:nth-child(4):last-child):has(tbody tr td:nth-child(2) :is(.web-ts-jump, code)) :is(th, td):is(:nth-child(2), :nth-child(4)) {
+  width: 84px;
+  white-space: normal;
+  padding-left: 4px;
+  padding-right: 4px;
+  text-align: center;
+}
+.web-reader-body table:has(tbody tr td:nth-child(4):last-child):not(:has(tbody tr td:nth-child(2) :is(.web-ts-jump, code))) :is(th, td):nth-child(1) {
+  width: 22%;
+}
+.web-reader-body table:has(tbody tr td:nth-child(4):last-child):not(:has(tbody tr td:nth-child(2) :is(.web-ts-jump, code))) :is(th, td):nth-child(2) {
+  width: 39%;
+}
+.web-reader-body table:has(tbody tr td:nth-child(4):last-child):not(:has(tbody tr td:nth-child(2) :is(.web-ts-jump, code))) :is(th, td):nth-child(4) {
+  width: 84px;
+  white-space: normal;
+  padding-left: 4px;
+  padding-right: 4px;
+  text-align: center;
+}
+.web-reader-body table:has(tbody tr td:nth-child(5):last-child) :is(th, td):nth-child(1) {
+  width: 16%;
+}
+.web-reader-body table:has(tbody tr td:nth-child(5):last-child) :is(th, td):nth-child(2) {
+  width: 25%;
+}
+.web-reader-body table:has(tbody tr td:nth-child(5):last-child) :is(th, td):nth-child(3) {
+  width: 25%;
+}
+.web-reader-body table:has(tbody tr td:nth-child(5):last-child) :is(th, td):nth-child(5) {
+  width: 84px;
+  white-space: normal;
+  padding-left: 4px;
+  padding-right: 4px;
+  text-align: center;
+}
+.web-reader-body .web-ts-jump {
+  white-space: nowrap;
+}
+.web-reader-body table .web-ts-jump {
+  margin: 2px 1px;
+}
+.web-reader-body table code {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .web-reader-body tbody tr:nth-child(even) {
   background: rgba(var(--bg_highlight_dark_x), 0.35);
@@ -571,16 +647,27 @@ body.theme-light .web-reader-overlay {
   margin: 8px 0;
 }
 
+@media (max-width: 780px) {
+  .web-reader-full-btn { display: none !important; }
+}
+
 @media (max-width: 600px) {
   .web-reader-body {
     padding: 14px 14px 48px;
   }
   .web-reader-body table {
-    display: block;
+    display: table;
+    width: 100%;
     max-width: 100%;
-    overflow-x: auto;
+    table-layout: fixed;
+  }
+  .web-reader-body th,
+  .web-reader-body td {
+    padding: 6px 7px;
+    font-size: 0.82rem;
   }
 }
+
 
 /* Obsidian Callouts ([!info]- / [!tip] / [!warning]...) */
 .web-callout {

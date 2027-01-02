@@ -1,4 +1,4 @@
-﻿---
+---
 course_id: JL-ZK
 course: JLaw_正課
 ---

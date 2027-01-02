@@ -21,6 +21,7 @@ const pages = dv.pages('"Allen/交易倫_工具篇"')
 
 dv.table(
     ['集數', '筆記', '狀態', '影片'], 
-    pages.map(p => [p.episode, p.file.link, p.watched, p.url ? `[觀看](${p.url})` : ''])
+    pages.map(p => [p.episode, p.file.link,p.url ? dv.span(`[觀看](${p.url})`) : "—",
+    p.watched ? "☑" : "☐"])
 );
 ```

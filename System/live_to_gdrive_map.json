@@ -3425,10 +3425,10 @@
       "video_id": "712e0cf40b4540169b68b109fd8c5598",
       "source_url": "https://www.loom.com/share/712e0cf40b4540169b68b109fd8c5598",
       "mp4_name": "《交易直播》1006 - 所有策略絲滑切換.mp4",
-      "gdrive_file_id": "1Z1VaFd3fvtyyFH_9oJCG64fOQuuGlrfm",
+      "gdrive_file_id": "1tpTWSC2FL2lFsnin1JHW4q5cV94G_4g4",
       "gdrive_folder_id": "1-EUfvkDM9s1lKZWdh240SzJmXlkzRYF5",
       "gdrive_rel_path": "交易倫_課程影音備份/11_回放直播交易/05_2026_Q4/《交易直播》1006 - 所有策略絲滑切換.mp4",
-      "gdrive_web_view_link": "https://drive.google.com/file/d/1Z1VaFd3fvtyyFH_9oJCG64fOQuuGlrfm/view?usp=drivesdk",
+      "gdrive_web_view_link": "https://drive.google.com/file/d/1tpTWSC2FL2lFsnin1JHW4q5cV94G_4g4/view?usp=drivesdk",
       "local_path": "G:\\我的雲端硬碟\\交易倫_課程影音備份\\11_回放直播交易\\05_2026_Q4\\《交易直播》1006 - 所有策略絲滑切換.mp4",
       "local_exists": true,
       "file_uri": "file:///G:/%E6%88%91%E7%9A%84%E9%9B%B2%E7%AB%AF%E7%A1%AC%E7%A2%9F/%E4%BA%A4%E6%98%93%E5%80%AB_%E8%AA%B2%E7%A8%8B%E5%BD%B1%E9%9F%B3%E5%82%99%E4%BB%BD/11_%E5%9B%9E%E6%94%BE%E7%9B%B4%E6%92%AD%E4%BA%A4%E6%98%93/05_2026_Q4/%E3%80%8A%E4%BA%A4%E6%98%93%E7%9B%B4%E6%92%AD%E3%80%8B1006%20-%20%E6%89%80%E6%9C%89%E7%AD%96%E7%95%A5%E7%B5%B2%E6%BB%91%E5%88%87%E6%8F%9B.mp4",
@@ -3691,7 +3691,10 @@
       "kind": "organized",
       "mp4_name": "《交易直播》1215 - 最後一筆A+交易.mp4",
       "local_path": "G:\\我的雲端硬碟\\交易倫_課程影音備份\\11_回放直播交易\\05_2026_Q4\\《交易直播》1215 - 最後一筆A+交易.mp4",
-      "gdrive_file_id": "1aF-Ilju4Q6sVwNcqv22Y1XnTUVtv9xLJ"
+      "gdrive_file_id": "1aF-Ilju4Q6sVwNcqv22Y1XnTUVtv9xLJ",
+      "video_id": "fbe6b6f9e0bb468b9133b93788c61e34",
+      "platform": "loom",
+      "source_url": "https://www.loom.com/share/fbe6b6f9e0bb468b9133b93788c61e34"
     },
     {
       "quarter_cn": "Allen_社群補充",
@@ -3699,7 +3702,10 @@
       "kind": "organized",
       "mp4_name": "《社群貼文》1201 - 錯過交易後的市場回顧與等待.mp4",
       "local_path": "G:\\我的雲端硬碟\\交易倫_課程影音備份\\13_Allen_社群補充\\《社群貼文》1201 - 錯過交易後的市場回顧與等待.mp4",
-      "gdrive_file_id": "1MdKRfBYqgGZXDq6iuUdbRJe36lrlbUQV"
+      "gdrive_file_id": "1MdKRfBYqgGZXDq6iuUdbRJe36lrlbUQV",
+      "video_id": "8e06f80c87a74d13abb0f4c7dbe26cfd",
+      "platform": "loom",
+      "source_url": "https://www.loom.com/share/8e06f80c87a74d13abb0f4c7dbe26cfd"
     },
     {
       "quarter_cn": "Allen_社群補充",
@@ -3707,7 +3713,10 @@
       "kind": "organized",
       "mp4_name": "《社群貼文》20250518 - Axi & Axi Select 常見問題解答.mp4",
       "local_path": "G:\\我的雲端硬碟\\交易倫_課程影音備份\\13_Allen_社群補充\\《社群貼文》20250518 - Axi & Axi Select 常見問題解答.mp4",
-      "gdrive_file_id": "1cAOVphSBxK-IN4H1vxpDKKIiZQPJhccZ"
+      "gdrive_file_id": "1cAOVphSBxK-IN4H1vxpDKKIiZQPJhccZ",
+      "video_id": "8f9e273eaf6144c880acaff510dd51fe",
+      "platform": "loom",
+      "source_url": "https://www.loom.com/share/8f9e273eaf6144c880acaff510dd51fe"
     },
     {
       "quarter_cn": "Allen_社群補充",
@@ -3716,6 +3725,38 @@
       "mp4_name": "《社群貼文》20250518 - Opera VPN 簡單教學.mp4",
       "local_path": "G:\\我的雲端硬碟\\交易倫_課程影音備份\\13_Allen_社群補充\\《社群貼文》20250518 - Opera VPN 簡單教學.mp4",
       "gdrive_file_id": "1JxJQ44zBfvhBn67B8WHASuXrCvYggcrM"
+    },
+    {
+      "quarter_cn": "社群補充",
+      "target_subfolder": "13_Allen_社群補充",
+      "kind": "community",
+      "platform": "loom",
+      "video_id": "e54108a48aa04b11bd0b4c5449113b51",
+      "source_url": "https://www.loom.com/share/e54108a48aa04b11bd0b4c5449113b51",
+      "mp4_name": "《社群貼文》新人學習順序導引.mp4",
+      "gdrive_file_id": "10jTWFiSNK-bYdtfm9KPrHe7uD6r_r_lc",
+      "gdrive_rel_path": "交易倫_課程影音備份/13_Allen_社群補充/《社群貼文》新人學習順序導引.mp4",
+      "gdrive_web_view_link": "https://drive.google.com/file/d/10jTWFiSNK-bYdtfm9KPrHe7uD6r_r_lc/view?usp=drivesdk",
+      "local_path": "G:\\我的雲端硬碟\\交易倫_課程影音備份\\13_Allen_社群補充\\《社群貼文》新人學習順序導引.mp4",
+      "local_exists": true,
+      "size_bytes": 24840780,
+      "note_rel_path": "Allen/Allen_社群補充/《社群貼文》新人學習順序導引（整理）.md"
+    },
+    {
+      "quarter_cn": "社群補充",
+      "target_subfolder": "13_Allen_社群補充",
+      "kind": "community",
+      "platform": "loom",
+      "video_id": "f22638883fb348408d76d56d73bd575b",
+      "source_url": "https://www.loom.com/share/f22638883fb348408d76d56d73bd575b",
+      "mp4_name": "《社群貼文》1125 - 今日交易 1125 & US30 管理策略.mp4",
+      "gdrive_file_id": "1DYm6ZEPu_DDJEVsvWPyAsXxlwaJ9ghou",
+      "gdrive_rel_path": "交易倫_課程影音備份/13_Allen_社群補充/《社群貼文》1125 - 今日交易 1125 & US30 管理策略.mp4",
+      "gdrive_web_view_link": "https://drive.google.com/file/d/1DYm6ZEPu_DDJEVsvWPyAsXxlwaJ9ghou/view?usp=drivesdk",
+      "local_path": "G:\\我的雲端硬碟\\交易倫_課程影音備份\\13_Allen_社群補充\\《社群貼文》1125 - 今日交易 1125 & US30 管理策略.mp4",
+      "local_exists": true,
+      "size_bytes": 161883640,
+      "note_rel_path": "Allen/Allen_社群補充/《社群貼文》1125 - 今日交易 1125 & US30 管理策略（整理）.md"
     }
   ]
 }
